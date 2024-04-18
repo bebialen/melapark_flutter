@@ -14,5 +14,10 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ArticleRepository>(ArticleRepositoryImpl(sl()));
   sl.registerSingleton<GetArticleUseCase>(GetArticleUseCase(sl()));
 
+
+
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
+
+
+  
 }
