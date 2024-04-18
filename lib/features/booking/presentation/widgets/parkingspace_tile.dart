@@ -11,10 +11,12 @@ class ParkingspaceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return parkingspace != null
-        ? Container(
-      padding: EdgeInsets.all(8), // Adjust padding as needed
-      margin: EdgeInsets.symmetric(vertical: 4), // Adjust margin as needed
+        ?
+    Container(
+      padding: EdgeInsets.all(12.0), // Adjust padding as needed
+      margin: EdgeInsets.fromLTRB(16,16,16,16), // Adjust margin as needed
       decoration: BoxDecoration(
         border: Border.all(
           color: Colors.grey, // Adjust border color as needed

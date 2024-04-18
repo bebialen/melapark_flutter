@@ -12,20 +12,36 @@ class Parkingspaces extends StatelessWidget{
   const Parkingspaces({Key? key}): super(key: key);
   @override
   Widget build(BuildContext context) {
+
   return Scaffold(
-    appBar: _buildAppBar(),
+    appBar: _buildAppBar(context),
     body: _buildBody(),
   );
   }
 
-  _buildAppBar(){
+  _buildAppBar(context){
+    double screenHeight = MediaQuery.of(context).size.height;
+    double appBarHeight = screenHeight * 0.15;
     return AppBar(
       title: Text(
         'Parkingspaces',
         style: TextStyle(
-          color: Colors.black
+          color: Colors.black,
         ),
       ),
+      flexibleSpace: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/home_img_bg.png'),
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ],
+      ),
+      toolbarHeight: appBarHeight,
     );
   }
 }
