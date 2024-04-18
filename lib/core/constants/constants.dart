@@ -5,3 +5,15 @@ const String categoryQuery = 'general';
 
 
 
+
+
+const String appTitle = 'Elvicto Winpark';
+
+  
+
+// Networking and APIs
+
+const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
+const String token = '360b6969-e4e6-11ee-baec-06c1cd647290';
+
+
