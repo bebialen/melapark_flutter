@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
+import 'package:winpark/data_sources/news_api_service.dart';
 import 'package:winpark/features/daily_news/data/models/article.dart';
 import 'package:winpark/features/daily_news/domain/repository/article_repository.dart';
 

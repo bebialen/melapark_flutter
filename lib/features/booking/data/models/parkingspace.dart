@@ -16,7 +16,7 @@ class ParkingspaceModel extends ParkingspaceEntity{
     String ? org_type,
     String ? displaytag,
     String ? phone,
-}): super(orgname: orgname,location: location,longitude: longitude,latitude: latitude,vehicletype: vehicletype,count: count,distanceinkm: distanceinkm,availability: availability,phone: phone );
+}): super(orgname: orgname,location: location,longitude: longitude,latitude: latitude,vehicletype: vehicletype,count: count,distanceinkm: distanceinkm,availability: availability,phone: phone ,displaytag: displaytag);
 
   factory ParkingspaceModel.fromJson(Map<String, dynamic> map) {
     String vehicleTypeString = "";
@@ -29,6 +29,7 @@ class ParkingspaceModel extends ParkingspaceEntity{
     return ParkingspaceModel(
       orgname: map['orgname'] ?? "",
       location: map['location'] ?? "",
+      displaytag: map['displaytag'] ?? "",
       vehicletype: vehicleTypeString,
       count: map['count'] ?? 0,
       distanceinkm: map['distanceinkm'] ?? "",

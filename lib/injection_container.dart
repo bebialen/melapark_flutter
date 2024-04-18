@@ -1,7 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+
 import 'package:winpark/features/booking/data/data_sources/remote/parkingspace_api_service.dart';
-import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
+//import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
+
+import 'package:winpark/data_sources/news_api_service.dart';
+
 import 'package:winpark/features/daily_news/data/repository/article_repository_impl.dart';
 import 'package:winpark/features/daily_news/domain/repository/article_repository.dart';
 import 'package:winpark/features/daily_news/domain/usecases/get_article.dart';
