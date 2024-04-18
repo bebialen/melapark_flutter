@@ -5,6 +5,7 @@ import 'package:winpark/features/daily_news/presentation/bloc/article/remote/rem
 import 'package:winpark/features/daily_news/presentation/bloc/article/remote/remote_article_event.dart';
 import 'package:winpark/features/daily_news/presentation/pages/home/daily_news.dart';
 import 'package:winpark/injection_container.dart';
+import 'package:winpark/config/route_config.dart';
 
 Future<void> main() async {
   await initializeDependencies();
@@ -19,9 +20,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<RemoteArticlesBloc>(
         create: (context) => sl()..add(const GetArticles()),
-        child: MaterialApp(
-            debugShowCheckedModeBanner: false,
-            theme: theme(),
-            home: const DailyNews()));
+        child: MaterialApp.router(
+          routerConfig: routerConfig,
+        ));
   }
 }

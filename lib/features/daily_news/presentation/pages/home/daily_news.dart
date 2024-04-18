@@ -35,7 +35,8 @@ class DailyNews extends StatelessWidget {
       if (state is RemoteArticlesDone) {
         return ListView.builder(
             itemBuilder: (context, index) {
-              return ListTile(title: Text('$index'));
+              return ListTile(
+                  title: Text(state.articles![index].content ?? ""));
             },
             itemCount: state.articles!.length);
       }
