@@ -4,7 +4,7 @@ import '../../../../../core/constants/constants.dart';
 import 'package:winpark/features/booking/data/models/parkingspace.dart';
 part 'parkingspace_api_service.g.dart';
 
-@RestApi(baseUrl:parkingspaceAPIBaseUrl)
+@RestApi(baseUrl:elvictoBaseUrl)
 abstract class ParkingspaceAPIService {
   factory ParkingspaceAPIService(Dio dio) = _ParkingspaceAPIService;
 

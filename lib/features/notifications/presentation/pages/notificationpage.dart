@@ -10,19 +10,40 @@ class NotificationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _buildAppbar(),
+      appBar: _buildAppbar(context),
       body: _buildBody(),
     );
   }
 
-  _buildAppbar() {
-    return AppBar(
-      title: const Text(
-        'Notifications',
-        style: TextStyle(color: Colors.black),
-      ),
-    );
-  }
+  AppBar _buildAppbar(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double appBarHeight = screenHeight * 0.15;
+      return AppBar(
+        title: Align(
+          alignment: Alignment.centerLeft,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 19.0),
+            child: const Text(
+              'Notifications',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ),
+        flexibleSpace: Stack(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage('assets/images/home_img_bg.png'),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+          ],
+        ),
+        toolbarHeight: appBarHeight,
+      );
+    }
 
   _buildBody() {
     return BlocBuilder<RemoteNotificationBloc, RemoteNotificationState>(
