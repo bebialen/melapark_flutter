@@ -7,7 +7,7 @@ part 'bookings_api_service.g.dart';
 
 
 
-@RestApi(baseUrl: elvictoBaseUrl)
+@RestApi(baseUrl: parkingspaceAPIBaseUrl)
 abstract class BookingsService {
   factory BookingsService(Dio dio) = _BookingsService;
 

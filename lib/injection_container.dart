@@ -4,23 +4,17 @@ import 'package:get_it/get_it.dart';
 import 'package:winpark/features/booking/data/data_sources/remote/parkingspace_api_service.dart';
 //import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
 
-import 'package:winpark/data_sources/news_api_service.dart';
-import 'package:winpark/features/booking/data/data_sources/remote/bookings_api_service.dart';
-import 'package:winpark/features/booking/data/repository/bookings_repository_impl.dart';
-import 'package:winpark/features/booking/domain/repository/bookings_repository.dart';
-import 'package:winpark/features/booking/domain/usecases/get_bookings.dart';
-import 'package:winpark/features/booking/presentation/bloc/bookings/remote/remote_booking_event.dart';
-
-import 'package:winpark/features/daily_news/data/repository/article_repository_impl.dart';
-import 'package:winpark/features/daily_news/domain/repository/article_repository.dart';
-import 'package:winpark/features/daily_news/domain/usecases/get_article.dart';
-import 'package:winpark/features/daily_news/presentation/bloc/article/remote/remote_article_bloc.dart';
 import 'package:winpark/features/notifications/data/data_sources/remote/notification_api_service.dart';
+import 'package:winpark/features/getprofiledetails/data/repository/getprofiledetails_repository_impl.dart';
 import 'package:winpark/features/notifications/data/repository/notification_repository_impl.dart';
+import 'package:winpark/features/getprofiledetails/domain/repository/getProfileDetails_repository.dart';
 import 'package:winpark/features/notifications/domain/repository/notification_repository.dart';
 import 'package:winpark/features/notifications/domain/usecases/get_notification.dart';
+import 'package:winpark/features/getprofiledetails/domain/usecases/getprofileDetails.dart';
 
 import 'data_sources/news_api_service.dart';
+import 'features/getprofiledetails/data/data_sources/remote/getprofiledetails_api_service.dart';
+import 'features/getprofiledetails/presentation/bloc/remote/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'features/notifications/presentation/bloc/notification/remote_notification_bloc.dart';
 
 import 'features/booking/data/repository/parkingspace_repository_impl.dart';
@@ -66,5 +60,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetNotificationUsecase>(GetNotificationUsecase(sl()));
   sl.registerFactory<RemoteNotificationBloc>(() => RemoteNotificationBloc(sl()));
 
+  sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
+  sl.registerSingleton<GetProfileDetailsRepository>(GetProfileDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<GetProfileDetailsUsecase>(GetProfileDetailsUsecase(sl()));
+  sl.registerFactory<RemoteGetProfileDetailsBloc>(() => RemoteGetProfileDetailsBloc(sl()));
 
 }
