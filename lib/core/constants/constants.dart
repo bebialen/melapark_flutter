@@ -3,17 +3,11 @@ const String newsAPIKey = '9aededf3b15c4df9a0ed18635320275f';
 const String countryQuery = 'us';
 const String categoryQuery = 'general';
 
-
-
-
-
 const String appTitle = 'Elvicto Winpark';
 
-  
-
-// Networking and APIs
-
-const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
-const String token = '360b6969-e4e6-11ee-baec-06c1cd647290';
+const String parkingspaceAPIBaseUrl = 'https://pubapi.winpark.elvicto.in/api';
+const String tokenKey = '360b6969-e4e6-11ee-baec-06c1cd647290';
+const String latQuery = '8.550029';
+const String lngQuery = '76.916704';
 
 
