@@ -22,6 +22,7 @@ class MyApp extends StatelessWidget {
         create: (context) => sl()..add(const GetArticles()),
         child: MaterialApp.router(
           routerConfig: routerConfig,
+          debugShowCheckedModeBanner: false,
         ));
   }
 }
