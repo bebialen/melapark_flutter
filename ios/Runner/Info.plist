@@ -9,7 +9,14 @@
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>Always and when in use!</string>
     <key>NSLocationUsageDescription</key>
-    <string>Older Devices need locatio
+    <string>Older Devices need location.</string>
+    <key>NSLocationAlwaysUsageDescription</key>
+    <string>Can I have Location always?</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>We need your location to show you nearby places</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>We need your location to show you nearby places</string>
+
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

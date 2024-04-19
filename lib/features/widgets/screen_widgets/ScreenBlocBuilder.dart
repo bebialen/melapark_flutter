@@ -6,11 +6,14 @@ import 'package:winpark/features/widgets/screen_widgets/screen_parkingspace_tile
 import '../../booking/presentation/bloc/parkingspace/remote/remote_parkingspace_bloc.dart';
 import '../../booking/presentation/bloc/parkingspace/remote/remote_parkingspace_state.dart';
 
+import 'package:permission_handler/permission_handler.dart';
 class ScreenBlocBuilder{
 
   static Widget buildBody() {
     return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+
       builder: (_, state) {
+
         if (state is RemoteParkingspaceLoading) {
           return const Center(child: CupertinoActivityIndicator());
         }
