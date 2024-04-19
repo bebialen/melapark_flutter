@@ -6,8 +6,7 @@ import 'package:winpark/features/daily_news/presentation/bloc/article/remote/rem
 
 class RemoteArticlesBloc extends Bloc<RemoteArticlesEvent, RemoteArticleState> {
   final GetArticleUseCase _getArticleUseCase;
-  RemoteArticlesBloc(this._getArticleUseCase)
-      : super(const RemoteArticlesLoading()) {
+  RemoteArticlesBloc(this._getArticleUseCase) : super(const RemoteArticlesLoading()) {
     on<GetArticles>(onGetArticles);
   }
 
