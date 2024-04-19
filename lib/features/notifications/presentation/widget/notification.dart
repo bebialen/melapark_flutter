@@ -16,7 +16,6 @@ class NotificationWidget extends StatelessWidget {
       itemBuilder: (context, index) {
         final notification = notifications[index];
         return Container(
-
           padding: EdgeInsets.all(10),
           margin: EdgeInsets.only(left:12,top: 15,right: 12,bottom: 0),
           decoration: BoxDecoration(
@@ -49,7 +48,6 @@ class NotificationWidget extends StatelessWidget {
                         notification.notificationType ?? "",
                         style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,color: booking_grey,fontFamily: 'Montserrat',),
                       ),
-
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.center,
@@ -61,7 +59,6 @@ class NotificationWidget extends StatelessWidget {
                               CupertinoIcons.clock_fill,
                               color: Colors.green,
                               size: 16,
-
                             ),
                           ),
                           Text(
