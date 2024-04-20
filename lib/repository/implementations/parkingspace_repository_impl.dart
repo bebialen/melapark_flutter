@@ -1,0 +1,37 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:winpark/core/constants/constants.dart';
+import 'package:winpark/core/resources/data_state.dart';
+import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/models/parkingspace.dart';
+import '../parkingspace_repository.dart';
+
+class ParkingspaceImpl implements ParkingspaceRepository {
+  final BookingsService _parkingspaceAPIService;
+
+  ParkingspaceImpl(this._parkingspaceAPIService);
+
+  @override
+  Future<DataState<List<ParkingspaceModel>>> getParkingspace() async {
+    try {
+      final httpResponse = await _parkingspaceAPIService.getParkingspace(
+        token: tokenKey,
+        lat: latQuery,
+        lng: lngQuery,
+      );
+
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        return DataSuccess(httpResponse.data);
+      } else {
+        return DataFailed(DioException(
+            error: httpResponse.response.statusMessage,
+            response: httpResponse.response,
+            type: DioExceptionType.badResponse,
+            requestOptions: httpResponse.response.requestOptions));
+      }
+    } on DioException catch (e) {
+      return DataFailed(e);
+    }
+  }
+}
