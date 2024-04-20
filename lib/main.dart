@@ -1,38 +1,104 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:winpark/config/theme/app_themes.dart';
+
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
 
+import 'package:winpark/blocks/bookings/remote_booking_event.dart';
+import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
+import 'package:winpark/blocks/notification/remote_notification_event.dart';
+import 'package:winpark/screens/notificationpage.dart';
+import 'package:winpark/injection_container.dart';
+import 'blocks/bookings/remote_bookings_bloc.dart';
+import 'blocks/location/location_services_bloc.dart';
+import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'screens/current_bookings.dart';
+import 'screens/parkingspaces.dart';
+import 'blocks/notification/remote_notification_bloc.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDependencies();
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp,]);
-  runApp(
-      MultiBlocProvider(
-         providers: [
-           BlocProvider(
-             create: (context) => AuthenticationBloc(),
-           ),
-         ],
-         child: const MyApp(),
-      )
-  );
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
+  runApp(MultiBlocProvider(
+    providers: [
+      BlocProvider(
+        create: (context) => AuthenticationBloc(),
+      ),
+      BlocProvider<RemoteParkingspacesBloc>(
+          create: (context) => sl()..add(const GetParkingspaces())),
+      BlocProvider<RemoteBookingsBloc>(
+          create: (context) => sl()..add(const GetBookings())),
+      BlocProvider<RemoteNotificationBloc>(
+          create: (context) => sl()..add(const GetNotification())),
+      BlocProvider<LocationServiceBloc>(
+          create: (context) => sl<LocationServiceBloc>())
+    ],
+    child: const MyApp(),
+  ));
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      routerConfig: routerConfig,
-      title: "Win Park",
       theme: AppTheme.theme(),
+      title: "Win Park",
+      routerConfig: routerConfig,
+      // home: DefaultTabController(
+      //   length: 3,
+      //   child: Scaffold(
+      //     //appBar: AppBarBuilder.buildAppBar(context), // Pass context if required
+      //     body: const TabBarView(
+      //       children: [
+      //         // Adjust widgets according to the number of tabs
+      //         Parkingspaces(),
+      //         DailyBookings(),
+      //         NotificationPage(),
+      //       ],
+      //     ),
+      //     bottomNavigationBar: TabBar(
+      //       tabs: [
+      //         const Tab(icon: Icon(Icons.home)),
+      //         Tab(
+      //           icon: Builder(
+      //             builder: (context) {
+      //               final TabController tabController =
+      //                   DefaultTabController.of(context);
+      //               final bool isSelected = tabController.index == 1;
+      //               // Apply color filter to the image based on whether the tab is selected
+      //               return SvgPicture.asset(
+      //                 'assets/images/icon_booking_new.svg',
+      //                 width: 24,
+      //                 height: 24,
+      //                 // ignore: deprecated_member_use
+      //                 color: isSelected ? Colors.green : Colors.black,
+      //                 // ignore: deprecated_member_use
+      //                 colorBlendMode: BlendMode.modulate,
+      //               );
+      //             },
+      //           ),
+      //         ),
+      //         const Tab(icon: Icon(Icons.notification_add_rounded)),
+      //       ],
+      //       indicatorSize: TabBarIndicatorSize.tab,
+      //       indicatorPadding: EdgeInsets.symmetric(horizontal: 16.0),
+      //       unselectedLabelColor: Colors.black,
+      //       // Set the selected (active) icon color to green
+      //       labelColor: Colors.green,
+      //     ),
+      //   ),
+      // ),
     );
   }
 }
