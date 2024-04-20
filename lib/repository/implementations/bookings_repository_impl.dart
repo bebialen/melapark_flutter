@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/bookings.dart';
+import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/repository/bookings_repository.dart';
 
 class BookingsRepositoryImpl implements BookingsRepository {
   final BookingsService _bookingsService;
   BookingsRepositoryImpl(this._bookingsService);
   @override
-  Future<DataState<List<BookingsModel>>> getCurrentBookings() async {
+  Future<DataState<BookingDetailsApiResponse>> getCurrentBookings() async {
     try {
       final httpResponse = await _bookingsService.getCurrentBookings(
         token: tokenKey,

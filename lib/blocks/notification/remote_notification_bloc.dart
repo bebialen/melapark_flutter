@@ -17,7 +17,7 @@ class RemoteNotificationBloc
   void onGetNotification(
       GetNotification event, Emitter<RemoteNotificationState> emit) async {
     final dataState = await _getNotificationUseCase.call();
-    if (dataState is DataSuccess && dataState.data!.isNotEmpty) {
+    if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteNotificationDone(dataState.data!));
     }
     if (dataState is DataFailed) {

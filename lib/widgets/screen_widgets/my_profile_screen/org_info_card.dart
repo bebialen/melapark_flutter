@@ -12,10 +12,10 @@ class OrgInfoCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
+              child: const Row(
                 children: <Widget>[
-                  const Text('Organisation Info'),
+                  Text('Organisation Info'),
                 ],
               ),
             ),
@@ -32,25 +32,26 @@ class OrgInfoCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                    icon: Icon(Icons.edit, size: 20),
-                    label: SizedBox.shrink(),
+                    icon: const Icon(Icons.edit, size: 20),
+                    label: const SizedBox.shrink(),
                   ),
                 ),
               ],
             ),
             ListTile(
-              leading: CircleAvatar(backgroundColor: Colors.deepPurple),
-              title: Text('Elvicto Technologies'),
-              subtitle: Text('bebialen@gmail.com'),
+              leading: const CircleAvatar(backgroundColor: Colors.deepPurple),
+              title: const Text('Elvicto Technologies'),
+              subtitle: const Text('bebialen@gmail.com'),
               trailing: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   color: green_sm,
                   borderRadius: BorderRadius.circular(
                       20), // Adjust the radius for pill shape
                   border: Border.all(color: green_lg), // Add border color
                 ),
-                child: Text(
+                child: const Text(
                   'verified',
                   style: TextStyle(color: Colors.white), // Text color
                 ),
@@ -59,8 +60,8 @@ class OrgInfoCard extends StatelessWidget {
             Row(
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 70),
-                  child: Text('Empid:123'),
+                  padding: const EdgeInsets.symmetric(horizontal: 70),
+                  child: const Text('Empid:123'),
                 )
               ],
             )

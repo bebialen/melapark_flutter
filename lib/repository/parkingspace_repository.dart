@@ -1,7 +1,7 @@
-import 'package:winpark/models/parkingspace.dart';
+import 'package:winpark/models/booking_model.dart';
 
 import '../core/resources/data_state.dart';
 
 abstract class ParkingspaceRepository {
-  Future<DataState<List<ParkingspaceModel>>> getParkingspace();
+  Future<DataState<BookingApiResponse>> getParkingspace();
 }

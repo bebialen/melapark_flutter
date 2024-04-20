@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:winpark/models/parkingspace.dart';
+import 'package:winpark/models/booking_model.dart';
 
 class ParkingspaceWidget extends StatelessWidget {
-  final ParkingspaceModel? parkingspace;
+  final Organization? parkingspace;
 
   const ParkingspaceWidget({
     Key? key,
@@ -14,7 +14,7 @@ class ParkingspaceWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return parkingspace != null
         ? Container(
-            margin: const EdgeInsets.all(16.0),
+            margin: const EdgeInsets.all(12.0),
             decoration: BoxDecoration(
               boxShadow: [
                 BoxShadow(
@@ -60,7 +60,7 @@ class ParkingspaceWidget extends StatelessWidget {
                     ),
                     child: ListTile(
                       title: Text(
-                        '${parkingspace!.orgname}',
+                        parkingspace!.orgname,
                         style: const TextStyle(
                           fontFamily: 'Montserrat',
                           fontWeight: FontWeight.bold,
@@ -71,7 +71,7 @@ class ParkingspaceWidget extends StatelessWidget {
                         children: [
                           const SizedBox(height: 4),
                           Text(
-                            "${parkingspace!.location}",
+                            parkingspace!.location,
                             style: const TextStyle(
                               fontFamily: 'Segoe UI',
                             ),
@@ -96,7 +96,7 @@ class ParkingspaceWidget extends StatelessWidget {
                                         width:
                                             8), // Add spacing between the icon and the text
                                     Text(
-                                      "${parkingspace!.distanceinkm}",
+                                      parkingspace!.distanceinkm,
                                       style: const TextStyle(
                                         fontFamily: 'Segoe UI',
                                       ),

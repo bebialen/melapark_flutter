@@ -56,7 +56,7 @@ class NotificationPage extends StatelessWidget {
       }
       if (state is RemoteNotificationDone) {
         return NotificationWidget(
-          notifications: state.notification!,
+          notificationApiResponse: state.notificationApiResponse,
         );
       }
       return const SizedBox();

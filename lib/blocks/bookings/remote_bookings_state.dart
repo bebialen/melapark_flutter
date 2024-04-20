@@ -1,14 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
+import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/bookings.dart';
 
 abstract class RemoteBookingsState extends Equatable {
-  final List<BookingsModel>? bookings;
+  final BookingDetailsApiResponse? bookingDetailsApiResponse;
   final DioException? error;
-  const RemoteBookingsState({this.bookings, this.error});
+  const RemoteBookingsState({this.bookingDetailsApiResponse, this.error});
 
   @override
-  List<Object> get props => [bookings!, error!];
+  List<Object> get props => [bookingDetailsApiResponse!, error!];
 }
 
 class RemoteBookingsLoading extends RemoteBookingsState {
@@ -16,8 +17,8 @@ class RemoteBookingsLoading extends RemoteBookingsState {
 }
 
 class RemoteBookingsDone extends RemoteBookingsState {
-  const RemoteBookingsDone(List<BookingsModel> bookings)
-      : super(bookings: bookings);
+  const RemoteBookingsDone(BookingDetailsApiResponse bookings)
+      : super(bookingDetailsApiResponse: bookings);
 }
 
 class RemoteBookingsError extends RemoteBookingsState {

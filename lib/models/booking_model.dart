@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class Organization {
   final String id;
   final String orgname;
@@ -29,21 +31,25 @@ class Organization {
     required this.phone,
   });
 
-  factory Organization.fromJson(Map<String, dynamic> json) {
+  factory Organization.fromJson(Map<String, dynamic> map) {
     return Organization(
-      id: json['id'],
-      orgname: json['orgname'],
-      location: json['location'],
-      longitude: json['longitude'],
-      latitude: json['latitude'],
-      vehicletype: List<String>.from(json['vehicletype'] ?? []),
-      reservation: json['reservation'],
-      count: json['count'],
-      distanceinkm: json['distanceinkm'],
-      availability: json['availability'],
-      orgType: json['org_type'],
-      displaytag: json['displaytag'],
-      phone: json['phone'],
+      id: map['id'],
+      orgname: map['orgname'],
+      location: map['location'],
+      longitude: map['longitude'],
+      latitude: map['latitude'],
+      vehicletype: List<String>.from((map['vehicletype'] ?? "")
+          .replaceAll(RegExp(r'[\[\]]'), '')
+          .split(',')
+          .map((e) => e.trim())
+          .toList()),
+      reservation: map['reservation'],
+      count: map['count'],
+      distanceinkm: map['distanceinkm'],
+      availability: map['availability'],
+      orgType: map['org_type'],
+      displaytag: map['displaytag'],
+      phone: map['phone'],
     );
   }
 }
@@ -79,22 +85,32 @@ class Booking {
 
 class BookingApiResponse {
   final bool status;
-  final List<List<dynamic>> response;
-  final Map<String, dynamic> serverInfo;
+  final List<dynamic> response;
 
   BookingApiResponse({
     required this.status,
     required this.response,
-    required this.serverInfo,
   });
 
   factory BookingApiResponse.fromJson(Map<String, dynamic> json) {
     return BookingApiResponse(
       status: json['Status'],
-      response: (json['Response'] as List)
-          .map((item) => List<dynamic>.from(item))
-          .toList(),
-      serverInfo: json['serverInfo'],
+      response: List<dynamic>.from(json['Response']),
     );
+  }
+
+  List<Booking> get bookings {
+    final List<dynamic> bookingJson = response[3];
+    return bookingJson.map((json) => Booking.fromJson(json)).toList();
+  }
+
+  List<Organization> get organizations {
+    final List<dynamic> orgJson = response[1];
+    return orgJson.map((json) => Organization.fromJson(json)).toList();
+  }
+
+  PhoneVehVerification get phoneVehVerification {
+    final dynamic json = response[2][0];
+    return PhoneVehVerification.fromJson(json);
   }
 }

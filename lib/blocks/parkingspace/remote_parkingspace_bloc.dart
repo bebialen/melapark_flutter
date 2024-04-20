@@ -15,11 +15,10 @@ class RemoteParkingspacesBloc
   void onGetParkingspaces(
       GetParkingspaces event, Emitter<RemoteParkingspaceState> emit) async {
     final dataState = await _getParkingspaceUseCase();
-    if (dataState is DataSuccess && dataState.data!.isNotEmpty) {
+    if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteParkingspaceDone(dataState.data!));
     }
     if (dataState is DataFailed) {
-      print(dataState.error!.message);
       emit(RemoteParkingspaceError(dataState.error!));
     }
   }

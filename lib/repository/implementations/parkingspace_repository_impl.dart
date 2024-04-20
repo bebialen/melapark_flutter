@@ -4,7 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/parkingspace.dart';
+import 'package:winpark/models/booking_model.dart';
 import '../parkingspace_repository.dart';
 
 class ParkingspaceImpl implements ParkingspaceRepository {
@@ -13,7 +13,7 @@ class ParkingspaceImpl implements ParkingspaceRepository {
   ParkingspaceImpl(this._parkingspaceAPIService);
 
   @override
-  Future<DataState<List<ParkingspaceModel>>> getParkingspace() async {
+  Future<DataState<BookingApiResponse>> getParkingspace() async {
     try {
       final httpResponse = await _parkingspaceAPIService.getParkingspace(
         token: tokenKey,

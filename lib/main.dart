@@ -7,8 +7,6 @@ import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 import 'package:winpark/screens/notificationpage.dart';
-import 'package:winpark/widgets/appbar_widgets/AppBarBuilder.dart';
-import 'package:winpark/widgets/ScreenBlocBuilder.dart';
 import 'package:winpark/injection_container.dart';
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/location/location_services_bloc.dart';
@@ -55,25 +53,27 @@ class MyApp extends StatelessWidget {
             ),
             bottomNavigationBar: TabBar(
               tabs: [
-                Tab(icon: Icon(Icons.home)),
+                const Tab(icon: Icon(Icons.home)),
                 Tab(
                   icon: Builder(
                     builder: (context) {
-                      final TabController? tabController =
+                      final TabController tabController =
                           DefaultTabController.of(context);
-                      final bool isSelected = tabController?.index == 1;
+                      final bool isSelected = tabController.index == 1;
                       // Apply color filter to the image based on whether the tab is selected
                       return SvgPicture.asset(
                         'assets/images/icon_booking_new.svg',
                         width: 24,
                         height: 24,
+                        // ignore: deprecated_member_use
                         color: isSelected ? Colors.green : Colors.black,
+                        // ignore: deprecated_member_use
                         colorBlendMode: BlendMode.modulate,
                       );
                     },
                   ),
                 ),
-                Tab(icon: Icon(Icons.notification_add_rounded)),
+                const Tab(icon: Icon(Icons.notification_add_rounded)),
               ],
               indicatorSize: TabBarIndicatorSize.tab,
               indicatorPadding: EdgeInsets.symmetric(horizontal: 16.0),

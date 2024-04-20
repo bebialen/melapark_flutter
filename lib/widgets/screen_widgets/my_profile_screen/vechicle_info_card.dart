@@ -12,10 +12,10 @@ class VehicleInfoCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
+              child: const Row(
                 children: <Widget>[
-                  const Text('Vehicle Info'),
+                  Text('Vehicle Info'),
                 ],
               ),
             ),
@@ -32,35 +32,36 @@ class VehicleInfoCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                    icon: Icon(Icons.edit, size: 20),
-                    label: SizedBox.shrink(),
+                    icon: const Icon(Icons.edit, size: 20),
+                    label: const SizedBox.shrink(),
                   ),
                 ),
               ],
             ),
-            ListTile(
+            const ListTile(
+              leading: CircleAvatar(backgroundColor: Colors.green),
+              title: Text('TN75X1000'),
+              subtitle: Text('TN744440'),
+            ),
+            const ListTile(
               leading: CircleAvatar(backgroundColor: Colors.green),
               title: Text('TN75X1000'),
               subtitle: Text('TN744440'),
             ),
             ListTile(
-              leading: CircleAvatar(backgroundColor: Colors.green),
-              title: Text('TN75X1000'),
-              subtitle: Text('TN744440'),
-            ),
-            ListTile(
-              leading: CircleAvatar(backgroundColor: Colors.green),
-              title: Text('TN75X1000'),
-              subtitle: Text('TN744440'),
+              leading: const CircleAvatar(backgroundColor: Colors.green),
+              title: const Text('TN75X1000'),
+              subtitle: const Text('TN744440'),
               trailing: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                 decoration: BoxDecoration(
                   color: green_sm,
                   borderRadius: BorderRadius.circular(
                       20), // Adjust the radius for pill shape
                   border: Border.all(color: green_lg), // Add border color
                 ),
-                child: Text(
+                child: const Text(
                   'default',
                   style: TextStyle(color: Colors.white), // Text color
                 ),

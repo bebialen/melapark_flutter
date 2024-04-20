@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/bookings/remote_bookings_bloc.dart';
+import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/usecases/get_bookings.dart';
-import 'package:winpark/blocks/remote/remote_bookings_bloc.dart';
-import 'package:winpark/blocks/remote/remote_bookings_state.dart';
 
 class RemoteBookingsBloc
     extends Bloc<RemoteBookingsEvent, RemoteBookingsState> {

@@ -4,14 +4,14 @@ import 'package:dio/dio.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/notification.dart';
+import 'package:winpark/models/notification_model.dart';
 import '../notification_repository.dart';
 
 class NotificationRepositoryImpl implements NotificationRepository {
   final BookingsService _notificationApiService;
   NotificationRepositoryImpl(this._notificationApiService);
   @override
-  Future<DataState<List<NotificationModel>>> getNotification() async {
+  Future<DataState<NotificationApiResponse>> getNotification() async {
     try {
       final httpResponse =
           await _notificationApiService.getNotification(token: Token);

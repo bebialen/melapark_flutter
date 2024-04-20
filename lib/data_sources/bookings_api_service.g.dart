@@ -21,7 +21,7 @@ class _BookingsService implements BookingsService {
   String? baseUrl;
 
   @override
-  Future<HttpResponse<List<BookingsModel>>> getCurrentBookings(
+  Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings(
       {String? token}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'token': token};
@@ -29,7 +29,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<List<BookingsModel>>>(Options(
+        _setStreamType<HttpResponse<BookingDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -45,16 +45,13 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    List<BookingsModel> value = _result.data!['Response'][1]
-        .map<BookingsModel>(
-            (dynamic i) => BookingsModel.fromJson(i as Map<String, dynamic>))
-        .toList();
+    final value = BookingDetailsApiResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
 
   @override
-  Future<HttpResponse<List<ParkingspaceModel>>> getParkingspace({
+  Future<HttpResponse<BookingApiResponse>> getParkingspace({
     String? token,
     String? lat,
     String? lng,
@@ -69,7 +66,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<List<ParkingspaceModel>>>(Options(
+        _setStreamType<HttpResponse<BookingApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -85,18 +82,13 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-
-    print('Response Data: ${_result.data!['Response'][1]}');
-    List<ParkingspaceModel> value = _result.data!['Response'][1]
-        .map<ParkingspaceModel>((dynamic i) =>
-            ParkingspaceModel.fromJson(i as Map<String, dynamic>))
-        .toList();
+    final value = BookingApiResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
 
   @override
-  Future<HttpResponse<List<NotificationModel>>> getNotification(
+  Future<HttpResponse<NotificationApiResponse>> getNotification(
       {String? token}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'token': token};
@@ -104,7 +96,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<List<NotificationModel>>>(Options(
+        _setStreamType<HttpResponse<NotificationApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -120,11 +112,7 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    List<NotificationModel> value = _result.data?['Response'][1]
-        // var value = _result.data!
-        .map<NotificationModel>((dynamic i) =>
-            NotificationModel.fromJson(i as Map<String, dynamic>))
-        .toList();
+    final value = NotificationApiResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }

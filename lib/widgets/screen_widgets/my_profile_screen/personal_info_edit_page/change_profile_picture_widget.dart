@@ -15,8 +15,8 @@ class ChangeProfilePicture extends StatelessWidget {
             backgroundImage: AssetImage(image),
             radius: 50, // Adjust the radius as needed
           ),
-          SizedBox(height: 20),
-          Text('Change Profile Picture'),
+          const SizedBox(height: 20),
+          const Text('Change Profile Picture'),
         ],
       ),
     );

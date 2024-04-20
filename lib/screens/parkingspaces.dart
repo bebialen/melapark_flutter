@@ -1,8 +1,7 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/widgets/ScreenBlocBuilder.dart';
-import '../widgets/appbar_widgets/AppBarBuilder.dart';
+import 'package:winpark/widgets/block_data_builder.dart';
+import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/location/location_services_bloc.dart';
 
 import '../blocks/location/location_services_event.dart';
@@ -15,12 +14,18 @@ class Parkingspaces extends StatelessWidget {
     locationServiceBloc.add(CheckLocationServiceEvent());
     locationServiceBloc.add(RequestCurrentLocationEvent());
 
-    return Scaffold(
+    return const Scaffold(
       // appBar: AppBarBuilder.buildAppBar(context),
       body: Column(
           // decoration:
           //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
-          children: [Expanded(flex: 1, child: ScreenBlocBuilderWidget())]),
+          children: [
+            Expanded(
+                flex: 1,
+                child: ScreenBuilderWidget(
+                  child: BlockDataBuilder(),
+                ))
+          ]),
     );
   }
 }
