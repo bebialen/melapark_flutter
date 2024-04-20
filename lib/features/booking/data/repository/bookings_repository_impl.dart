@@ -8,8 +8,6 @@ import 'package:winpark/features/booking/data/data_sources/remote/bookings_api_s
 import 'package:winpark/features/booking/data/models/bookings.dart';
 import 'package:winpark/features/booking/domain/repository/bookings_repository.dart';
 
- 
-
 class BookingsRepositoryImpl implements BookingsRepository {
   final BookingsService _bookingsService;
   BookingsRepositoryImpl(this._bookingsService);
@@ -17,9 +15,7 @@ class BookingsRepositoryImpl implements BookingsRepository {
   Future<DataState<List<BookingsModel>>> getCurrentBookings() async {
     try {
       final httpResponse = await _bookingsService.getCurrentBookings(
-        
         token: tokenKey,
-        
       );
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {
@@ -28,7 +24,6 @@ class BookingsRepositoryImpl implements BookingsRepository {
       } else {
         return DataFailed(DioException(
             error: httpResponse.response.statusMessage,
-            
             requestOptions: httpResponse.response.requestOptions,
             response: httpResponse.response,
             type: DioExceptionType.badResponse));
@@ -36,7 +31,6 @@ class BookingsRepositoryImpl implements BookingsRepository {
     } on DioException catch (e) {
       debugPrint('DioException: $e');
       return DataFailed(e);
-      
     }
   }
 }
