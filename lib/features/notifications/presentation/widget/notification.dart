@@ -65,7 +65,6 @@ class NotificationWidget extends StatelessWidget {
                             notification.createdDate ?? "",
                             style: TextStyle(color:created_date),
                           ),
-
                         ],
                       ),
                     ],
@@ -80,7 +79,6 @@ class NotificationWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-
                 ],
               ),
             ),
