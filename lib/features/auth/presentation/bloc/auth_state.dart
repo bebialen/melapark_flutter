@@ -1,22 +1,31 @@
-import 'package:equatable/equatable.dart';
+part of 'auth_block.dart';
 
 abstract class AuthenticationState extends Equatable {
   final bool? authenticated;
   final bool? loading;
-  const AuthenticationState({this.authenticated, this.loading});
+  final bool? firsttime;
+  const AuthenticationState({this.authenticated, this.loading, this.firsttime});
 
   @override
   List<Object> get props => [authenticated!];
+}
+
+class AuthStateInit extends AuthenticationState {
+  const AuthStateInit() : super(loading: false);
 }
 
 class AuthStateLoading extends AuthenticationState {
   const AuthStateLoading() : super(loading: true);
 }
 
+class FirstTimeAppLogin extends AuthenticationState {
+  const FirstTimeAppLogin() : super(authenticated: false, loading: false, firsttime: true);
+}
+
 class UserAuthenticated extends AuthenticationState {
-  const UserAuthenticated() : super(authenticated: true, loading: false);
+  const UserAuthenticated() : super(authenticated: true, loading: false, firsttime: false);
 }
 
 class UserNotAuthenticated extends AuthenticationState {
-  const UserNotAuthenticated() : super(authenticated: false, loading: false);
+  const UserNotAuthenticated() : super(authenticated: false, loading: false, firsttime: false);
 }

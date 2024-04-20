@@ -1,11 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+
 import 'package:winpark/data_sources/bookings_api_service.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
+import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 //import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
 
 import 'package:winpark/repository/implementations/notification_repository_impl.dart';
@@ -31,6 +33,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ArticleRepository>(ArticleRepositoryImpl(sl()));
   sl.registerSingleton<GetArticleUseCase>(GetArticleUseCase(sl()));
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
+  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc());
+
+  sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
 
   sl.registerSingleton<BookingsService>(BookingsService(sl()));
   sl.registerSingleton<BookingsRepository>(BookingsRepositoryImpl(sl()));
@@ -44,6 +49,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
 */
   sl.registerSingleton<Dio>(Dio());
+  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc());
   sl.registerSingleton<BookingsService>(BookingsService(sl()));
   sl.registerSingleton<ParkingspaceRepository>(ParkingspaceImpl(sl()));
   sl.registerSingleton<GetParkingspaceUseCase>(GetParkingspaceUseCase(sl()));
