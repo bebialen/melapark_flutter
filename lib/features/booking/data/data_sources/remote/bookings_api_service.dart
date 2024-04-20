@@ -5,7 +5,7 @@ import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 part 'bookings_api_service.g.dart';
 
-@RestApi(baseUrl: parkingspaceAPIBaseUrl)
+@RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
   factory BookingsService(Dio dio) = _BookingsService;
 

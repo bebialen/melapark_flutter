@@ -139,6 +139,9 @@ void _launchPhoneDialer(String phoneNumber) async {
   if (await canLaunch(phoneUri.toString())) {
     await launch(phoneUri.toString());
   } else {
-    throw 'Could not launch $phoneUri';
+    print('Could not launch the phone dialer for: $phoneUri');
+    // Optionally, you can use a Snackbar or other UI notification
+    // to inform the user of the failure to launch the dialer.
   }
 }
+

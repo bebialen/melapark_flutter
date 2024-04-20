@@ -2,17 +2,19 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/features/widgets/screen_widgets/ScreenBlocBuilder.dart';
-import 'package:winpark/permissions/location_permission/request_location_permission.dart';
-
 import '../../../../widgets/appbar_widgets/AppBarBuilder.dart';
-import '../../bloc/parkingspace/remote/remote_parkingspace_bloc.dart';
-import '../../bloc/parkingspace/remote/remote_parkingspace_state.dart';
+import '../../bloc/parkingspace/remote/location_services_bloc.dart';
+
+import '../../bloc/parkingspace/remote/location_services_event.dart';
 
 class Parkingspaces extends StatelessWidget {
   const Parkingspaces({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    requestLocationPermission(context);
+    final locationServiceBloc = BlocProvider.of<LocationServiceBloc>(context);
+    locationServiceBloc.add(CheckLocationServiceEvent());
+    locationServiceBloc.add(RequestCurrentLocationEvent());
+
     return Scaffold(
       // appBar: AppBarBuilder.buildAppBar(context),
       body: Column(

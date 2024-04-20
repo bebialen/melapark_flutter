@@ -5,9 +5,7 @@ const String categoryQuery = 'general';
 
 const String appTitle = 'Elvicto Winpark';
 
-const String parkingspaceAPIBaseUrl = 'https://pubapi.winpark.elvicto.in/api';
+const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in/api';
 const String tokenKey = '360b6969-e4e6-11ee-baec-06c1cd647290';
 const String latQuery = '8.550029';
 const String lngQuery = '76.916704';
-
-

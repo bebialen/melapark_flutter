@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 
-<!-- Permission options for the location gorup -->
+<!-- Permission options for the location group -->
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Need location when in use </string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
@@ -16,6 +16,12 @@
     <string>We need your location to show you nearby places</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>We need your location to show you nearby places</string>
+
+
+    <key>NSContactsUsageDescription</key>
+    <string>Describe why you want access to contacts</string>
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Describe why you want access to Bluetooth peripherals</string>
 
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
