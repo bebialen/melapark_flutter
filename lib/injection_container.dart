@@ -52,17 +52,21 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ParkingspaceAPIService>(ParkingspaceAPIService(sl()));
   sl.registerSingleton<ParkingspaceRepository>(ParkingspaceImpl(sl()));
   sl.registerSingleton<GetParkingspaceUseCase>(GetParkingspaceUseCase(sl()));
-  sl.registerFactory<RemoteParkingspacesBloc>(() => RemoteParkingspacesBloc(sl()));
-
+  sl.registerFactory<RemoteParkingspacesBloc>(
+      () => RemoteParkingspacesBloc(sl()));
 
   sl.registerSingleton<NotificationApiService>(NotificationApiService(sl()));
-  sl.registerSingleton<NotificationRepository>(NotificationRepositoryImpl(sl()));
+  sl.registerSingleton<NotificationRepository>(
+      NotificationRepositoryImpl(sl()));
   sl.registerSingleton<GetNotificationUsecase>(GetNotificationUsecase(sl()));
-  sl.registerFactory<RemoteNotificationBloc>(() => RemoteNotificationBloc(sl()));
+  sl.registerFactory<RemoteNotificationBloc>(
+      () => RemoteNotificationBloc(sl()));
 
-  sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
-  sl.registerSingleton<GetProfileDetailsRepository>(GetProfileDetailsRepositoryImpl(sl()));
-  sl.registerSingleton<GetProfileDetailsUsecase>(GetProfileDetailsUsecase(sl()));
-  sl.registerFactory<RemoteGetProfileDetailsBloc>(() => RemoteGetProfileDetailsBloc(sl()));
-
+  // sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
+  // sl.registerSingleton<GetProfileDetailsRepository>(
+  //     GetProfileDetailsRepositoryImpl(sl()));
+  // sl.registerSingleton<GetProfileDetailsUsecase>(
+  //     GetProfileDetailsUsecase(sl()));
+  // sl.registerFactory<RemoteGetProfileDetailsBloc>(
+  //     () => RemoteGetProfileDetailsBloc(sl()));
 }
