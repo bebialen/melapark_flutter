@@ -57,7 +57,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        context.go(RouterPath.termsNConditions);
+                        context.go(
+                            '${RouterPath.termsConfirm}/${RouterPath.termsNConditions}');
                       },
                       child: const Text(
                         'terms and conditions',
@@ -81,7 +82,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: ElevatedButton(
                     onPressed: _isChecked
                         ? () {
-                            context.go(RouterPath.intro);
+                            context.go(
+                                '${RouterPath.termsConfirm}/${RouterPath.intro}');
                           }
                         : null,
                     style: ButtonStyle(
