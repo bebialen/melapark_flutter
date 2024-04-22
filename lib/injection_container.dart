@@ -5,17 +5,13 @@ import 'package:winpark/features/booking/data/data_sources/remote/parkingspace_a
 //import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
 
 import 'package:winpark/features/notifications/data/data_sources/remote/notification_api_service.dart';
-import 'package:winpark/features/getprofiledetails/data/repository/getprofiledetails_repository_impl.dart';
 import 'package:winpark/features/notifications/data/repository/notification_repository_impl.dart';
-import 'package:winpark/features/getprofiledetails/domain/repository/getProfileDetails_repository.dart';
 import 'package:winpark/features/notifications/domain/repository/notification_repository.dart';
 import 'package:winpark/features/notifications/domain/usecases/get_notification.dart';
-import 'package:winpark/features/getprofiledetails/domain/usecases/getprofileDetails.dart';
 
-import 'data_sources/news_api_service.dart';
-import 'features/getprofiledetails/data/data_sources/remote/getprofiledetails_api_service.dart';
-import 'features/getprofiledetails/presentation/bloc/remote/getprofiledetails/remote_getprofiledetails_bloc.dart';
+
 import 'features/notifications/presentation/bloc/notification/remote_notification_bloc.dart';
+
 
 import 'features/booking/data/repository/parkingspace_repository_impl.dart';
 import 'features/booking/domain/repository/parkingspace_repository.dart';
@@ -60,9 +56,6 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetNotificationUsecase>(GetNotificationUsecase(sl()));
   sl.registerFactory<RemoteNotificationBloc>(() => RemoteNotificationBloc(sl()));
 
-  sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
-  sl.registerSingleton<GetProfileDetailsRepository>(GetProfileDetailsRepositoryImpl(sl()));
-  sl.registerSingleton<GetProfileDetailsUsecase>(GetProfileDetailsUsecase(sl()));
-  sl.registerFactory<RemoteGetProfileDetailsBloc>(() => RemoteGetProfileDetailsBloc(sl()));
+
 
 }
