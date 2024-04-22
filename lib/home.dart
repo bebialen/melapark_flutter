@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:winpark/screens/current_bookings.dart';
+import 'package:winpark/screens/myprofile_screen.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
@@ -12,13 +12,14 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       child: DefaultTabController(
-        length: 3,
+        length: 4,
         child: Scaffold(
           body: const TabBarView(
             children: [
               Parkingspaces(),
               DailyBookings(),
               NotificationPage(),
+              ProfilePage(),
             ],
           ),
           bottomNavigationBar: TabBar(
@@ -41,9 +42,10 @@ class Home extends StatelessWidget {
                 ),
               ),
               const Tab(icon: Icon(Icons.notification_add_rounded)),
+              const Tab(icon: Icon(Icons.person),)
             ],
             indicatorSize: TabBarIndicatorSize.tab,
-            indicatorPadding: EdgeInsets.symmetric(horizontal: 16.0),
+            indicatorPadding: const EdgeInsets.symmetric(horizontal: 16.0),
             unselectedLabelColor: Colors.black,
             labelColor: Colors.green,
           ),

@@ -11,7 +11,7 @@ class GetProfileDetailsRepositoryImpl implements GetProfileDetailsRepository {
   final BookingsService _GetProfileDetailsApiService;
   GetProfileDetailsRepositoryImpl(this._GetProfileDetailsApiService);
   @override
-  Future<DataState<List<GetProfileDetailsModel>>> getProfileDetails() async {
+  Future<DataState<ProfileResponse>> getProfileDetails() async {
     try {
       final httpResponse =
           await _GetProfileDetailsApiService.getProfileDetails(token: Token);

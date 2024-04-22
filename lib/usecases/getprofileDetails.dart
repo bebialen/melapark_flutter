@@ -4,13 +4,13 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/repository/getProfileDetails_repository.dart';
 
 class GetProfileDetailsUsecase
-    implements UseCase<DataState<List<GetProfileDetailsModel>>, void> {
+    implements UseCase<DataState<ProfileResponse>, void> {
   final GetProfileDetailsRepository _getProfileEntityRepository;
 
   GetProfileDetailsUsecase(this._getProfileEntityRepository);
 
   @override
-  Future<DataState<List<GetProfileDetailsModel>>> call({void params}) {
+  Future<DataState<ProfileResponse>> call({void params}) {
     return _getProfileEntityRepository.getProfileDetails();
   }
 }

@@ -19,11 +19,11 @@ class NotificationPage extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     double appBarHeight = screenHeight * 0.15;
     return AppBar(
-      title: Align(
+      title: const Align(
         alignment: Alignment.centerLeft,
         child: Padding(
-          padding: const EdgeInsets.only(left: 19.0),
-          child: const Text(
+          padding: EdgeInsets.only(left: 19.0),
+          child: Text(
             'Notifications',
             style: TextStyle(color: Colors.white),
           ),
@@ -32,7 +32,7 @@ class NotificationPage extends StatelessWidget {
       flexibleSpace: Stack(
         children: [
           Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               image: DecorationImage(
                 image: AssetImage('assets/images/home_img_bg.png'),
                 fit: BoxFit.cover,

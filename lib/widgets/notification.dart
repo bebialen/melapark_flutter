@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/models/notification.dart';
 import 'package:winpark/models/notification_model.dart';
 
 const booking_grey = Color(0xFF707070);
@@ -25,8 +24,8 @@ class NotificationWidget extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(10.0),
             color: Colors.white,
-            boxShadow: [
-              const BoxShadow(
+            boxShadow: const [
+              BoxShadow(
                 color: Color.fromRGBO(0, 0, 0, 0.23),
                 offset: Offset(0, 0),
                 blurRadius: 3,
@@ -82,7 +81,7 @@ class NotificationWidget extends StatelessWidget {
                     Container(
                       margin: const EdgeInsets.fromLTRB(0, 8, 0, 0),
                       child: Text(
-                        notification!.message!,
+                        notification!.message,
                         style: const TextStyle(
                             fontSize: 13,
                             color: sub_title,

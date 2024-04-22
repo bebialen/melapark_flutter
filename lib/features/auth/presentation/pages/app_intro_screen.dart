@@ -13,14 +13,14 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Home Page'),
+        title: const Text('My Home Page'),
       ),
       body: Center(
         child: ElevatedButton(
           onPressed: () {
             context.go('/home');
           },
-          child: Text('Go to Home'),
+          child: const Text('Go to Home'),
         ),
       ),
     );
