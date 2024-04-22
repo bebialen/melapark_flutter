@@ -1,54 +1,112 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
 import 'package:winpark/screens/current_bookings.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
+  _HomeState createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> with TickerProviderStateMixin {
+  // Define the TabController
+  late final TabController _tabController = TabController(
+    length: 3,
+    vsync: this,
+    initialIndex: 0,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // Add a listener to the TabController to call setState() when the selected tab changes
+    _tabController.addListener(() => setState(() {}));
+  }
+
+  // Helper function to create a tab
+  Widget createTab(BuildContext context, String imagePath, String label, int index) {
+    final bool isSelected = _tabController.index == index;
+
     return Container(
-      child: DefaultTabController(
-        length: 3,
-        child: Scaffold(
-          body: const TabBarView(
-            children: [
-              Parkingspaces(),
-              DailyBookings(),
-              NotificationPage(),
-            ],
+      // The container takes up the full space of the tab
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8), // Rounded corners
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          // Display the icon with color depending on the tab selection
+          Image.asset(
+            imagePath,
+            width: 22,
+            height: 22,
+            color: isSelected ? Colors.green : Colors.black87,
           ),
-          bottomNavigationBar: TabBar(
-            tabs: [
-              const Tab(icon: Icon(Icons.home)),
-              Tab(
-                icon: Builder(
-                  builder: (context) {
-                    final TabController tabController =
-                        DefaultTabController.of(context);
-                    final bool isSelected = tabController.index == 1;
-                    return SvgPicture.asset(
-                      'assets/images/icon_booking_new.svg',
-                      width: 24,
-                      height: 24,
-                      color: isSelected ? Colors.green : Colors.black,
-                      colorBlendMode: BlendMode.modulate,
-                    );
-                  },
-                ),
-              ),
-              const Tab(icon: Icon(Icons.notification_add_rounded)),
-            ],
-            indicatorSize: TabBarIndicatorSize.tab,
-            indicatorPadding: EdgeInsets.symmetric(horizontal: 16.0),
-            unselectedLabelColor: Colors.black,
-            labelColor: Colors.green,
+          // Display the label only if the tab is selected
+          if (isSelected) Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              label,
+              style: TextStyle(color: Colors.green),
+            ),
           ),
-        ),
+        ],
       ),
     );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: TabBarView(
+        controller: _tabController,
+        physics: const PageScrollPhysics(),
+        children: const [
+          Parkingspaces(),
+          DailyBookings(),
+          NotificationPage(),
+        ],
+      ),
+      bottomNavigationBar: TabBar(
+        controller: _tabController,
+        tabs: [
+          Tab(
+            child: createTab(
+              context,
+              'assets/images/home_icon_new.png',
+              'Home',
+              0,
+            ),
+          ),
+          Tab(
+            child: createTab(
+              context,
+              'assets/images/logo_offcl.png',
+              'Booking',
+              1,
+            ),
+          ),
+          Tab(
+            child: createTab(
+              context,
+              'assets/images/notification_icon_new.png',
+              'Notifications',
+              2,
+            ),
+          ),
+        ],
+        unselectedLabelColor: Colors.transparent,
+        labelColor: Colors.green,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    // Dispose of the TabController when the widget is disposed
+    _tabController.dispose();
+    super.dispose();
   }
 }
