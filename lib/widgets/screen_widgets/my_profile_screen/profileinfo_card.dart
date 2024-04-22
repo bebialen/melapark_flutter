@@ -1,35 +1,41 @@
 import 'package:flutter/material.dart';
 
-class ProfileCard extends StatelessWidget {
-  const ProfileCard({Key? key})
-      : super(key: key); // Corrected the constructor syntax
+class PersonalInfoCard extends StatelessWidget {
+  final String profileImage; // Image path for the profile picture
+  final String profileName; // Title, e.g., name
+  final String email; // Subtitle, e.g., email
+
+  const PersonalInfoCard({
+    Key? key,
+    required this.profileImage,
+    required this.profileName,
+    required this.email,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        // Column for personal info
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              child: const Row(
-                // mainAxisAlignment: MainAxisAlignment,
-
+              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
-                  Text('Personal Info'),
+                  const Text('Personal Info'),
                 ],
               ),
             ),
-            // Column for profile picture, name, and email
             Column(
-              // mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 ListTile(
-                  leading: const CircleAvatar(backgroundColor: Colors.brown),
-                  title: const Text('Alan Bebido'),
-                  subtitle: const Text('bebialen@gmail.com'),
+                  leading: CircleAvatar(
+                    backgroundImage: NetworkImage(profileImage), // Load image from network
+                  ),
+                  title: Text(profileName),
+                  subtitle: Text(email),
                   trailing: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
@@ -37,14 +43,10 @@ class ProfileCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Icon(Icons.edit),
+                    child: Icon(Icons.edit),
                   ),
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                  // Adjust the padding as needed
+                  contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
-
-                // Row for buttons - you can add buttons here if needed
               ],
             ),
           ],

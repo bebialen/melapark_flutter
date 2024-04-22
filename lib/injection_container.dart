@@ -2,9 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/repository/getProfileDetails_repository.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/getprofiledetails_repository_impl.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -13,7 +15,9 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/repository/implementations/notification_repository_impl.dart';
 import 'package:winpark/repository/notification_repository.dart';
 import 'package:winpark/usecases/get_notification.dart';
+import 'package:winpark/usecases/getprofileDetails.dart';
 
+import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'usecases/request_location_service.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -72,10 +76,10 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => LocationServiceBloc(sl()));
 
   // sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
-  // sl.registerSingleton<GetProfileDetailsRepository>(
-  //     GetProfileDetailsRepositoryImpl(sl()));
-  // sl.registerSingleton<GetProfileDetailsUsecase>(
-  //     GetProfileDetailsUsecase(sl()));
-  // sl.registerFactory<RemoteGetProfileDetailsBloc>(
-  //     () => RemoteGetProfileDetailsBloc(sl()));
+  sl.registerSingleton<GetProfileDetailsRepository>(
+      GetProfileDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<GetProfileDetailsUsecase>(
+      GetProfileDetailsUsecase(sl()));
+  sl.registerFactory<RemoteGetProfileDetailsBloc>(
+      () => RemoteGetProfileDetailsBloc(sl()));
 }

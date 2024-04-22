@@ -10,9 +10,7 @@ part of 'bookings_api_service.dart';
 
 class _BookingsService implements BookingsService {
   _BookingsService(
-    this._dio, {
-    this.baseUrl,
-  }) {
+    this._dio) {
     baseUrl ??= 'https://pubapi.winpark.elvicto.in';
   }
 
