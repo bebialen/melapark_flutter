@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
@@ -37,7 +38,7 @@ Future<void> main() async {
       BlocProvider<LocationServiceBloc>(
           create: (context) => sl<LocationServiceBloc>()),
       BlocProvider<RemoteGetProfileDetailsBloc>(
-          create: (context) => sl<RemoteGetProfileDetailsBloc>())
+          create: (context) => sl()..add(const getProfileDetails()))
     ],
     child: const MyApp(),
   ));

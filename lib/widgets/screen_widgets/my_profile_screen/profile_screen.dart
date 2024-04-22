@@ -12,27 +12,33 @@ class ProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (profileDetailsApiResponse == null || !profileDetailsApiResponse!.status) {
+    if (profileDetailsApiResponse == null ||
+        !profileDetailsApiResponse!.status) {
       // Return a loading or error state widget here if necessary
       return Center(child: CircularProgressIndicator());
     }
 
-
     return Center(
       child: Container(
-        padding: const EdgeInsets.fromLTRB(10, 60, 10, 0),
+        padding: const EdgeInsets.all(8),
         child: Column(
           children: [
             PersonalInfoCard(
-              profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
+              profileName:
+                  profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
               email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
-              profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
+              profileImage:
+                  profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
             ),
-            VehicleInfoCard(vehicleNumber: profileDetailsApiResponse?.vehicles[0].vehicleNo ?? ""),
+            VehicleInfoCard(
+                vehicleNumber:
+                    profileDetailsApiResponse?.vehicles[0].vehicleNo ?? ""),
             OrgInfoCard(
               email: profileDetailsApiResponse?.organizations[0].email ?? "",
-              employeeId: profileDetailsApiResponse?.organizations[0].empId ?? "",
-              organisationName: profileDetailsApiResponse?.organizations[0].orgName ?? "" ,
+              employeeId:
+                  profileDetailsApiResponse?.organizations[0].empId ?? "",
+              organisationName:
+                  profileDetailsApiResponse?.organizations[0].orgName ?? "",
             )
           ],
         ),
