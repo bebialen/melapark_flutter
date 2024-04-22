@@ -10,7 +10,9 @@ part of 'bookings_api_service.dart';
 
 class _BookingsService implements BookingsService {
   _BookingsService(
-    this._dio) {
+    this._dio, {
+    this.baseUrl,
+  }) {
     baseUrl ??= 'https://pubapi.winpark.elvicto.in';
   }
 
@@ -116,15 +118,15 @@ class _BookingsService implements BookingsService {
   }
 
   @override
-  Future<HttpResponse<List<GetProfileDetailsModel>>> getProfileDetails(
+  Future<HttpResponse<ProfileResponse>> getProfileDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'token': token};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<List<dynamic>>(
-        _setStreamType<HttpResponse<List<GetProfileDetailsModel>>>(Options(
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<ProfileResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -140,10 +142,7 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    var value = _result.data!
-        .map((dynamic i) =>
-            GetProfileDetailsModel.fromJson(i as Map<String, dynamic>))
-        .toList();
+    final value = ProfileResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }

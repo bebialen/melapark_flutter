@@ -31,7 +31,7 @@ abstract class BookingsService {
   });
 
   @GET('/api/usr_getprofiledetails')
-  Future<HttpResponse<List<GetProfileDetailsModel>>> getProfileDetails({
+  Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
 }

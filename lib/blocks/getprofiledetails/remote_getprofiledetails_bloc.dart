@@ -16,7 +16,7 @@ class RemoteGetProfileDetailsBloc
   void onGetProfileDetails(getProfileDetails event,
       Emitter<RemoteGetProfileDetailsState> emit) async {
     final dataState = await _getProfileDetailsUseCase.call();
-    if (dataState is DataSuccess && dataState.data!.isNotEmpty) {
+    if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteGetProfileDetailsDone(dataState.data!));
     }
     if (dataState is DataFailed) {

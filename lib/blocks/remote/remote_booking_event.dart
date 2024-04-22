@@ -15,7 +15,7 @@ class RemoteBookingsBloc
   void onGetBookings(
       GetBookings event, Emitter<RemoteBookingsState> emit) async {
     final dataState = await _getBookingsUseCase.call();
-    if (dataState is DataSuccess && dataState.data!.isnotEmpty) {
+    if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteBookingsDone(dataState.data!));
     }
     if (dataState is DataFailed) {

@@ -5,7 +5,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_car
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
 
 class ProfileWidget extends StatelessWidget {
-  final GetProfileDetailsModel? profileDetailsApiResponse;
+  final ProfileResponse? profileDetailsApiResponse;
 
   const ProfileWidget({Key? key, this.profileDetailsApiResponse})
       : super(key: key);
@@ -17,12 +17,6 @@ class ProfileWidget extends StatelessWidget {
       return Center(child: CircularProgressIndicator());
     }
 
-    final UserProfile userProfile =
-    UserProfile.fromJson(profileDetailsApiResponse!.response[0][0]);
-    final Vehicle vehicle =
-    Vehicle.fromJson(profileDetailsApiResponse!.response[1][0]);
-    final Organization organization =
-    Organization.fromJson(profileDetailsApiResponse!.response[2][0]);
 
     return Center(
       child: Container(
@@ -30,15 +24,15 @@ class ProfileWidget extends StatelessWidget {
         child: Column(
           children: [
             PersonalInfoCard(
-              profileName: userProfile.fullname,
-              email: userProfile.email,
-              profileImage: userProfile.imageUrl,
+              profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
+              email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
+              profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
             ),
-            VehicleInfoCard(vehicleNumber: vehicle.vehicleNo),
+            VehicleInfoCard(vehicleNumber: profileDetailsApiResponse?.vehicles[0].vehicleNo ?? ""),
             OrgInfoCard(
-              email: organization.email,
-              employeeId: organization.empId,
-              organisationName: organization.orgName,
+              email: profileDetailsApiResponse?.organizations[0].email ?? "",
+              employeeId: profileDetailsApiResponse?.organizations[0].empId ?? "",
+              organisationName: profileDetailsApiResponse?.organizations[0].orgName ?? "" ,
             )
           ],
         ),
