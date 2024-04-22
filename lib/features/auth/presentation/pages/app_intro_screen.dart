@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class AppIntroScreen extends StatefulWidget {
   const AppIntroScreen({super.key});
@@ -10,6 +11,18 @@ class AppIntroScreen extends StatefulWidget {
 class _AppIntroScreenState extends State<AppIntroScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('My Home Page'),
+      ),
+      body: Center(
+        child: ElevatedButton(
+          onPressed: () {
+            context.go('/home');
+          },
+          child: Text('Go to Home'),
+        ),
+      ),
+    );
   }
 }
