@@ -4,18 +4,21 @@ class CircularTextField extends StatelessWidget {
   final String? hintText;
   final String? labelText;
   final bool obscureText;
+  final TextEditingController? controller;
 
   const CircularTextField(
-      {Key? key, this.hintText, this.labelText, this.obscureText = false})
+      {Key? key, this.hintText, this.labelText, this.obscureText = false,this.controller })
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
+      controller: controller,
       obscureText: obscureText,
       decoration: InputDecoration(
         hintText: hintText,
         labelText: labelText,
+
         filled: true,
         fillColor: Colors.grey[200],
         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -24,6 +27,7 @@ class CircularTextField extends StatelessWidget {
           borderSide: const BorderSide(
               color: Colors.black), // Set the outline border color
         ),
+
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(

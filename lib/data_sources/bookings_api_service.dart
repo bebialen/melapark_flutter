@@ -34,4 +34,22 @@ abstract class BookingsService {
   Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
+
+  @POST('/api/usr_saveprofile')
+  Future<dynamic> editProfileDetails(
+      @Body() Map<String, dynamic> body,
+      );
+
+
+
 }
+
+
+// Create a Map containing the parameters
+
+
+
+
+
+
+
