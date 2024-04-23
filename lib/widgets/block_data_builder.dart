@@ -16,7 +16,7 @@ class BlockDataBuilder extends StatelessWidget {
     return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
       builder: (_, state) {
         if (state is RemoteParkingspaceLoading) {
-          return const Center(child: CupertinoActivityIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
         if (state is RemoteParkingspaceError) {
           return const Center(child: Icon(Icons.refresh));
