@@ -55,7 +55,7 @@ final GoRouter routerConfig = GoRouter(
     GoRoute(
       path: RouterPath.home,
       builder: (context, state) => DefaultTabController(
-        length: 3, // The number of tabs
+        length: 4, // The number of tabs
         child: Home(),
       ),
     ),
