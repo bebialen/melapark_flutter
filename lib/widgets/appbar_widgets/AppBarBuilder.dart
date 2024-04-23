@@ -38,14 +38,14 @@ class AppBarBuilder {
                 Padding(
                   padding: EdgeInsets.only(left: 19.0),
                   child: Text(
-                    '',
+                    'No GPS',
                     style: TextStyle(color: Colors.white),
                   ),
                 ),
                 Padding(
                   padding: EdgeInsets.only(left: 5.0),
                   child: Icon(
-                    Icons.location_on,
+                    Icons.location_off,
                     color: Colors.white,
                   ),
                 ),
