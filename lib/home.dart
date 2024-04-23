@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
+import 'package:flutter_svg/svg.dart';
+
 import 'package:winpark/screens/current_bookings.dart';
+import 'package:winpark/screens/myprofile_screen.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
@@ -10,21 +14,26 @@ class Home extends StatefulWidget {
   _HomeState createState() => _HomeState();
 }
 
+
 class _HomeState extends State<Home> with TickerProviderStateMixin {
   // Define the TabController
+  late int _currentIndex;
   late final TabController _tabController = TabController(
-    length: 3,
+    length: 4,
     vsync: this,
     initialIndex: 0,
   );
+
 
   @override
   void initState() {
     super.initState();
     // Add a listener to the TabController to call setState() when the selected tab changes
     _tabController.addListener(() => setState(() {}));
+    _currentIndex = 0;
   }
 
+  // Helper function to create a tab
   // Helper function to create a tab
   Widget createTab(BuildContext context, String imagePath, String label, int index) {
     final bool isSelected = _tabController.index == index;
@@ -60,16 +69,27 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: TabBarView(
-        controller: _tabController,
-        physics: const PageScrollPhysics(),
-        children: const [
-          Parkingspaces(),
-          DailyBookings(),
-          NotificationPage(),
-        ],
+      body: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 10),
+        switchInCurve: Curves.linear,
+        switchOutCurve: Curves.linear,
+        child: IndexedStack(
+          index: _currentIndex,
+          key: ValueKey<int>(_currentIndex),
+          children: const [
+            Parkingspaces(),
+            DailyBookings(),
+            NotificationPage(),
+            ProfilePage(),
+          ],
+        ),
       ),
       bottomNavigationBar: TabBar(
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
         controller: _tabController,
         tabs: [
           Tab(
@@ -96,6 +116,12 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
               2,
             ),
           ),
+          Tab(
+            child: createTab(context,
+                'assets/images/notification_icon_new.png',
+                 'Profile',
+                3),
+          )
         ],
         unselectedLabelColor: Colors.transparent,
         labelColor: Colors.green,
@@ -109,4 +135,5 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     _tabController.dispose();
     super.dispose();
   }
+
 }

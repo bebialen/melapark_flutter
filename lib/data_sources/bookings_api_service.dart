@@ -1,11 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
-import 'package:winpark/models/notification.dart';
 import 'package:winpark/models/notification_model.dart';
 
-import '../models/bookings.dart';
 
 import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
@@ -34,7 +31,7 @@ abstract class BookingsService {
   });
 
   @GET('/api/usr_getprofiledetails')
-  Future<HttpResponse<List<GetProfileDetailsModel>>> getProfileDetails({
+  Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
 }
