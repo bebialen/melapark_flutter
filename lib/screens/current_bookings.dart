@@ -20,7 +20,7 @@ class DailyBookings extends StatelessWidget {
                 child: CurrentBookingList(),
               ))
         ]);
-    ;
+
   }
 }
 

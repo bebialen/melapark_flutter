@@ -1,4 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../blocks/bookings/remote_booking_event.dart';
+import '../../../blocks/bookings/remote_bookings_state.dart';
+import '../../../blocks/pastbooking/remote_pastbooking_event.dart';
+import '../../../blocks/pastbooking/remote_pastbookings_state.dart';
+import '../../Custom_list.dart';
+import '../pastbookinglist.dart';
 const Color booking_green = Color(0xFF3E7C0F);
 
 class MyBookinglist extends StatelessWidget {
@@ -21,19 +29,16 @@ class MyBookinglist extends StatelessWidget {
               Navigator.of(context).pop();
             },
           ),
-          title: Text(
+          title: const Text(
             'My Booking',
             style: TextStyle(
-              fontSize: 20.0, // Custom font size
-              fontWeight: FontWeight.bold, // Custom font weight
-              fontFamily: 'Montserrat', // Custom font family
+              fontSize: 18.0, // Custom font size
             ),
           ),
-          bottom: TabBar(
+          bottom: const TabBar(
             tabs: myTabs,
             labelStyle: TextStyle(
               fontSize: 18.0, // Custom font size
-              fontWeight: FontWeight.bold, // Custom font weight
               fontFamily: 'Montserrat',
             ),
             indicatorColor:booking_green,
@@ -43,15 +48,44 @@ class MyBookinglist extends StatelessWidget {
           ),
         ),
         body: TabBarView(
-          children: myTabs.map((Tab tab) {
-            final String label = tab.text!.toLowerCase();
-            return Center(
-              child: Text(
-                'This is the $label tab',
-                style: const TextStyle(fontSize: 30),
-              ),
-            );
-          }).toList(),
+    // children: myTabs.map((Tab tab) {
+    // final String label = tab.text!.toLowerCase();
+    //
+    // return label == 'active' ? Center(
+          children:[
+        BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
+              builder: (_, state) {
+                if (state is RemoteBookingsLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state is RemoteBookingsError) {
+                  return const Center(child: Icon(Icons.refresh));
+                }
+                if (state is RemoteBookingsDone) {
+                  return BookingListWidget(
+                      bookingDetailsApiResponse: state
+                          .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+                }
+                return const SizedBox();
+              },
+    ),
+            BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
+              builder: (_, state) {
+                if (state is RemotePastBookingsLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state is RemotePastBookingsError) {
+                  return const Center(child: Icon(Icons.refresh));
+                }
+                if (state is RemotePastBookingsDone) {
+                  return PastBookingListWidget(
+                      pastbookingDetailsApiResponse: state
+                          .pastbookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+                }
+                return const SizedBox();
+              },
+            ),
+          ],
         ),
       ),
     );

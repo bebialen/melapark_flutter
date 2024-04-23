@@ -7,8 +7,9 @@ import 'package:winpark/models/notification_model.dart';
 import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
-part 'bookings_api_service.g.dart';
 
+import '../models/pastbooking_model.dart';
+part 'bookings_api_service.g.dart';
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
   factory BookingsService(Dio dio) = _BookingsService;
@@ -32,6 +33,11 @@ abstract class BookingsService {
 
   @GET('/api/usr_getprofiledetails')
   Future<HttpResponse<ProfileResponse>> getProfileDetails({
+    @Query("token") String? token,
+  });
+
+  @GET('/api/usr_getpastbooking')
+  Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
     @Query("token") String? token,
   });
 }

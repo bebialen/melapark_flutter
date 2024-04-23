@@ -7,6 +7,8 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 
+import '../widgets/screen_widgets/my_profile_screen/drawer_profilepage.dart';
+
 class ProfilePage extends StatelessWidget {
   const ProfilePage({Key? key}) : super(key: key);
   @override
@@ -18,8 +20,9 @@ class ProfilePage extends StatelessWidget {
           Expanded(
               flex: 1,
               child: ScreenBuilderWidget(
+                child:DrawerProfilePage(
                 child: _buildBody(),
-              ))
+              )))
         ]);
   }
 
