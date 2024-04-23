@@ -61,7 +61,7 @@ class ProfilePage extends StatelessWidget {
       if (state is RemoteGetProfileDetailsDone) {
         return Center(
           child: ProfileWidget(
-            profileDetailsApiResponse: state.getProfileDetails,
+            profileDetailsApiResponse: state.getProfileDetails ,
           ),
         );
       }
