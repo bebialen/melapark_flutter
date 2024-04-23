@@ -10,19 +10,17 @@ class DailyBookings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      // body: current_booking_list(),
-      body: Column(
-          // decoration:
-          //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
-          children: [
-            Expanded(
-                flex: 1,
-                child: ScreenBuilderWidget(
-                  child: CurrentBookingList(),
-                ))
-          ]),
-    );
+    return const Column(
+        // decoration:
+        //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+        children: [
+          Expanded(
+              flex: 1,
+              child: ScreenBuilderWidget(
+                child: CurrentBookingList(),
+              ))
+        ]);
+    ;
   }
 }
 

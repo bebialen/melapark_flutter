@@ -5,24 +5,50 @@ import 'package:winpark/screens/myprofile_screen.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
 
   @override
+  _HomeState createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  late int _currentIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = 0;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
+    return Expanded(
+      flex: 1,
       child: DefaultTabController(
         length: 4,
         child: Scaffold(
-          body: const TabBarView(
-            children: [
-              Parkingspaces(),
-              DailyBookings(),
-              NotificationPage(),
-              ProfilePage(),
-            ],
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 10),
+            switchInCurve: Curves.linear,
+            switchOutCurve: Curves.linear,
+            child: IndexedStack(
+              index: _currentIndex,
+              key: ValueKey<int>(_currentIndex),
+              children: const [
+                Parkingspaces(),
+                DailyBookings(),
+                NotificationPage(),
+                ProfilePage(),
+              ],
+            ),
           ),
           bottomNavigationBar: TabBar(
+            onTap: (index) {
+              setState(() {
+                _currentIndex = index;
+              });
+            },
             tabs: [
               const Tab(icon: Icon(Icons.home)),
               Tab(
@@ -42,7 +68,9 @@ class Home extends StatelessWidget {
                 ),
               ),
               const Tab(icon: Icon(Icons.notification_add_rounded)),
-              const Tab(icon: Icon(Icons.person),)
+              const Tab(
+                icon: Icon(Icons.person),
+              )
             ],
             indicatorSize: TabBarIndicatorSize.tab,
             indicatorPadding: const EdgeInsets.symmetric(horizontal: 16.0),

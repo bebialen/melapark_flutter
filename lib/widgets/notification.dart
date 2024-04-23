@@ -14,7 +14,7 @@ class NotificationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      // padding: EdgeInsets.symmetric(vertical: 10.0,),
+      padding: EdgeInsets.all(0),
       itemBuilder: (context, index) {
         final notification = notificationApiResponse?.notifications[index];
         return Container(
