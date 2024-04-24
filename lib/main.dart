@@ -17,6 +17,8 @@ import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
+import 'blocks/pastbooking/remote_pastbooking_event.dart';
+import 'blocks/pastbooking/remote_pastbookings_bloc.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,7 +40,9 @@ Future<void> main() async {
       BlocProvider<LocationServiceBloc>(
           create: (context) => sl<LocationServiceBloc>()),
       BlocProvider<RemoteGetProfileDetailsBloc>(
-          create: (context) => sl()..add(const getProfileDetails()))
+          create: (context) => sl()..add(const getProfileDetails())),
+      BlocProvider<RemotePastBookingsBloc>(
+          create: (context) => sl()..add(const GetPastBookings())),
     ],
     child: const MyApp(),
   ));
