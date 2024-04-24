@@ -12,13 +12,14 @@ class ChangeProfilePicture extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircleAvatar(
-            backgroundImage: AssetImage(image),
+            backgroundImage: NetworkImage(image), // Use NetworkImage to load the image from a URL
             radius: 50, // Adjust the radius as needed
           ),
           const SizedBox(height: 20),
-          const Text('Change Profile Picture'),
+          TextButton(onPressed: (){}, child: Text('Change Profile Picture'))
         ],
       ),
     );
   }
 }
+

@@ -4,6 +4,8 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/org_info_card.d
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
 
+import '../buttons/default_pillbutton.dart';
+
 class ProfileWidget extends StatelessWidget {
   final ProfileResponse? profileDetailsApiResponse;
 
@@ -20,29 +22,35 @@ class ProfileWidget extends StatelessWidget {
 
     return Center(
       child: Container(
-        padding: const EdgeInsets.all(8),
-        child: Column(
-          children: [
-            PersonalInfoCard(
-              profileName:
-                  profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
-              email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
-              profileImage:
-                  profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
-            ),
-            VehicleInfoCard(
-                vehicleNumber:
-                    profileDetailsApiResponse?.vehicles[0].vehicleNo ?? ""),
-            OrgInfoCard(
-              email: profileDetailsApiResponse?.organizations[0].email ?? "",
-              employeeId:
-                  profileDetailsApiResponse?.organizations[0].empId ?? "",
-              organisationName:
-                  profileDetailsApiResponse?.organizations[0].orgName ?? "",
-            )
-          ],
+        padding: const EdgeInsets.all(12),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              PersonalInfoCard(
+                profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
+                email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
+                profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
+              ),
+
+
+              SizedBox(height: 10,),
+              VehicleInfoCard(
+                vehicles: profileDetailsApiResponse?.vehicles??[],
+                // vehicleNumbers: profileDetailsApiResponse!.vehicles
+                //     .map((vehicle) => vehicle.vehicleNo ?? "")
+                //     .toList(),
+
+              ),
+              SizedBox(height: 10,),
+              OrgInfoCard(
+                organizations: profileDetailsApiResponse?.organizations ?? [],
+
+              )
+            ],
+          ),
         ),
       ),
     );
+
   }
 }
