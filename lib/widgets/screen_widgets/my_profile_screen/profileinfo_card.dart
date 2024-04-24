@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
+
+import '../../../models/GetProfileDetails.dart';
 
 class PersonalInfoCard extends StatelessWidget {
   final String profileImage; // Image path for the profile picture
@@ -37,7 +40,13 @@ class PersonalInfoCard extends StatelessWidget {
                   title: Text(profileName),
                   subtitle: Text(email),
                   trailing: ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // Navigate to the ProfileEditWidget page
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => ProfileEditWidget(userProfile: UserProfile(fullName: profileName, email: email, imageUrl: profileImage))),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),

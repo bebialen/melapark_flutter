@@ -10,4 +10,5 @@ class RouterPath {
   static const verifyOtp = 'verifyOtp'; // Remove the leading '/'
 
   static const home = '/home';
+  static const editProfile = '/editprofile';
 }

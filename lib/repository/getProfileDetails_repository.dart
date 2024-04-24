@@ -4,3 +4,4 @@ import 'package:winpark/models/GetProfileDetails.dart';
 abstract class GetProfileDetailsRepository {
   Future<DataState<ProfileResponse>> getProfileDetails();
 }
+

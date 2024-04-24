@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
+import 'package:winpark/models/GetProfileDetails.dart';
 
 class VehicleInfoCard extends StatelessWidget {
-  final String vehicleNumber;
+  final List<Vehicle> vehicles;
 
   const VehicleInfoCard({
     Key? key,
-    required this.vehicleNumber,
+    required this.vehicles,
   }) : super(key: key);
 
   @override
@@ -13,7 +15,6 @@ class VehicleInfoCard extends StatelessWidget {
     return Center(
       child: Card(
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
               padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
@@ -27,35 +28,29 @@ class VehicleInfoCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 0),
-                  child: ElevatedButton.icon(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                  child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    icon: Icon(Icons.edit, size: 20),
-                    label: SizedBox.shrink(),
+                    child: Icon(Icons.edit),
                   ),
                 ),
               ],
             ),
-            ListTile(
-              leading: CircleAvatar(backgroundColor: Colors.green),
-              title: Text(vehicleNumber),
-              trailing: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: Colors.green, // Assuming green color
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.lightGreen), // Assuming light green color
-                ),
-                child: Text(
-                  'default',
-                  style: TextStyle(color: Colors.white),
-                ),
-              ),
+            SizedBox(height: 10),
+            // Display list of vehicle numbers
+            Column(
+              children: vehicles.map((vehicle) {
+                return ListTile(
+                  leading: CircleAvatar(backgroundColor: Colors.green),
+                  title: Text(vehicle.vehicleNo ?? ""),
+                  trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
+                );
+              }).toList(),
             ),
           ],
         ),
