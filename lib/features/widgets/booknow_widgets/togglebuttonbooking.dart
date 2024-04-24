@@ -1,19 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-const Color booking_green = Color(0xFF3E7C0F);
-const Color booking_white = Color(0xFFFFFFFF);
+import '../../../core/constants/Ui_Colors.dart';
+import '../../../widgets/screen_widgets/buttons/default_pillbutton.dart';
+
 
 List<Widget> booking = <Widget>[
   Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 5),
+    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
     child: const Text(
       'Book Now',
       style: TextStyle(fontSize: 15),
     ),
   ),
   Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 5),
+    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
     child: const Text(
       'Book Later',
       style: TextStyle(fontSize: 15),
@@ -22,9 +23,8 @@ List<Widget> booking = <Widget>[
 ];
 
 class ToggleButtonsSample extends StatefulWidget {
-  const ToggleButtonsSample({Key? key, required this.title}) : super(key: key);
-
-  final String title;
+  final void Function(int)? onIndexChanged;
+  ToggleButtonsSample({Key? key, this.onIndexChanged}) : super(key: key);
 
   @override
   State<ToggleButtonsSample> createState() => _ToggleButtonsSampleState();
@@ -33,44 +33,48 @@ class ToggleButtonsSample extends StatefulWidget {
 class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
   final List<bool> _selectedBooking = <bool>[true, false];
 
+  // Getter method to access _selectedBooking
+  List<bool> get selectedBooking => _selectedBooking;
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: <Widget>[
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: booking_green),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: ToggleButtons(
-                    borderRadius: const BorderRadius.all(Radius.circular(20)),
-                    onPressed: (int index) {
-                      setState(() {
-                        for (int i = 0; i < _selectedBooking.length; i++) {
-                          _selectedBooking[i] = i == index;
+    return Container(
+        child: Column(
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: booking_green,width: 2.0),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: ToggleButtons(
+                      borderRadius: BorderRadius.all(Radius.circular(20)),
+                      onPressed: (int index) {
+                        setState(() {
+                          for (int i = 0; i < _selectedBooking.length; i++) {
+                            _selectedBooking[i] = i == index;
+                          }
+                        });
+                        if(widget.onIndexChanged != null){
+                          widget.onIndexChanged!(index);
                         }
-                      });
-                    },
-                    selectedColor: booking_white,
-                    fillColor: booking_green,
-                    isSelected: _selectedBooking,
-                    children: booking,
+                      },
+                      selectedColor: booking_white,
+                      fillColor: booking_green,
+                      isSelected: _selectedBooking,
+                      children: booking,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
+            // Add some vertical spacing between the ToggleButtons and the DefaultPillButton
+          ],
         ),
-      ),
     );
   }
 }
