@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/constants/Ui_Colors.dart';
+
 class TimeAndDurationWidget extends StatefulWidget {
-  TimeAndDurationWidget({Key? key}) : super(key: key);
+  TimeAndDurationWidget({Key? key, required this.date}) : super(key: key);
+
+  final String date;
 
   @override
   _TimeAndDurationWidgetState createState() => _TimeAndDurationWidgetState();
@@ -14,17 +18,26 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   late String formattedDate;
   List<String> _duration = ['1 hour', '2 hours', '3 hours', '4 hours'];
   String _selectedDuration = '1 hour';
-  DateTime _timeNow = DateTime.now();
+
+
   DateTime? _futureTime;
+  DateFormat dateFormat = DateFormat('dd-MM-yyyy h:mm a');
+  late DateTime datePassed= dateFormat.parse(widget.date);
+  DateTime _timeNow = DateTime.now();
 
   @override
   void initState() {
     super.initState();
-    // Initialize time and date formats
-    formattedTime = DateFormat('h:mm a').format(_timeNow);
-    formattedDate = DateFormat('dd-MM-yyyy').format(_timeNow);
-    // Calculate initial future time
+
+     // Adjust the format as needed
+
+    datePassed = dateFormat.parse(widget.date);
+    formattedTime = DateFormat('h:mm a').format(datePassed);
+    formattedDate = DateFormat('dd-MM-yyyy').format(datePassed);
+
+    DateTime _timeNow = datePassed;
     _futureTime = calculateFutureTime(_timeNow, 0);
+
   }
 
   @override
@@ -39,7 +52,9 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
               child: Text('Select Duration'),
             ),
           ),
-          const SizedBox(height: 10,),
+          const SizedBox(
+            height: 10,
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
@@ -69,41 +84,46 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
               Card(
                 color: Colors.white,
                 child: Container(
-                  margin: EdgeInsets.only(left: 30, right: 30),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(top: 10, bottom: 10),
-                        child: Column(
-                          children: [
-                            Text('Duration'),
-                            const SizedBox(height: 2),
-                            DropdownButtonHideUnderline(
-                              child: DropdownButton<String>(
-                                value: _selectedDuration,
-                                onChanged: (newValue) {
-                                  setState(() {
-                                    _selectedDuration = newValue!;
-                                    // Calculate future time
-                                    int index =
-                                        _duration.indexOf(_selectedDuration);
-                                    _futureTime =
-                                        calculateFutureTime(_timeNow, index);
-                                  });
-                                },
-                                items: _duration.map((duration) {
-                                  return DropdownMenuItem<String>(
-                                    value: duration,
-                                    child: Text(duration),
-                                  );
-                                }).toList(),
+                  decoration: BoxDecoration(
+                      color: booking_white,
+                      borderRadius: BorderRadius.all(Radius.circular(12))),
+                  child: Container(
+                    padding: EdgeInsets.only(left: 25, right: 25),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.only(top: 10, bottom: 10),
+                          child: Column(
+                            children: [
+                              Text('Duration'),
+                              const SizedBox(height: 2),
+                              DropdownButtonHideUnderline(
+                                child: DropdownButton<String>(
+                                  value: _selectedDuration,
+                                  onChanged: (newValue) {
+                                    setState(() {
+                                      _selectedDuration = newValue!;
+                                      // Calculate future time
+                                      int index =
+                                          _duration.indexOf(_selectedDuration);
+                                      _futureTime =
+                                          calculateFutureTime(_timeNow, index);
+                                    });
+                                  },
+                                  items: _duration.map((duration) {
+                                    return DropdownMenuItem<String>(
+                                      value: duration,
+                                      child: Text(duration),
+                                    );
+                                  }).toList(),
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
