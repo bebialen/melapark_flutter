@@ -10,6 +10,7 @@ import 'package:winpark/features/auth/presentation/pages/user_register_screen.da
 import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
+import 'package:winpark/screens/changevehicles_screen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
@@ -62,7 +63,11 @@ final GoRouter routerConfig = GoRouter(
     ),
     GoRoute(
       path: RouterPath.editProfile,
-      builder: (context, state) => ChangeProfileScreen()
+      builder: (context, state) => Placeholder()
+    ),
+    GoRoute(
+        path: RouterPath.editVehicle,
+        builder: (context, state) => ChangeVehicleDetailsPage()
     ),
   ],
 );

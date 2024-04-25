@@ -11,4 +11,5 @@ class RouterPath {
 
   static const home = '/home';
   static const editProfile = '/editprofile';
+  static const editVehicle = '/editVehicle';
 }

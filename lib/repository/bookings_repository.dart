@@ -6,4 +6,6 @@ import 'package:winpark/models/booking_detail_model.dart';
 
 abstract class BookingsRepository {
   Future<DataState<BookingDetailsApiResponse>> getCurrentBookings();
+
+
 }

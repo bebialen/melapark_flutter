@@ -1,8 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
+
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
 

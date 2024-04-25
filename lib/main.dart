@@ -14,9 +14,13 @@ import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 import 'blocks/bookings/remote_bookings_bloc.dart';
+import 'blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
+import 'blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
+import 'blocks/savevehicledetails/remote_savevehicledetails_bloc.dart';
+import 'blocks/savevehicledetails/remote_savevehicledetails_event.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,8 +33,8 @@ Future<void> main() async {
       BlocProvider(
         create: (context) => AuthenticationBloc(),
       ),
-      BlocProvider<RemoteParkingspacesBloc>(
-          create: (context) => sl()..add(const GetParkingspaces())),
+      // BlocProvider<RemoteParkingspacesBloc>(
+      //     create: (context) => sl()..add(const GetParkingspaces())),
       BlocProvider<RemoteBookingsBloc>(
           create: (context) => sl()..add(const GetBookings())),
       BlocProvider<RemoteNotificationBloc>(
@@ -38,7 +42,11 @@ Future<void> main() async {
       BlocProvider<LocationServiceBloc>(
           create: (context) => sl<LocationServiceBloc>()),
       BlocProvider<RemoteGetProfileDetailsBloc>(
-          create: (context) => sl()..add(const getProfileDetails()))
+          create: (context) => sl()..add(const getProfileDetails())),
+      BlocProvider<RemoteGetVehicleDetailsBloc>(
+          create: (context) => sl()..add(const getVehicleDetails())),
+      BlocProvider<RemoteChangeVehicleDetailsBloc>(
+          create: (context) => sl()..add(const changeVehicleDetails()))
     ],
     child: const MyApp(),
   ));
