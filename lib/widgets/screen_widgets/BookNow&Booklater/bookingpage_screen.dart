@@ -85,19 +85,20 @@ class _BookingPageState extends State<BookingPage> {
                 ),
                 child: Text(
                   'kl 04 AD 5522',
-                  style: TextStyle(color: Colors.white,fontSize: 16),
+                  style: TextStyle(color: Colors.white, fontSize: 16),
                 ),
               ),
             ),
           ),
           const SizedBox(
-            height: 20,
+            height: 10,
           ),
           // Add the conditionally rendered Text widget here
           Padding(
             padding: EdgeInsets.zero,
-              child: buildConditionalWidget(selectedIndex),
+            child: buildConditionalWidget(selectedIndex),
           ),
+
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -137,13 +138,16 @@ class _BookingPageState extends State<BookingPage> {
       ),
     );
   }
-
 }
 
 Widget buildConditionalWidget(int index) {
   if (index == 0) {
+    DateTime today = DateTime.now(); // Calculate today's date
+    String formattedToday = DateFormat('dd-MM-yyyy h:mm a').format(today);
+    // Convert today's date to formatted string
     // Render TimeAndDurationWidget if index is 0
-    return TimeAndDurationWidget();
+    print('bookingpagescreen :${formattedToday}');
+    return TimeAndDurationWidget(date: formattedToday,);
   } else {
     // Render DefaultPillButton otherwise
     return DateTimeWidget();
