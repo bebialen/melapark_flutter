@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 
 import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
@@ -12,6 +14,7 @@ class DateTimeWidget extends StatefulWidget {
 class _DateTimeWidgetState extends State<DateTimeWidget> {
   // State variables
   int selectedIndex = 0;
+  TimeOfDay _selectedTime = TimeOfDay.now();
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +24,10 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
     DateTime dayAfterTomorrow = tomorrow.add(Duration(days: 1));
     List<DateTime> dateList = [today, tomorrow];
 
-    DateFormat dateFormat = DateFormat('dd-MM-yyyy h:mm a'); // Choose your preferred date format
-    List<String> formattedDates = dateList.map((date) => dateFormat.format(date)).toList();
+    DateFormat dateFormat =
+        DateFormat('dd-MM-yyyy h:mm a'); // Choose your preferred date format
+    List<String> formattedDates =
+        dateList.map((date) => dateFormat.format(date)).toList();
 
     // Build and return your widget
     return Column(
@@ -61,6 +66,14 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
               );
             },
           ),
+        ),
+        TimeSelector(
+          onChanged: (selectedTime) {
+            setState(() {
+              _selectedTime = selectedTime;
+            });
+          },
+          currentTime: _selectedTime,
         ),
         // Time and Duration Widget
         TimeAndDurationWidget(date: formattedDates[selectedIndex]),
