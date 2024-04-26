@@ -28,11 +28,11 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   margin: EdgeInsets.only(
                       bottom: MediaQuery.of(context).size.height / 2),
                   child: Image.asset(
-                    AssetsConstants.demoLogo,
+                    AssetsConstants.logo,
                     width: MediaQuery.of(context).size.width *
-                        0.25, // Adjust size as needed
+                        0.25,
                     height: MediaQuery.of(context).size.width *
-                        0.25, // Adjust size as needed
+                        0.25,
                   ),
                 ),
                 // Terms and Conditions
@@ -41,7 +41,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   children: [
                     Checkbox(
                       value: _isChecked,
-                      activeColor: Colors.blue,
+                      activeColor: const Color(0xff3E7C0F),
                       onChanged: (value) {
                         setState(() {
                           _isChecked = value!;
@@ -51,7 +51,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                     const Text(
                       'I have read and agree to the ',
                       style: TextStyle(
-                          color: Colors.blueGrey,
+                          color: Colors.black54,
                           fontSize: 11,
                           fontWeight: FontWeight.w500),
                     ),
@@ -62,7 +62,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       child: const Text(
                         'terms and conditions',
                         style: TextStyle(
-                          color: Colors.blue,
+                          color: Color(0xff3E7C0F),
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
@@ -91,7 +91,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                           if (states.contains(MaterialState.disabled)) {
                             return const Color(0xffD7D7D7);
                           }
-                          return Colors.blue; // Enabled color
+                          return const Color(0xff3E7C0F); // Enabled color
                         },
                       ),
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(

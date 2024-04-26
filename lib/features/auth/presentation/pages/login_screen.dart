@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/custom_button.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -12,6 +12,22 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController _controller = TextEditingController();
+  bool _isFocused = false;
+  String phoneNumber = '';
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,25 +35,54 @@ class _LoginScreenState extends State<LoginScreen> {
         height: MediaQuery.of(context).size.height,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/background_image.jpg"),
-            fit: BoxFit.cover,
+            image: AssetImage(AssetsConstants.homeBgm),
+            fit: BoxFit.fill,
           ),
         ),
         child: SingleChildScrollView(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               SizedBox(
                 height: MediaQuery.of(context).size.height * 0.60,
-                child: const Center(
-                  child: Text(
-                    "To continue Log In!",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 24.0,
-                      fontWeight: FontWeight.bold,
+                child: Column(
+                  //mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 50,),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(AssetsConstants.logo, height: 100, color: const Color(0xffADDE8C),),
+                      ],
                     ),
-                  ),
+                    const Padding(
+                      padding: EdgeInsets.only(left: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "To Continue",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.w300,
+                            ),
+                          ),
+                          Text(
+                            "Log In!",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 30.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+
+                  ],
                 ),
               ),
               Container(
@@ -48,21 +93,64 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     TextFormField(
+                      controller: _controller,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                        color: Colors.black,
+                      ),
+                      keyboardType: TextInputType.phone,
                       decoration: InputDecoration(
-                        prefixIcon: Image.asset(AssetsConstants.indian_flag, width: 5, height: 5,),
-                        hintText: 'Phone number',
-                        prefixText: '+91 ',
+                        labelText: 'Phone Number',
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.only(left: 20, right: 10),
+                          child: Row(
+                            children: [
+                              SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: Image.asset(AssetsConstants.indian_flag),
+                              ),
+                              const SizedBox(width: 10,),
+                              const Text(
+                                "+91",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        prefixIconConstraints: const BoxConstraints(
+                          minWidth: 24,
+                          minHeight: 24,
+                        ),
                         border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(25.0),
+                          borderRadius: BorderRadius.circular(10.0),
                         ),
                       ),
+                      onTap: () {
+                        setState(() {
+                          _isFocused = true;
+                        });
+                      },
+                      onChanged: (value) {
+                        setState(() {
+                          phoneNumber = value; // Storing the entered phone number
+                          _isFocused = value.isNotEmpty;
+                        });
+                      },
                     ),
                     const SizedBox(height: 30.0),
                     CustomButton(
                         shape: ButtonShape.rounded,
-                        color: Colors.blueAccent,
+                        color: const Color(0xff3E7C0F),
                         text: "Login",
-                        onPressed: (){},
+                        onPressed: (){
+                          context.go(RouterPath.verifyOtp);
+                        },
                         width: MediaQuery.of(context).size.width * 0.9,
                         height: 50,
                         textColor: Colors.white,
@@ -83,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 20.0),
                     GestureDetector(
                       onTap: () {
-                        // Navigate to registration page
+                        context.go(RouterPath.userRegister);
                       },
                       child: const Text(
                         "Don't have an account? Register",

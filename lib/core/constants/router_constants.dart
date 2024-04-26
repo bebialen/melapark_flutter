@@ -6,8 +6,8 @@ class RouterPath {
   static const intro = '$termsConfirm/intro';
 
   static const login = '/login';
-  static const userRegister = '/userRegister';
-  static const verifyOtp = '/verifyOtp';
+  static const userRegister = '$login/userRegister';
+  static const verifyOtp = '$login/verifyOtp';
 
   static const home = '/home';
 }
