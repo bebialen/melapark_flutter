@@ -1,8 +1,12 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
@@ -19,7 +23,7 @@ import 'bottomAppBar_widget.dart';
 class BookingPage extends StatefulWidget {
   final Organization organization;
 
-  BookingPage({Key? key, required this.organization}) : super(key: key);
+  const BookingPage({Key? key, required this.organization}) : super(key: key);
 
   @override
   _BookingPageState createState() => _BookingPageState();
@@ -32,6 +36,7 @@ class _BookingPageState extends State<BookingPage> {
   bool _isChecked = false;
   int index = 0;
   int selectedIndex = 0;
+  Vehicle? _selectedVehicle;
 
   void initState() {
     super.initState();
@@ -52,8 +57,6 @@ class _BookingPageState extends State<BookingPage> {
             Center(
               child: ToggleButtonsSample(
                 onIndexChanged: (index) {
-                  print('Selected index: $index');
-
                   setState(() {
                     isBookLaterClicked = index == 0;
                     isBookLaterClicked = index == 1;
@@ -65,7 +68,7 @@ class _BookingPageState extends State<BookingPage> {
             const SizedBox(
               height: 20,
             ),
-            Padding(
+            const Padding(
               padding: EdgeInsets.only(left: 20),
               child: Align(
                 alignment: Alignment.centerLeft,
@@ -76,22 +79,71 @@ class _BookingPageState extends State<BookingPage> {
               height: 10,
             ),
             Padding(
-              padding: EdgeInsets.only(left: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: booking_green, // Assuming green color
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                        color: booking_green), // Assuming light green color
-                  ),
-                  child: Text(
-                    'kl 04 AD 5522',
-                    style: TextStyle(color: Colors.white, fontSize: 16),
-                  ),
-                ),
+              padding: const EdgeInsets.only(left: 20),
+              child: BlocBuilder<PrebookDetailsBloc, PrebookDetailsState>(
+                builder: (_, state) {
+                  if (state is PrebookDetailsLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  if (state is PrebookDetailsError) {
+                    return const Center(child: Icon(Icons.refresh));
+                  }
+                  if (state is PrebookDetailsDone) {
+                    _selectedVehicle ??= state
+                        .preBookDetailsApiResponse!.vehicleDetails
+                        .firstWhere((vehicle) => vehicle == 1,
+                            orElse: () => state.preBookDetailsApiResponse!
+                                .vehicleDetails.first);
+                    return SizedBox(
+                      height:
+                          50, // Set a fixed height to limit the height of the ListView
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        children: state
+                            .preBookDetailsApiResponse!.vehicleDetails
+                            .map((vehicleDetail) {
+                          bool isSelected =
+                              _selectedVehicle?.id == vehicleDetail.id;
+                          return InkWell(
+                            onTap: () {
+                              setState(() {
+                                _selectedVehicle = vehicleDetail;
+                              });
+                            },
+                            child: Center(
+                              child: Container(
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: isSelected
+                                      ? booking_green
+                                      : background_offwhite, // Assuming green color
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                      color: isSelected
+                                          ? booking_green
+                                          : booking_offgrey), // Assuming light green color
+                                ),
+                                child: Text(
+                                  vehicleDetail
+                                      .vehicleNo, // You may replace this with vehicle detail text
+                                  style: TextStyle(
+                                      color: isSelected
+                                          ? background_offwhite
+                                          : booking_green,
+                                      fontSize: 16),
+                                ),
+                              ),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    );
+                  }
+                  return const SizedBox();
+                },
               ),
             ),
             const SizedBox(
@@ -141,9 +193,8 @@ class _BookingPageState extends State<BookingPage> {
           ],
         ),
       ),
-        bottomNavigationBar: BottomAppBarWidget(),
+      bottomNavigationBar: BottomAppBarWidget(),
     );
-
   }
 }
 

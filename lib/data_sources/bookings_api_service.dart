@@ -2,7 +2,7 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/notification_model.dart';
-
+import 'package:winpark/models/pre_book_details.dart';
 
 import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
@@ -10,6 +10,7 @@ import 'package:dio/dio.dart';
 
 import '../models/pastbooking_model.dart';
 part 'bookings_api_service.g.dart';
+
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
   factory BookingsService(Dio dio) = _BookingsService;
@@ -41,13 +42,15 @@ abstract class BookingsService {
     @Query("token") String? token,
   });
 
+  @GET('/api/usr_getprebookdetails')
+  Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails({
+    @Query("token") String? token,
+  });
+
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
-      @Body() Map<String, dynamic> body,
-      );
-
-
-
+    @Body() Map<String, dynamic> body,
+  );
 }
 
 

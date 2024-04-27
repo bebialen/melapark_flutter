@@ -21,8 +21,8 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   Widget build(BuildContext context) {
     // Define list of dates and format
     DateTime today = DateTime.now();
-    DateTime tomorrow = today.add(Duration(days: 1));
-    DateTime dayAfterTomorrow = tomorrow.add(Duration(days: 1));
+    DateTime tomorrow = today.add(const Duration(days: 1));
+    DateTime dayAfterTomorrow = tomorrow.add(const Duration(days: 1));
     List<DateTime> dateList = [today, tomorrow];
 
     DateFormat dateFormat =
@@ -32,11 +32,11 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
 
     // Build and return your widget
     return Container(
-        color: background_offwhite,
+      color: background_offwhite,
       child: Column(
         children: [
           // Date selection text
-          Padding(
+          const Padding(
             padding: EdgeInsets.only(left: 20),
             child: Align(
               alignment: Alignment.centerLeft,
@@ -60,7 +60,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
                     });
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 5),
+                    padding: const EdgeInsets.symmetric(horizontal: 5),
                     child: DateWidget(
                       date: formattedDates[index],
                       isSelected: index == selectedIndex,

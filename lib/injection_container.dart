@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/repository/getProfileDetails_repository.dart';
@@ -18,6 +19,7 @@ import 'package:winpark/repository/notification_repository.dart';
 import 'package:winpark/usecases/get_notification.dart';
 import 'package:winpark/usecases/get_pastbookings.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
+import 'package:winpark/usecases/gte_prebook_details.dart';
 
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/pastbooking/remote_pastbooking_event.dart';
@@ -61,21 +63,27 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ParkingspaceRepository>(ParkingspaceImpl(sl()));
   sl.registerSingleton<GetParkingspaceUseCase>(GetParkingspaceUseCase(sl()));
   sl.registerFactory<RemoteParkingspacesBloc>(
-          () => RemoteParkingspacesBloc(sl()));
+      () => RemoteParkingspacesBloc(sl()));
 
   sl.registerSingleton<NotificationRepository>(
       NotificationRepositoryImpl(sl()));
   sl.registerSingleton<GetNotificationUsecase>(GetNotificationUsecase(sl()));
   sl.registerFactory<RemoteNotificationBloc>(
-          () => RemoteNotificationBloc(sl()));
+      () => RemoteNotificationBloc(sl()));
 
   sl.registerSingleton<BookingsRepository>(BookingsRepositoryImpl(sl()));
   sl.registerSingleton<GetBookingsUseCase>(GetBookingsUseCase(sl()));
   sl.registerFactory<RemoteBookingsBloc>(() => RemoteBookingsBloc(sl()));
 
-  sl.registerSingleton<PastBookingsRepository>(PastBookingsRepositoryImpl(sl()));
+  sl.registerSingleton<PastBookingsRepository>(
+      PastBookingsRepositoryImpl(sl()));
   sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
-  sl.registerFactory<RemotePastBookingsBloc>(() => RemotePastBookingsBloc(sl()));
+  sl.registerFactory<RemotePastBookingsBloc>(
+      () => RemotePastBookingsBloc(sl()));
+
+  sl.registerSingleton<GetPrebookDetailsUseCase>(
+      GetPrebookDetailsUseCase(sl()));
+  sl.registerFactory<PrebookDetailsBloc>(() => PrebookDetailsBloc(sl()));
 
   sl.registerLazySingleton(() => RequestLocationPermissionUseCase());
 
