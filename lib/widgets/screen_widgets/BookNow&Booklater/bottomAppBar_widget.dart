@@ -1,0 +1,86 @@
+import 'package:flutter/material.dart';
+
+import 'package:winpark/core/constants/Ui_Colors.dart';
+
+import '../../notification.dart';
+
+class BottomAppBarWidget extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 75,
+      color: booking_white, // Set the background color to white
+      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      // Optional padding
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          // Total and amount section
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Text(
+                  'Total',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: booking_grey500,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.currency_rupee_outlined,
+                      color: booking_grey500,
+                      size: Checkbox.width,
+                    ),
+                    Text(
+                      '20.0', // Replace with actual amount if needed
+                      style: TextStyle(
+                        color: booking_grey500,
+                        fontSize: 18, // Set the desired font size
+                        fontWeight: FontWeight.normal,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          // Confirm Pay button section
+          Container(
+            alignment: Alignment.centerRight,
+            width: 200,
+            height: 50,
+            decoration: BoxDecoration(
+              color: booking_green, // Set button background color
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: booking_green,
+              ),
+            ),
+            child: Center(
+              child: TextButton(
+                onPressed: () {
+                  // Add functionality for the button tap
+                  print('Confirm Pay button pressed');
+                },
+                child: Text(
+                  'Confirm Pay',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18, // Set font size for button text
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

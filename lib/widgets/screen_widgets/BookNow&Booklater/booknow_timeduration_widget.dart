@@ -19,17 +19,16 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   List<String> _duration = ['1 hour', '2 hours', '3 hours', '4 hours'];
   String _selectedDuration = '1 hour';
 
-
   DateTime? _futureTime;
   DateFormat dateFormat = DateFormat('dd-MM-yyyy h:mm a');
-  late DateTime datePassed= dateFormat.parse(widget.date);
+  late DateTime datePassed = dateFormat.parse(widget.date);
   DateTime _timeNow = DateTime.now();
 
   @override
   void initState() {
     super.initState();
 
-     // Adjust the format as needed
+    // Adjust the format as needed
 
     datePassed = dateFormat.parse(widget.date);
     formattedTime = DateFormat('h:mm a').format(datePassed);
@@ -37,12 +36,12 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
 
     DateTime _timeNow = datePassed;
     _futureTime = calculateFutureTime(_timeNow, 0);
-
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      color: background_offwhite,
       child: Column(
         children: [
           Padding(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class TimeSelector extends StatefulWidget {
   final Function(TimeOfDay) onChanged;
@@ -45,7 +46,18 @@ class _TimeSelectorState extends State<TimeSelector> {
     }
     return Column(
       children: [
-        Text(widget.currentTime.toString()),
+        Padding(
+          padding: const EdgeInsets.only(left: 20),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Text('Select Start time'),
+          ),
+        ),
+        //  Text(widget.currentTime.toString()),
+        Icon(
+          Icons.location_on,
+          color: booking_green,
+        ),
         SizedBox(
           height: 100,
           child: RotatedBox(
@@ -92,8 +104,8 @@ class _TimeSelectorState extends State<TimeSelector> {
     int minute = datetime.minute;
     bool isSelected = datetime.hour == widget.currentTime.hour &&
         datetime.minute == widget.currentTime.minute;
-    Color bg = isSelected ? Colors.green : Colors.white;
-    Color contentColor = isSelected ? Colors.white : Colors.green;
+    Color bg = isSelected ? booking_green : booking_white;
+    Color contentColor = isSelected ? booking_white : booking_green;
     if (minute == 0) {
       return Container(
         width: 52,
