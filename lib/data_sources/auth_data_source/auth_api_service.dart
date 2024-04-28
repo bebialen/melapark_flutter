@@ -10,7 +10,7 @@ part 'auth_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class AuthenticationService {
-  factory AuthenticationService(Dio dio) = _authenticationService;
+  factory AuthenticationService(Dio dio) = _AuthenticationService;
   
   @POST('/api/usr_logincheck')
   Future<HttpResponse<LoginModel>> loginUser({

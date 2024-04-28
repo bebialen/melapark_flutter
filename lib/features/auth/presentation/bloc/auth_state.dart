@@ -22,6 +22,36 @@ class FirstTimeAppLogin extends AuthenticationState {
   const FirstTimeAppLogin() : super(authenticated: false, loading: false, firsttime: true);
 }
 
+class AuthLoggedIn extends AuthenticationState {
+  final LoginModel state;
+
+  const AuthLoggedIn(this.state);
+}
+
+class AuthError extends AuthenticationState {
+  final dynamic error;
+
+  const AuthError(this.error);
+}
+
+class AuthLogInFailed extends AuthenticationState {}
+
+class AuthRegistered extends AuthenticationState {
+  final RegisterModel state;
+
+  const AuthRegistered(this.state);
+}
+
+class AuthRegisteredFailed extends AuthenticationState {}
+
+class AuthOtpVerified extends AuthenticationState {
+  final VerifyOtpModel state;
+
+  const AuthOtpVerified(this.state);
+}
+
+class AuthOtpVerificationFailed extends AuthenticationState {}
+
 class UserAuthenticated extends AuthenticationState {
   const UserAuthenticated() : super(authenticated: true, loading: false, firsttime: false);
 }

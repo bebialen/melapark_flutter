@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/router_constants.dart';
+import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 
 class VerifyOtpPage extends StatefulWidget {
+  final Map<String, dynamic>? extraData;
 
-  const VerifyOtpPage({Key? key}) : super(key: key);
+  const VerifyOtpPage({Key? key, this.extraData}) : super(key: key);
 
   @override
   _VerifyOtpPageState createState() => _VerifyOtpPageState();
@@ -14,21 +16,36 @@ class VerifyOtpPage extends StatefulWidget {
 
 class _VerifyOtpPageState extends State<VerifyOtpPage> {
   final TextEditingController _otpController = TextEditingController();
-  String phoneNumber = '9746582684', otp = '';
+  String otp = '';
+
   @override
   Widget build(BuildContext context) {
+    final String? fromRoute = widget.extraData?['from'];
+    final String? phoneNumber = widget.extraData?['phone'];
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F),),
+          icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F)),
           onPressed: () {
             context.pop();
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(top: 20, bottom: 20),
-        child: Column(
+      body: BlocListener<AuthenticationBloc, AuthenticationState>(
+        listener: (context, state) {
+          if (state is AuthStateInit) {
+            const CircularProgressIndicator();
+          } else if (state is AuthOtpVerified) {
+            if (fromRoute == RouterPath.login) {
+              context.go(RouterPath.home);
+            } else {
+              context.go(RouterPath.login);
+            }
+          }
+        },
+        child: Padding(
+          padding: const EdgeInsets.only(top: 20, bottom: 20),
+          child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Column(
@@ -81,7 +98,11 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     shape: ButtonShape.rounded,
                     color: const Color(0xff3E7C0F),
                     text: "Verify",
-                    onPressed: (){},
+                    onPressed: () {
+                      context.read<AuthenticationBloc>().add(
+                        OtpVerifyEvent(phoneNumber!, otp),
+                      );
+                    },
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: 50,
                     textColor: Colors.white,
@@ -104,6 +125,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
 
             ],
           ),
+        ),
       ),
     );
   }

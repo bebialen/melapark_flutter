@@ -8,7 +8,7 @@ class RegisterModel {
     if (json['Response'] != null) {
       response = [];
       json['Response'].forEach((v) {
-        response?.add(Response.fromJson(v));
+        response?.add(Response.fromJson(v) as List<Response>);
       });
     }
   }
@@ -19,7 +19,7 @@ class RegisterModel {
     final map = <String, dynamic>{};
     map['Status'] = status;
     if (response != null) {
-      map['Response'] = response?.map((v) => v.toJson()).toList();
+      map['Response'] = response?.map((v) => v.toList());
     }
     return map;
   }
