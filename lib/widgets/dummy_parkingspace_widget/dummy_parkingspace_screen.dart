@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/booking_model.dart';
 
 import '../screen_widgets/BookNow&Booklater/bookingpage_screen.dart'; // Make sure to import BookingPage
@@ -27,12 +29,11 @@ class DummyParkingspaceScreen extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {
             // Navigate to BookingPage with the organization object
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => BookingPage(organization: organization),
-              ),
-            );
+            context.goNamed(RouterPath.bookingPage,
+                extra: this.organization,
+                queryParameters: {
+                  "parkingSpaceId": "733726dc-c7a8-11ed-952f-06c1cd647290"
+                });
           },
           child: Text('Book Now'),
         ),

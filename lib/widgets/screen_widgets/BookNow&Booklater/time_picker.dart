@@ -1,5 +1,6 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
@@ -7,28 +8,25 @@ class TimeSelector extends StatefulWidget {
   final Function(TimeOfDay) onChanged;
   final TimeOfDay currentTime;
 
-  TimeSelector({required this.onChanged, required this.currentTime});
+  const TimeSelector(
+      {super.key, required this.onChanged, required this.currentTime});
 
   @override
   _TimeSelectorState createState() => _TimeSelectorState();
 }
 
 class _TimeSelectorState extends State<TimeSelector> {
-  late int _selectedHour;
   late FixedExtentScrollController _scrollController;
+  late TimeOfDay initialSelection;
 
   @override
   void initState() {
     super.initState();
-    _selectedHour = widget.currentTime.hour;
-    int nextMinute = ((widget.currentTime.minute + 14) / 15).ceil() *
-        15; // Round up to the nearest 15-minute interval
-    if (nextMinute == 60) {
-      _selectedHour =
-          (_selectedHour + 1) % 24; // Increment hour if minute is 60
-    }
-    _scrollController =
-        FixedExtentScrollController(initialItem: (_selectedHour - 1) * 4);
+    initialSelection = getNearestFutureMultipleOfFifteen(widget.currentTime);
+    int currentIndex =
+        (initialSelection.hour * 4) + (initialSelection.minute ~/ 15);
+
+    _scrollController = FixedExtentScrollController(initialItem: currentIndex);
   }
 
   @override
@@ -46,15 +44,15 @@ class _TimeSelectorState extends State<TimeSelector> {
     }
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 20),
+        const Padding(
+          padding: EdgeInsets.only(left: 20),
           child: Align(
             alignment: Alignment.centerLeft,
             child: Text('Select Start time'),
           ),
         ),
         //  Text(widget.currentTime.toString()),
-        Icon(
+        const Icon(
           Icons.location_on,
           color: booking_green,
         ),
@@ -74,9 +72,6 @@ class _TimeSelectorState extends State<TimeSelector> {
                 widget.onChanged(TimeOfDay(
                     hour: dateTimeList[index].hour,
                     minute: dateTimeList[index].minute));
-                // setState(() {
-                //   _selectedHour = hour;
-                // });
               },
               childDelegate: ListWheelChildBuilderDelegate(
                 builder: (BuildContext context, int index) {
@@ -101,11 +96,12 @@ class _TimeSelectorState extends State<TimeSelector> {
   }
 
   Widget _renderDateTime(DateTime datetime) {
+    print(widget.currentTime.hour);
     int minute = datetime.minute;
-    bool isSelected = datetime.hour == widget.currentTime.hour &&
-        datetime.minute == widget.currentTime.minute;
-    Color bg = isSelected ? booking_green : booking_white;
-    Color contentColor = isSelected ? booking_white : booking_green;
+    bool isSelected = datetime.hour == initialSelection.hour &&
+        datetime.minute == initialSelection.minute;
+    Color bg = isSelected ? booking_green : background_offwhite;
+    Color contentColor = isSelected ? background_offwhite : booking_green;
     if (minute == 0) {
       return Container(
         width: 52,
@@ -147,6 +143,16 @@ class _TimeSelectorState extends State<TimeSelector> {
           ],
         ),
       );
+    }
+  }
+
+  TimeOfDay getNearestFutureMultipleOfFifteen(TimeOfDay timeOfDay) {
+    int minute = timeOfDay.minute;
+    int roundedMinute = ((minute + 14) ~/ 15) * 15;
+    if (roundedMinute == 60) {
+      return TimeOfDay(hour: (timeOfDay.hour + 1) % 24, minute: 0);
+    } else {
+      return TimeOfDay(hour: timeOfDay.hour, minute: roundedMinute);
     }
   }
 

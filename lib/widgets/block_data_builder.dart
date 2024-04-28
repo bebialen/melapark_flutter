@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
@@ -22,7 +24,8 @@ class BlockDataBuilder extends StatelessWidget {
           return const Center(child: Icon(Icons.refresh));
         }
         if (state is RemoteParkingspaceDone) {
-          return ParkingSpaceList(organizations: state.parkingspaces?.organizations);
+          return ParkingSpaceList(
+              organizations: state.parkingspaces?.organizations);
         }
         return const SizedBox();
       },
@@ -56,7 +59,8 @@ class ParkingSpaceList extends StatelessWidget {
     );
   }
 
-  void navigateToInsideParkingSpaceScreen(BuildContext context, int index, Organization? organization) {
+  void navigateToInsideParkingSpaceScreen(
+      BuildContext context, int index, Organization? organization) {
     if (organization != null) {
       // Print the index and the values from the organization object
       print('Index: $index');
@@ -67,15 +71,8 @@ class ParkingSpaceList extends StatelessWidget {
       print('Organization Name: $orgname');
 
       // Navigate to DummyParkingspaceScreen with the selected organization and organization name
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => DummyParkingspaceScreen(
-            orgname: orgname, organization: organization, // Pass orgName to the screen if needed
-          ),
-        ),
-      );
+      context.goNamed(RouterPath.parkingSpace,
+          extra: organization, queryParameters: {"orgName": orgname});
     }
   }
-
 }

@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/repository/getProfileDetails_repository.dart';
@@ -18,6 +19,7 @@ import 'package:winpark/repository/implementations/notification_repository_impl.
 import 'package:winpark/repository/notification_repository.dart';
 import 'package:winpark/usecases/get_notification.dart';
 import 'package:winpark/usecases/get_pastbookings.dart';
+import 'package:winpark/usecases/get_prebook_timing.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 import 'package:winpark/usecases/gte_prebook_details.dart';
 
@@ -84,6 +86,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetPrebookDetailsUseCase>(
       GetPrebookDetailsUseCase(sl()));
   sl.registerFactory<PrebookDetailsBloc>(() => PrebookDetailsBloc(sl()));
+
+  sl.registerSingleton<GetPrebookTimingUseCase>(GetPrebookTimingUseCase(sl()));
+  sl.registerFactory<PrebookTimingBloc>(() => PrebookTimingBloc(sl()));
 
   sl.registerLazySingleton(() => RequestLocationPermissionUseCase());
 

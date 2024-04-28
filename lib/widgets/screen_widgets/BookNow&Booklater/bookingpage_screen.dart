@@ -22,8 +22,11 @@ import 'bottomAppBar_widget.dart';
 
 class BookingPage extends StatefulWidget {
   final Organization organization;
+  final String parkingSpaceId;
 
-  const BookingPage({Key? key, required this.organization}) : super(key: key);
+  const BookingPage(
+      {Key? key, required this.organization, required this.parkingSpaceId})
+      : super(key: key);
 
   @override
   _BookingPageState createState() => _BookingPageState();

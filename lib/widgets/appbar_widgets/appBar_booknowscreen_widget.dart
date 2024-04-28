@@ -24,7 +24,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Text(
         title,
         textAlign: TextAlign.start, // Align the text to the start (left)
-        style: TextStyle(
+        style: const TextStyle(
           color: Colors.black87,
           fontSize: 22,
           fontWeight: FontWeight.w500,

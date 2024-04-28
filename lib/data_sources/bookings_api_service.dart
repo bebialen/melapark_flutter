@@ -3,6 +3,7 @@ import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/notification_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
+import 'package:winpark/models/pre_book_timing.dart';
 
 import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
@@ -45,6 +46,13 @@ abstract class BookingsService {
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails({
     @Query("token") String? token,
+  });
+
+  @GET('/api/usr_getprebooktiming')
+  Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({
+    @Query("token") String? token,
+    @Query("token") String? parkingspaceid,
+    @Query("token") String? curdate,
   });
 
   @POST('/api/usr_saveprofile')
