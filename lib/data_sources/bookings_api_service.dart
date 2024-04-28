@@ -59,6 +59,11 @@ abstract class BookingsService {
   Future<dynamic> editProfileDetails(
     @Body() Map<String, dynamic> body,
   );
+
+  // @POST('/api/usr_bookingstarted')
+  // Future<dynamic> bookingStarted(
+  //   @Body() Map<String, dynamic> body,
+  // );
 }
 
 
