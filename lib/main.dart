@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
@@ -11,9 +12,13 @@ import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
+import 'package:winpark/screens/notificationpage.dart';
+import 'package:winpark/injection_container.dart';
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'screens/current_bookings.dart';
+import 'screens/parkingspaces.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
 
 Future<void> main() async {
@@ -25,7 +30,7 @@ Future<void> main() async {
   runApp(MultiBlocProvider(
     providers: [
       BlocProvider(
-        create: (context) => AuthenticationBloc(sl()),
+        create: (context) => AuthenticationBloc(),
       ),
       BlocProvider<RemoteParkingspacesBloc>(
           create: (context) => sl()..add(const GetParkingspaces())),

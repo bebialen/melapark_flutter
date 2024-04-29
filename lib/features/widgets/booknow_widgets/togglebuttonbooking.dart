@@ -1,0 +1,80 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+import '../../../core/constants/Ui_Colors.dart';
+import '../../../widgets/screen_widgets/buttons/default_pillbutton.dart';
+
+
+List<Widget> booking = <Widget>[
+  Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+    child: const Text(
+      'Book Now',
+      style: TextStyle(fontSize: 15),
+    ),
+  ),
+  Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+    child: const Text(
+      'Book Later',
+      style: TextStyle(fontSize: 15),
+    ),
+  ),
+];
+
+class ToggleButtonsSample extends StatefulWidget {
+  final void Function(int)? onIndexChanged;
+  ToggleButtonsSample({Key? key, this.onIndexChanged}) : super(key: key);
+
+  @override
+  State<ToggleButtonsSample> createState() => _ToggleButtonsSampleState();
+}
+
+class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
+  final List<bool> _selectedBooking = <bool>[true, false];
+
+  // Getter method to access _selectedBooking
+  List<bool> get selectedBooking => _selectedBooking;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+        child: Column(
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: booking_green,width: 2.0),
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: ToggleButtons(
+                      borderRadius: BorderRadius.all(Radius.circular(20)),
+                      onPressed: (int index) {
+                        setState(() {
+                          for (int i = 0; i < _selectedBooking.length; i++) {
+                            _selectedBooking[i] = i == index;
+                          }
+                        });
+                        if(widget.onIndexChanged != null){
+                          widget.onIndexChanged!(index);
+                        }
+                      },
+                      selectedColor: booking_white,
+                      fillColor: booking_green,
+                      isSelected: _selectedBooking,
+                      children: booking,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            // Add some vertical spacing between the ToggleButtons and the DefaultPillButton
+          ],
+        ),
+    );
+  }
+}

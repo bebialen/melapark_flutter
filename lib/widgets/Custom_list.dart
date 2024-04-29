@@ -85,7 +85,7 @@ class BookingListWidget extends StatelessWidget {
                       child: Center(
                         child: IconButton(
                           icon: Image.asset(
-                            "assets/icons/bb_btn_icon.png",
+                            "assets/images/bb_btn_icon.png",
                             width: 90,
                             height: 90,
                           ),

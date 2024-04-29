@@ -1,8 +1,15 @@
 import 'package:flutter/material.dart';
-import 'colours.dart';
+import '../my_profile_screen/colours.dart';
+import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:winpark/widgets/screen_widgets/buttons/pill_button.dart';
 
 class OrgInfoCard extends StatelessWidget {
-  const OrgInfoCard({Key? key}) : super(key: key);
+  final List<Organization> organizations;
+
+  const OrgInfoCard({
+    Key? key,
+    required this.organizations,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -12,10 +19,10 @@ class OrgInfoCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: const Row(
+              padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
+              child: Row(
                 children: <Widget>[
-                  Text('Organisation Info'),
+                  const Text('Organisation Info'),
                 ],
               ),
             ),
@@ -23,48 +30,29 @@ class OrgInfoCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 50, vertical: 0),
-                  child: ElevatedButton.icon(
+                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                  child: ElevatedButton(
                     onPressed: () {},
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    icon: const Icon(Icons.edit, size: 20),
-                    label: const SizedBox.shrink(),
+                    child: Icon(Icons.edit),
                   ),
                 ),
               ],
             ),
-            ListTile(
-              leading: const CircleAvatar(backgroundColor: Colors.deepPurple),
-              title: const Text('Elvicto Technologies'),
-              subtitle: const Text('bebialen@gmail.com'),
-              trailing: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                decoration: BoxDecoration(
-                  color: green_sm,
-                  borderRadius: BorderRadius.circular(
-                      20), // Adjust the radius for pill shape
-                  border: Border.all(color: green_lg), // Add border color
-                ),
-                child: const Text(
-                  'verified',
-                  style: TextStyle(color: Colors.white), // Text color
-                ),
-              ),
+            Column(
+              children: organizations.map((organization) {
+                return ListTile(
+                  leading: CircleAvatar(backgroundColor: Colors.deepPurple),
+                  title: Text(organization.orgName ?? ""),
+                  subtitle: Text(organization.email ?? ""),
+                  trailing: organization.status == 1 ? VerifiedPillButton() : null,
+                );
+              }).toList(),
             ),
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 70),
-                  child: const Text('Empid:123'),
-                )
-              ],
-            )
           ],
         ),
       ),

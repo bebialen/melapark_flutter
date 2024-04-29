@@ -36,6 +36,7 @@ class NotificationApiResponse {
     required this.response,
   });
 
+
   factory NotificationApiResponse.fromJson(Map<String, dynamic> json) {
     return NotificationApiResponse(
       status: json['Status'],

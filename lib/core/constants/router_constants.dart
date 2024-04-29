@@ -10,4 +10,7 @@ class RouterPath {
   static const verifyOtp = '$login/verifyOtp';
 
   static const home = '/home';
+  static const editProfile = '/editprofile';
+  static const bookingPage = '/booking-page';
+  static const parkingSpace = '/parking-space';
 }
