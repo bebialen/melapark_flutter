@@ -28,10 +28,10 @@ class _SplashScreenState extends State<SplashScreen> {
       listener: (context, state) {
         if (state is FirstTimeAppLogin) {
           startTimer(RouterPath.termsConfirm);
+        } else if (state is NotFirstTimeAppOpened) {
+          startTimer(RouterPath.login);
         } else if (state is UserAuthenticated) {
-          //startTimer(RouterPath.home);
-        } else if (state is UserNotAuthenticated) {
-          //startTimer(RouterPath.login);
+          startTimer(RouterPath.home);
         }
       },
       child: Scaffold(

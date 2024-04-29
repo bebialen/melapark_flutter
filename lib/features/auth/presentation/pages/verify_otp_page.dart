@@ -8,7 +8,7 @@ import 'package:winpark/widgets/custom_button.dart';
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
-  const VerifyOtpPage({Key? key, this.extraData}) : super(key: key);
+   VerifyOtpPage({Key? key, this.extraData}) : super(key: key);
 
   @override
   _VerifyOtpPageState createState() => _VerifyOtpPageState();
@@ -35,7 +35,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
         listener: (context, state) {
           if (state is AuthStateInit) {
             const CircularProgressIndicator();
-          } else if (state is AuthOtpVerified) {
+          } else {
             if (fromRoute == RouterPath.login) {
               context.go(RouterPath.home);
             } else {
@@ -56,7 +56,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   ),
                   const SizedBox(height: 0),
                   Text(
-                    "Enter verification code sent to $phoneNumber",
+                    "Enter verification code sent to ${widget.extraData?['phone']}",
                     style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black54),
                     textAlign: TextAlign.center,
                   ),
@@ -100,7 +100,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     text: "Verify",
                     onPressed: () {
                       context.read<AuthenticationBloc>().add(
-                        OtpVerifyEvent(phoneNumber!, otp),
+                        OtpVerifyEvent(widget.extraData?['phone']!, otp),
                       );
                     },
                     width: MediaQuery.of(context).size.width * 0.9,

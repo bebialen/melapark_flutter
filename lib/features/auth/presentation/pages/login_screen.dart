@@ -36,10 +36,12 @@ class _LoginScreenState extends State<LoginScreen> {
       body: BlocListener<AuthenticationBloc, AuthenticationState>(
         listener: (context, state) {
           if (state is AuthStateInit) {
-            const CircularProgressIndicator();
-          } else if(state is AuthLoggedIn) {
+            const CircularProgressIndicator(
+              color: Colors.black87,
+            );
+          } else {
             context.go(RouterPath.verifyOtp,
-                extra: {"from": RouterPath.login, "phone": phoneNumber}
+                extra: {"from": RouterPath.login, "phone": _controller.text}
             );
           }
         },
@@ -111,11 +113,32 @@ class _LoginScreenState extends State<LoginScreen> {
                           color: Colors.black,
                         ),
                         keyboardType: TextInputType.phone,
+                        textAlign: TextAlign.start,
+                        textAlignVertical: TextAlignVertical.center,
                         decoration: InputDecoration(
-                          labelText: 'Phone Number',
-                          prefixIcon: Padding(
-                            padding: const EdgeInsets.only(left: 20, right: 10),
+                          //labelText: 'Phone Number',
+                          label: !_isFocused ? Row(
+                            children: [
+                              SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: Image.asset(AssetsConstants.indian_flag),
+                              ),
+                              const SizedBox(width: 10,),
+                              const Text(
+                                "+91",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
+                              )
+                            ],
+                          ) : const Text("Phone Number"),
+                          prefix: Padding(
+                            padding: const EdgeInsets.only(right: 10),
                             child: Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
                                 SizedBox(
                                   width: 24,
@@ -134,9 +157,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               ],
                             ),
                           ),
-                          prefixIconConstraints: const BoxConstraints(
-                            minWidth: 24,
-                            minHeight: 24,
+                          prefixStyle: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
                           ),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10.0),
@@ -149,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                         onChanged: (value) {
                           setState(() {
-                            phoneNumber = value; // Storing the entered phone number
+                            phoneNumber = value;
                             _isFocused = value.isNotEmpty;
                           });
                         },

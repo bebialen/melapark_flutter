@@ -49,7 +49,9 @@ final GoRouter routerConfig = GoRouter(
             ),
             GoRoute(
               path: 'verifyOtp',
-              builder: (context, state) => const VerifyOtpPage(),
+              builder: (context, state) =>  VerifyOtpPage(
+                extraData: state.extra as Map<String, dynamic>?,
+              ),
             ),
           ],
         ),

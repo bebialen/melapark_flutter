@@ -1,48 +1,74 @@
 class VerifyOtpModel {
   VerifyOtpModel({
-      this.status, 
-      this.response,});
+    required this.status,
+    required this.response,
+  });
 
-  VerifyOtpModel.fromJson(dynamic json) {
-    status = json['Status'];
-    if (json['Response'] != null) {
-      response = [];
-      json['Response'].forEach((v) {
-        response?.add(Response.fromJson(v) as List<Response>);
-      });
-    }
-  }
-  bool? status;
-  List<List<Response>>? response;
+  final bool? status;
+  final List<Response> response;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['Status'] = status;
-    if (response != null) {
-      map['Response'] = response?.map((v) => v.toList());
-    }
-    return map;
+  factory VerifyOtpModel.fromJson(Map<String, dynamic> json){
+    return VerifyOtpModel(
+      status: json["Status"],
+      response: json["Response"] == null ? [] : List<Response>.from(json["Response"]!.map((x) => x)),
+    );
   }
 
 }
 
 class Response {
   Response({
-      this.logcode, 
-      this.logmsg,});
+    required this.logcode,
+    required this.logmsg,
+    required this.token,
+  });
 
-  Response.fromJson(dynamic json) {
-    logcode = json['_logcode'];
-    logmsg = json['_logmsg'];
+  final int? logcode;
+  final String? logmsg;
+  final String? token;
+
+  factory Response.fromJson(Map<String, dynamic> json){
+    return Response(
+      logcode: json["_logcode"],
+      logmsg: json["_logmsg"],
+      token: json["_token"],
+    );
   }
-  int? logcode;
-  String? logmsg;
 
-  Map<String, dynamic> toJson() {
-    final map = <String, dynamic>{};
-    map['_logcode'] = logcode;
-    map['_logmsg'] = logmsg;
-    return map;
+}
+
+class AdditionalResponse {
+  AdditionalResponse({
+    required this.fieldCount,
+    required this.affectedRows,
+    required this.insertId,
+    required this.serverStatus,
+    required this.warningCount,
+    required this.message,
+    required this.protocol41,
+    required this.changedRows,
+  });
+
+  final int? fieldCount;
+  final int? affectedRows;
+  final int? insertId;
+  final int? serverStatus;
+  final int? warningCount;
+  final String? message;
+  final bool? protocol41;
+  final int? changedRows;
+
+  factory AdditionalResponse.fromJson(Map<String, dynamic> json){
+    return AdditionalResponse(
+      fieldCount: json["fieldCount"],
+      affectedRows: json["affectedRows"],
+      insertId: json["insertId"],
+      serverStatus: json["serverStatus"],
+      warningCount: json["warningCount"],
+      message: json["message"],
+      protocol41: json["protocol41"],
+      changedRows: json["changedRows"],
+    );
   }
 
 }

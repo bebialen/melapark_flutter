@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:winpark/core/resources/data_state.dart';
@@ -5,6 +6,7 @@ import 'package:winpark/features/auth/data/models/LoginModel.dart';
 import 'package:winpark/features/auth/data/models/RegisterModel.dart';
 import 'package:winpark/features/auth/data/models/VerifyOtpModel.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 
 part 'auth_state.dart';
 part 'auth_event.dart';
@@ -14,6 +16,8 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
   AuthenticationBloc(this._authenticationUseCase)
       : super(const AuthStateInit()) {
+    on<AppStarted>(onAppStarted);
+
     on<LoginEvent>(onLogin);
 
     on<UserRegisterEvent>(onRegister);
@@ -24,6 +28,32 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
 
     on<LogoutEvent> ((event, emit) {});
   }
+
+  Future<void> onAppStarted(AppStarted event, Emitter<AuthenticationState> emit) async {
+    try {
+      bool acceptedTerms = await SharedPreferencesHelper.getTermsAccepted();
+      String? token = await SharedPreferencesHelper.getLoginToken();
+
+      if (token != null && acceptedTerms) {
+        emit(const AuthStateInit());
+        emit(const UserAuthenticated());
+      } else if (token == null && acceptedTerms) {
+        emit(const AuthStateInit());
+        emit(const NotFirstTimeAppOpened());
+      } else if (token == null && !acceptedTerms) {
+        emit(const AuthStateInit());
+        emit(const FirstTimeAppLogin());
+      }
+    } catch (e) {
+      // Error occurred
+      emit( AuthError(
+          DioException(
+              requestOptions: RequestOptions(path: ''),
+              error: 'An error occurred during app startup.'))
+      );
+    }
+  }
+
 
   void onLogin(LoginEvent event, Emitter<AuthenticationState> emit) async {
     try {
@@ -37,7 +67,11 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
         emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      emit(const AuthError('An error occurred during login.'));
+      emit( AuthError(
+          DioException(
+              requestOptions: RequestOptions(path: ''),
+              error: 'An error occurred during app login.'))
+      );
     }
   }
 
@@ -53,7 +87,11 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
         emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      emit(const AuthError('An error occurred during register.'));
+      emit( AuthError(
+          DioException(
+              requestOptions: RequestOptions(path: ''),
+              error: 'An error occurred during app register.'))
+      );
     }
   }
 
@@ -69,7 +107,11 @@ class AuthenticationBloc extends Bloc<AuthenticationEvent, AuthenticationState> 
         emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      emit(const AuthError('An error occurred during verification.'));
+      emit( AuthError(
+          DioException(
+              requestOptions: RequestOptions(path: ''),
+              error: 'An error occurred during app verifying otp.'))
+      );
     }
   }
 }

@@ -91,6 +91,7 @@ class _AuthenticationService implements AuthenticationService{
     );
     final value = VerifyOtpModel.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
+    SharedPreferencesHelper.saveLoginToken('${value.response[0].token}');
     return httpResponse;
   }
 

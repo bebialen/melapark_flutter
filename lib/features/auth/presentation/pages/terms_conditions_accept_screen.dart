@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 
 class TermsConditonAcceptScreen extends StatefulWidget {
   const TermsConditonAcceptScreen({super.key});
@@ -81,7 +82,9 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: ElevatedButton(
                     onPressed: _isChecked
                         ? () {
-                            context.go(RouterPath.intro);
+                           SharedPreferencesHelper.saveTermsAccepted(true).then((_) {
+                              context.go(RouterPath.intro);
+                            });
                           }
                         : null,
                     style: ButtonStyle(
