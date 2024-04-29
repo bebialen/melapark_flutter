@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../EditOrgDetailsWidget.dart';
 import '../my_profile_screen/colours.dart';
 
 class OrgInfoCard extends StatelessWidget {
@@ -34,7 +35,12 @@ class OrgInfoCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 0),
                   child: ElevatedButton.icon(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => EditOrgDetailsWidget()),
+                      );
+                    },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4),

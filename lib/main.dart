@@ -14,6 +14,12 @@ import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 import 'blocks/bookings/remote_bookings_bloc.dart';
+import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
+import 'blocks/getcompanydetails/remote_getcompanydetails_event.dart';
+import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
+import 'blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
+import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import 'blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -43,6 +49,14 @@ Future<void> main() async {
           create: (context) => sl()..add(const getProfileDetails())),
       BlocProvider<RemotePastBookingsBloc>(
           create: (context) => sl()..add(const GetPastBookings())),
+      BlocProvider<RemoteGetOrgDetailsBloc>(
+          create: (context) => sl()..add(const getOrgDetails())),
+      BlocProvider<RemoteGetCompanyDetailsBloc>(
+          create: (context) => sl()..add(const getCompanyDetails())),
+      BlocProvider<RemoteGetEnterpriseDetailsBloc>(
+          create: (context) => sl()..add(const getEnterpriseDetails())),
+
+
     ],
     child: const MyApp(),
   ));

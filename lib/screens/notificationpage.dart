@@ -17,6 +17,14 @@ class NotificationPage extends StatelessWidget {
           Expanded(
               flex: 1,
               child: ScreenBuilderWidget(
+                pageTitle: const Row(
+                  children: [
+                    Text(
+                      'Notifications',
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ],
+                ),
                 child: _buildBody(),
               ))
         ]);

@@ -3,9 +3,15 @@ import 'package:get_it/get_it.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/repository/getProfileDetails_repository.dart';
+import 'package:winpark/repository/getcompanydetails_rpository.dart';
+import 'package:winpark/repository/getenterprisedetails_repository.dart';
+import 'package:winpark/repository/getorgdetails_repository.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/getcompanydetails_repository_impl.dart';
+import 'package:winpark/repository/implementations/getenterprise_repository_impl.dart';
+import 'package:winpark/repository/implementations/getorgdetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/getprofiledetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/pastbooking_repository_impl.dart';
 import 'package:winpark/repository/pastbooking_repository.dart';
@@ -15,10 +21,16 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 //import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
 import 'package:winpark/repository/implementations/notification_repository_impl.dart';
 import 'package:winpark/repository/notification_repository.dart';
+import 'package:winpark/usecases/get_companydetails.dart';
+import 'package:winpark/usecases/get_enterprisedetails.dart';
 import 'package:winpark/usecases/get_notification.dart';
+import 'package:winpark/usecases/get_orgdetails.dart';
 import 'package:winpark/usecases/get_pastbookings.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 
+import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
+import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
+import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/pastbooking/remote_pastbooking_event.dart';
 import 'usecases/request_location_service.dart';
@@ -90,4 +102,26 @@ Future<void> initializeDependencies() async {
       GetProfileDetailsUsecase(sl()));
   sl.registerFactory<RemoteGetProfileDetailsBloc>(
       () => RemoteGetProfileDetailsBloc(sl()));
+
+  sl.registerSingleton<GetOrgDetailsRepository>(
+      GetOrgDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<GetOrgDetailsUseCase>(
+      GetOrgDetailsUseCase(sl()));
+  sl.registerFactory<RemoteGetOrgDetailsBloc>(
+          () => RemoteGetOrgDetailsBloc(sl()));
+
+  sl.registerSingleton<GetEnterpriseDetailsRepository>(
+      GetEnterpriseRepositoryImpl(sl()));
+  sl.registerSingleton<GetEnterpriseDetailsUseCase>(
+      GetEnterpriseDetailsUseCase(sl()));
+  sl.registerFactory<RemoteGetEnterpriseDetailsBloc>(
+          () => RemoteGetEnterpriseDetailsBloc(sl()));
+
+  sl.registerSingleton<GetCompanyDetailsRepository>(
+      GetCompanyDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<GetCompanyDetailsUseCase>(
+      GetCompanyDetailsUseCase(sl()));
+  sl.registerFactory<RemoteGetCompanyDetailsBloc>(
+          () => RemoteGetCompanyDetailsBloc(sl()));
+
 }

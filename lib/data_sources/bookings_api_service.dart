@@ -1,3 +1,4 @@
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
@@ -8,6 +9,9 @@ import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 
+import '../models/getcompanydetailsmodel.dart';
+import '../models/getenterprisedetailsmodel.dart';
+import '../models/getorgdetailsmodel.dart';
 import '../models/pastbooking_model.dart';
 part 'bookings_api_service.g.dart';
 @RestApi(baseUrl: elvictoBaseUrl)
@@ -40,4 +44,22 @@ abstract class BookingsService {
   Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
     @Query("token") String? token,
   });
+
+  @GET('/api//usr_getmyorgdetails')
+  Future<HttpResponse<GetOrgDetailsApiResponse>> getOrgDetails({
+    @Query("token") String? token,
+  });
+
+
+  @GET('/api//usr_getenterprise')
+  Future<HttpResponse<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails({
+    @Query("token") String? token,
+  });
+
+  @GET('/api//usr_getcompanyname')
+  Future<HttpResponse<GetCompanyDetailsApiResponse>> getCompanyDetails({
+    @Query("token") String? token,
+    @Query("orgid") String? orgid,
+  });
+
 }
