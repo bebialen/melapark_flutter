@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class ParkingsListResponse {
   final bool status;
   final List<dynamic> response;
@@ -11,19 +13,58 @@ class ParkingsListResponse {
     );
   }
 
-  List<ParkingsList> get parkings {
-    final List<dynamic> parkingsJson = response[3];
+  Organization get organization {
+    final dynamic json = response[1][0];
+    return Organization.fromJson(json);
+  }
+
+  List<ParkingsList> get parkingSpaces {
+    final List<dynamic> parkingsJson = response[2];
     return parkingsJson.map((json) => ParkingsList.fromJson(json)).toList();
   }
 
   List<ParkingLotStatistics> get parkingLotStatistics {
-    final List<dynamic> parkingLotStatsJson = response[1];
-    return parkingLotStatsJson.map((json) => ParkingLotStatistics.fromJson(json)).toList();
+    final List<dynamic> parkingLotStatsJson = response[4];
+    return parkingLotStatsJson
+        .map((json) => ParkingLotStatistics.fromJson(json))
+        .toList();
   }
 
   ServerStatus get serverStatus {
     final dynamic serverStatusJson = response[5];
     return ServerStatus.fromJson(serverStatusJson);
+  }
+}
+
+class Organization {
+  final String orgName;
+  final String location;
+  final double? longitude;
+  final double? latitude;
+  final String availability;
+  final String? startTime;
+  final String? endTime;
+
+  Organization({
+    required this.orgName,
+    required this.location,
+    this.longitude,
+    this.latitude,
+    required this.availability,
+    this.startTime,
+    this.endTime,
+  });
+
+  factory Organization.fromJson(Map<String, dynamic> json) {
+    return Organization(
+      orgName: json['orgname'],
+      location: json['location'],
+      longitude: json['longitude']?.toDouble(),
+      latitude: json['latitude']?.toDouble(),
+      availability: json['availability'].replaceAll(r'\"', ''),
+      startTime: json['starttime'],
+      endTime: json['endtime'],
+    );
   }
 }
 
@@ -61,10 +102,15 @@ class ParkingsList {
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
     return ParkingsList(
       parkingSpaceName: json['parkingspacename'],
-      imageUrl: List<String>.from(json['imageurl']),
+      imageUrl: List<String>.from(
+          jsonDecode(json['imageurl']).map((url) => url.toString()).toList()),
       parkingSpaceId: json['parkingspaceid'],
       distanceInKm: json['distanceinkm'],
-      vehicleType: List<String>.from(json['vehicletype']),
+      vehicleType: List<String>.from((json['vehicletype'] ?? "")
+          .replaceAll(RegExp(r'[\[\]]'), '')
+          .split(',')
+          .map((e) => e.trim())
+          .toList()),
       vas: json['vas'],
       location: json['location'],
       longitude: json['longitude'] != null ? json['longitude'].toDouble() : 0.0,
