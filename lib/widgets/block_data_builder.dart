@@ -87,9 +87,6 @@ import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 //   }
 // }
 
-
-
-
 class BlockDataBuilder extends StatelessWidget {
   const BlockDataBuilder({
     Key? key,
@@ -153,7 +150,7 @@ class ParkingSpaceList extends StatelessWidget {
       print('Organization Name: $orgname');
 
       // Navigate to the editVehicle route using GoRouter
-      GoRouter.of(context).go('/parkingsLists');
+      context.pushNamed(RouterPath.parkingsLists);
     }
   }
 }

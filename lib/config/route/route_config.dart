@@ -70,19 +70,20 @@ final GoRouter routerConfig = GoRouter(
       ),
     ),
     GoRoute(
-      path: RouterPath.editProfile,
-      builder: (context, state) => Placeholder()
-    ),
+        path: RouterPath.editProfile,
+        name: RouterPath.editProfile,
+        builder: (context, state) => Placeholder()),
     GoRoute(
         path: RouterPath.editVehicle,
-        builder: (context, state) => ChangeVehicleDetailsPage()
-    ),
+        name: RouterPath.editVehicle,
+        builder: (context, state) => ChangeVehicleDetailsPage()),
 
     // dummy page
     GoRoute(
         path: RouterPath.parkingsLists,
-        builder: (context, state) => DummyParkingspaceScreen(orgId:orgId ,token:Token)
-    ),
+        name: RouterPath.parkingsLists,
+        builder: (context, state) =>
+            DummyParkingspaceScreen(orgId: orgId, token: Token)),
 
     //     path: RouterPath.editProfile,
     //     builder: (context, state) => const ChangeProfileScreen()),
