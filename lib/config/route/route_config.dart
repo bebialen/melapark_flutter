@@ -36,29 +36,35 @@ final GoRouter routerConfig = GoRouter(
         builder: (context, state) => const SplashScreen(),
         routes: [
           GoRoute(
-            path: 'termsConfirm',
+            path: RouterPath.termsConfirm,
+            name: RouterPath.termsConfirm,
             builder: (context, state) => const TermsConditonAcceptScreen(),
             routes: [
               GoRoute(
-                path: 'terms_conditions',
+                path: RouterPath.termsNConditions,
+                name: RouterPath.termsNConditions,
                 builder: (context, state) => const TermsConditionsScreen(),
               ),
               GoRoute(
-                path: 'intro',
+                path: RouterPath.intro,
+                name: RouterPath.intro,
                 builder: (context, state) => const AppIntroScreen(),
               ),
             ],
           ),
           GoRoute(
-            path: 'login',
+            path: RouterPath.login,
+            name: RouterPath.login,
             builder: (context, state) => const LoginScreen(),
             routes: [
               GoRoute(
-                path: 'userRegister',
+                path: RouterPath.userRegister,
+                name: RouterPath.userRegister,
                 builder: (context, state) => const UserRegistrationScreen(),
               ),
               GoRoute(
-                path: 'verifyOtp',
+                path: RouterPath.verifyOtp,
+                name: RouterPath.verifyOtp,
                 builder: (context, state) => VerifyOtpPage(
                   extraData: state.extra as Map<String, dynamic>?,
                 ),
@@ -69,6 +75,7 @@ final GoRouter routerConfig = GoRouter(
 
     GoRoute(
       path: RouterPath.home,
+      name: RouterPath.home,
       builder: (context, state) => const DefaultTabController(
         length: 4, // The number of tabs
         child: Home(),
@@ -85,10 +92,13 @@ final GoRouter routerConfig = GoRouter(
 
     // dummy page
     GoRoute(
-        path: RouterPath.parkingsLists,
-        name: RouterPath.parkingsLists,
-        builder: (context, state) =>
-            DummyParkingspaceScreen(orgId: orgId, token: Token)),
+      path: RouterPath.parkingsLists,
+      name: RouterPath.parkingsLists,
+      builder: (context, state) {
+        Organization org = state.extra as Organization;
+        return DummyParkingspaceScreen(organization: org, token: Token);
+      },
+    ),
 
     //     path: RouterPath.editProfile,
     //     builder: (context, state) => const ChangeProfileScreen()),

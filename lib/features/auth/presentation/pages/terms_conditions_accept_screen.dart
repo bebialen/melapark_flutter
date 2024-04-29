@@ -30,10 +30,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       bottom: MediaQuery.of(context).size.height / 2),
                   child: Image.asset(
                     AssetsConstants.logo,
-                    width: MediaQuery.of(context).size.width *
-                        0.25,
-                    height: MediaQuery.of(context).size.width *
-                        0.25,
+                    width: MediaQuery.of(context).size.width * 0.25,
+                    height: MediaQuery.of(context).size.width * 0.25,
                   ),
                 ),
                 // Terms and Conditions
@@ -58,7 +56,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                     ),
                     GestureDetector(
                       onTap: () {
-                        context.go(RouterPath.termsNConditions);
+                        context.pushNamed(RouterPath.termsNConditions);
                       },
                       child: const Text(
                         'terms and conditions',
@@ -82,8 +80,9 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: ElevatedButton(
                     onPressed: _isChecked
                         ? () {
-                           SharedPreferencesHelper.saveTermsAccepted(true).then((_) {
-                              context.go(RouterPath.intro);
+                            SharedPreferencesHelper.saveTermsAccepted(true)
+                                .then((_) {
+                              context.pushNamed(RouterPath.intro);
                             });
                           }
                         : null,
