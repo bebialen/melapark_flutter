@@ -178,10 +178,15 @@ class _BookingsService implements BookingsService {
   }
 
   @override
-  Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
-      {String? token}) async {
+  Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails({
+    String? token,
+    String? parkingSpaceId,
+  }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{
+      r'token': token,
+      r'parkingspaceid': parkingSpaceId,
+    };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;

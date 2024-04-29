@@ -29,7 +29,7 @@ class DummyParkingspaceScreen extends StatelessWidget {
         child: ElevatedButton(
           onPressed: () {
             // Navigate to BookingPage with the organization object
-            context.goNamed(RouterPath.bookingPage,
+            context.pushNamed(RouterPath.bookingPage,
                 extra: this.organization,
                 queryParameters: {
                   "parkingSpaceId": "733726dc-c7a8-11ed-952f-06c1cd647290"

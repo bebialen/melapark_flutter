@@ -1,12 +1,15 @@
 // ignore_for_file: library_private_types_in_public_api
 
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/widgets/notification.dart';
 
 class TimeSelector extends StatefulWidget {
-  final Function(TimeOfDay) onChanged;
-  final TimeOfDay currentTime;
+  final Function(DateTime?) onChanged;
+  final DateTime? currentTime;
 
   const TimeSelector(
       {super.key, required this.onChanged, required this.currentTime});
@@ -17,25 +20,31 @@ class TimeSelector extends StatefulWidget {
 
 class _TimeSelectorState extends State<TimeSelector> {
   late FixedExtentScrollController _scrollController;
-  late TimeOfDay initialSelection;
+  late DateTime? selectedTimeofDay = widget.currentTime;
 
   @override
   void initState() {
     super.initState();
-    initialSelection = getNearestFutureMultipleOfFifteen(widget.currentTime);
-    int currentIndex =
-        (initialSelection.hour * 4) + (initialSelection.minute ~/ 15);
-
-    _scrollController = FixedExtentScrollController(initialItem: currentIndex);
+    if (widget.currentTime != null) {
+      selectedTimeofDay = getNearestFutureMultipleOfFifteen(widget.currentTime);
+      int currentIndex =
+          (selectedTimeofDay!.hour * 4) + (selectedTimeofDay!.minute ~/ 15);
+      _scrollController =
+          FixedExtentScrollController(initialItem: currentIndex);
+    } else {
+      selectedTimeofDay = getNearestFutureMultipleOfFifteen(DateTime.now());
+      int currentIndex =
+          (selectedTimeofDay!.hour * 4) + (selectedTimeofDay!.minute ~/ 15);
+      _scrollController =
+          FixedExtentScrollController(initialItem: currentIndex);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    // Get today's date
-    DateTime now = DateTime.now();
-
-    // Create a DateTime object for 12:00 AM midnight
-    DateTime startTime = DateTime(now.year, now.month, now.day, 0, 0);
+    DateTime selectedDate = widget.currentTime ?? DateTime.now();
+    DateTime startTime =
+        DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
 
     // Create a list to store DateTime objects
     List<DateTime> dateTimeList = [];
@@ -67,11 +76,20 @@ class _TimeSelectorState extends State<TimeSelector> {
               perspective: 0.00000001,
               squeeze: 1,
               onSelectedItemChanged: (index) {
-                int hour = (index ~/ 4) + 1;
-                int minute = (index % 4) * 15;
-                widget.onChanged(TimeOfDay(
-                    hour: dateTimeList[index].hour,
-                    minute: dateTimeList[index].minute));
+                if (dateTimeList[index].isAfter(DateTime.now())) {
+                  int hour = dateTimeList[index].hour;
+                  int minute = dateTimeList[index].minute;
+                  setState(() {
+                    selectedTimeofDay =
+                        getNearestFutureMultipleOfFifteen(dateTimeList[index]);
+                  });
+                  widget.onChanged(dateTimeList[index]);
+                } else {
+                  setState(() {
+                    selectedTimeofDay = null;
+                    widget.onChanged(null);
+                  });
+                }
               },
               childDelegate: ListWheelChildBuilderDelegate(
                 builder: (BuildContext context, int index) {
@@ -96,12 +114,17 @@ class _TimeSelectorState extends State<TimeSelector> {
   }
 
   Widget _renderDateTime(DateTime datetime) {
-    print(widget.currentTime.hour);
     int minute = datetime.minute;
-    bool isSelected = datetime.hour == initialSelection.hour &&
-        datetime.minute == initialSelection.minute;
+    bool isSelected = selectedTimeofDay != null &&
+        datetime.hour == selectedTimeofDay!.hour &&
+        datetime.minute == selectedTimeofDay!.minute;
+    bool isFutureTime = datetime.isAfter(DateTime.now());
     Color bg = isSelected ? booking_green : background_offwhite;
-    Color contentColor = isSelected ? background_offwhite : booking_green;
+    Color contentColor = isSelected
+        ? background_offwhite
+        : isFutureTime
+            ? booking_green
+            : booking_grey;
     if (minute == 0) {
       return Container(
         width: 52,
@@ -146,14 +169,22 @@ class _TimeSelectorState extends State<TimeSelector> {
     }
   }
 
-  TimeOfDay getNearestFutureMultipleOfFifteen(TimeOfDay timeOfDay) {
-    int minute = timeOfDay.minute;
+  DateTime getNearestFutureMultipleOfFifteen(DateTime? timeOfDay) {
+    int minute = timeOfDay!.minute;
     int roundedMinute = ((minute + 14) ~/ 15) * 15;
+
+    // Create a new DateTime object with the rounded minute
+    DateTime roundedDateTime = DateTime(timeOfDay.year, timeOfDay.month,
+        timeOfDay.day, timeOfDay.hour, roundedMinute);
+
+    // If the rounded minute is 60, adjust the DateTime object accordingly
     if (roundedMinute == 60) {
-      return TimeOfDay(hour: (timeOfDay.hour + 1) % 24, minute: 0);
-    } else {
-      return TimeOfDay(hour: timeOfDay.hour, minute: roundedMinute);
+      roundedDateTime = roundedDateTime.add(Duration(hours: 1));
+      roundedDateTime = DateTime(roundedDateTime.year, roundedDateTime.month,
+          roundedDateTime.day, roundedDateTime.hour, 0);
     }
+
+    return roundedDateTime;
   }
 
   // Function to format time from hour and minute

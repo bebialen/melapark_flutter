@@ -71,7 +71,7 @@ class ParkingSpaceList extends StatelessWidget {
       print('Organization Name: $orgname');
 
       // Navigate to DummyParkingspaceScreen with the selected organization and organization name
-      context.goNamed(RouterPath.parkingSpace,
+      context.pushNamed(RouterPath.parkingSpace,
           extra: organization, queryParameters: {"orgName": orgname});
     }
   }

@@ -44,9 +44,9 @@ abstract class BookingsService {
   });
 
   @GET('/api/usr_getprebookdetails')
-  Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails({
-    @Query("token") String? token,
-  });
+  Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
+      {@Query("token") String? token,
+      @Query("parkingspaceid") String? parkingSpaceId});
 
   @GET('/api/usr_getprebooktiming')
   Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({

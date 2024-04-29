@@ -40,8 +40,8 @@ class BookingsRepositoryImpl implements BookingsRepository {
   Future<DataState<PreBookDetailsApiResponse>> getPreBookDeatils() async {
     try {
       final httpResponse = await _bookingsService.getPreBookDetails(
-        token: tokenKey,
-      );
+          token: tokenKey,
+          parkingSpaceId: 'b17fa549-7146-11ed-b14c-06c1cd647290');
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         debugPrint('${DataSuccess(httpResponse.data)}');

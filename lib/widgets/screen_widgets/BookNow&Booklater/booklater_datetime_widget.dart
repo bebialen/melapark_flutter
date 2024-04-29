@@ -8,6 +8,15 @@ import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
 
 class DateTimeWidget extends StatefulWidget {
+  final Function(DateTime?) onChanged;
+  final Function(DateTime?) onDateChanged;
+  final DateTime? selectedTime;
+
+  const DateTimeWidget(
+      {super.key,
+      required this.onChanged,
+      required this.selectedTime,
+      required this.onDateChanged});
   @override
   _DateTimeWidgetState createState() => _DateTimeWidgetState();
 }
@@ -15,7 +24,6 @@ class DateTimeWidget extends StatefulWidget {
 class _DateTimeWidgetState extends State<DateTimeWidget> {
   // State variables
   int selectedIndex = 0;
-  TimeOfDay _selectedTime = TimeOfDay.now();
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +64,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
                   onTap: () {
                     setState(() {
                       selectedIndex = index;
+                      widget.onDateChanged(dateList[selectedIndex]);
                       print('Selected date: ${formattedDates[selectedIndex]}');
                     });
                   },
@@ -71,15 +80,13 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
             ),
           ),
           TimeSelector(
-            onChanged: (selectedTime) {
-              setState(() {
-                _selectedTime = selectedTime;
-              });
-            },
-            currentTime: _selectedTime,
+            onChanged: widget.onChanged,
+            currentTime: widget.selectedTime,
           ),
           // Time and Duration Widget
-          TimeAndDurationWidget(date: formattedDates[selectedIndex]),
+          widget.selectedTime == null
+              ? SizedBox()
+              : TimeAndDurationWidget(date: formattedDates[selectedIndex]),
         ],
       ),
     );
