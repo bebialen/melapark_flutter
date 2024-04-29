@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
+
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({Key? key}) : super(key: key);
@@ -44,6 +44,7 @@ class ProfilePage extends StatelessWidget {
       ),
       toolbarHeight: appBarHeight,
     );
+
   }
 
   _buildBody() {

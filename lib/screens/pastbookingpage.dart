@@ -1,0 +1,53 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/bookings/remote_booking_event.dart';
+import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
+import 'package:winpark/widgets/custom_list.dart';
+import 'package:winpark/widgets/screen_builder.dart';
+
+import '../blocks/pastbooking/remote_pastbooking_event.dart';
+import '../blocks/pastbooking/remote_pastbookings_state.dart';
+import '../widgets/screen_widgets/pastbookinglist.dart';
+
+class PastBookings extends StatelessWidget {
+  const PastBookings({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      // decoration:
+      //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+        children: [
+          Expanded(
+              flex: 1,
+                child: PastBookingList(),
+              )
+        ]);
+  }
+}
+
+class PastBookingList extends StatelessWidget {
+  const PastBookingList({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
+      builder: (_, state) {
+        if (state is RemotePastBookingsLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (state is RemotePastBookingsError) {
+          return const Center(child: Icon(Icons.refresh));
+        }
+        if (state is RemotePastBookingsDone) {
+          return PastBookingListWidget(
+              pastbookingDetailsApiResponse: state
+                  .pastbookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+        }
+        return const SizedBox();
+      },
+    );
+  }
+}

@@ -1,22 +1,24 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/models/getparkingspaces_model.dart';
-import 'package:winpark/repository/parkingspace_repository.dart';
-import '../getProfileDetails_repository.dart';
+import 'package:winpark/models/getparkingslist_model.dart';
+import '../../core/constants/constants.dart';
+import '../parkingslist_repository.dart';
 
-class GetParkingSpacesRepositoryImpl implements GetParkingSpacesRepository {
-  final BookingsService _GetParkingSpacesApiService;
-  GetParkingSpacesRepositoryImpl(this._GetParkingSpacesApiService);
+class GetParkingsListRepositoryImpl implements GetParkingsListRepository {
+  final BookingsService _getParkingsListApiService;
+  GetParkingsListRepositoryImpl(this._getParkingsListApiService);
   @override
-  Future<DataState<ParkingSpacesResponse>> getParkingSpaces() async {
+  Future<DataState<ParkingsListResponse>> getParkingsList() async {
     try {
       final httpResponse =
-      await _GetParkingSpacesApiService.getParkingSpaces(token: Token);
+      await _getParkingsListApiService.getParkingsList(token: Token,
+        lat: latQuery,
+        lng: lngQuery,
+        orgId: orgId
+      );
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {

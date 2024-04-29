@@ -47,11 +47,10 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
             return const Center(child: Icon(Icons.refresh));
           }
           if (state is RemoteGetVehicleDetailsDone) {
-            return Center(
-              child: ChangeVehicleDetailsWidget(
+            return ChangeVehicleDetailsWidget(
                 vehicleDetailsApiResponse: state.getVehicleDetails!
-              ),
-            );
+              );
+
           }
           return const SizedBox(
             child: Text('No profile Details available'),

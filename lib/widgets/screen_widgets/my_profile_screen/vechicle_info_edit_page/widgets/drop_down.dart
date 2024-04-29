@@ -20,9 +20,12 @@ class RoundedDropdownField extends StatelessWidget {
         borderRadius: BorderRadius.circular(10), // Adjust the radius for rounded corners
         border: Border.all(color: Colors.grey), // Outline color
       ),
-      padding: EdgeInsets.fromLTRB(10,0,225,0),
+      // padding: EdgeInsets.fromLTRB(10,0,225,0),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
+          
+          padding: EdgeInsets.fromLTRB(10,0,225,0),
+
           value: value,
           onChanged: onChanged,
           items: items.map((String item) {

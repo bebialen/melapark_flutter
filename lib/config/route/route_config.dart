@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/login_screen.dart';
@@ -11,6 +12,7 @@ import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
+import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
@@ -57,7 +59,7 @@ final GoRouter routerConfig = GoRouter(
     GoRoute(
       path: RouterPath.home,
       builder: (context, state) => DefaultTabController(
-        length: 3, // The number of tabs
+        length: 4, // The number of tabs
         child: Home(),
       ),
     ),
@@ -69,6 +71,12 @@ final GoRouter routerConfig = GoRouter(
         path: RouterPath.editVehicle,
         builder: (context, state) => ChangeVehicleDetailsPage()
     ),
+
+    //dummy page
+    // GoRoute(
+    //     path: RouterPath.parkingsLists,
+    //     builder: (context, state) => DummyParkingspaceScreen()
+    // ),
   ],
 );
 

@@ -1,15 +1,15 @@
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/core/usecases/usecase.dart';
 import 'package:winpark/models/booking_model.dart';
-import 'package:winpark/models/getparkingspaces_model.dart';
 import 'package:winpark/repository/parkingspace_repository.dart';
 
-class GetParkingSpacesUseCase implements UseCase<DataState<ParkingSpacesResponse>, void> {
-  final GetParkingSpacesRepository _parkingSpacesRepository;
+class GetParkingspaceUseCase
+    implements UseCase<DataState<BookingApiResponse>, void> {
+  final ParkingspaceRepository _parkingspaceRepository;
 
-  GetParkingSpacesUseCase(this._parkingSpacesRepository);
+  GetParkingspaceUseCase(this._parkingspaceRepository);
   @override
-  Future<DataState<ParkingSpacesResponse>> call({void params}) {
-    return _parkingSpacesRepository.getParkingSpaces();
+  Future<DataState<BookingApiResponse>> call({void params}) {
+    return _parkingspaceRepository.getParkingspace();
   }
 }

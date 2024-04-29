@@ -9,8 +9,10 @@ import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 
-import '../models/getparkingspaces_model.dart';
+
+import '../models/getparkingslist_model.dart';
 part 'bookings_api_service.g.dart';
+
 
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
@@ -20,7 +22,7 @@ abstract class BookingsService {
   Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings({
     @Query("token") String? token,
   });
-
+//main page parking-space
   @GET('/api/usr_getdashboarddetails')
   Future<HttpResponse<BookingApiResponse>> getParkingspace({
     @Query("token") String? token,
@@ -32,25 +34,38 @@ abstract class BookingsService {
   Future<HttpResponse<NotificationApiResponse>> getNotification({
     @Query("token") String? token,
   });
-
+//profile info page
   @GET('/api/usr_getprofiledetails')
   Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
+  //vehicle edit page
   @GET('/api/usr_getmyvehdetails')
   Future<HttpResponse<VehicleResponse>> getVehicleDetails({
     @Query("token") String? token,
   });
+      // //saveprofile
+    // @GET('/api/usr_getpastbooking')
+    // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
+    //   @Query("token") String? token,
+    // });
+
+
+
+
+
+//Alans territory dont come in;':)'
 
   //parking spaceList
   @GET('/api/usr_getparkingspacelist')
-  Future<HttpResponse<ParkingSpacesResponse>> getParkingSpaces({
+  Future<HttpResponse<ParkingsListResponse>> getParkingsList({
     @Query("token") String? token,
-    @Query("id") String? id,
+    @Query("id") String? orgId,
     @Query("lat") String? lat,
     @Query("lng") String? lng,
   });
-  //saveprofile
+
+
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
       @Body() Map<String, dynamic> body,

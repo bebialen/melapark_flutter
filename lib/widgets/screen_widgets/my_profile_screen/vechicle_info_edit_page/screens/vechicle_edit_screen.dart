@@ -1,4 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:getwidget/components/button/gf_button.dart';
+import 'package:getwidget/shape/gf_button_shape.dart';
+import 'package:getwidget/types/gf_button_type.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/drop_down.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/pillselection.dart';
@@ -20,53 +25,69 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
 
 class _ChangeVehicleDetailsWidgetState
     extends State<ChangeVehicleDetailsWidget> {
-  bool showAdditionalWidgets = false;
+  bool showBottomWidget = false;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        padding: EdgeInsets.fromLTRB(10, 10, 10, 5),
-        child: Container(
-          width: MediaQuery.of(context).size.width,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              Expanded(
-                flex: 1,
-                child: SizedBox(
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: widget.vehicleDetailsApiResponse?.vehicles.length ?? 0,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 2.0),
-                        child: PillSelector(text: widget.vehicleDetailsApiResponse?.vehicles[index].vehicleNo??'',),
-                      );
-                    },
-                  ),
-                ),
-              ),
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    showAdditionalWidgets = !showAdditionalWidgets;
-                  });
-                },
-                icon: Icon(Icons.add),
-              ),
-              SizedBox(height: 20),
-              if (showAdditionalWidgets) ...[
-                RoundedDropdownField(items: ['hello', 'hii']),
-                SizedBox(height: 20),
-                VehicleNumberTextField(),
-                SizedBox(height: 50),
-                CustomToggleButton(isGreenToggle: true, text: 'yes')
-              ],
-            ],
+    return Column(
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: widget.vehicleDetailsApiResponse!.vehicles.map((vehicle) {
+              // return GFButton(
+              //   onPressed: (){},
+              //   text: vehicle.vehicleNo ?? '',
+              //   shape: GFButtonShape.pills,
+              //   type: GFButtonType.outline,
+              //   color: Colors.lightBlue,
+              // );
+              return PillSelector(
+                text: vehicle.vehicleNo ?? '',
+              );
+            }).toList(),
           ),
         ),
-      ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            IconButton(
+              onPressed: () {
+                setState(() {
+                  showBottomWidget = !showBottomWidget;
+                });
+              },
+              icon: Icon(Icons.add),
+            ),
+            Text('Click here to add new vehicle')
+          ],
+        ),
+        if (showBottomWidget) BottomWidget(),
+      ],
+    );
+  }
+}
+
+class BottomWidget extends StatelessWidget {
+  const BottomWidget({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        RoundedDropdownField(items: ["hello", "hii"]),
+        SizedBox(height:10),
+        RoundedDropdownField(items: []),
+        SizedBox(height: 10),
+        Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text('Vehicle Number'),
+            SizedBox(height: 10,),
+            VehicleNumberTextField(),
+          ],
+        ),
+      ],
     );
   }
 }

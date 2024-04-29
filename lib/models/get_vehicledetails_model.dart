@@ -1,14 +1,14 @@
 class VehicleResponse {
   bool status;
-  List<List<Map<String, dynamic>>> response;
+  List<dynamic> response;
 
   VehicleResponse({required this.status, required this.response});
 
   factory VehicleResponse.fromJson(Map<String, dynamic> json) {
     return VehicleResponse(
-        status: json['Status'],
-        response: List<List<Map<String, dynamic>>>.from(json['Response'].map<List<Map<String, dynamic>>>((item) => List<Map<String, dynamic>>.from(item.map<Map<String, dynamic>>((subItem) => Map<String, dynamic>.from(subItem))))));
-
+      status: json['Status'],
+      response: List<dynamic>.from(json['Response']),
+    );
   }
 
   List<Map<String, dynamic>> get logCodes {
@@ -16,7 +16,8 @@ class VehicleResponse {
   }
 
   List<Vehicle> get vehicles {
-    return List<Map<String, dynamic>>.from(response[1]).map((json) => Vehicle.fromJson(json)).toList();
+    final List<dynamic> vehiclesJson = response[1];
+    return vehiclesJson.map((json) => Vehicle.fromJson(json)).toList();
   }
 
   List<Map<String, dynamic>> get serverStatus {

@@ -1,32 +1,33 @@
-class ParkingSpacesResponse {
+class ParkingsListResponse {
   final bool status;
-  final List<List<dynamic>> response;
+  final List<dynamic> response;
 
-  ParkingSpacesResponse({required this.status, required this.response});
+  ParkingsListResponse({required this.status, required this.response});
 
-  factory ParkingSpacesResponse.fromJson(Map<String, dynamic> json) {
-    return ParkingSpacesResponse(
+  factory ParkingsListResponse.fromJson(Map<String, dynamic> json) {
+    return ParkingsListResponse(
       status: json['Status'],
-      response: (json['Response'] as List).map((element) => List<dynamic>.from(element)).toList(),
+      response: List<dynamic>.from(json['Response']),
     );
+  }
+
+  List<ParkingsList> get parkings {
+    final List<dynamic> parkingsJson = response[3];
+    return parkingsJson.map((json) => ParkingsList.fromJson(json)).toList();
+  }
+
+  List<ParkingLotStatistics> get parkingLotStatistics {
+    final List<dynamic> parkingLotStatsJson = response[1];
+    return parkingLotStatsJson.map((json) => ParkingLotStatistics.fromJson(json)).toList();
+  }
+
+  ServerStatus get serverStatus {
+    final dynamic serverStatusJson = response[5];
+    return ServerStatus.fromJson(serverStatusJson);
   }
 }
 
-class Log {
-  final int logCode;
-  final String logMessage;
-
-  Log({required this.logCode, required this.logMessage});
-
-  factory Log.fromJson(Map<String, dynamic> json) {
-    return Log(
-      logCode: json['_logcode'],
-      logMessage: json['_logmsg'],
-    );
-  }
-}
-
-class ParkingSpace {
+class ParkingsList {
   final String parkingSpaceName;
   final List<String> imageUrl;
   final String parkingSpaceId;
@@ -41,7 +42,7 @@ class ParkingSpace {
   final int carCount;
   final int bikeCount;
 
-  ParkingSpace({
+  ParkingsList({
     required this.parkingSpaceName,
     required this.imageUrl,
     required this.parkingSpaceId,
@@ -57,8 +58,8 @@ class ParkingSpace {
     required this.bikeCount,
   });
 
-  factory ParkingSpace.fromJson(Map<String, dynamic> json) {
-    return ParkingSpace(
+  factory ParkingsList.fromJson(Map<String, dynamic> json) {
+    return ParkingsList(
       parkingSpaceName: json['parkingspacename'],
       imageUrl: List<String>.from(json['imageurl']),
       parkingSpaceId: json['parkingspaceid'],

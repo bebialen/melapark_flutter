@@ -178,16 +178,16 @@ class _BookingsService implements BookingsService {
   }
 
   @override
-  Future<HttpResponse<ParkingSpacesResponse>> getParkingSpaces({
+  Future<HttpResponse<ParkingsListResponse>> getParkingsList({
     String? token,
-    String? id,
+    String? orgId,
     String? lat,
     String? lng,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'token': token,
-      r'id': id,
+      r'id': orgId,
       r'lat': lat,
       r'lng': lng,
     };
@@ -195,7 +195,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<ParkingSpacesResponse>>(Options(
+        _setStreamType<HttpResponse<ParkingsListResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -211,7 +211,7 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = ParkingSpacesResponse.fromJson(_result.data!);
+    final value = ParkingsListResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
