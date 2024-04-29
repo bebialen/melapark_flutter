@@ -1,0 +1,127 @@
+part of 'auth_api_service.dart';
+
+
+class _AuthenticationService implements AuthenticationService{
+  _AuthenticationService(this._dio) {
+    baseUrl ??= 'https://pubapi.winpark.elvicto.in';
+  }
+  final Dio _dio;
+
+  String? baseUrl;
+
+  @override
+  Future<HttpResponse<LoginModel>> loginUser({String? phone}) async {
+    final _extra = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {'phone': phone};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+      _setStreamType<HttpResponse<LoginModel>>(
+        Options(
+          method: 'POST',
+          headers: _headers,
+          extra: _extra,
+        ).compose(
+          _dio.options,
+          '/api/usr_logincheck',
+          data: _data,
+        ).copyWith(
+          baseUrl: _combineBaseUrls(
+            _dio.options.baseUrl,
+            baseUrl,
+          ),
+        ),
+      ),
+    );
+    final value = LoginModel.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+
+  @override
+  Future<HttpResponse<RegisterModel>> registerUser({String? phone, String? name, String? email}) async {
+    final _extra = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {'phone': phone, "name": name, "email": email};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+      _setStreamType<HttpResponse<RegisterModel>>(
+        Options(
+          method: 'POST',
+          headers: _headers,
+          extra: _extra,
+        ).compose(
+          _dio.options,
+          '/api/usr_register',
+          data: _data,
+        ).copyWith(
+          baseUrl: _combineBaseUrls(
+            _dio.options.baseUrl,
+            baseUrl,
+          ),
+        ),
+      ),
+    );
+    final value = RegisterModel.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<VerifyOtpModel>> verifyOtp({String? phone, String? otp}) async {
+    final _extra = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = {'phone': phone, "otp": otp};
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+      _setStreamType<HttpResponse<VerifyOtpModel>>(
+        Options(
+          method: 'POST',
+          headers: _headers,
+          extra: _extra,
+        ).compose(
+          _dio.options,
+          '/api/usr_verifyotp',
+          data: _data,
+        ).copyWith(
+          baseUrl: _combineBaseUrls(
+            _dio.options.baseUrl,
+            baseUrl,
+          ),
+        ),
+      ),
+    );
+    final value = VerifyOtpModel.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    SharedPreferencesHelper.saveLoginToken('${value.response[0].token}');
+    return httpResponse;
+  }
+
+  RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
+    if (T != dynamic &&
+        !(requestOptions.responseType == ResponseType.bytes ||
+            requestOptions.responseType == ResponseType.stream)) {
+      if (T == String) {
+        requestOptions.responseType = ResponseType.plain;
+      } else {
+        requestOptions.responseType = ResponseType.json;
+      }
+    }
+    return requestOptions;
+  }
+
+  String _combineBaseUrls(
+      String dioBaseUrl,
+      String? baseUrl,
+      ) {
+    if (baseUrl == null || baseUrl.trim().isEmpty) {
+      return dioBaseUrl;
+    }
+
+    final url = Uri.parse(baseUrl);
+
+    if (url.isAbsolute) {
+      return url.toString();
+    }
+
+    return Uri.parse(dioBaseUrl).resolveUri(url).toString();
+  }
+}

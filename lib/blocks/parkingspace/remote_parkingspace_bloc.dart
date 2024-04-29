@@ -1,8 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/usecases/get_parkingspace.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
+
+import '../../usecases/get_parkingspace.dart';
 
 class RemoteParkingspacesBloc
     extends Bloc<RemoteParkingspacesEvent, RemoteParkingspaceState> {

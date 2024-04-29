@@ -15,7 +15,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
   final introKey = GlobalKey<IntroductionScreenState>();
 
   void _onIntroEnd() {
-    context.go(RouterPath.login);
+    context.pushNamed(RouterPath.login);
   }
 
   Widget _buildImage(String assetName, [double width = 250]) {

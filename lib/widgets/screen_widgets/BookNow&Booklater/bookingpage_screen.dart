@@ -184,8 +184,7 @@ class _BookingPageState extends State<BookingPage> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            context.go(
-                                '${RouterPath.termsConfirm}/${RouterPath.termsNConditions}');
+                            context.pushNamed(RouterPath.termsNConditions);
                           },
                           child: const Text(
                             'terms and conditions',
