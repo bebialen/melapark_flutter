@@ -31,21 +31,23 @@ class _EditOrgDetailsWidgetState
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: widget.getOrgDetailsApiResponse!.orgDetails.map((vehicle) {
+            children: widget.getOrgDetailsApiResponse?.orgDetails.map((org) {
               return GFButton(
                 onPressed: (){},
-                text: vehicle.orgname ?? '',
+                text: org.orgname ?? '',
                 shape: GFButtonShape.pills,
                 type: GFButtonType.outline,
-                color: Colors.lightBlue,
+                color: Colors.green ,
               );
               // return PillSelector(
               //   text: vehicle.vehicleNo ?? '',
               // );
-            }).toList(),
+            }).toList()?? [],
           ),
         ),
-        Row(
+        Padding(
+            padding: EdgeInsets.symmetric(vertical: 8.0,horizontal: 10),
+            child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
@@ -56,8 +58,9 @@ class _EditOrgDetailsWidgetState
               },
               icon: Icon(Icons.add),
             ),
-            Text('Click here to add new vehicle')
+            Text('Click  ')
           ],
+            ),
         ),
         if (showAdditionalWidget) AdditionalWidget(),
       ],
@@ -83,7 +86,14 @@ class AdditionalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+      if (getOrgDetailsApiResponse == null || getOrgDetailsApiResponse!.orgDetails.isEmpty) {
+        // Return a placeholder or an empty widget if getOrgDetailsApiResponse is null or empty
+        return SizedBox();
+      }
+
+      final orgDetails = getOrgDetailsApiResponse!.orgDetails;
+
+      return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ClickTextFieldOrg(
