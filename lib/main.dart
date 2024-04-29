@@ -3,6 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+
+import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_event.dart';
+import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
+import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
+
 import 'package:winpark/config/theme/app_themes.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/injection_container.dart';
@@ -50,6 +56,12 @@ Future<void> main() async {
       BlocProvider<RemoteGetParkingsListBloc>(
           create: (context) => sl()..add(const GetParkingsList()))
 
+      // BlocProvider<RemotePastBookingsBloc>(
+      //     create: (context) => sl()..add(const GetPastBookings())),
+      // BlocProvider<PrebookDetailsBloc>(
+      //     create: (context) => sl()..add(const GetPrebookDetails())),
+      // BlocProvider<PrebookTimingBloc>(
+      //     create: (context) => sl()..add(const GetPrebookTiming())),
     ],
     child: const MyApp(),
   ));

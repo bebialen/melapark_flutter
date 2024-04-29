@@ -7,6 +7,7 @@ import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/ribbonbutton.dart';
 import 'dart:convert';
 
+
 import '../../core/constants/notificationconstants.dart';
 
 class DummyParkingspaceScreen extends StatefulWidget {
@@ -21,8 +22,8 @@ class DummyParkingspaceScreen extends StatefulWidget {
     this.parkingsList,
     required this.token,
     required this.orgId,
-    required this.lat,
-    required this.lng,
+    this.lat,
+    this.lng,
   }) : super(key: key);
 
   @override
@@ -33,8 +34,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
   CarouselController _carouselController = CarouselController();
 
+
   @override
   Widget build(BuildContext context) {
+    int maxLength = 20;
     return Scaffold(
       bottomNavigationBar: BottomAppBar(
         shape: CircularNotchedRectangle(),
@@ -73,6 +76,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               ),
             ),
           ],
+
         ),
       ),
       body: Column(
@@ -157,13 +161,16 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             children: [
                               IconButton(onPressed: null, icon: Icon(Icons.location_on)),
                               Text(
-                                parkingspace.parkingspacename,
+                                parkingspace.parkingspacename.length <= maxLength
+                                    ? parkingspace.parkingspacename
+                                    : '${parkingspace.parkingspacename.substring(0, maxLength)}...',
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 12,
                                 ),
                               ),
+
                             ],
                           ),
                           subtitle: Container(
@@ -420,8 +427,6 @@ class ServerStatus {
 
 
 
-
-//another model
 
 
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
@@ -10,15 +11,20 @@ import 'package:winpark/features/auth/presentation/pages/terms_conditions_screen
 import 'package:winpark/features/auth/presentation/pages/user_register_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
+import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
+import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
 
-final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
-final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
+final GlobalKey<NavigatorState> _rootNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'root');
+final GlobalKey<NavigatorState> _shellNavigatorKey =
+    GlobalKey<NavigatorState>(debugLabel: 'shell');
 
 final GoRouter routerConfig = GoRouter(
   navigatorKey: _rootNavigatorKey,
@@ -58,7 +64,7 @@ final GoRouter routerConfig = GoRouter(
     ),
     GoRoute(
       path: RouterPath.home,
-      builder: (context, state) => DefaultTabController(
+      builder: (context, state) => const DefaultTabController(
         length: 4, // The number of tabs
         child: Home(),
       ),
@@ -72,13 +78,33 @@ final GoRouter routerConfig = GoRouter(
         builder: (context, state) => ChangeVehicleDetailsPage()
     ),
 
-    //dummy page
+    // dummy page
+    GoRoute(
+        path: RouterPath.parkingsLists,
+        builder: (context, state) => DummyParkingspaceScreen(orgId:orgId ,token:Token)
+    ),
+
+    //     path: RouterPath.editProfile,
+    //     builder: (context, state) => const ChangeProfileScreen()),
     // GoRoute(
-    //     path: RouterPath.parkingsLists,
-    //     builder: (context, state) => DummyParkingspaceScreen()
+    //   name: RouterPath.parkingSpace,
+    //   path: RouterPath.parkingSpace,
+    //   builder: (context, state) {
+    //     Organization org = state.extra as Organization;
+    //     return DummyParkingspaceScreen(
+    //         organization: org,
+    //         orgname: state.uri.queryParameters['orgName'] ?? "");
+    //   },
     // ),
+    GoRoute(
+      name: RouterPath.bookingPage,
+      path: RouterPath.bookingPage,
+      builder: (context, state) {
+        Organization org = state.extra as Organization;
+        return BookingPage(
+            organization: org,
+            parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "");
+      },
+    )
   ],
 );
-
-
-
