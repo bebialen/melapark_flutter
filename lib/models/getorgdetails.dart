@@ -21,14 +21,14 @@ class OrganizationDetailsModel extends Equatable {
 }
 
 class OrganizationModel extends Equatable {
-  final int id;
-  final String orgname;
-  final String email;
-  final String empid;
-  final int status;
-  final String orgid;
-  final String entpname;
-  final int compid;
+  final int ?id;
+  final String? orgname;
+  final String? email;
+  final String? empid;
+  final int? status;
+  final String? orgid;
+  final String? entpname;
+  final int? compid;
 
   const OrganizationModel({
     required this.id,

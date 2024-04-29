@@ -21,8 +21,7 @@ class ClickTextFieldOrg extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
+      return Container(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -151,7 +150,6 @@ class ClickTextFieldOrg extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

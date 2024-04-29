@@ -47,6 +47,7 @@ class OrganizationModel extends Equatable {
 
   @override
   List<Object?> get props => [orgid, orgname];
+
 }
 
 class ServerStatusModel extends Equatable {

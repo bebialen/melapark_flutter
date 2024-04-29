@@ -25,26 +25,34 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: widget.getOrgDetailsApiResponse?.orgDetails.map((org) {
-                  return GFButton(
-                    onPressed: () {},
-                    text: org.orgname ?? '',
-                    shape: GFButtonShape.pills,
-                    type: GFButtonType.outline,
-                    color: Colors.green,
-                  );
-                  // return PillSelector(
-                  //   text: vehicle.vehicleNo ?? '',
-                  // );
-                }).toList() ??
-                [],
+        SizedBox(height: 10),
+        Text(
+          'Select a Organization to edit', // Add your text here
+          style: TextStyle(
+            fontSize: 12, // Adjust the font size as needed
           ),
         ),
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
+        SizedBox(height: 20),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: (widget.getOrgDetailsApiResponse?.orgDetails ?? []).map((org) {
+                // Split the organization name by space and take the first word
+                String firstWord = org.orgname.split(' ')[0] ?? '';
+                return GFButton(
+                  onPressed: () {},
+                  text: firstWord,
+                  shape: GFButtonShape.pills,
+                  type: GFButtonType.outline,
+                  color: Colors.green,
+                );
+              }).toList(),
+            ),
+          ),
+
+        Container(
+          // padding: EdgeInsets.symmetric( horizontal: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -56,11 +64,11 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 },
                 icon: Icon(Icons.add),
               ),
-              Text('Click  ')
+              Text('Click here to add Organization  ',style:TextStyle(color: Colors.green,))
             ],
           ),
         ),
-        if (showAdditionalWidget) AdditionalWidget(),
+        if (showAdditionalWidget) AdditionalWidget(getOrgDetailsApiResponse: widget.getOrgDetailsApiResponse),
       ],
     );
   }
@@ -85,95 +93,34 @@ class AdditionalWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (getOrgDetailsApiResponse == null ||
-        getOrgDetailsApiResponse!.orgDetails.isEmpty) {
-      // Return a placeholder or an empty widget if getOrgDetailsApiResponse is null or empty
-      return SizedBox();
-    }
-
-    final orgDetails = getOrgDetailsApiResponse!.orgDetails;
-
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        ClickTextFieldOrg(
-          EnterpriseName:
-              getOrgDetailsApiResponse?.orgDetails[1].entpname ?? "",
-          OrganizationName:
-              getOrgDetailsApiResponse?.orgDetails[1].orgname ?? '',
-          OrganizationEmail:
-              getOrgDetailsApiResponse?.orgDetails[1].email ?? '',
-          EmployeeId: getOrgDetailsApiResponse?.orgDetails[1].empid ?? '',
+    Padding(
+    padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
+        child: SizedBox(
+          height: 400, // Add height constraint here
+          child: ListView(
+            children: [
+              for (var orgDetails in getOrgDetailsApiResponse?.orgDetails ?? [])
+                if (orgDetails != null)
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ClickTextFieldOrg(
+                        EnterpriseName: orgDetails.entpname ?? "",
+                        OrganizationName: orgDetails.orgname ?? '',
+                        OrganizationEmail: orgDetails.email ?? '',
+                        EmployeeId: orgDetails.empid ?? '',
+                      ),
+                    //  SizedBox(height: 10),
+                    ],
+                  ),
+            ],
+          ),
         ),
-        SizedBox(height: 10),
+    ),
       ],
     );
   }
 }
-
-
-//     if (showAdditionalWidgets) ...[
-    // ClickTextFieldOrg(
-    // EnterpriseName: widget.getOrgDetailsApiResponse?.orgDetails?[1].entpname ?? '',
-    // OrganizationName: widget.getOrgDetailsApiResponse?.orgDetails?[1].orgname ?? '',
-    // OrganizationEmail: widget.getOrgDetailsApiResponse?.orgDetails?[1].email ?? '',
-    // ),
-    // ],
-//     );
-//   }
-// }
-
-// body: Center(
-//         child: Container(
-//           padding: EdgeInsets.fromLTRB(10, 10, 10, 5),
-//           child: Container(
-//             width: MediaQuery.of(context).size.width,
-//             child: Column(
-//               mainAxisAlignment: MainAxisAlignment.start,
-//               children: [
-//                 Expanded(
-//                   flex: 1,
-//                   child: SizedBox(
-//                   //  height: 40, // Set a fixed height for the ListView
-//                     child: ListView.builder(
-//                       scrollDirection: Axis.horizontal, // Set scroll direction to horizontal
-//                       itemCount: widget.getOrgDetailsApiResponse?.orgDetails.length ?? 1,
-//                       itemBuilder: (context, index) {
-//                         return Padding(
-//                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
-//                           child: PillSelectorSquareButton(
-//                             text:widget.getOrgDetailsApiResponse?.orgDetails[index].orgname ?? '',
-//                           ),
-//                         );
-//                       },
-//                     ),
-//                   ),
-//                 ),
-//                 Container(
-//                   padding: EdgeInsets.fromLTRB(10, 10, 10, 5),
-//                   child: IconButton(
-//                     onPressed: () {
-//                       setState(() {
-//                         showAdditionalWidgets = !showAdditionalWidgets;
-//                       });
-//                     },
-//                     icon: Icon(Icons.add),
-//                   ),
-//                 ),
-//
-//                 if (showAdditionalWidgets) ...[
-//                   ClickTextFieldOrg(
-//                     EnterpriseName: widget.getOrgDetailsApiResponse?.orgDetails[1].entpname?? "",
-//                     OrganizationName: widget.getOrgDetailsApiResponse?.orgDetails[1].orgname ?? '',
-//                     OrganizationEmail:widget. getOrgDetailsApiResponse?.orgDetails[1].email ?? '',
-//                     EmployeeId: widget.getOrgDetailsApiResponse?.orgDetails[1].empid ?? '',
-//                   ),
-//                 ],
-//               ],
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
