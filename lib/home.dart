@@ -34,14 +34,14 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   }
 
   // Helper function to create a tab
-  // Helper function to create a tab
   Widget createTab(BuildContext context, String imagePath, String label, int index) {
     final bool isSelected = _tabController.index == index;
 
     return Container(
       // The container takes up the full space of the tab
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8), // Rounded corners
+        borderRadius: BorderRadius.circular(5),
+        // Rounded corners
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -58,7 +58,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             padding: const EdgeInsets.only(top: 2),
             child: Text(
               label,
-              style: TextStyle(color: Colors.green),
+              style: TextStyle(color: Colors.green,fontSize: 12.0),
             ),
           ),
         ],
@@ -118,13 +118,14 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           ),
           Tab(
             child: createTab(context,
-                'assets/images/notification_icon_new.png',
+                'assets/images/user_icon_new.png',
                  'Profile',
                 3),
           )
         ],
         unselectedLabelColor: Colors.transparent,
         labelColor: Colors.green,
+        indicator: BoxDecoration(),
       ),
     );
   }

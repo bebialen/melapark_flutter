@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/models/getenterprisedetailsmodel.dart';
 
 class SearchBarApp extends StatefulWidget {
-  const SearchBarApp({Key? key}) : super(key: key);
+  final GetEnterpriseDetailsApiResponse? getEnterpriseDetailsApiResponse;
+
+  const SearchBarApp({Key? key, this.getEnterpriseDetailsApiResponse}) : super(key: key);
 
   @override
   State<SearchBarApp> createState() => _SearchBarAppState();
 }
 
 class _SearchBarAppState extends State<SearchBarApp> {
+  List<GetEnterpriseDetailsApiResponse> enterprises = []; // List to hold enterprise details
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:winpark/models/getorgdetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import 'ClickTextFieldOrg.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
+import 'package:getwidget/components/button/gf_button.dart';
+import 'package:getwidget/shape/gf_button_shape.dart';
+import 'package:getwidget/types/gf_button_type.dart';
+
+
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
 
@@ -9,60 +16,70 @@ class EditOrgDetailsWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _EditOrgDetailsWidgetState createState() => _EditOrgDetailsWidgetState();
+  _EditOrgDetailsWidgetState createState() =>
+      _EditOrgDetailsWidgetState();
 }
 
-class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
-  bool showAdditionalWidgets = false;
+class _EditOrgDetailsWidgetState
+    extends State<EditOrgDetailsWidget> {
+  bool showAdditionalWidget = false;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: AppBar(
-          title: Text('Organization'),
-          centerTitle: true,
-        ),
-        body: SingleChildScrollView(
+    return Column(
+      children: [
+        SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: widget.getOrgDetailsApiResponse?.orgDetails.map((orgDetails) {
-              return Container(
-                margin: EdgeInsets.all(8.0),
-                child: SizedBox(
-                  // width: 150, // Adjust width as needed
-                  child: GFButton(
-                    onPressed: () {},
-                    text: orgDetails.orgname ?? '',
-                    shape: GFButtonShape.pills,
-                    type: GFButtonType.outline,
-                    color: Colors.green,
-                  ),
-                ),
+            children: widget.getOrgDetailsApiResponse!.orgDetails.map((vehicle) {
+              return GFButton(
+                onPressed: (){},
+                text: vehicle.orgname ?? '',
+                shape: GFButtonShape.pills,
+                type: GFButtonType.outline,
+                color: Colors.lightBlue,
               );
-            }).toList() ?? [],
+              // return PillSelector(
+              //   text: vehicle.vehicleNo ?? '',
+              // );
+            }).toList(),
           ),
         ),
-        bottomNavigationBar: Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
               onPressed: () {
                 setState(() {
-                  showAdditionalWidgets = !showAdditionalWidgets;
+                  showAdditionalWidget = !showAdditionalWidget;
                 });
               },
               icon: Icon(Icons.add),
             ),
-            Text('Click here to add new Organization')
+            Text('Click here to add new vehicle')
           ],
         ),
-    //    if (showAdditionalWidgets) AdditionalWidget(),
+        if (showAdditionalWidget) AdditionalWidget(),
+      ],
     );
   }
 }
 
 class AdditionalWidget extends StatelessWidget {
-  const AdditionalWidget({Key? key});
+  final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
+
+  final String? enterpriseName;
+  final String? organizationName;
+  final String? organizationEmail;
+  final String? employeeId;
+
+  const AdditionalWidget({
+    Key? key,
+    this.enterpriseName,
+    this.organizationName,
+    this.organizationEmail,
+    this.employeeId, this.getOrgDetailsApiResponse,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -70,10 +87,10 @@ class AdditionalWidget extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ClickTextFieldOrg(
-          EnterpriseName: 'hi',
-          OrganizationName: 'hi',
-          OrganizationEmail: 'hi',
-          EmployeeId: 'hi',
+          EnterpriseName:getOrgDetailsApiResponse?.orgDetails[1].entpname?? "",
+          OrganizationName:getOrgDetailsApiResponse?.orgDetails[1].orgname?? '',
+           OrganizationEmail:getOrgDetailsApiResponse?.orgDetails[1].email ?? '',
+           EmployeeId:getOrgDetailsApiResponse?.orgDetails[1].empid ?? '',
         ),
         SizedBox(height: 10),
       ],
@@ -82,14 +99,11 @@ class AdditionalWidget extends StatelessWidget {
 }
 
 
-
-
 //     if (showAdditionalWidgets) ...[
     // ClickTextFieldOrg(
     // EnterpriseName: widget.getOrgDetailsApiResponse?.orgDetails?[1].entpname ?? '',
     // OrganizationName: widget.getOrgDetailsApiResponse?.orgDetails?[1].orgname ?? '',
     // OrganizationEmail: widget.getOrgDetailsApiResponse?.orgDetails?[1].email ?? '',
-    // EmployeeId: widget.getOrgDetailsApiResponse?.orgDetails?[1].empid ?? '',
     // ),
     // ],
 //     );

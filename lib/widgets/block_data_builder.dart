@@ -1,15 +1,17 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
+import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
+import '../blocks/parkingspace/remote_parkingspace_state.dart';
+import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 
 class BlockDataBuilder extends StatelessWidget {
   const BlockDataBuilder({
-    super.key,
-  });
+    Key? key,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -33,18 +35,44 @@ class BlockDataBuilder extends StatelessWidget {
 
 class ParkingSpaceList extends StatelessWidget {
   final List<Organization>? organizations;
-  const ParkingSpaceList({super.key, this.organizations});
+
+  const ParkingSpaceList({Key? key, this.organizations}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: EdgeInsets.zero,
+      itemCount: organizations?.length ?? 0,
       itemBuilder: (context, index) {
-        return ParkingspaceWidget(
-          parkingspace: organizations?[index],
+        final organization = organizations?[index];
+
+        return InkWell(
+          onTap: () {
+            // Pass both the index and organization object to the function
+            navigateToInsideParkingSpaceScreen(context, index, organization);
+          },
+          child: ParkingspaceWidget(
+            parkingspace: organization,
+          ),
         );
       },
-      itemCount: organizations?.length,
     );
+  }
+
+  void navigateToInsideParkingSpaceScreen(
+      BuildContext context, int index, Organization? organization) {
+    if (organization != null) {
+      // Print the index and the values from the organization object
+      print('Index: $index');
+      print('Organization: ${organization.toString()}');
+
+      // Access the organization name (assuming it's a property of the Organization class)
+      final String orgname = organization.orgname ?? 'Unknown';
+      print('Organization Name: $orgname');
+
+      // Navigate to DummyParkingspaceScreen with the selected organization and organization name
+      context.pushNamed(RouterPath.parkingSpace,
+          extra: organization, queryParameters: {"orgName": orgname});
+    }
   }
 }

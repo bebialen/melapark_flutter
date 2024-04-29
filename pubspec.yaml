@@ -53,6 +53,8 @@ dependencies:
   share_plus: ^8.0.3
   toggle_switch: ^2.3.0
   getwidget: ^4.0.0
+  image_picker: ^0.8.4+4
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -3,6 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:winpark/blocks/prebook_detials/prebook_details_event.dart';
+import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
+import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
@@ -57,6 +61,10 @@ Future<void> main() async {
           create: (context) => sl()..add(const getEnterpriseDetails())),
 
 
+      BlocProvider<PrebookDetailsBloc>(
+          create: (context) => sl()..add(const GetPrebookDetails())),
+      BlocProvider<PrebookTimingBloc>(
+          create: (context) => sl()..add(const GetPrebookTiming())),
     ],
     child: const MyApp(),
   ));
