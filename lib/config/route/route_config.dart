@@ -28,38 +28,46 @@ final GoRouter routerConfig = GoRouter(
   routes: [
     GoRoute(
       path: RouterPath.init,
+      name: RouterPath.init,
       builder: (context, state) => const SplashScreen(),
     ),
     GoRoute(
       path: RouterPath.termsConfirm,
+      name: RouterPath.termsConfirm,
       builder: (context, state) => const TermsConditonAcceptScreen(),
       routes: [
         GoRoute(
           path: RouterPath.termsNConditions,
+          name: RouterPath.termsNConditions,
           builder: (context, state) => const TermsConditionsScreen(),
         ),
         GoRoute(
           path: RouterPath.intro,
+          name: RouterPath.intro,
           builder: (context, state) => const AppIntroScreen(),
         ),
       ],
     ),
     GoRoute(
       path: RouterPath.login,
+      name: RouterPath.login,
       builder: (context, state) => const LoginScreen(),
       routes: [
         GoRoute(
           path: RouterPath.userRegister,
+          name: RouterPath.userRegister,
           builder: (context, state) => const UserRegistrationScreen(),
         ),
         GoRoute(
           path: RouterPath.verifyOtp,
+          name: RouterPath.verifyOtp,
           builder: (context, state) => const VerifyOtpPage(),
         ),
       ],
     ),
     GoRoute(
       path: RouterPath.home,
+      name: RouterPath.home,
       builder: (context, state) => const DefaultTabController(
         length: 4, // The number of tabs
         child: Home(),
@@ -67,6 +75,7 @@ final GoRouter routerConfig = GoRouter(
     ),
     GoRoute(
         path: RouterPath.editProfile,
+        name: RouterPath.editProfile,
         builder: (context, state) => const ChangeProfileScreen()),
     GoRoute(
       name: RouterPath.parkingSpace,

@@ -81,8 +81,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: ElevatedButton(
                     onPressed: _isChecked
                         ? () {
-                            context.go(
-                                '${RouterPath.termsConfirm}/${RouterPath.intro}');
+                            context.pushNamed(RouterPath.intro);
                           }
                         : null,
                     style: ButtonStyle(
