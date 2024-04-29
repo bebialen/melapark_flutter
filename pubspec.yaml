@@ -52,12 +52,12 @@ dependencies:
   geocoding: ^2.0.5
   share_plus: ^8.0.3
   toggle_switch: ^2.3.0
+  getwidget: ^4.0.0
   image_picker: ^0.8.4+4
   introduction_screen: ^3.1.14
   carousel_slider: ^4.2.1
   http: ^0.13.3
   json_annotation: ^4.9.0
-  getwidget: ^4.0.0
   google_maps_flutter: ^2.2.8
   map_launcher: ^3.3.0
   maps_launcher: ^2.2.1

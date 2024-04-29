@@ -13,6 +13,7 @@ import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
+import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
@@ -83,7 +84,7 @@ final GoRouter routerConfig = GoRouter(
     GoRoute(
         path: RouterPath.editProfile,
         name: RouterPath.editProfile,
-        builder: (context, state) => Placeholder()),
+        builder: (context, state) => const ChangeProfileScreen()),
     GoRoute(
         path: RouterPath.editVehicle,
         name: RouterPath.editVehicle,
@@ -91,10 +92,13 @@ final GoRouter routerConfig = GoRouter(
 
     // dummy page
     GoRoute(
-        path: RouterPath.parkingsLists,
-        name: RouterPath.parkingsLists,
-        builder: (context, state) =>
-            DummyParkingspaceScreen(orgId: orgId, token: Token)),
+      path: RouterPath.parkingsLists,
+      name: RouterPath.parkingsLists,
+      builder: (context, state) {
+        Organization org = state.extra as Organization;
+        return DummyParkingspaceScreen(organization: org, token: Token);
+      },
+    ),
 
     //     path: RouterPath.editProfile,
     //     builder: (context, state) => const ChangeProfileScreen()),
@@ -117,6 +121,10 @@ final GoRouter routerConfig = GoRouter(
             organization: org,
             parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "");
       },
-    )
+    ),
+    GoRoute(
+        name: RouterPath.orgDetails,
+        path: RouterPath.orgDetails,
+        builder: (context, state) => const EditOrgDetailsPage()),
   ],
 );

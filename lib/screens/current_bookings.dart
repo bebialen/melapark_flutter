@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
@@ -10,16 +11,26 @@ class DailyBookings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
-        // decoration:
-        //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
-        children: [
-          Expanded(
-              flex: 1,
-              child: ScreenBuilderWidget(
-                child: CurrentBookingList(),
-              ))
-        ]);
+    return  const Scaffold(
+      body: Column(
+          // decoration:
+          //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+          children: [
+            Expanded(
+                flex: 1,
+                child: ScreenBuilderWidget(
+                  pageTitle: Row(
+                    children: [
+                      Text(
+                        'Current bookings',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                  child: CurrentBookingList(),
+                ))
+          ]),
+    );
 
   }
 }

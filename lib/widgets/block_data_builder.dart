@@ -150,7 +150,7 @@ class ParkingSpaceList extends StatelessWidget {
       print('Organization Name: $orgname');
 
       // Navigate to the editVehicle route using GoRouter
-      context.pushNamed(RouterPath.parkingsLists);
+      context.pushNamed(RouterPath.parkingsLists, extra: organization);
     }
   }
 }
