@@ -13,4 +13,5 @@ class RouterPath {
   static const editProfile = '/editprofile';
   static const bookingPage = '/booking-page';
   static const parkingSpace = '/parking-space';
+  static const orgDetails = '/org-details';
 }

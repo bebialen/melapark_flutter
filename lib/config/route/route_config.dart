@@ -11,6 +11,7 @@ import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
+import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 
@@ -67,6 +68,7 @@ final GoRouter routerConfig = GoRouter(
     ),
     GoRoute(
         path: RouterPath.editProfile,
+        name: RouterPath.editProfile,
         builder: (context, state) => const ChangeProfileScreen()),
     GoRoute(
       name: RouterPath.parkingSpace,
@@ -87,6 +89,10 @@ final GoRouter routerConfig = GoRouter(
             organization: org,
             parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "");
       },
-    )
+    ),
+    GoRoute(
+        name: RouterPath.orgDetails,
+        path: RouterPath.orgDetails,
+        builder: (context, state) => const EditOrgDetailsPage()),
   ],
 );

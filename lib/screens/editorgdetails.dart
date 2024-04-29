@@ -32,7 +32,6 @@ class EditOrgDetailsPage extends StatelessWidget {
   }
 
   _buildBody() {
-
     return BlocBuilder<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
       builder: (_, state) {
         if (state is RemoteGetOrgDetailsLoading) {
@@ -43,7 +42,7 @@ class EditOrgDetailsPage extends StatelessWidget {
         }
         if (state is RemoteGetOrgDetailsDone) {
           return EditOrgDetailsWidget(
-              getOrgDetailsApiResponse: state.getOrgDetailsApiResponse!);
+              getOrgDetailsApiResponse: state.getOrgDetailsApiResponse);
         }
         return const SizedBox();
       },

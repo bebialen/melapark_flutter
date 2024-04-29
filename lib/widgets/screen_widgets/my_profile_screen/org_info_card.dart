@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import '../EditOrgDetailsWidget.dart';
 import '../my_profile_screen/colours.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
@@ -31,13 +33,11 @@ class OrgInfoCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   child: ElevatedButton(
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => EditOrgDetailsWidget()),
-                      );
+                      context.pushNamed(RouterPath.orgDetails);
                     },
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
@@ -55,7 +55,8 @@ class OrgInfoCard extends StatelessWidget {
                   leading: CircleAvatar(backgroundColor: Colors.deepPurple),
                   title: Text(organization.orgName ?? ""),
                   subtitle: Text(organization.email ?? ""),
-                  trailing: organization.status == 1 ? VerifiedPillButton() : null,
+                  trailing:
+                      organization.status == 1 ? VerifiedPillButton() : null,
                 );
               }).toList(),
             ),

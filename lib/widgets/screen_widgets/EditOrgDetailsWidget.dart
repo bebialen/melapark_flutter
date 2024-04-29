@@ -8,7 +8,6 @@ import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
 
-
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
 
@@ -16,12 +15,10 @@ class EditOrgDetailsWidget extends StatefulWidget {
       : super(key: key);
 
   @override
-  _EditOrgDetailsWidgetState createState() =>
-      _EditOrgDetailsWidgetState();
+  _EditOrgDetailsWidgetState createState() => _EditOrgDetailsWidgetState();
 }
 
-class _EditOrgDetailsWidgetState
-    extends State<EditOrgDetailsWidget> {
+class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool showAdditionalWidget = false;
 
   @override
@@ -32,35 +29,36 @@ class _EditOrgDetailsWidgetState
           scrollDirection: Axis.horizontal,
           child: Row(
             children: widget.getOrgDetailsApiResponse?.orgDetails.map((org) {
-              return GFButton(
-                onPressed: (){},
-                text: org.orgname ?? '',
-                shape: GFButtonShape.pills,
-                type: GFButtonType.outline,
-                color: Colors.green ,
-              );
-              // return PillSelector(
-              //   text: vehicle.vehicleNo ?? '',
-              // );
-            }).toList()?? [],
+                  return GFButton(
+                    onPressed: () {},
+                    text: org.orgname ?? '',
+                    shape: GFButtonShape.pills,
+                    type: GFButtonType.outline,
+                    color: Colors.green,
+                  );
+                  // return PillSelector(
+                  //   text: vehicle.vehicleNo ?? '',
+                  // );
+                }).toList() ??
+                [],
           ),
         ),
         Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.0,horizontal: 10),
-            child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {
-                setState(() {
-                  showAdditionalWidget = !showAdditionalWidget;
-                });
-              },
-              icon: Icon(Icons.add),
-            ),
-            Text('Click  ')
-          ],
-            ),
+          padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 10),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    showAdditionalWidget = !showAdditionalWidget;
+                  });
+                },
+                icon: Icon(Icons.add),
+              ),
+              Text('Click  ')
+            ],
+          ),
         ),
         if (showAdditionalWidget) AdditionalWidget(),
       ],
@@ -81,26 +79,31 @@ class AdditionalWidget extends StatelessWidget {
     this.enterpriseName,
     this.organizationName,
     this.organizationEmail,
-    this.employeeId, this.getOrgDetailsApiResponse,
+    this.employeeId,
+    this.getOrgDetailsApiResponse,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-      if (getOrgDetailsApiResponse == null || getOrgDetailsApiResponse!.orgDetails.isEmpty) {
-        // Return a placeholder or an empty widget if getOrgDetailsApiResponse is null or empty
-        return SizedBox();
-      }
+    if (getOrgDetailsApiResponse == null ||
+        getOrgDetailsApiResponse!.orgDetails.isEmpty) {
+      // Return a placeholder or an empty widget if getOrgDetailsApiResponse is null or empty
+      return SizedBox();
+    }
 
-      final orgDetails = getOrgDetailsApiResponse!.orgDetails;
+    final orgDetails = getOrgDetailsApiResponse!.orgDetails;
 
-      return Column(
+    return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         ClickTextFieldOrg(
-          EnterpriseName:getOrgDetailsApiResponse?.orgDetails[1].entpname?? "",
-          OrganizationName:getOrgDetailsApiResponse?.orgDetails[1].orgname?? '',
-           OrganizationEmail:getOrgDetailsApiResponse?.orgDetails[1].email ?? '',
-           EmployeeId:getOrgDetailsApiResponse?.orgDetails[1].empid ?? '',
+          EnterpriseName:
+              getOrgDetailsApiResponse?.orgDetails[1].entpname ?? "",
+          OrganizationName:
+              getOrgDetailsApiResponse?.orgDetails[1].orgname ?? '',
+          OrganizationEmail:
+              getOrgDetailsApiResponse?.orgDetails[1].email ?? '',
+          EmployeeId: getOrgDetailsApiResponse?.orgDetails[1].empid ?? '',
         ),
         SizedBox(height: 10),
       ],
