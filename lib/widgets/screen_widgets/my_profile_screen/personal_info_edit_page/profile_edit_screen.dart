@@ -1,10 +1,14 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/notificationconstants.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
+
+import '../../../../core/constants/notificationconstants.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile userProfile;
@@ -19,12 +23,10 @@ class ProfileEditWidget extends StatefulWidget {
 }
 
 class _ProfileEditWidgetState extends State<ProfileEditWidget> {
-  // Create controllers for each TextField and set their initial values
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController phoneController;
-
-  bool _isSaving = false;
+  File? pickedImageFile; // Define pickedImageFile variable
 
   @override
   void initState() {
@@ -32,6 +34,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     nameController = TextEditingController(text: widget.userProfile.fullName ?? '');
     emailController = TextEditingController(text: widget.userProfile.email ?? '');
     phoneController = TextEditingController(text: widget.userProfile.phone ?? '');
+
   }
 
   @override
@@ -48,7 +51,41 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         ),
         actions: [
           TextButton(
-            onPressed: _isSaving ? null : () => _saveProfileDetails(context),
+            onPressed: () async {
+              // Make a POST request using the service
+              try {
+                Map<String, dynamic> requestBody = {
+                  "token": Token,
+                  "fullname": nameController.text,
+                  "imgurl": pickedImageFile,
+                  "email": emailController.text,
+                  "address": "random one",
+                };
+
+                // Send the updated image file along with the request body
+                if (pickedImageFile != null) {
+                  requestBody['imgurl'] = pickedImageFile?.path ?? '';
+                }
+
+                await widget.bookingsService.editProfileDetails(requestBody);
+                // Show a snackbar to indicate successful saving
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Profile details saved successfully'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              } catch (error) {
+                print('Error: $error');
+                // Show a snackbar to indicate an error occurred
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Failed to save profile details: $error'),
+                    duration: Duration(seconds: 2),
+                  ),
+                );
+              }
+            },
             child: Text(
               'Save',
               style: TextStyle(color: Colors.black),
@@ -62,7 +99,14 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              ChangeProfilePicture(image: widget.userProfile.imageUrl ?? ''),
+              ChangeProfilePicture(
+                image: widget.userProfile.imageUrl ?? '',
+                onImageChanged: (File imageFile) {
+                  setState(() {
+                    pickedImageFile = imageFile;
+                  });
+                },
+              ),
               SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,
@@ -87,47 +131,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         ),
       ),
     );
-  }
-
-  Future<void> _saveProfileDetails(BuildContext context) async {
-    setState(() {
-      _isSaving = true;
-    });
-
-    try {
-      Map<String, dynamic> requestBody = {
-        "token": Token,
-        "fullname": nameController.text,
-        "imgurl": "https://lh3.googleusercontent.com/a/ACg8ocKEsB3ZoWUskqz2BMefwv1f3DQW9OznY1AGfVTWJ2AeWHo",
-        "email": emailController.text,
-        "address": "random one",
-      };
-      await widget.bookingsService.editProfileDetails(requestBody);
-      // Show a snackbar to indicate successful saving
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Profile details saved successfully'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      // Trigger UI refresh
-      setState(() {
-        _isSaving = false;
-      });
-    } catch (error) {
-      print('Error: $error');
-      // Show a snackbar to indicate an error occurred
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Failed to save profile details: $error'),
-          duration: Duration(seconds: 2),
-        ),
-      );
-      // Reset saving state on error
-      setState(() {
-        _isSaving = false;
-      });
-    }
   }
 
   @override

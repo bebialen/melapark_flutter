@@ -35,7 +35,8 @@ class Parkingspaces extends StatelessWidget {
     return FutureBuilder<String>(
       future: printCurrentLocationName(),
       builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.done && snapshot.hasData) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            snapshot.hasData) {
           String locationName = snapshot.data ?? 'Parkingspaces';
           return Row(
             children: [

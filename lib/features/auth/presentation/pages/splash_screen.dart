@@ -28,10 +28,10 @@ class _SplashScreenState extends State<SplashScreen> {
       listener: (context, state) {
         if (state is FirstTimeAppLogin) {
           startTimer(RouterPath.termsConfirm);
+        } else if (state is NotFirstTimeAppOpened) {
+          startTimer(RouterPath.login);
         } else if (state is UserAuthenticated) {
           startTimer(RouterPath.home);
-        } else if (state is UserNotAuthenticated) {
-          startTimer(RouterPath.login);
         }
       },
       child: Scaffold(
@@ -40,7 +40,13 @@ class _SplashScreenState extends State<SplashScreen> {
           fit: StackFit.expand,
           children: [
             Container(
-              color: Colors.blueGrey,
+              height: MediaQuery.of(context).size.height,
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(AssetsConstants.homeBgm),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
             Positioned.fill(
                 child: Column(
@@ -49,9 +55,10 @@ class _SplashScreenState extends State<SplashScreen> {
                     Expanded(
                       child: Center(
                         child: Image.asset(
-                          AssetsConstants.demoLogo,
+                          AssetsConstants.logo,
                           width: MediaQuery.of(context).size.width*0.3, // Adjust size as needed
                           height: MediaQuery.of(context).size.width*0.3, // Adjust size as needed
+                          color: Colors.white,
                         ),
                       ),
                     ),
@@ -83,4 +90,3 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 }
-
