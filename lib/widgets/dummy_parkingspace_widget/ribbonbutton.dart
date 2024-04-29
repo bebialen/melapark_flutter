@@ -1,4 +1,8 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:winpark/widgets/Custom_list.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/colours.dart';
 
 class RibbonButton extends StatelessWidget {
   final String text;
@@ -11,14 +15,14 @@ class RibbonButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 20,
+        height: 22,
         child: Center(
-          child: Text(text),
+          child: Text(text ,style: TextStyle(color: Colors.white),),
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.only(topLeft: Radius.circular(10)),
-          border: Border.all(color: Colors.green),
+          color: Colors.green.shade800,
+          borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
+          border: Border.all(color:Colors.green.shade800 ),
         ),
         width: 100,
       ),

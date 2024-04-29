@@ -57,6 +57,9 @@ dependencies:
   http: ^0.13.3
   json_annotation: ^4.9.0
   getwidget: ^4.0.0
+  google_maps_flutter: ^2.2.8
+  map_launcher: ^3.3.0
+  maps_launcher: ^2.2.1
 
 dev_dependencies:
   flutter_test:
