@@ -1,5 +1,23 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
+
+import 'package:winpark/data_sources/bookings_api_service.dart';
+
+import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
+import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/usecases/get_bookings.dart';
+import 'package:winpark/blocks/bookings/remote_booking_event.dart';
+import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
+
+import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
+import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dart';
+import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+//import 'package:winpark/features/daily_news/data/data_sources/remote/news_api_service.dart';
+
+import 'package:winpark/repository/implementations/notification_repository_impl.dart';
+import 'package:winpark/repository/notification_repository.dart';
+import 'package:winpark/usecases/get_notification.dart';
 
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
@@ -67,7 +85,13 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
 */
   sl.registerSingleton<Dio>(Dio());
-  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc());
+  sl.registerSingleton<AuthenticationService>(AuthenticationService(sl()));
+
+  sl.registerSingleton<AuthenticationRepository>(
+      AuthenticationRepositoryImpl(sl()));
+  sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
+
+  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
   sl.registerSingleton<BookingsService>(BookingsService(sl()));
 
   //main screen
@@ -108,7 +132,12 @@ Future<void> initializeDependencies() async {
   sl.registerFactory(() => LocationServiceBloc(sl()));
 
   // sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
-
+  // sl.registerSingleton<GetProfileDetailsRepository>(
+  //     GetProfileDetailsRepositoryImpl(sl()));
+  // sl.registerSingleton<GetProfileDetailsUsecase>(
+  //     GetProfileDetailsUsecase(sl()));
+  // sl.registerFactory<RemoteGetProfileDetailsBloc>(
+  //     () => RemoteGetProfileDetailsBloc(sl()));
 
   //same Alan territory///
 
@@ -125,23 +154,20 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetVehicleDetailsUsecase>(
       GetVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteGetVehicleDetailsBloc>(
-          () => RemoteGetVehicleDetailsBloc(sl()));
-
+      () => RemoteGetVehicleDetailsBloc(sl()));
 
   sl.registerSingleton<ChangeVehicleDetailsRepository>(
-      ChangeVehicleDetailsRepositoryImpl(sl()) as ChangeVehicleDetailsRepository);
+      ChangeVehicleDetailsRepositoryImpl(sl())
+          as ChangeVehicleDetailsRepository);
   sl.registerSingleton<ChangeVehicleDetailsUsecase>(
       ChangeVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteChangeVehicleDetailsBloc>(
-          () => RemoteChangeVehicleDetailsBloc(sl()));
+      () => RemoteChangeVehicleDetailsBloc(sl()));
   //get parkingSpaces
-
-
 
   sl.registerSingleton<GetParkingsListRepository>(
       GetParkingsListRepositoryImpl(sl()) as GetParkingsListRepository);
-  sl.registerSingleton<GetParkingsListUseCase>(
-      GetParkingsListUseCase(sl()));
+  sl.registerSingleton<GetParkingsListUseCase>(GetParkingsListUseCase(sl()));
   sl.registerFactory<RemoteGetParkingsListBloc>(
-          () => RemoteGetParkingsListBloc(sl()));
+      () => RemoteGetParkingsListBloc(sl()));
 }

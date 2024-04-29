@@ -31,37 +31,43 @@ final GoRouter routerConfig = GoRouter(
   initialLocation: RouterPath.init,
   routes: [
     GoRoute(
-      path: RouterPath.init,
+      path: '/',
       builder: (context, state) => const SplashScreen(),
-    ),
-    GoRoute(
-      path: RouterPath.termsConfirm,
-      builder: (context, state) => const TermsConditonAcceptScreen(),
       routes: [
         GoRoute(
-          path: RouterPath.termsNConditions,
-          builder: (context, state) => const TermsConditionsScreen(),
+          path: 'termsConfirm',
+          builder: (context, state) => const TermsConditonAcceptScreen(),
+          routes: [
+            GoRoute(
+              path: 'terms_conditions',
+              builder: (context, state) => const TermsConditionsScreen(),
+            ),
+            GoRoute(
+              path: 'intro',
+              builder: (context, state) => const AppIntroScreen(),
+            ),
+          ],
         ),
+
         GoRoute(
-          path: RouterPath.intro,
-          builder: (context, state) => const AppIntroScreen(),
+          path: 'login',
+          builder: (context, state) => const LoginScreen(),
+          routes: [
+            GoRoute(
+              path: 'userRegister',
+              builder: (context, state) => const UserRegistrationScreen(),
+            ),
+            GoRoute(
+              path: 'verifyOtp',
+              builder: (context, state) =>  VerifyOtpPage(
+                extraData: state.extra as Map<String, dynamic>?,
+              ),
+            ),
+          ],
         ),
-      ],
+      ]
     ),
-    GoRoute(
-      path: RouterPath.login,
-      builder: (context, state) => const LoginScreen(),
-      routes: [
-        GoRoute(
-          path: RouterPath.userRegister,
-          builder: (context, state) => const UserRegistrationScreen(),
-        ),
-        GoRoute(
-          path: RouterPath.verifyOtp,
-          builder: (context, state) => const VerifyOtpPage(),
-        ),
-      ],
-    ),
+
     GoRoute(
       path: RouterPath.home,
       builder: (context, state) => const DefaultTabController(

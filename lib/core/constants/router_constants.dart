@@ -2,12 +2,12 @@ class RouterPath {
   static const init = '/';
 
   static const termsConfirm = '/termsConfirm';
-  static const termsNConditions = 'terms_conditions'; // Remove the leading '/'
-  static const intro = 'intro'; // Remove the leading '/'
+  static const termsNConditions = '$termsConfirm/terms_conditions';
+  static const intro = '$termsConfirm/intro';
 
   static const login = '/login';
-  static const userRegister = 'userRegister'; // Remove the leading '/'
-  static const verifyOtp = 'verifyOtp'; // Remove the leading '/'
+  static const userRegister = '$login/userRegister';
+  static const verifyOtp = '$login/verifyOtp';
 
   static const home = '/home';
   static const editProfile = '/editprofile';
