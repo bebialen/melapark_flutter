@@ -8,6 +8,11 @@ import 'package:winpark/models/pre_book_timing.dart';
 
 abstract class BookingsRepository {
   Future<DataState<BookingDetailsApiResponse>> getCurrentBookings();
+
+
+
+
   Future<DataState<PreBookDetailsApiResponse>> getPreBookDeatils();
   Future<DataState<PrebookTimingApiResponse>> getPrebookTiming();
+
 }
