@@ -3,10 +3,10 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
-import 'package:winpark/features/auth/data/models/LoginModel.dart';
-import 'package:winpark/features/auth/data/models/RegisterModel.dart';
-import 'package:winpark/features/auth/data/models/VerifyOtpModel.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
+import 'package:winpark/models/post/LoginModel.dart';
+import 'package:winpark/models/post/RegisterModel.dart';
+import 'package:winpark/models/post/VerifyOtpModel.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 class AuthenticationRepositoryImpl implements AuthenticationRepository {

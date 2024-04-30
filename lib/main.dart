@@ -30,7 +30,7 @@ Future<void> main() async {
   runApp(MultiBlocProvider(
     providers: [
       BlocProvider(
-        create: (context) => AuthenticationBloc(),
+        create: (context) => AuthenticationBloc(sl.get()),
       ),
       BlocProvider<RemoteParkingspacesBloc>(
           create: (context) => sl()..add(const GetParkingspaces())),

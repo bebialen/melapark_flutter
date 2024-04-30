@@ -2,10 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/features/auth/data/models/LoginModel.dart';
-import 'package:winpark/features/auth/data/models/RegisterModel.dart';
-import 'package:winpark/features/auth/data/models/VerifyOtpModel.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/models/post/LoginModel.dart';
+import 'package:winpark/models/post/RegisterModel.dart';
+import 'package:winpark/models/post/VerifyOtpModel.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 part 'auth_state.dart';
