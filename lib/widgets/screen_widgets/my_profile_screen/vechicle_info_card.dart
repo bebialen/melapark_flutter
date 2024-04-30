@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
 class VehicleInfoCard extends StatelessWidget {
   final List<Vehicle> vehicles;
@@ -30,7 +32,11 @@ class VehicleInfoCard extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   child: ElevatedButton(
-                    onPressed: () {},
+        onPressed: () {
+      // Navigate to the VehicleInfoEditWidget using GoRouter
+      GoRouter.of(context).go('/editVehicle');
+    },
+
                     style: ElevatedButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(10),

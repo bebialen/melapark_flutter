@@ -4,7 +4,8 @@ import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_bookings_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
 
-class RemoteBookingsBloc extends Bloc<RemoteBookingsEvent, RemoteBookingsState> {
+class RemoteBookingsBloc
+    extends Bloc<RemoteBookingsEvent, RemoteBookingsState> {
   final GetBookingsUseCase _getBookingsUseCase;
   RemoteBookingsBloc(this._getBookingsUseCase)
       : super(const RemoteBookingsLoading()) {

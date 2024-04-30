@@ -1,6 +1,7 @@
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/models/get_vehicledetails_model.dart';
 import 'package:winpark/models/notification_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/models/pre_book_timing.dart';
@@ -9,8 +10,10 @@ import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 
-import '../models/pastbooking_model.dart';
+
+import '../models/getparkingslist_model.dart';
 part 'bookings_api_service.g.dart';
+
 
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
@@ -20,7 +23,7 @@ abstract class BookingsService {
   Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings({
     @Query("token") String? token,
   });
-
+//main page parking-space
   @GET('/api/usr_getdashboarddetails')
   Future<HttpResponse<BookingApiResponse>> getParkingspace({
     @Query("token") String? token,
@@ -32,16 +35,37 @@ abstract class BookingsService {
   Future<HttpResponse<NotificationApiResponse>> getNotification({
     @Query("token") String? token,
   });
-
+//profile info page
   @GET('/api/usr_getprofiledetails')
   Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
-
-  @GET('/api/usr_getpastbooking')
-  Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
+  //vehicle edit page
+  @GET('/api/usr_getmyvehdetails')
+  Future<HttpResponse<VehicleResponse>> getVehicleDetails({
     @Query("token") String? token,
   });
+      // //saveprofile
+    // @GET('/api/usr_getpastbooking')
+    // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
+    //   @Query("token") String? token,
+    // });
+
+
+
+
+
+//Alans territory dont come in;':)'
+
+  //parking spaceList
+  @GET('/api/usr_getparkingspacelist')
+  Future<HttpResponse<ParkingsListResponse>> getParkingsList({
+    @Query("token") String? token,
+    @Query("id") String? orgId,
+    @Query("lat") String? lat,
+    @Query("lng") String? lng,
+  });
+
 
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
@@ -57,8 +81,14 @@ abstract class BookingsService {
 
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
-    @Body() Map<String, dynamic> body,
-  );
+      @Body() Map<String, dynamic> body,
+      );
+
+  @POST('/api/usr_savevehdetails')
+  Future<dynamic> saveVehicleDetails(
+      @Body() Map<String, dynamic> body,
+      );
+
 
   // @POST('/api/usr_bookingstarted')
   // Future<dynamic> bookingStarted(
@@ -67,7 +97,6 @@ abstract class BookingsService {
 }
 
 
-// Create a Map containing the parameters
 
 
 
