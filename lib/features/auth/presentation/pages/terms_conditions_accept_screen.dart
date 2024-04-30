@@ -29,7 +29,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   margin: EdgeInsets.only(
                       bottom: MediaQuery.of(context).size.height / 2),
                   child: Image.asset(
-                    AssetsConstants.logo,
+                    AssetsConstants.demoLogo,
                     width: MediaQuery.of(context).size.width *
                         0.25,
                     height: MediaQuery.of(context).size.width *

@@ -88,9 +88,6 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
 */
   sl.registerSingleton<Dio>(Dio());
-  sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
-  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
-  sl.registerSingleton<AuthenticationRepositoryImpl>(AuthenticationRepositoryImpl(sl()));
   sl.registerSingleton<AuthenticationService>(AuthenticationService(sl()));
 
   sl.registerSingleton<AuthenticationRepository>(
