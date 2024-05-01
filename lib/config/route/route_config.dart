@@ -32,46 +32,41 @@ final GoRouter routerConfig = GoRouter(
   initialLocation: RouterPath.init,
   routes: [
     GoRoute(
-        path: '/',
-        builder: (context, state) => const SplashScreen(),
-        routes: [
-          GoRoute(
-            path: RouterPath.termsConfirm,
-            name: RouterPath.termsConfirm,
-            builder: (context, state) => const TermsConditonAcceptScreen(),
-            routes: [
-              GoRoute(
-                path: RouterPath.termsNConditions,
-                name: RouterPath.termsNConditions,
-                builder: (context, state) => const TermsConditionsScreen(),
-              ),
-              GoRoute(
-                path: RouterPath.intro,
-                name: RouterPath.intro,
-                builder: (context, state) => const AppIntroScreen(),
-              ),
-            ],
+      path: '/',
+      name: '/',
+      builder: (context, state) => const TermsConditonAcceptScreen(),
+      routes: [
+        GoRoute(
+          path: RouterPath.termsNConditions,
+          name: RouterPath.termsNConditions,
+          builder: (context, state) => const TermsConditionsScreen(),
+        ),
+        GoRoute(
+          path: RouterPath.intro,
+          name: RouterPath.intro,
+          builder: (context, state) => const AppIntroScreen(),
+        ),
+      ],
+    ),
+    GoRoute(
+      path: RouterPath.login,
+      name: RouterPath.login,
+      builder: (context, state) => const LoginScreen(),
+      routes: [
+        GoRoute(
+          path: RouterPath.userRegister,
+          name: RouterPath.userRegister,
+          builder: (context, state) => const UserRegistrationScreen(),
+        ),
+        GoRoute(
+          path: RouterPath.verifyOtp,
+          name: RouterPath.verifyOtp,
+          builder: (context, state) => VerifyOtpPage(
+            extraData: state.extra as Map<String, dynamic>?,
           ),
-          GoRoute(
-            path: RouterPath.login,
-            name: RouterPath.login,
-            builder: (context, state) => const LoginScreen(),
-            routes: [
-              GoRoute(
-                path: RouterPath.userRegister,
-                name: RouterPath.userRegister,
-                builder: (context, state) => const UserRegistrationScreen(),
-              ),
-              GoRoute(
-                path: RouterPath.verifyOtp,
-                name: RouterPath.verifyOtp,
-                builder: (context, state) => VerifyOtpPage(
-                  extraData: state.extra as Map<String, dynamic>?,
-                ),
-              ),
-            ],
-          ),
-        ]),
+        ),
+      ],
+    ),
 
     GoRoute(
       path: RouterPath.home,

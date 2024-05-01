@@ -64,6 +64,7 @@ dependencies:
   maps_launcher: ^2.2.1
 
   shared_preferences: ^2.2.3
+  flutter_native_splash: ^2.4.0
 
 dev_dependencies:
   flutter_test:
@@ -136,3 +137,7 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+
+
+ 
