@@ -9,9 +9,9 @@ const String termsNConditions =
 const String appTitle = 'Elvicto Winpark';
 
 const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
-const String tokenKey = '360b6969-e4e6-11ee-baec-06c1cd647290';
+const String tokenKey = '50573ff7-06b3-11ef-a113-06c1cd647290';
 const String latQuery = '8.550029';
 const String lngQuery = '76.916704';
-const String orgId = 'c7d6b0e4-713d-11ed-b14c-06c1cd647290';
+const String orgId = '9bb01c55-06b3-11ef-a113-06c1cd647290';
 
 
