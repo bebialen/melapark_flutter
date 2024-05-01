@@ -23,7 +23,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
   }
 
-
   @override
   void dispose() {
     _controller.dispose();
@@ -40,9 +39,8 @@ class _LoginScreenState extends State<LoginScreen> {
               color: Colors.black87,
             );
           } else {
-            context.go(RouterPath.verifyOtp,
-                extra: {"from": RouterPath.login, "phone": _controller.text}
-            );
+            context.pushNamed(RouterPath.verifyOtp,
+                extra: {"from": RouterPath.login, "phone": _controller.text});
           }
         },
         child: Container(
@@ -67,8 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image.asset(AssetsConstants.logo,
-                              height: 100,
-                              color: const Color(0xffADDE8C)),
+                              height: 100, color: const Color(0xffADDE8C)),
                         ],
                       ),
                       const Padding(
@@ -117,24 +114,29 @@ class _LoginScreenState extends State<LoginScreen> {
                         textAlignVertical: TextAlignVertical.center,
                         decoration: InputDecoration(
                           //labelText: 'Phone Number',
-                          label: !_isFocused ? Row(
-                            children: [
-                              SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: Image.asset(AssetsConstants.indian_flag),
-                              ),
-                              const SizedBox(width: 10,),
-                              const Text(
-                                "+91",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black,
-                                ),
-                              )
-                            ],
-                          ) : const Text("Phone Number"),
+                          label: !_isFocused
+                              ? Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 24,
+                                      height: 24,
+                                      child: Image.asset(
+                                          AssetsConstants.indian_flag),
+                                    ),
+                                    const SizedBox(
+                                      width: 10,
+                                    ),
+                                    const Text(
+                                      "+91",
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.black,
+                                      ),
+                                    )
+                                  ],
+                                )
+                              : const Text("Phone Number"),
                           prefix: Padding(
                             padding: const EdgeInsets.only(right: 10),
                             child: Row(
@@ -143,7 +145,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 SizedBox(
                                   width: 24,
                                   height: 24,
-                                  child: Image.asset(AssetsConstants.indian_flag),
+                                  child:
+                                      Image.asset(AssetsConstants.indian_flag),
                                 ),
                                 const SizedBox(width: 10),
                                 const Text(
@@ -185,8 +188,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         text: "Login",
                         onPressed: () {
                           context.read<AuthenticationBloc>().add(
-                            LoginEvent(phoneNumber),
-                          );
+                                LoginEvent(phoneNumber),
+                              );
                         },
                         width: MediaQuery.of(context).size.width * 0.9,
                         height: 50,
@@ -208,7 +211,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 20.0),
                       GestureDetector(
                         onTap: () {
-                          context.go(RouterPath.userRegister);
+                          context.pushNamed(RouterPath.userRegister);
                         },
                         child: const Text(
                           "Don't have an account? Register",
@@ -227,6 +230,5 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
-
   }
 }

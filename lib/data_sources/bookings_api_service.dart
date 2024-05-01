@@ -10,10 +10,13 @@ import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 
+import '../models/getcompanydetailsmodel.dart';
+import '../models/getenterprisedetailsmodel.dart';
+import '../models/getorgdetailsmodel.dart';
+import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
 part 'bookings_api_service.g.dart';
-
 
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class BookingsService {
@@ -45,15 +48,11 @@ abstract class BookingsService {
   Future<HttpResponse<VehicleResponse>> getVehicleDetails({
     @Query("token") String? token,
   });
-      // //saveprofile
-    // @GET('/api/usr_getpastbooking')
-    // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
-    //   @Query("token") String? token,
-    // });
-
-
-
-
+  // //saveprofile
+  // @GET('/api/usr_getpastbooking')
+  // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
+  //   @Query("token") String? token,
+  // });
 
 //Alans territory dont come in;':)'
 
@@ -66,6 +65,21 @@ abstract class BookingsService {
     @Query("lng") String? lng,
   });
 
+  @GET('/api//usr_getmyorgdetails')
+  Future<HttpResponse<GetOrgDetailsApiResponse>> getOrgDetails({
+    @Query("token") String? token,
+  });
+
+  @GET('/api//usr_getenterprise')
+  Future<HttpResponse<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails({
+    @Query("token") String? token,
+  });
+
+  @GET('/api//usr_getcompanyname')
+  Future<HttpResponse<GetCompanyDetailsApiResponse>> getCompanyDetails({
+    @Query("token") String? token,
+    @Query("orgid") String? orgid,
+  });
 
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
@@ -81,26 +95,16 @@ abstract class BookingsService {
 
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
-      @Body() Map<String, dynamic> body,
-      );
+    @Body() Map<String, dynamic> body,
+  );
 
   @POST('/api/usr_savevehdetails')
   Future<dynamic> saveVehicleDetails(
-      @Body() Map<String, dynamic> body,
-      );
-
+    @Body() Map<String, dynamic> body,
+  );
 
   // @POST('/api/usr_bookingstarted')
   // Future<dynamic> bookingStarted(
   //   @Body() Map<String, dynamic> body,
   // );
 }
-
-
-
-
-
-
-
-
-

@@ -8,7 +8,7 @@ import 'package:winpark/widgets/custom_button.dart';
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
-   VerifyOtpPage({Key? key, this.extraData}) : super(key: key);
+  VerifyOtpPage({Key? key, this.extraData}) : super(key: key);
 
   @override
   _VerifyOtpPageState createState() => _VerifyOtpPageState();
@@ -52,12 +52,18 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                 children: [
                   const Text(
                     "Verification Code",
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: Colors.black54),
+                    style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black54),
                   ),
                   const SizedBox(height: 0),
                   Text(
                     "Enter verification code sent to ${widget.extraData?['phone']}",
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black54),
+                    style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.black54),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -100,8 +106,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     text: "Verify",
                     onPressed: () {
                       context.read<AuthenticationBloc>().add(
-                        OtpVerifyEvent(widget.extraData?['phone']!, otp),
-                      );
+                            OtpVerifyEvent(widget.extraData?['phone']!, otp),
+                          );
                     },
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: 50,
@@ -113,16 +119,25 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Didn't receive OTP?",
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black54),),
-                        Text("Resend OTP 57",
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Colors.black54),),
+                        Text(
+                          "Didn't receive OTP?",
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black54),
+                        ),
+                        Text(
+                          "Resend OTP 57",
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black54),
+                        ),
                       ],
                     ),
                   ),
                 ],
               ),
-
             ],
           ),
         ),

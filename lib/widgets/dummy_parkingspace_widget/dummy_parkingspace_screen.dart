@@ -13,7 +13,12 @@ import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/models/getparkingslist_model.dart';
+import 'package:winpark/core/constants/router_constants.dart';
+
+import 'package:winpark/models/getorgdetails.dart';
+import 'package:winpark/models/getparkingslist_model.dart'
+    as ParkingsListResponse;
+import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/ribbonbutton.dart';
 import 'dart:convert';
@@ -22,9 +27,9 @@ import '../../core/constants/notificationconstants.dart';
 import '../Custom_list.dart';
 
 class DummyParkingspaceScreen extends StatefulWidget {
-  final ParkingsListResponse? parkingsList;
+  final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final String token;
-  final String orgId;
+  final Organization organization;
   final double? lat;
   final double? lng;
 
@@ -32,7 +37,7 @@ class DummyParkingspaceScreen extends StatefulWidget {
     Key? key,
     this.parkingsList,
     required this.token,
-    required this.orgId,
+    required this.organization,
     this.lat,
     this.lng,
   }) : super(key: key);
@@ -312,6 +317,14 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           ],
                         ),
                         onTap: () {
+                          context.pushNamed(RouterPath.bookingPage,
+                              extra: widget.organization,
+                              queryParameters: {
+                                "parkingSpaceId": state
+                                    .getParkingsListApiResponse
+                                    ?.parkingSpaces[index]
+                                    .parkingSpaceId
+                              });
                           setState(() {
                             _selectedIndex = index;
                             _carouselController.animateToPage(index);

@@ -19,7 +19,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final TextEditingController _emailcontroller = TextEditingController();
   final TextEditingController _fullnamecontroller = TextEditingController();
   bool _isFocused = false;
-  String phoneNumber = '', email = '',  fullName = '';
+  String phoneNumber = '', email = '', fullName = '';
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           if (state is AuthStateInit) {
             const CircularProgressIndicator();
           } else {
-            context.go(RouterPath.verifyOtp, extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
+            context.pushNamed(RouterPath.verifyOtp,
+                extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
           }
         },
         child: Stack(
@@ -47,7 +48,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
               child: Column(
                 children: [
                   const SizedBox(height: 20.0),
-                  Image.asset(AssetsConstants.logo, height: 75, color: Colors.white,),
+                  Image.asset(
+                    AssetsConstants.logo,
+                    height: 75,
+                    color: Colors.white,
+                  ),
                   const SizedBox(height: 100.0),
                   Center(
                     child: SizedBox(
@@ -59,12 +64,15 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                             Card(
                               elevation: 20.0,
                               shape: const RoundedRectangleBorder(
-                                borderRadius: BorderRadius.all(Radius.circular(20.0)),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(20.0)),
                               ),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 20.0),
                                 color: Colors.white,
-                                height: MediaQuery.of(context).size.height * 0.55, // 60% of the screen height
+                                height: MediaQuery.of(context).size.height *
+                                    0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
                                 child: SingleChildScrollView(
                                   child: Column(
@@ -97,36 +105,47 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         ),
                                         keyboardType: TextInputType.phone,
                                         textAlign: TextAlign.start,
-                                        textAlignVertical: TextAlignVertical.center,
+                                        textAlignVertical:
+                                            TextAlignVertical.center,
                                         decoration: InputDecoration(
                                           //labelText: 'Phone Number',
-                                          label: !_isFocused ? Row(
-                                            children: [
-                                              SizedBox(
-                                                width: 24,
-                                                height: 24,
-                                                child: Image.asset(AssetsConstants.indian_flag),
-                                              ),
-                                              const SizedBox(width: 10,),
-                                              const Text(
-                                                "+91",
-                                                style: TextStyle(
-                                                  fontSize: 15,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.black,
-                                                ),
-                                              )
-                                            ],
-                                          ) : const Text("Phone Number"),
+                                          label: !_isFocused
+                                              ? Row(
+                                                  children: [
+                                                    SizedBox(
+                                                      width: 24,
+                                                      height: 24,
+                                                      child: Image.asset(
+                                                          AssetsConstants
+                                                              .indian_flag),
+                                                    ),
+                                                    const SizedBox(
+                                                      width: 10,
+                                                    ),
+                                                    const Text(
+                                                      "+91",
+                                                      style: TextStyle(
+                                                        fontSize: 15,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        color: Colors.black,
+                                                      ),
+                                                    )
+                                                  ],
+                                                )
+                                              : const Text("Phone Number"),
                                           prefix: Padding(
-                                            padding: const EdgeInsets.only(right: 10),
+                                            padding: const EdgeInsets.only(
+                                                right: 10),
                                             child: Row(
                                               mainAxisSize: MainAxisSize.min,
                                               children: [
                                                 SizedBox(
                                                   width: 24,
                                                   height: 24,
-                                                  child: Image.asset(AssetsConstants.indian_flag),
+                                                  child: Image.asset(
+                                                      AssetsConstants
+                                                          .indian_flag),
                                                 ),
                                                 const SizedBox(width: 10),
                                                 const Text(
@@ -146,7 +165,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             color: Colors.black,
                                           ),
                                           border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(10.0),
+                                            borderRadius:
+                                                BorderRadius.circular(10.0),
                                           ),
                                         ),
                                         onTap: () {
@@ -169,11 +189,13 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           fontWeight: FontWeight.normal,
                                           color: Colors.black,
                                         ),
-                                        keyboardType: TextInputType.emailAddress,
+                                        keyboardType:
+                                            TextInputType.emailAddress,
                                         decoration: InputDecoration(
                                           labelText: 'Email',
                                           border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(10.0),
+                                            borderRadius:
+                                                BorderRadius.circular(10.0),
                                           ),
                                         ),
                                         onTap: () {
@@ -183,7 +205,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         },
                                         onChanged: (value) {
                                           setState(() {
-                                            email = value; // Storing the entered phone number
+                                            email =
+                                                value; // Storing the entered phone number
                                             _isFocused = value.isNotEmpty;
                                           });
                                         },
@@ -196,11 +219,13 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           fontWeight: FontWeight.normal,
                                           color: Colors.black,
                                         ),
-                                        keyboardType: TextInputType.emailAddress,
+                                        keyboardType:
+                                            TextInputType.emailAddress,
                                         decoration: InputDecoration(
                                           labelText: 'Full Name',
                                           border: OutlineInputBorder(
-                                            borderRadius: BorderRadius.circular(10.0),
+                                            borderRadius:
+                                                BorderRadius.circular(10.0),
                                           ),
                                         ),
                                         onTap: () {
@@ -210,7 +235,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         },
                                         onChanged: (value) {
                                           setState(() {
-                                            email = value; // Storing the entered phone number
+                                            email =
+                                                value; // Storing the entered phone number
                                             _isFocused = value.isNotEmpty;
                                           });
                                         },
@@ -220,12 +246,17 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         shape: ButtonShape.rounded,
                                         color: const Color(0xff3E7C0F),
                                         text: "Register",
-                                        onPressed: (){
-                                          context.read<AuthenticationBloc>().add(
-                                            UserRegisterEvent(phoneNumber, fullName, email),
-                                          );
+                                        onPressed: () {
+                                          context
+                                              .read<AuthenticationBloc>()
+                                              .add(
+                                                UserRegisterEvent(phoneNumber,
+                                                    fullName, email),
+                                              );
                                         },
-                                        width: MediaQuery.of(context).size.width * 0.9,
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.9,
                                         height: 50,
                                         textColor: Colors.white,
                                       ),
