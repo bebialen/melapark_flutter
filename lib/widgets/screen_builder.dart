@@ -3,10 +3,19 @@ import 'package:winpark/widgets/appbar_widgets/AppBarBuilder.dart';
 
 class ScreenBuilderWidget extends StatelessWidget {
   final Widget child;
+  final Widget pageTitle;
+  final showDrawer;
+  final bool isProfileSection;
+
+  final void Function()? openDrawer;
 
   const ScreenBuilderWidget({
     Key? key,
+    required this.pageTitle,
     required this.child,
+    this.showDrawer = false,
+
+    this.isProfileSection = false,  void Function()? this.openDrawer, // Default value is false
   }) : super(key: key);
 
   @override
@@ -19,7 +28,7 @@ class ScreenBuilderWidget extends StatelessWidget {
       children: [
         SizedBox(
           height: appBarHeight,
-          child: AppBarBuilder.buildAppBar(context),
+          child: AppBarBuilder.buildAppBar(context,title: pageTitle, showDrawer: showDrawer, openDrawer: openDrawer),
         ),
         Positioned.fill(
           top: appBarHeight - 16,

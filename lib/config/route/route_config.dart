@@ -13,6 +13,7 @@ import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
+import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
@@ -31,57 +32,72 @@ final GoRouter routerConfig = GoRouter(
   initialLocation: RouterPath.init,
   routes: [
     GoRoute(
-      path: RouterPath.init,
-      builder: (context, state) => const SplashScreen(),
-    ),
-    GoRoute(
-      path: RouterPath.termsConfirm,
-      builder: (context, state) => const TermsConditonAcceptScreen(),
-      routes: [
-        GoRoute(
-          path: RouterPath.termsNConditions,
-          builder: (context, state) => const TermsConditionsScreen(),
-        ),
-        GoRoute(
-          path: RouterPath.intro,
-          builder: (context, state) => const AppIntroScreen(),
-        ),
-      ],
-    ),
-    GoRoute(
-      path: RouterPath.login,
-      builder: (context, state) => const LoginScreen(),
-      routes: [
-        GoRoute(
-          path: RouterPath.userRegister,
-          builder: (context, state) => const UserRegistrationScreen(),
-        ),
-        GoRoute(
-          path: RouterPath.verifyOtp,
-          builder: (context, state) => const VerifyOtpPage(),
-        ),
-      ],
-    ),
+        path: '/',
+        builder: (context, state) => const SplashScreen(),
+        routes: [
+          GoRoute(
+            path: RouterPath.termsConfirm,
+            name: RouterPath.termsConfirm,
+            builder: (context, state) => const TermsConditonAcceptScreen(),
+            routes: [
+              GoRoute(
+                path: RouterPath.termsNConditions,
+                name: RouterPath.termsNConditions,
+                builder: (context, state) => const TermsConditionsScreen(),
+              ),
+              GoRoute(
+                path: RouterPath.intro,
+                name: RouterPath.intro,
+                builder: (context, state) => const AppIntroScreen(),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: RouterPath.login,
+            name: RouterPath.login,
+            builder: (context, state) => const LoginScreen(),
+            routes: [
+              GoRoute(
+                path: RouterPath.userRegister,
+                name: RouterPath.userRegister,
+                builder: (context, state) => const UserRegistrationScreen(),
+              ),
+              GoRoute(
+                path: RouterPath.verifyOtp,
+                name: RouterPath.verifyOtp,
+                builder: (context, state) => VerifyOtpPage(
+                  extraData: state.extra as Map<String, dynamic>?,
+                ),
+              ),
+            ],
+          ),
+        ]),
+
     GoRoute(
       path: RouterPath.home,
+      name: RouterPath.home,
       builder: (context, state) => const DefaultTabController(
         length: 4, // The number of tabs
         child: Home(),
       ),
     ),
     GoRoute(
-      path: RouterPath.editProfile,
-      builder: (context, state) => Placeholder()
-    ),
+        path: RouterPath.editProfile,
+        name: RouterPath.editProfile,
+        builder: (context, state) => const ChangeProfileScreen()),
     GoRoute(
         path: RouterPath.editVehicle,
-        builder: (context, state) => ChangeVehicleDetailsPage()
-    ),
+        name: RouterPath.editVehicle,
+        builder: (context, state) => ChangeVehicleDetailsPage()),
 
     // dummy page
     GoRoute(
-        path: RouterPath.parkingsLists,
-        builder: (context, state) => DummyParkingspaceScreen(orgId:orgId ,token:Token)
+      path: RouterPath.parkingsLists,
+      name: RouterPath.parkingsLists,
+      builder: (context, state) {
+        Organization org = state.extra as Organization;
+        return DummyParkingspaceScreen(organization: org, token: Token);
+      },
     ),
 
     //     path: RouterPath.editProfile,
@@ -105,6 +121,10 @@ final GoRouter routerConfig = GoRouter(
             organization: org,
             parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "");
       },
-    )
+    ),
+    GoRoute(
+        name: RouterPath.orgDetails,
+        path: RouterPath.orgDetails,
+        builder: (context, state) => const EditOrgDetailsPage()),
   ],
 );

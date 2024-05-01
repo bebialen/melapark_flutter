@@ -1,60 +1,19 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-
-import '../../permissions/location_permission/printCurrentLocation.dart';
+import 'package:flutter/widgets.dart';
 
 class AppBarBuilder {
-  static AppBar buildAppBar(BuildContext context) {
+  static AppBar buildAppBar(BuildContext context,
+      {required Widget title, bool? showDrawer, void Function()? openDrawer}) {
     double screenHeight = MediaQuery.of(context).size.height;
     double appBarHeight = screenHeight * 0.15;
 
     return AppBar(
-      title: FutureBuilder<String>(
-        future: printCurrentLocationName(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.done &&
-              snapshot.hasData) {
-            String locationName = snapshot.data ?? 'Parkingspaces';
-            return Row(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 19.0),
-                  child: Text(
-                    locationName,
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.only(left: 5.0),
-                  child: Icon(
-                    Icons.location_on,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            );
-          } else {
-            return const Row(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(left: 19.0),
-                  child: Text(
-                    'No GPS',
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(left: 5.0),
-                  child: Icon(
-                    Icons.location_off,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
-            );
-          }
-        },
-      ),
+      // title: title,
+      leading: Container(),
       flexibleSpace: Stack(
+
+        alignment: Alignment.bottomLeft,
         children: [
           Container(
             decoration: const BoxDecoration(
@@ -64,6 +23,30 @@ class AppBarBuilder {
               ),
             ),
           ),
+          showDrawer == true
+              ? Positioned(
+            bottom: 20,
+            left: 4,
+            child: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () {
+                // Add your onTap logic here, for example, navigate to another screen
+                if(openDrawer != null) {
+                  openDrawer();
+                }
+              },
+              child: Container(
+                // decoration: BoxDecoration(border: Border.all(color: Colors.black, width: 1)),
+                padding: EdgeInsets.fromLTRB(8, 16, 16, 8),
+                child: Image.asset(
+                  'assets/images/menu_icon.png',
+                  width: 30,
+                ),
+              ),
+            ),
+          )
+              : SizedBox(),
+          Positioned(child: title, bottom: 30, left: showDrawer != null && showDrawer ? 60 : 10)
         ],
       ),
       toolbarHeight: appBarHeight,

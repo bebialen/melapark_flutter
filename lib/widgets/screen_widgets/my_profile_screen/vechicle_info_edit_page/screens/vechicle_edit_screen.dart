@@ -15,8 +15,6 @@ import '../widgets/vehicle_number_textfield.dart';
 
 class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
-
-
   ChangeVehicleDetailsWidget({Key? key, this.vehicleDetailsApiResponse})
       : super(key: key);
 
@@ -85,7 +83,7 @@ class BottomWidget extends StatelessWidget {
       RoundedDropdownField(
       hintText: 'Select',
       value: null,
-      items: ['select an option', 'Car', ],
+      items: ['select an option', 'Car'],
       onChanged: (value) {
         print('Selected value: $value');
       },
@@ -131,9 +129,6 @@ class BottomWidget extends StatelessWidget {
             ),
           ],
         )
-
-
-
       ],
     );
   }

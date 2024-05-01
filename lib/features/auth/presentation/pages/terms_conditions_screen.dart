@@ -27,7 +27,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.blueAccent,),
+          icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F),),
           onPressed: () {
             context.pop();
           },

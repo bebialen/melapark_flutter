@@ -52,8 +52,20 @@ class PersonalInfoCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: Icon(Icons.edit),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Image.asset(
+                          'assets/images/edit_pencil.png',
+                          width: 20, // Adjust width as needed
+                          height: 20, // Adjust height as needed
+                        ),
+                        SizedBox(width: 0), // Adjust spacing as needed
+                        // Text('Edit Profile'),
+                      ],
+                    ),
                   ),
+
                   contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 ),
               ],
