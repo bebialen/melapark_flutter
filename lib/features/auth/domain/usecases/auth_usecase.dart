@@ -3,6 +3,7 @@ import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
 import 'package:winpark/models/post/VerifyOtpModel.dart';
+import 'package:winpark/models/verify_otp_response.dart';
 
 class AuthenticationUseCase {
   final AuthenticationRepository _authenticationRepository;
@@ -13,11 +14,12 @@ class AuthenticationUseCase {
     return _authenticationRepository.loginUser(phone);
   }
 
-  Future<DataState<RegisterModel>> registerUser(String? phone, String? name, String? email) {
+  Future<DataState<RegisterModel>> registerUser(
+      String? phone, String? name, String? email) {
     return _authenticationRepository.registerUser(phone, name, email);
   }
 
-  Future<DataState<VerifyOtpModel>> verifyOtp(String? phone, String? otp) {
+  Future<DataState<VerifyOtpResponse>> verifyOtp(String? phone, String? otp) {
     return _authenticationRepository.verifyOtp(phone, otp);
   }
 }

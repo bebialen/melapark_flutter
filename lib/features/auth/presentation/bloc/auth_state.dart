@@ -3,9 +3,10 @@ part of 'auth_block.dart';
 abstract class AuthenticationState extends Equatable {
   final LoginModel? loginModel;
   final RegisterModel? registerModel;
-  final VerifyOtpModel? verifyOtpModel;
+  final VerifyOtpResponse? verifyOtpModel;
   final DioException? error;
-  const AuthenticationState({this.loginModel, this.registerModel, this.verifyOtpModel, this.error});
+  const AuthenticationState(
+      {this.loginModel, this.registerModel, this.verifyOtpModel, this.error});
 
   @override
   List<Object?> get props => [loginModel, registerModel, verifyOtpModel, error];
@@ -50,7 +51,7 @@ class AuthRegistered extends AuthenticationState {
 class AuthRegisteredFailed extends AuthenticationState {}
 
 class AuthOtpVerified extends AuthenticationState {
-  final VerifyOtpModel state;
+  final VerifyOtpResponse state;
 
   const AuthOtpVerified(this.state);
 }
