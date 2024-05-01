@@ -1,7 +1,7 @@
 import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/features/auth/data/models/LoginModel.dart';
-import 'package:winpark/features/auth/data/models/RegisterModel.dart';
-import 'package:winpark/features/auth/data/models/VerifyOtpModel.dart';
+import 'package:winpark/models/post/LoginModel.dart';
+import 'package:winpark/models/post/RegisterModel.dart';
+import 'package:winpark/models/post/VerifyOtpModel.dart';
 
 abstract class AuthenticationRepository {
   Future<DataState<LoginModel>> loginUser(String? phone);

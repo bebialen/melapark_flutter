@@ -2,9 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/features/auth/data/models/LoginModel.dart';
-import 'package:winpark/features/auth/data/models/RegisterModel.dart';
-import 'package:winpark/features/auth/data/models/VerifyOtpModel.dart';
+import 'package:winpark/models/post/LoginModel.dart';
+import 'package:winpark/models/post/RegisterModel.dart';
+import 'package:winpark/models/post/VerifyOtpModel.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 part 'auth_api_service.g.dart';

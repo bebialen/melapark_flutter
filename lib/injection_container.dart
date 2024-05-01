@@ -3,6 +3,9 @@ import 'package:get_it/get_it.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
+import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dart';
+import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';

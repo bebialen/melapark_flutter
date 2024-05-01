@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_event.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
@@ -51,6 +50,10 @@ Future<void> main() async {
   ]);
   runApp(MultiBlocProvider(
     providers: [
+      BlocProvider(
+        create: (context) => AuthenticationBloc(sl.get()),
+      ),
+
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
       BlocProvider<RemoteParkingspacesBloc>(
           create: (context) => sl()..add(const GetParkingspaces())),
