@@ -24,6 +24,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     final String? phoneNumber = widget.extraData?['phone'];
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F)),
           onPressed: () {
@@ -59,7 +61,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   ),
                   const SizedBox(height: 0),
                   Text(
-                    "Enter verification code sent to ${widget.extraData?['phone']}",
+                    "Enter verification code sent to +91 ${widget.extraData?['phone']}",
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -101,7 +103,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   ),
                   const SizedBox(height: 20),
                   CustomButton(
-                    shape: ButtonShape.rounded,
+                    shape: ButtonShape.semiRounded,
                     color: const Color(0xff3E7C0F),
                     text: "Verify",
                     onPressed: () {

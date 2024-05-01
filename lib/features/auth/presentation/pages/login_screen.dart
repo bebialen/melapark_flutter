@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
+import 'package:winpark/widgets/notification.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -15,18 +18,28 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
+  final FocusNode _focus = FocusNode();
   bool _isFocused = false;
   String phoneNumber = '';
 
   @override
   void initState() {
     super.initState();
+    _focus.addListener(_onFocusChange);
   }
 
   @override
   void dispose() {
     _controller.dispose();
     super.dispose();
+    _focus.removeListener(_onFocusChange);
+    _focus.dispose();
+  }
+
+  void _onFocusChange() {
+    debugPrint("Focus: ${_focus.hasFocus.toString()}");
+
+    _isFocused = _focus.hasFocus;
   }
 
   @override
@@ -44,188 +57,180 @@ class _LoginScreenState extends State<LoginScreen> {
           }
         },
         child: Container(
-          height: MediaQuery.of(context).size.height,
           decoration: const BoxDecoration(
             image: DecorationImage(
               image: AssetImage(AssetsConstants.homeBgm),
               fit: BoxFit.fill,
             ),
           ),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.60,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 50),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SizedBox(height: 50),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Image.asset(AssetsConstants.logo,
+                            height: 100, color: const Color(0xffADDE8C)),
+                      ],
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.only(left: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Image.asset(AssetsConstants.logo,
-                              height: 100, color: const Color(0xffADDE8C)),
+                          Text(
+                            "To Continue",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 20.0,
+                              fontWeight: FontWeight.w300,
+                            ),
+                          ),
+                          Text(
+                            "Log In!",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 30.0,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ],
                       ),
-                      const Padding(
-                        padding: EdgeInsets.only(left: 10),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "To Continue",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20.0,
-                                fontWeight: FontWeight.w300,
-                              ),
-                            ),
-                            Text(
-                              "Log In!",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 30.0,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  color: Colors.white,
-                  height: MediaQuery.of(context).size.height * 0.40,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      TextFormField(
-                        controller: _controller,
-                        style: const TextStyle(
+              ),
+              Container(
+                padding: const EdgeInsets.all(20.0),
+                color: Colors.white,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    TextFormField(
+                      focusNode: _focus,
+                      controller: _controller,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.normal,
+                        color: Colors.black,
+                      ),
+                      keyboardType: TextInputType.phone,
+                      textAlign: TextAlign.start,
+                      textAlignVertical: TextAlignVertical.center,
+                      decoration: InputDecoration(
+                        //labelText: 'Phone Number',
+                        floatingLabelBehavior: FloatingLabelBehavior.always,
+
+                        label: const Text("Phone Number"),
+                        prefixIcon: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: Image.asset(AssetsConstants.indian_flag),
+                              ),
+                              const SizedBox(width: 10),
+                              const Text(
+                                "+91",
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        prefixStyle: const TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.normal,
+                          fontWeight: FontWeight.w500,
                           color: Colors.black,
                         ),
-                        keyboardType: TextInputType.phone,
-                        textAlign: TextAlign.start,
-                        textAlignVertical: TextAlignVertical.center,
-                        decoration: InputDecoration(
-                          //labelText: 'Phone Number',
-                          label: !_isFocused
-                              ? Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 24,
-                                      height: 24,
-                                      child: Image.asset(
-                                          AssetsConstants.indian_flag),
-                                    ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
-                                    const Text(
-                                      "+91",
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w500,
-                                        color: Colors.black,
-                                      ),
-                                    )
-                                  ],
-                                )
-                              : const Text("Phone Number"),
-                          prefix: Padding(
-                            padding: const EdgeInsets.only(right: 10),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                SizedBox(
-                                  width: 24,
-                                  height: 24,
-                                  child:
-                                      Image.asset(AssetsConstants.indian_flag),
-                                ),
-                                const SizedBox(width: 10),
-                                const Text(
-                                  "+91",
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black,
-                                  ),
-                                )
-                              ],
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20.0),
+                          borderSide:
+                              const BorderSide(color: booking_grey, width: 2.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20.0),
+                          borderSide: const BorderSide(
+                              color: booking_green, width: 2.0),
+                        ),
+
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(20.0),
+                          borderSide:
+                              const BorderSide(color: booking_grey, width: 2.0),
+                        ),
+                      ),
+                      onTap: () {},
+                      onChanged: (value) {
+                        setState(() {
+                          phoneNumber = value;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 16.0),
+                    CustomButton(
+                      shape: ButtonShape.rounded,
+                      color: const Color(0xff3E7C0F),
+                      text: "Login",
+                      onPressed: () {
+                        context.read<AuthenticationBloc>().add(
+                              LoginEvent(phoneNumber),
+                            );
+                      },
+                      height: 44,
+                      textColor: Colors.white,
+                    ),
+                    const SizedBox(height: 16.0),
+                    const Text('or'),
+                    const SizedBox(height: 16.0),
+                    CustomButton(
+                      shape: ButtonShape.rounded,
+                      color: Colors.white,
+                      text: "Continue with Google",
+                      iconPath: AssetsConstants.google,
+                      onPressed: () {},
+                      height: 44,
+                      textColor: Colors.grey,
+                    ),
+                    const SizedBox(height: 16.0),
+                    GestureDetector(
+                      onTap: () {
+                        context.pushNamed(RouterPath.userRegister);
+                      },
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Don't have an account? ",
+                            style: TextStyle(
+                              color: booking_grey,
                             ),
                           ),
-                          prefixStyle: const TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w500,
-                            color: Colors.black,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.0),
-                          ),
-                        ),
-                        onTap: () {
-                          setState(() {
-                            _isFocused = true;
-                          });
-                        },
-                        onChanged: (value) {
-                          setState(() {
-                            phoneNumber = value;
-                            _isFocused = value.isNotEmpty;
-                          });
-                        },
+                          Text(
+                            "Register",
+                            style: TextStyle(
+                              color: booking_green,
+                            ),
+                          )
+                        ],
                       ),
-                      const SizedBox(height: 30.0),
-                      CustomButton(
-                        shape: ButtonShape.rounded,
-                        color: const Color(0xff3E7C0F),
-                        text: "Login",
-                        onPressed: () {
-                          context.read<AuthenticationBloc>().add(
-                                LoginEvent(phoneNumber),
-                              );
-                        },
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        height: 50,
-                        textColor: Colors.white,
-                      ),
-                      const SizedBox(height: 20.0),
-                      const Text('or'),
-                      const SizedBox(height: 20.0),
-                      CustomButton(
-                        shape: ButtonShape.rounded,
-                        color: Colors.white,
-                        text: "Continue with Google",
-                        iconPath: AssetsConstants.google,
-                        onPressed: () {},
-                        width: MediaQuery.of(context).size.width * 0.9,
-                        height: 50,
-                        textColor: Colors.grey,
-                      ),
-                      const SizedBox(height: 20.0),
-                      GestureDetector(
-                        onTap: () {
-                          context.pushNamed(RouterPath.userRegister);
-                        },
-                        child: const Text(
-                          "Don't have an account? Register",
-                          style: TextStyle(
-                            color: Colors.blue,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 20.0),
-                    ],
-                  ),
+                    ),
+                    // const SizedBox(height: 20.0),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
