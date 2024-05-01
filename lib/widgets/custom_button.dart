@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-enum ButtonShape { rectangular, circular, rounded }
+enum ButtonShape { rectangular, circular, rounded, semiRounded }
 
 class CustomButton extends StatelessWidget {
   final String text;
@@ -37,7 +37,10 @@ class CustomButton extends StatelessWidget {
           shape: MaterialStateProperty.all<OutlinedBorder>(
             _getButtonShape(),
           ),
-          side: color == Colors.white ? MaterialStateProperty.all<BorderSide>(BorderSide(color: Colors.grey)) : null,
+          side: color == Colors.white
+              ? MaterialStateProperty.all<BorderSide>(
+                  BorderSide(color: Colors.grey))
+              : null,
         ),
         child: _buildButtonContent(),
       ),
@@ -58,11 +61,10 @@ class CustomButton extends StatelessWidget {
           Text(
             text,
             style: TextStyle(
-              color: textColor,
-              fontSize: 16.0,
-              fontWeight: FontWeight.w400,
-              letterSpacing: 1.0
-            ),
+                color: textColor,
+                fontSize: 16.0,
+                fontWeight: FontWeight.w400,
+                letterSpacing: 1.0),
           ),
         ],
       );
@@ -70,11 +72,10 @@ class CustomButton extends StatelessWidget {
       return Text(
         text,
         style: TextStyle(
-          color: textColor,
-          fontSize: 16.0,
+            color: textColor,
+            fontSize: 16.0,
             fontWeight: FontWeight.w400,
-            letterSpacing: 1.0
-        ),
+            letterSpacing: 1.0),
       );
     }
   }
@@ -88,6 +89,10 @@ class CustomButton extends StatelessWidget {
           borderRadius: BorderRadius.zero,
         );
       case ButtonShape.rounded:
+        return RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20.0),
+        );
+      case ButtonShape.semiRounded:
         return RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8.0),
         );
