@@ -5,7 +5,7 @@ class RouterPath {
   static const termsNConditions = 'terms_conditions';
   static const intro = 'intro';
 
-  static const login = 'login';
+  static const login = '/login';
   static const userRegister = 'userRegister';
   static const verifyOtp = 'verifyOtp';
 
