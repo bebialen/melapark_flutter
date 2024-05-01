@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
@@ -11,6 +12,7 @@ import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
@@ -49,8 +51,8 @@ Future<void> main() async {
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
-  // WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
-  // FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
+  FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(MultiBlocProvider(
     providers: [
       BlocProvider(
@@ -99,60 +101,31 @@ Future<void> main() async {
   ));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    context.read<AuthenticationBloc>().add(AppStarted());
+    super.initState();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme(),
-      title: "Win Park",
-      routerConfig: routerConfig,
-      // home: DefaultTabController(
-      //   length: 3,
-      //   child: Scaffold(
-      //     //appBar: AppBarBuilder.buildAppBar(context), // Pass context if required
-      //     body: const TabBarView(
-      //       children: [
-      //         // Adjust widgets according to the number of tabs
-      //         Parkingspaces(),
-      //         DailyBookings(),
-      //         NotificationPage(),
-      //       ],
-      //     ),
-      //     bottomNavigationBar: TabBar(
-      //       tabs: [
-      //         const Tab(icon: Icon(Icons.home)),
-      //         Tab(
-      //           icon: Builder(
-      //             builder: (context) {
-      //               final TabController tabController =
-      //                   DefaultTabController.of(context);
-      //               final bool isSelected = tabController.index == 1;
-      //               // Apply color filter to the image based on whether the tab is selected
-      //               return SvgPicture.asset(
-      //                 'assets/images/icon_booking_new.svg',
-      //                 width: 24,
-      //                 height: 24,
-      //                 // ignore: deprecated_member_use
-      //                 color: isSelected ? Colors.green : Colors.black,
-      //                 // ignore: deprecated_member_use
-      //                 colorBlendMode: BlendMode.modulate,
-      //               );
-      //             },
-      //           ),
-      //         ),
-      //         const Tab(icon: Icon(Icons.notification_add_rounded)),
-      //       ],
-      //       indicatorSize: TabBarIndicatorSize.tab,
-      //       indicatorPadding: EdgeInsets.symmetric(horizontal: 16.0),
-      //       unselectedLabelColor: Colors.black,
-      //       // Set the selected (active) icon color to green
-      //       labelColor: Colors.green,
-      //     ),
-      //   ),
-      // ),
+    return BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      builder: (_, state) {
+        return MaterialApp.router(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.theme(),
+          title: "Win Park",
+          routerConfig: generateRouteConfig(state),
+        );
+      },
     );
   }
 }

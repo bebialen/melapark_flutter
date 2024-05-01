@@ -7,6 +7,7 @@ import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
 import 'package:winpark/models/post/VerifyOtpModel.dart';
+import 'package:winpark/models/verify_otp_response.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 class AuthenticationRepositoryImpl implements AuthenticationRepository {
@@ -34,13 +35,11 @@ class AuthenticationRepositoryImpl implements AuthenticationRepository {
   }
 
   @override
-  Future<DataState<RegisterModel>> registerUser(String? phone, String? name, String? email) async {
+  Future<DataState<RegisterModel>> registerUser(
+      String? phone, String? name, String? email) async {
     try {
       final httpResponse = await authenticationService.registerUser(
-        phone: phone,
-        name: name,
-        email: email
-      );
+          phone: phone, name: name, email: email);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {
@@ -56,11 +55,12 @@ class AuthenticationRepositoryImpl implements AuthenticationRepository {
   }
 
   @override
-  Future<DataState<VerifyOtpModel>> verifyOtp(String? phone, String? otp) async {
+  Future<DataState<VerifyOtpResponse>> verifyOtp(
+      String? phone, String? otp) async {
     try {
       final httpResponse = await authenticationService.verifyOtp(
-          phone: phone,
-          otp: otp,
+        phone: phone,
+        otp: otp,
       );
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);

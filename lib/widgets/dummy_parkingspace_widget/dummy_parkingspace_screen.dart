@@ -28,7 +28,6 @@ import '../Custom_list.dart';
 
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
-  final String token;
   final Organization organization;
   final double? lat;
   final double? lng;
@@ -36,7 +35,6 @@ class DummyParkingspaceScreen extends StatefulWidget {
   DummyParkingspaceScreen({
     Key? key,
     this.parkingsList,
-    required this.token,
     required this.organization,
     this.lat,
     this.lng,

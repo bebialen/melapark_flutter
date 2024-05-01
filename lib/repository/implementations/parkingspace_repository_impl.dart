@@ -5,6 +5,7 @@ import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../parkingspace_repository.dart';
 
 class ParkingspaceImpl implements ParkingspaceRepository {
@@ -15,8 +16,9 @@ class ParkingspaceImpl implements ParkingspaceRepository {
   @override
   Future<DataState<BookingApiResponse>> getParkingspace() async {
     try {
+      final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _parkingspaceAPIService.getParkingspace(
-        token: tokenKey,
+        token: token,
         lat: latQuery,
         lng: lngQuery,
       );

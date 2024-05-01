@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
+import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/login_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/splash_screen.dart';
@@ -27,99 +28,118 @@ final GlobalKey<NavigatorState> _rootNavigatorKey =
 final GlobalKey<NavigatorState> _shellNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'shell');
 
-final GoRouter routerConfig = GoRouter(
-  navigatorKey: _rootNavigatorKey,
-  initialLocation: RouterPath.init,
-  routes: [
-    GoRoute(
-      path: '/',
-      name: '/',
-      builder: (context, state) => const TermsConditonAcceptScreen(),
-      routes: [
-        GoRoute(
-          path: RouterPath.termsNConditions,
-          name: RouterPath.termsNConditions,
-          builder: (context, state) => const TermsConditionsScreen(),
-        ),
-        GoRoute(
-          path: RouterPath.intro,
-          name: RouterPath.intro,
-          builder: (context, state) => const AppIntroScreen(),
-        ),
-      ],
-    ),
-    GoRoute(
-      path: RouterPath.login,
-      name: RouterPath.login,
-      builder: (context, state) => const LoginScreen(),
-      routes: [
-        GoRoute(
-          path: RouterPath.userRegister,
-          name: RouterPath.userRegister,
-          builder: (context, state) => const UserRegistrationScreen(),
-        ),
-        GoRoute(
-          path: RouterPath.verifyOtp,
-          name: RouterPath.verifyOtp,
-          builder: (context, state) => VerifyOtpPage(
-            extraData: state.extra as Map<String, dynamic>?,
-          ),
-        ),
-      ],
-    ),
+GoRouter generateRouteConfig(AuthenticationState authState) {
+  if (authState is FirstTimeAppLogin) {
+    return getRouterConfigWithInitial(RouterPath.init);
+  }
+  if (authState is NotFirstTimeAppOpened) {
+    return getRouterConfigWithInitial(RouterPath.login);
+  }
+  if (authState is UserAuthenticated) {
+    return getRouterConfigWithInitial(RouterPath.home);
+  }
+  return getRouterConfigWithInitial(RouterPath.init);
+}
 
-    GoRoute(
-      path: RouterPath.home,
-      name: RouterPath.home,
-      builder: (context, state) => const DefaultTabController(
-        length: 4, // The number of tabs
-        child: Home(),
+GoRouter getRouterConfigWithInitial(String initialRoute) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: initialRoute,
+    routes: [
+      GoRoute(
+        path: RouterPath.init,
+        name: RouterPath.init,
+        builder: (context, state) => const TermsConditonAcceptScreen(),
       ),
-    ),
-    GoRoute(
-        path: RouterPath.editProfile,
-        name: RouterPath.editProfile,
-        builder: (context, state) => const ChangeProfileScreen()),
-    GoRoute(
-        path: RouterPath.editVehicle,
-        name: RouterPath.editVehicle,
-        builder: (context, state) => ChangeVehicleDetailsPage()),
+      GoRoute(
+        path: RouterPath.termsConfirm,
+        name: RouterPath.termsConfirm,
+        builder: (context, state) => const TermsConditonAcceptScreen(),
+      ),
+      GoRoute(
+        path: RouterPath.intro,
+        name: RouterPath.intro,
+        builder: (context, state) => const AppIntroScreen(),
+      ),
+      GoRoute(
+        path: RouterPath.termsNConditions,
+        name: RouterPath.termsNConditions,
+        builder: (context, state) => const TermsConditionsScreen(),
+      ),
+      GoRoute(
+        path: RouterPath.login,
+        name: RouterPath.login,
+        builder: (context, state) => const LoginScreen(),
+        routes: [
+          GoRoute(
+            path: RouterPath.userRegister,
+            name: RouterPath.userRegister,
+            builder: (context, state) => const UserRegistrationScreen(),
+          ),
+          GoRoute(
+            path: RouterPath.verifyOtp,
+            name: RouterPath.verifyOtp,
+            builder: (context, state) => VerifyOtpPage(
+              extraData: state.extra as Map<String, dynamic>?,
+            ),
+          ),
+        ],
+      ),
 
-    // dummy page
-    GoRoute(
-      path: RouterPath.parkingsLists,
-      name: RouterPath.parkingsLists,
-      builder: (context, state) {
-        Organization org = state.extra as Organization;
-        return DummyParkingspaceScreen(organization: org, token: Token);
-      },
-    ),
+      GoRoute(
+        path: RouterPath.home,
+        name: RouterPath.home,
+        builder: (context, state) => const DefaultTabController(
+          length: 4, // The number of tabs
+          child: Home(),
+        ),
+      ),
+      GoRoute(
+          path: RouterPath.editProfile,
+          name: RouterPath.editProfile,
+          builder: (context, state) => const ChangeProfileScreen()),
+      GoRoute(
+          path: RouterPath.editVehicle,
+          name: RouterPath.editVehicle,
+          builder: (context, state) => ChangeVehicleDetailsPage()),
 
-    //     path: RouterPath.editProfile,
-    //     builder: (context, state) => const ChangeProfileScreen()),
-    // GoRoute(
-    //   name: RouterPath.parkingSpace,
-    //   path: RouterPath.parkingSpace,
-    //   builder: (context, state) {
-    //     Organization org = state.extra as Organization;
-    //     return DummyParkingspaceScreen(
-    //         organization: org,
-    //         orgname: state.uri.queryParameters['orgName'] ?? "");
-    //   },
-    // ),
-    GoRoute(
-      name: RouterPath.bookingPage,
-      path: RouterPath.bookingPage,
-      builder: (context, state) {
-        Organization org = state.extra as Organization;
-        return BookingPage(
-            organization: org,
-            parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "");
-      },
-    ),
-    GoRoute(
-        name: RouterPath.orgDetails,
-        path: RouterPath.orgDetails,
-        builder: (context, state) => const EditOrgDetailsPage()),
-  ],
-);
+      // dummy page
+      GoRoute(
+        path: RouterPath.parkingsLists,
+        name: RouterPath.parkingsLists,
+        builder: (context, state) {
+          Organization org = state.extra as Organization;
+          return DummyParkingspaceScreen(organization: org);
+        },
+      ),
+
+      //     path: RouterPath.editProfile,
+      //     builder: (context, state) => const ChangeProfileScreen()),
+      // GoRoute(
+      //   name: RouterPath.parkingSpace,
+      //   path: RouterPath.parkingSpace,
+      //   builder: (context, state) {
+      //     Organization org = state.extra as Organization;
+      //     return DummyParkingspaceScreen(
+      //         organization: org,
+      //         orgname: state.uri.queryParameters['orgName'] ?? "");
+      //   },
+      // ),
+      GoRoute(
+        name: RouterPath.bookingPage,
+        path: RouterPath.bookingPage,
+        builder: (context, state) {
+          Organization org = state.extra as Organization;
+          return BookingPage(
+              organization: org,
+              parkingSpaceId:
+                  state.uri.queryParameters['parkingSpaceId'] ?? "");
+        },
+      ),
+      GoRoute(
+          name: RouterPath.orgDetails,
+          path: RouterPath.orgDetails,
+          builder: (context, state) => const EditOrgDetailsPage()),
+    ],
+  );
+}
