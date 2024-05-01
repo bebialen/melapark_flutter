@@ -29,7 +29,8 @@ class AuthenticationBloc
 
     on<CheckAuth>((event, emit) {});
 
-    on<LogoutEvent>((event, emit) {
+    on<LogoutEvent>((event, emit) async {
+      await SharedPreferencesHelper.clearLoginToken();
       emit(const NotFirstTimeAppOpened());
     });
   }
@@ -63,19 +64,23 @@ class AuthenticationBloc
 
   void onLogin(LoginEvent event, Emitter<AuthenticationState> emit) async {
     try {
-      emit(const AuthStateInit());
+      // emit(const AuthStateInit());
 
       final dataState = await _authenticationUseCase.loginUser(event.phone);
 
       if (dataState is DataSuccess) {
-        emit(AuthLoggedIn(dataState.data!));
+        print(dataState);
+        // emit(AuthLoggedIn(dataState.data!));
+        event.callback();
       } else if (dataState is DataFailed) {
-        emit(AuthError(dataState.error!));
+        print(dataState);
+        // emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      emit(AuthError(DioException(
-          requestOptions: RequestOptions(path: ''),
-          error: 'An error occurred during app login.')));
+      print(e);
+      // emit(AuthError(DioException(
+      //     requestOptions: RequestOptions(path: ''),
+      //     error: 'An error occurred during app login.')));
     }
   }
 
@@ -102,21 +107,23 @@ class AuthenticationBloc
   void onVerifyOtp(
       OtpVerifyEvent event, Emitter<AuthenticationState> emit) async {
     try {
-      emit(const AuthStateInit());
+      // emit(const AuthStateInit());
 
       final dataState =
           await _authenticationUseCase.verifyOtp(event.phone, event.otp);
 
       if (dataState is DataSuccess) {
-        emit(AuthOtpVerified(dataState.data!));
-        SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
+        if (dataState.data!.authToken != null) {
+          emit(AuthOtpVerified(dataState.data!));
+          SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
+        }
       } else if (dataState is DataFailed) {
-        emit(AuthError(dataState.error!));
+        // emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      emit(AuthError(DioException(
-          requestOptions: RequestOptions(path: ''),
-          error: 'An error occurred during app verifying otp.')));
+      // emit(AuthError(DioException(
+      //     requestOptions: RequestOptions(path: ''),
+      //     error: 'An error occurred during app verifying otp.')));
     }
   }
 }

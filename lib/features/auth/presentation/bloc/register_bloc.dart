@@ -1,0 +1,35 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/resources/data_state.dart';
+import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_event.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_state.dart';
+
+class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
+  final AuthenticationUseCase _authenticationUseCase;
+
+  RegistrationBloc(this._authenticationUseCase)
+      : super(const RegistrationStateInit()) {
+    on<UserRegisterEvent>(onRegister);
+  }
+
+  void onRegister(
+      UserRegisterEvent event, Emitter<RegistrationState> emit) async {
+    try {
+      // emit(RegistrationStateInit());
+      final dataState = await _authenticationUseCase.registerUser(
+          event.phone, event.name, event.email);
+
+      if (dataState is DataSuccess) {
+        // emit(AuthRegistered(dataState.data!));
+        event.callback();
+      } else if (dataState is DataFailed) {
+        // emit(RegistrationError(dataState.error!));
+      }
+    } catch (e) {
+      emit(RegistrationError(DioException(
+          requestOptions: RequestOptions(path: ''),
+          error: 'An error occurred during app register.')));
+    }
+  }
+}

@@ -14,6 +14,7 @@ import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 import 'package:winpark/config/theme/app_themes.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
@@ -60,6 +61,7 @@ Future<void> main() async {
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
+      BlocProvider<RegistrationBloc>(create: (context) => sl()),
       BlocProvider<RemoteParkingspacesBloc>(
           create: (context) => sl()..add(const GetParkingspaces())),
       BlocProvider<RemoteBookingsBloc>(
