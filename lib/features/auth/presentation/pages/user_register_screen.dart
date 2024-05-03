@@ -4,7 +4,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_event.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_state.dart';
 import 'package:winpark/widgets/custom_button.dart';
 
 class UserRegistrationScreen extends StatefulWidget {
@@ -24,11 +26,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocListener<AuthenticationBloc, AuthenticationState>(
+      body: BlocListener<RegistrationBloc, RegistrationState>(
         listener: (context, state) {
-          if (state is AuthStateInit) {
+          if (state is RegistrationStateInit) {
             const CircularProgressIndicator();
-          } else {
+          } else if (state is AuthRegistered) {
             context.pushNamed(RouterPath.verifyOtp,
                 extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
           }
@@ -247,11 +249,17 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         color: const Color(0xff3E7C0F),
                                         text: "Register",
                                         onPressed: () {
-                                          context
-                                              .read<AuthenticationBloc>()
-                                              .add(
+                                          context.read<RegistrationBloc>().add(
                                                 UserRegisterEvent(phoneNumber,
-                                                    fullName, email),
+                                                    fullName, email, () {
+                                                  context.pushNamed(
+                                                      RouterPath.verifyOtp,
+                                                      extra: {
+                                                        "from": RouterPath
+                                                            .userRegister,
+                                                        "phone": phoneNumber
+                                                      });
+                                                }),
                                               );
                                         },
                                         width:

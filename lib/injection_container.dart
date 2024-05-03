@@ -6,6 +6,7 @@ import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
@@ -110,6 +111,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
 
   sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
+  sl.registerSingleton<RegistrationBloc>(RegistrationBloc(sl()));
   sl.registerSingleton<BookingsService>(BookingsService(sl()));
 
   //main screen
