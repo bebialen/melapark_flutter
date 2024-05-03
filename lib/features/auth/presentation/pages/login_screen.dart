@@ -185,7 +185,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       text: "Login",
                       onPressed: () {
                         context.read<AuthenticationBloc>().add(
-                              LoginEvent(phoneNumber),
+                              LoginEvent(phoneNumber, () {
+                                context.pushNamed(RouterPath.verifyOtp, extra: {
+                                  "from": RouterPath.login,
+                                  "phone": _controller.text
+                                });
+                              }),
                             );
                       },
                       height: 44,
