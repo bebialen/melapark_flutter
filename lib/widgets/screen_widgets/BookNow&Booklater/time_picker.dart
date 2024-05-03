@@ -82,8 +82,12 @@ class _TimeSelectorState extends State<TimeSelector> {
                   setState(() {
                     selectedTimeofDay =
                         getNearestFutureMultipleOfFifteen(dateTimeList[index]);
+
                   });
                   widget.onChanged(dateTimeList[index]);
+                  print(('print widget.onChanged  ${selectedTimeofDay}'));
+
+
                 } else {
                   setState(() {
                     selectedTimeofDay = null;

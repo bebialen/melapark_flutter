@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
@@ -11,12 +12,14 @@ class DateTimeWidget extends StatefulWidget {
   final Function(DateTime?) onChanged;
   final Function(DateTime?) onDateChanged;
   final DateTime? selectedTime;
+  final List<UnitData> unitDataList;
+  final Function(String) onUnitPriceSelected;
 
   const DateTimeWidget(
       {super.key,
       required this.onChanged,
       required this.selectedTime,
-      required this.onDateChanged});
+      required this.onDateChanged, required this.unitDataList,required this.onUnitPriceSelected});
   @override
   _DateTimeWidgetState createState() => _DateTimeWidgetState();
 }
@@ -24,6 +27,15 @@ class DateTimeWidget extends StatefulWidget {
 class _DateTimeWidgetState extends State<DateTimeWidget> {
   // State variables
   int selectedIndex = 0;
+  late DateTime selectedDate;
+  String? selectedUnitPrice;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedDate = widget.selectedTime ?? DateTime.now();
+    selectedUnitPrice = widget.unitDataList[0].unitPrice;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,8 +47,8 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
 
     DateFormat dateFormat =
         DateFormat('dd-MM-yyyy h:mm a'); // Choose your preferred date format
-    List<String> formattedDates =
-        dateList.map((date) => dateFormat.format(date)).toList();
+    //List<String> formattedDates =
+       // dateList.map((date) => dateFormat.format(date)).toList();
 
     // Build and return your widget
     return Container(
@@ -58,20 +70,21 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
             alignment: Alignment.center,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: formattedDates.length,
+              itemCount: dateList.length,
               itemBuilder: (context, index) {
                 return GestureDetector(
                   onTap: () {
                     setState(() {
                       selectedIndex = index;
-                      widget.onDateChanged(dateList[selectedIndex]);
-                      print('Selected date: ${formattedDates[selectedIndex]}');
+                      selectedDate = dateList[selectedIndex];
                     });
+                    widget.onDateChanged(selectedDate);
+                    print('Selected date: ${selectedDate}');
                   },
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 5),
                     child: DateWidget(
-                      date: formattedDates[index],
+                      date: dateFormat.format(dateList[index]),
                       isSelected: index == selectedIndex,
                     ),
                   ),
@@ -79,14 +92,20 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
               },
             ),
           ),
-          TimeSelector(
-            onChanged: widget.onChanged,
-            currentTime: widget.selectedTime,
-          ),
+
           // Time and Duration Widget
-          widget.selectedTime == null
-              ? SizedBox()
-              : TimeAndDurationWidget(date: formattedDates[selectedIndex]),
+
+          TimeAndDurationWidget(
+            status: 'booklater',
+            onDateChanged: widget.onDateChanged, // Pass the callback function directly
+            initialDate: selectedDate, unitDataList: widget.unitDataList, onUnitPriceSelected: (unitPrice){
+              setState(() {
+                selectedUnitPrice = unitPrice;
+              });
+              print('selectedUnit price in booklater: ${selectedUnitPrice}');
+          },
+          ),
+
         ],
       ),
     );

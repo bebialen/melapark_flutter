@@ -38,7 +38,10 @@ class AuthenticationBloc
       AppStarted event, Emitter<AuthenticationState> emit) async {
     try {
       bool acceptedTerms = await SharedPreferencesHelper.getTermsAccepted();
-      String? token = await SharedPreferencesHelper.getLoginToken();
+    //  String? token = await SharedPreferencesHelper.getLoginToken();
+      String? token = '761a99d4-092d-11ef-a113-06c1cd647290';
+      SharedPreferencesHelper.saveLoginToken(token);
+      print('token value ${token}');
 
       if (token != null && acceptedTerms) {
         emit(const AuthStateInit());
