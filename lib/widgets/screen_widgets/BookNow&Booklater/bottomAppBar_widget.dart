@@ -6,8 +6,9 @@ import '../../notification.dart';
 
 class BottomAppBarWidget extends StatefulWidget {
   final String? selectedUnitPrice;
+  final Function onTap;
 
-  BottomAppBarWidget({required this.selectedUnitPrice});
+  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap});
 
   @override
   State<BottomAppBarWidget> createState() => _BottomAppBarWidgetState();
@@ -75,7 +76,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
               child: TextButton(
                 onPressed: () {
                   // Add functionality for the button tap
-                  print('Confirm Pay button pressed');
+                  widget.onTap();
                 },
                 child: Text(
                   'Confirm Pay',

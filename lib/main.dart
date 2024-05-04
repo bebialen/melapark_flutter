@@ -7,20 +7,19 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_event.dart';
+
 import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
-import 'package:winpark/core/constants/router_constants.dart';
+
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
-import 'package:winpark/screens/notificationpage.dart';
-import 'package:winpark/injection_container.dart';
+
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_event.dart';
@@ -82,7 +81,7 @@ Future<void> main() async {
           create: (context) => sl()..add(const getEnterpriseDetails())),
 
       BlocProvider<PrebookDetailsBloc>(
-          create: (context) => sl()..add(const GetPrebookDetails())),
+          create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(
           create: (context) => sl()..add(const GetPrebookTiming())),
       BlocProvider<RemoteGetVehicleDetailsBloc>(
