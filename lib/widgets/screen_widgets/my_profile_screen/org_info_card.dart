@@ -76,7 +76,16 @@ class OrgInfoCard extends StatelessWidget {
             Column(
               children: organizations.map((organization) {
                 return ListTile(
-                  leading: CircleAvatar(backgroundColor: Colors.deepPurple),
+                  leading: CircleAvatar(
+                    backgroundColor: Colors.lightGreen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10.0), // Adjust the padding as needed
+                      child: ImageIcon(
+                        AssetImage('assets/images/organization_icon_new.png'),
+                        color: Colors.green.shade800,
+                      ),
+                    ),
+                  ),
                   title: Text(organization.orgName ?? ""),
                   subtitle: Text(organization.email ?? ""),
                   trailing:

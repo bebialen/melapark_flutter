@@ -6,3 +6,9 @@ abstract class ChangeVehicleDetailsRepository {
   Future<DataState<ChangeVehicleDetailsResponse>> changeVehicleDetails();
 }
 
+//save vehicle details
+
+abstract class SaveVehicleDetailsRepository {
+  Future<dynamic> saveVehicleDetails(Map<String, dynamic> body);
+}
+

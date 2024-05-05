@@ -1,10 +1,21 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 part of 'auth_api_service.dart';
 
+// **************************************************************************
+// RetrofitGenerator
+// **************************************************************************
 
-class _AuthenticationService implements AuthenticationService{
-  _AuthenticationService(this._dio) {
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
+
+class _AuthenticationService implements AuthenticationService {
+  _AuthenticationService(
+    this._dio, {
+    this.baseUrl,
+  }) {
     baseUrl ??= 'https://pubapi.winpark.elvicto.in';
   }
+
   final Dio _dio;
 
   String? baseUrl;
@@ -12,86 +23,104 @@ class _AuthenticationService implements AuthenticationService{
   @override
   Future<HttpResponse<LoginModel>> loginUser({String? phone}) async {
     final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     final _data = {'phone': phone};
+    _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<HttpResponse<LoginModel>>(
-        Options(
-          method: 'POST',
-          headers: _headers,
-          extra: _extra,
-        ).compose(
-          _dio.options,
-          '/api/usr_logincheck',
-          data: _data,
-        ).copyWith(
-          baseUrl: _combineBaseUrls(
-            _dio.options.baseUrl,
-            baseUrl,
-          ),
-        ),
-      ),
-    );
+        _setStreamType<HttpResponse<LoginModel>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_logincheck',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
     final value = LoginModel.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
 
-
   @override
-  Future<HttpResponse<RegisterModel>> registerUser({String? phone, String? name, String? email}) async {
+  Future<HttpResponse<VerifyOtpModel>> verifyOtp({
+    String? phone,
+    String? otp,
+  }) async {
     final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = {'phone': phone, "name": name, "email": email};
+    final _data = {
+      'phone': phone,
+      'otp': otp,
+    };
+    _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<HttpResponse<RegisterModel>>(
-        Options(
-          method: 'POST',
-          headers: _headers,
-          extra: _extra,
-        ).compose(
-          _dio.options,
-          '/api/usr_register',
-          data: _data,
-        ).copyWith(
-          baseUrl: _combineBaseUrls(
-            _dio.options.baseUrl,
-            baseUrl,
-          ),
-        ),
-      ),
-    );
-    final value = RegisterModel.fromJson(_result.data!);
+        _setStreamType<HttpResponse<VerifyOtpModel>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_verifyotp',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = VerifyOtpModel.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
 
   @override
-  Future<HttpResponse<VerifyOtpModel>> verifyOtp({String? phone, String? otp}) async {
+  Future<HttpResponse<RegisterModel>> registerUser({
+    String? phone,
+    String? name,
+    String? email,
+  }) async {
     final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = {'phone': phone, "otp": otp};
+    final _data = {
+      'phone': phone,
+      'name': name,
+      'email': email,
+    };
+    _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-      _setStreamType<HttpResponse<VerifyOtpModel>>(
-        Options(
-          method: 'POST',
-          headers: _headers,
-          extra: _extra,
-        ).compose(
-          _dio.options,
-          '/api/usr_verifyotp',
-          data: _data,
-        ).copyWith(
-          baseUrl: _combineBaseUrls(
-            _dio.options.baseUrl,
-            baseUrl,
-          ),
-        ),
-      ),
-    );
-    final value = VerifyOtpModel.fromJson(_result.data!);
+        _setStreamType<HttpResponse<RegisterModel>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_register',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = RegisterModel.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
-    SharedPreferencesHelper.saveLoginToken('${value.response[0].token}');
     return httpResponse;
   }
 
@@ -109,9 +138,9 @@ class _AuthenticationService implements AuthenticationService{
   }
 
   String _combineBaseUrls(
-      String dioBaseUrl,
-      String? baseUrl,
-      ) {
+    String dioBaseUrl,
+    String? baseUrl,
+  ) {
     if (baseUrl == null || baseUrl.trim().isEmpty) {
       return dioBaseUrl;
     }

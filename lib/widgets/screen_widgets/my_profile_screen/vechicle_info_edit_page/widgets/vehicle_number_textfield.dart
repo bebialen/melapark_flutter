@@ -12,6 +12,9 @@ class VehicleNumberTextField extends StatelessWidget {
   final String? hintText3;
   final String? labelText3;
   final bool obscureText3;
+  final String? initialText1;
+  final String? initialText2;
+  final String? initialText3;
 
   const VehicleNumberTextField({
     Key? key,
@@ -20,10 +23,13 @@ class VehicleNumberTextField extends StatelessWidget {
     this.obscureText1 = false,
     this.hintText2,
     this.labelText2,
-    this.obscureText2 = false,this.hintText3,
+    this.obscureText2 = false,
+    this.hintText3,
     this.labelText3,
     this.obscureText3 = false,
-
+    this.initialText1,
+    this.initialText2,
+    this.initialText3,
   }) : super(key: key);
 
   @override
@@ -38,12 +44,13 @@ class VehicleNumberTextField extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  flex:2 ,
+                  flex: 2,
                   child: TextField(
                     // obscureText: obscureText,
+                    controller: TextEditingController(text: initialText1),
                     decoration: InputDecoration(
-                      hintText: 'hello',
-                      labelText: labelText1,
+                      // hintText: hintText1,
+                      // labelText: labelText1,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 10),
@@ -62,9 +69,10 @@ class VehicleNumberTextField extends StatelessWidget {
                 Expanded(
                   child: TextField(
                     // obscureText: obscureText,
+                    controller: TextEditingController(text: initialText2),
                     decoration: InputDecoration(
-                      hintText: hintText2,
-                      labelText: labelText2,
+                      // hintText: hintText2,
+                      // labelText: labelText2,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 5),
@@ -84,9 +92,10 @@ class VehicleNumberTextField extends StatelessWidget {
                   flex: 2,
                   child: TextField(
                     // obscureText: obscureText,
+                    controller: TextEditingController(text: initialText3),
                     decoration: InputDecoration(
-                      hintText: hintText3,
-                      labelText: labelText3,
+                      // hintText: hintText3,
+                      // labelText: labelText3,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 10),
@@ -101,7 +110,6 @@ class VehicleNumberTextField extends StatelessWidget {
                     ),
                   ),
                 ),
-                
               ],
             ),
           ],

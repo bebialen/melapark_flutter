@@ -1,20 +1,18 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/drop_down.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/pillselection.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
+import '../widgets/drop_down.dart';
 import '../widgets/swich.dart';
 import '../widgets/vehicle_number_textfield.dart';
 
-
-
 class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
+
+
+
   ChangeVehicleDetailsWidget({Key? key, this.vehicleDetailsApiResponse})
       : super(key: key);
 
@@ -23,9 +21,10 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
       _ChangeVehicleDetailsWidgetState();
 }
 
-class _ChangeVehicleDetailsWidgetState
-    extends State<ChangeVehicleDetailsWidget> {
+class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget> {
+  int selectedVehicleIndex = -1; // Initialize with -1 to indicate no selection
   bool showBottomWidget = false;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -33,91 +32,159 @@ class _ChangeVehicleDetailsWidgetState
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: widget.vehicleDetailsApiResponse!.vehicles.map((vehicle) {
-              return GFButton(
-                onPressed: (){
-
-                },
-                text: vehicle.vehicleNo ?? '',
-                shape: GFButtonShape.pills,
-                type: GFButtonType.outline,
-                color: Colors.green,
-
-              );
-              return PillSelector(
-                text: vehicle.vehicleNo ?? '',
-              );
-            }).toList(),
+            children: List.generate(
+              widget.vehicleDetailsApiResponse!.vehicles.length,
+                  (index) {
+                final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+                return Column(
+                  children: [
+                    GFButton(
+                      onPressed: () {
+                        setState(() {
+                          if (selectedVehicleIndex == index) {
+                            // If the button is already selected, just toggle the widget visibility
+                            showBottomWidget = !showBottomWidget;
+                          } else {
+                            // If a different button is selected, update the selection and show the widget
+                            selectedVehicleIndex = index;
+                            showBottomWidget = true;
+                          }
+                        });
+                      },
+                      text: vehicle.vehicleNo ?? '',
+                      shape: GFButtonShape.pills,
+                      type: GFButtonType.outline,
+                      color: selectedVehicleIndex == index
+                          ? Colors.green : Colors.grey, // Change color based on selection
+                    ),
+                    SizedBox(width: 40)
+                  ],
+                );
+              },
+            ),
           ),
-
         ),
-
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
               onPressed: () {
                 setState(() {
-                  showBottomWidget = !showBottomWidget;
+                  selectedVehicleIndex = -1;
+                  // showBottomWidget = false;
+                  // Handle logic for adding new vehicle
                 });
+
+                // Toggle the bottom widget visibility when the add button is pressed
+                // showBottomWidget = !showBottomWidget;
               },
               icon: Icon(Icons.add),
             ),
             Text('Click here to add new vehicle')
           ],
         ),
-        if (showBottomWidget) BottomWidget(),
+        if (showBottomWidget) buildBottomWidget(),
       ],
     );
   }
-}
 
-class BottomWidget extends StatelessWidget {
-  const BottomWidget({Key? key}) : super(key: key);
 
-  @override
-  Widget build(BuildContext context) {
-    // List <String>vehicleType = ['select an option', 'Car', ];
+
+
+  Widget buildBottomWidget() {
+    var vehicle_type = ['bike', 'auto', 'Car'];
+    var vehicle_segment = [ 'Hatchback', 'SUV', 'undefined','Sedan',];
+
+    var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
+
+    // Initialize selected values with null
+    String? selectedVehicleType;
+    String? selectedVehicleSegment;
+
+    // Check for selected vehicle type
+    for (String vehicleType in vehicle_type) {
+      if (vehicles?.vehicleType == vehicleType) {
+        selectedVehicleType = vehicleType;
+        break;
+      }
+    }
+
+    // Check for selected vehicle segment
+    for (String vehicleSegment in vehicle_segment) {
+      if (vehicles?.segment == vehicleSegment) {
+        selectedVehicleSegment = vehicleSegment;
+        break;
+      }
+    }
+
     return Column(
       children: [
-      RoundedDropdownField(
-      hintText: 'Select',
-      value: null,
-      items: ['select an option', 'Car'],
-      onChanged: (value) {
-        print('Selected value: $value');
-      },
-    ),
-
-
-        RoundedDropdownField(items:[]),
-        SizedBox(height:10),
         SizedBox(height: 10),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Vehicle Number'),
-            SizedBox(height: 10,),
-            VehicleNumberTextField(),
+            SizedBox(height: 10),
+
+            // Dropdown for vehicle type
+            RoundedDropdownField(
+              items: vehicle_type,
+              value: selectedVehicleType,
+              labelText: 'Vehicle Type',
+              hintText: 'Select',
+              onChanged: (newValue) {
+                setState(() {
+                  selectedVehicleType = newValue;
+                });
+              },
+            ),
+
+            // Dropdown for vehicle segment
+            RoundedDropdownField(
+              items: vehicle_segment,
+              value: selectedVehicleSegment,
+              labelText: 'Segment',
+              hintText: 'Select',
+              onChanged: (newValue) {
+                setState(() {
+                  selectedVehicleSegment = newValue;
+                });
+              },
+            ),
+
+            SizedBox(height: 30),
+            VehicleNumberTextField(
+
+              initialText1: vehicles?.vehicleNo?.substring(0, 4) ?? "Enter your vehicle number",
+              initialText2: vehicles?.vehicleNo?.substring(4, 5) ?? "Enter your vehicle number",
+              initialText3: vehicles?.vehicleNo?.substring(6) ?? "Enter your vehicle number",
+            ),
+
           ],
         ),
+
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children:[
+          children: [
             Text('Set As Default'),
-            SwitchExample(),
-          ]
+            SwitchExample(defaultValue: vehicles?.isPrimary == 1 ? true : false),
+
+          ],
         ),
-        SizedBox(height:10),
-        // Here, default theme colors are used for activeBgColor, activeFgColor, inactiveBgColor and inactiveFgColor
+        SizedBox(height: 10),
+        // Toggle switch for indicating whether the user is the owner
         Column(
           children: [
             Text('Are You the Owner?'),
             ToggleSwitch(
               minWidth: 90.0,
+
               cornerRadius: 20.0,
-              activeBgColors: [[Colors.green[800]!], [Colors.red[800]!]],
+              activeBgColors: [[Colors.green[800]!], [Colors.green[800]!]],
               activeFgColor: Colors.white,
+              initialLabelIndex: vehicles?.isPrimary ==1 ? 1 : 0,
+
               inactiveBgColor: Colors.grey,
               inactiveFgColor: Colors.white,
               totalSwitches: 2,
@@ -133,10 +200,3 @@ class BottomWidget extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

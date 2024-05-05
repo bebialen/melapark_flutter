@@ -19,6 +19,7 @@ class PersonalInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
+        color: Colors.white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -37,7 +38,7 @@ class PersonalInfoCard extends StatelessWidget {
                   leading: CircleAvatar(
                     backgroundImage: NetworkImage(profileImage), // Load image from network
                   ),
-                  title: Text(profileName),
+                  title: Text(profileName,),
                   subtitle: Text(email),
                   trailing: ElevatedButton(
                     onPressed: () {

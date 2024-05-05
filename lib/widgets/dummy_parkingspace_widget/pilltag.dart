@@ -14,15 +14,15 @@ class PillTag extends StatelessWidget {
         // Add onTap functionality if needed
       },
       child: Container(
-        height: 20, // Adjust height as needed
-        width: 40, // Adjust width as needed
+        height: 30, // Adjust height as needed
+        width: 70, // Adjust width as needed
         decoration: BoxDecoration(
-          color: isSelected ? Colors.green : Colors.white,
-          borderRadius: BorderRadius.circular(13),
+          color:  Colors.green,
+          borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.green),
         ),
         child: Center(
-          child: Text(text),
+          child: Text(text, style: TextStyle(color:Colors.white),),
         ),
       ),
     );

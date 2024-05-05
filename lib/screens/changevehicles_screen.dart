@@ -24,7 +24,15 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     double appBarHeight = screenHeight * 0.15;
     return AppBar(
-      title: Text('Change Profile'),
+      title: Container(
+        padding: EdgeInsets.fromLTRB(0, 0, 100, 0),
+        child: Text('Vehicle'),
+      ),
+      actions: [
+        IconButton(onPressed: null, icon:Icon(Icons.delete) ),
+        TextButton(onPressed: null, child: Text('Save', style: TextStyle(color: Colors.green),))
+      ],
+
       leading: IconButton(
         icon: Icon(Icons.arrow_back),
         onPressed: () {

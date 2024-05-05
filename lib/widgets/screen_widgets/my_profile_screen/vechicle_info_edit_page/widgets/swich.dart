@@ -1,31 +1,36 @@
-
-
-
-
 import 'package:flutter/material.dart';
 
 class SwitchExample extends StatefulWidget {
-  const SwitchExample({super.key});
+  final bool defaultValue ;
+
+  const SwitchExample({Key? key, required this.defaultValue}) : super(key: key);
 
   @override
   State<SwitchExample> createState() => _SwitchExampleState();
 }
 
 class _SwitchExampleState extends State<SwitchExample> {
-  bool light = true;
+  late bool _switchValue;
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize the switch value with the default value
+    _switchValue = widget.defaultValue;
+  }
 
   @override
   Widget build(BuildContext context) {
     return Switch(
-      // This bool value toggles the switch.
-      value: light,
+      value: _switchValue,
       activeColor: Colors.red,
       onChanged: (bool value) {
-        // This is called when the user toggles the switch.
         setState(() {
-          light = value;
+          // Update the switch value when it's toggled
+          _switchValue = value;
         });
       },
     );
   }
 }
+

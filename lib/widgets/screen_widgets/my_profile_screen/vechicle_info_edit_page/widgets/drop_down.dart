@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-
-
-class RoundedDropdownField extends StatelessWidget {
+class RoundedDropdownField extends StatefulWidget {
   final List<String> items;
   final String? value;
   final String? labelText;
@@ -19,22 +17,40 @@ class RoundedDropdownField extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  _RoundedDropdownFieldState createState() => _RoundedDropdownFieldState();
+}
+
+class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
+  late String? _selectedValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedValue = widget.value;
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Material(
       child: Container(
         padding: const EdgeInsets.fromLTRB(15, 50, 15, 0),
         child: DropdownButtonFormField<String>(
-          value: value,
-          items: items.map((String item) {
+          value: _selectedValue,
+          items: widget.items.map((String item) {
             return DropdownMenuItem<String>(
               value: item,
               child: Text(item),
             );
           }).toList(),
-          onChanged: onChanged,
+          onChanged: (newValue) {
+            setState(() {
+              _selectedValue = newValue;
+            });
+            widget.onChanged?.call(newValue);
+          },
           decoration: InputDecoration(
-            hintText: hintText ?? 'Select',
-            labelText: labelText,
+            hintText: widget.hintText ?? 'Select',
+            labelText: widget.labelText,
             hintStyle: TextStyle(fontSize: 14),
             filled: true,
             fillColor: Colors.white,

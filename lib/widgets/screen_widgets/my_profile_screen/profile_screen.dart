@@ -27,6 +27,8 @@ class ProfileWidget extends StatelessWidget {
           child: Column(
             children: [
               PersonalInfoCard(
+
+
                 profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
                 email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
                 profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",

@@ -97,9 +97,9 @@ abstract class BookingsService {
   Future<dynamic> editProfileDetails(
     @Body() Map<String, dynamic> body,
   );
-
+//save vehicle details
   @POST('/api/usr_savevehdetails')
-  Future<dynamic> saveVehicleDetails(
+  Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
     @Body() Map<String, dynamic> body,
   );
 

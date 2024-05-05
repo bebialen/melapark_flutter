@@ -30,12 +30,16 @@ class CurrentBookingList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
       builder: (_, state) {
+        print(state);
         if (state is RemoteBookingsLoading) {
           return const Center(child: CircularProgressIndicator());
         }
         if (state is RemoteBookingsError) {
           return const Center(child: Icon(Icons.refresh));
         }
+        // if (state == null) {
+        //   return const Center(child:Text('no data found'));
+        // }
         if (state is RemoteBookingsDone) {
           return BookingListWidget(
               bookingDetailsApiResponse: state

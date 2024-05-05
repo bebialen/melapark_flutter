@@ -76,7 +76,16 @@ class VehicleInfoCard extends StatelessWidget {
             Column(
               children: vehicles.map((vehicle) {
                 return ListTile(
-                  leading: const CircleAvatar(backgroundColor: Colors.green),
+                  leading: CircleAvatar(
+                    backgroundColor: Colors.lightGreen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0), // Adjust the padding as needed
+                      child: ImageIcon(
+                        AssetImage('assets/images/icon_car_new.png'),
+                        color: Colors.green.shade800,
+                      ),
+                    ),
+                  ),
                   title: Text(vehicle.vehicleNo ?? ""),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );
