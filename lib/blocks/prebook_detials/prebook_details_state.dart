@@ -8,7 +8,7 @@ abstract class PrebookDetailsState extends Equatable {
   const PrebookDetailsState({this.preBookDetailsApiResponse, this.error});
 
   @override
-  List<Object> get props => [preBookDetailsApiResponse!, error!];
+  List<Object> get props => [];
 }
 
 class PrebookDetailsLoading extends PrebookDetailsState {
