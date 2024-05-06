@@ -152,6 +152,10 @@ class TariffDetail {
     required this.tariffName,
   });
 
+  Typedef typeDefByVehType(String type) {
+    return this.typeDefs.firstWhere((element) => element.vehType == type);
+  }
+
   factory TariffDetail.fromJson(Map<String, dynamic> json) {
     List<Typedef> typeDefs = (json['typedef'] as List)
         .map((typeDefJson) => Typedef.fromJson(typeDefJson))
@@ -182,6 +186,20 @@ class Typedef {
     required this.unitValues,
   });
 
+  Unit getPriceForDuration(String duration) {
+    return unitValues.units.firstWhere((element) => element.unitEnd == duration);
+  }
+
+  List<Unit>? get fixedUnits{
+    return unitValues.units.where((element) => element.chargingMethod.toLowerCase() == 'fixed').toList();
+  }
+
+  Unit get unitForInitialDuration {
+    return unitValues.units.firstWhere((element) => element.unitEnd == fixedUnits?[0].unitEnd);
+  }
+
+
+
   factory Typedef.fromJson(Map<String, dynamic> json) {
     return Typedef(
       pkType: json['pktype'],
@@ -200,6 +218,12 @@ class UnitValues {
     required this.units,
     required this.accumulateCharges,
   });
+
+  get fixedUnits{
+    units.where((element) => element.chargingMethod.toLowerCase() == 'fixed').toList();
+  }
+
+
 
   factory UnitValues.fromJson(Map<String, dynamic> json) {
     List<Unit> units = (json['units'] as List)

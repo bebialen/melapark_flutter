@@ -469,4 +469,11 @@ class _BookingsService implements BookingsService {
 
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
+
+  @override
+  Future<HttpResponse<BookingStartedModel>> bookingStarted({String? token, String? parkingid, String? vehid, String? bookingdate, String? bookingtime, String? duration, String? amount}) {
+    // TODO: implement bookingStarted
+    throw UnimplementedError();
+  }
+
 }

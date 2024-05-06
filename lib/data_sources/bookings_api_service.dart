@@ -16,6 +16,7 @@ import '../models/getorgdetailsmodel.dart';
 import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
+import '../models/post/BookingStartedModel.dart';
 part 'bookings_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)
@@ -26,6 +27,7 @@ abstract class BookingsService {
   Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings({
     @Query("token") String? token,
   });
+
 //main page parking-space
   @GET('/api/usr_getdashboarddetails')
   Future<HttpResponse<BookingApiResponse>> getParkingspace({
@@ -38,16 +40,19 @@ abstract class BookingsService {
   Future<HttpResponse<NotificationApiResponse>> getNotification({
     @Query("token") String? token,
   });
+
 //profile info page
   @GET('/api/usr_getprofiledetails')
   Future<HttpResponse<ProfileResponse>> getProfileDetails({
     @Query("token") String? token,
   });
+
   //vehicle edit page
   @GET('/api/usr_getmyvehdetails')
   Future<HttpResponse<VehicleResponse>> getVehicleDetails({
     @Query("token") String? token,
   });
+
   // //saveprofile
   // @GET('/api/usr_getpastbooking')
   // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
@@ -84,7 +89,7 @@ abstract class BookingsService {
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
       {@Query("token") String? token,
-      @Query("parkingspaceid") String? parkingSpaceId});
+        @Query("parkingspaceid") String? parkingSpaceId});
 
   @GET('/api/usr_getprebooktiming')
   Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({
@@ -94,6 +99,7 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_saveprofile')
+
   Future<dynamic> editProfileDetails(
     @Body() Map<String, dynamic> body,
   );
@@ -103,8 +109,18 @@ abstract class BookingsService {
     @Body() Map<String, dynamic> body,
   );
 
-  // @POST('/api/usr_bookingstarted')
-  // Future<dynamic> bookingStarted(
-  //   @Body() Map<String, dynamic> body,
-  // );
+
+  @POST('/api/usr_bookingstarted')
+  Future<HttpResponse<BookingStartedModel>> bookingStarted({
+    @Field("token") String? token,
+    @Field("parkingid") String? parkingid,
+    @Field('vehid') String? vehid,
+    @Field('bookingdate') String? bookingdate,
+    @Field('bookingtime') String? bookingtime,
+    @Field('duration') String duration,
+    @Field('amount') String amount,
+  });
+
+
+
 }

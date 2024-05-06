@@ -4,7 +4,17 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../notification.dart';
 
-class BottomAppBarWidget extends StatelessWidget {
+class BottomAppBarWidget extends StatefulWidget {
+  final String? selectedUnitPrice;
+  final Function onTap;
+
+  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap});
+
+  @override
+  State<BottomAppBarWidget> createState() => _BottomAppBarWidgetState();
+}
+
+class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -38,7 +48,7 @@ class BottomAppBarWidget extends StatelessWidget {
                       size: Checkbox.width,
                     ),
                     Text(
-                      '20.0', // Replace with actual amount if needed
+                      widget.selectedUnitPrice ?? '0.0', // Use the received selectedUnitPrice or show '0.0' if null
                       style: TextStyle(
                         color: booking_grey500,
                         fontSize: 18, // Set the desired font size
@@ -66,7 +76,7 @@ class BottomAppBarWidget extends StatelessWidget {
               child: TextButton(
                 onPressed: () {
                   // Add functionality for the button tap
-                  print('Confirm Pay button pressed');
+                  widget.onTap();
                 },
                 child: Text(
                   'Confirm Pay',

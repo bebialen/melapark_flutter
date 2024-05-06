@@ -136,6 +136,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         path: RouterPath.bookingPage,
         builder: (context, state) {
           Organization org = state.extra as Organization;
+          print('route_config org ${org}');
           return BookingPage(
               organization: org,
               parkingSpaceId:

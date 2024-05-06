@@ -7,6 +7,8 @@ import 'package:intl/intl.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/notification.dart';
 
+import '../../../core/common_utils.dart';
+
 class TimeSelector extends StatefulWidget {
   final Function(DateTime?) onChanged;
   final DateTime? currentTime;
@@ -42,6 +44,7 @@ class _TimeSelectorState extends State<TimeSelector> {
 
   @override
   Widget build(BuildContext context) {
+    print('######${widget.currentTime}');
     DateTime selectedDate = widget.currentTime ?? DateTime.now();
     DateTime startTime =
         DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
@@ -76,20 +79,13 @@ class _TimeSelectorState extends State<TimeSelector> {
               perspective: 0.00000001,
               squeeze: 1,
               onSelectedItemChanged: (index) {
-                if (dateTimeList[index].isAfter(DateTime.now())) {
-                  int hour = dateTimeList[index].hour;
-                  int minute = dateTimeList[index].minute;
+
                   setState(() {
                     selectedTimeofDay =
                         getNearestFutureMultipleOfFifteen(dateTimeList[index]);
                   });
                   widget.onChanged(dateTimeList[index]);
-                } else {
-                  setState(() {
-                    selectedTimeofDay = null;
-                    widget.onChanged(null);
-                  });
-                }
+
               },
               childDelegate: ListWheelChildBuilderDelegate(
                 builder: (BuildContext context, int index) {
@@ -169,23 +165,5 @@ class _TimeSelectorState extends State<TimeSelector> {
     }
   }
 
-  DateTime getNearestFutureMultipleOfFifteen(DateTime? timeOfDay) {
-    int minute = timeOfDay!.minute;
-    int roundedMinute = ((minute + 14) ~/ 15) * 15;
 
-    // Create a new DateTime object with the rounded minute
-    DateTime roundedDateTime = DateTime(timeOfDay.year, timeOfDay.month,
-        timeOfDay.day, timeOfDay.hour, roundedMinute);
-
-    // If the rounded minute is 60, adjust the DateTime object accordingly
-    if (roundedMinute == 60) {
-      roundedDateTime = roundedDateTime.add(Duration(hours: 1));
-      roundedDateTime = DateTime(roundedDateTime.year, roundedDateTime.month,
-          roundedDateTime.day, roundedDateTime.hour, 0);
-    }
-
-    return roundedDateTime;
-  }
-
-  // Function to format time from hour and minute
 }

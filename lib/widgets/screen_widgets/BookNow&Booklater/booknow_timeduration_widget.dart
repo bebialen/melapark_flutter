@@ -1,12 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datetime_widget.dart';
+import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 import '../../../core/constants/Ui_Colors.dart';
 
 class TimeAndDurationWidget extends StatefulWidget {
-  TimeAndDurationWidget({Key? key, required this.date}) : super(key: key);
+  TimeAndDurationWidget({
+    Key? key,
+    required this.onDateChanged,
+    required this.status,
+    required this.unitDataList,
+    required this.onUnitPriceSelected,
+    required this.onTimeChanged,
+    required this.showDurationView,
+    this.selectedTime,
+  }) : super(key: key);
 
-  final String date;
+  final Function(DateTime?) onDateChanged;
+  final String status;
+  final List<UnitData> unitDataList;
+  final Function(String) onUnitPriceSelected;
+  final bool showDurationView;
+
+  final Function(DateTime?) onTimeChanged;
+  final DateTime? selectedTime;
+  bool showTimePicker = false;
 
   @override
   _TimeAndDurationWidgetState createState() => _TimeAndDurationWidgetState();
@@ -14,141 +34,217 @@ class TimeAndDurationWidget extends StatefulWidget {
 
 class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   // State variables
+  late DateTime selectedDate;
   late String formattedTime;
   late String formattedDate;
-  List<String> _duration = ['1 hour', '2 hours', '3 hours', '4 hours'];
-  String _selectedDuration = '1 hour';
 
   DateTime? _futureTime;
-  DateFormat dateFormat = DateFormat('dd-MM-yyyy h:mm a');
-  late DateTime datePassed = dateFormat.parse(widget.date);
-  DateTime _timeNow = DateTime.now();
+  List<String> _unitEnds = [];
+  String unitType = '';
+  Map<String, String> _unitEndPriceMap = {};
+  String _selectedUnitEnd = '';
+  bool hideChildren = false;
 
   @override
   void initState() {
     super.initState();
 
-    // Adjust the format as needed
+    _unitEnds =
+        widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
 
-    datePassed = dateFormat.parse(widget.date);
-    formattedTime = DateFormat('h:mm a').format(datePassed);
-    formattedDate = DateFormat('dd-MM-yyyy').format(datePassed);
+    _unitEndPriceMap = {
+      for (var unitData in widget.unitDataList)
+        unitData.unitEnd: unitData.unitPrice
+    };
 
-    DateTime _timeNow = datePassed;
-    _futureTime = calculateFutureTime(_timeNow, 0);
+    // Set the initial _selectedUnitEnd
+    if (_unitEnds.isNotEmpty) {
+      _selectedUnitEnd = _unitEnds.first;
+    }
+
+    unitType = widget.unitDataList.isNotEmpty
+        ? widget.unitDataList.first.unitType
+        : '';
+
+  }
+
+  @override
+  void didUpdateWidget(covariant TimeAndDurationWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selectedTime != oldWidget.selectedTime) {
+      setState(() {
+        formattedDate = DateFormat('dd-MM-yyyy')
+            .format(widget.selectedTime ?? DateTime.now());
+      });
+    }
+  }
+
+  // Callback function to handle new time value from TimeSelector
+  void onTimeChanged(DateTime? newTime) {
+    if (newTime != null && widget.status == 'booklater') {
+      setState(() {
+        // Update selected date with the new time
+        selectedDate = newTime;
+        // Update formatted time and date based on new time
+        formattedTime = DateFormat('h:mm a').format(newTime);
+        formattedDate = DateFormat('dd-MM-yyyy').format(newTime);
+        // Calculate future time based on the selected duration
+        int index = _unitEnds.indexOf(_selectedUnitEnd);
+        _futureTime = calculateFutureTime(selectedDate, index);
+      });
+    } else {
+      // setState(() {
+      //   // Update selected date with the new time
+      //   selectedDate = null;
+      // });
+    }
+  }
+
+  onBuild(){
+    widget.showTimePicker = widget.status == 'booklater';
+    formattedTime =
+        DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
+    formattedDate =
+        DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+    int index = _unitEnds.indexOf(_selectedUnitEnd);
+    _futureTime = calculateFutureTime(widget.selectedTime?? DateTime.now(), index);
   }
 
   @override
   Widget build(BuildContext context) {
+    onBuild();
     return Container(
       color: background_offwhite,
       child: Column(
         children: [
-          Padding(
-            padding: EdgeInsets.only(left: 20),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Text('Select Duration'),
+          DateTimeWidget(
+              status: widget.status,
+              onChanged: widget.onTimeChanged,
+              selectedTime: widget.selectedTime,
+              onDateChanged: widget.onDateChanged,
+              unitDataList: widget.unitDataList,
+              onUnitPriceSelected: widget.onUnitPriceSelected),
+          if (widget.showTimePicker)
+            TimeSelector(
+              onChanged: widget.onTimeChanged,
+              currentTime: widget.selectedTime,
             ),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              // Start time section
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                    child: Column(
-                      children: [
-                        Text('Start time'),
-                        const SizedBox(height: 2),
-                        Text(
-                          formattedTime,
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(formattedDate),
-                      ],
-                    ),
+          Visibility(
+            visible: widget.showDurationView,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: 20),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: const Text('Select Duration'),
                   ),
-                ],
-              ),
-
-              // Duration section
-              Card(
-                color: Colors.white,
-                child: Container(
-                  decoration: BoxDecoration(
-                      color: booking_white,
-                      borderRadius: BorderRadius.all(Radius.circular(12))),
-                  child: Container(
-                    padding: EdgeInsets.only(left: 25, right: 25),
-                    child: Column(
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    // Start time section
+                    Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: EdgeInsets.only(top: 10, bottom: 10),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              Text('Duration'),
+                              const Text('Start time'),
                               const SizedBox(height: 2),
-                              DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  value: _selectedDuration,
-                                  onChanged: (newValue) {
-                                    setState(() {
-                                      _selectedDuration = newValue!;
-                                      // Calculate future time
-                                      int index =
-                                          _duration.indexOf(_selectedDuration);
-                                      _futureTime =
-                                          calculateFutureTime(_timeNow, index);
-                                    });
-                                  },
-                                  items: _duration.map((duration) {
-                                    return DropdownMenuItem<String>(
-                                      value: duration,
-                                      child: Text(duration),
-                                    );
-                                  }).toList(),
-                                ),
+                              Text(
+                                formattedTime,
+                                style:
+                                    const TextStyle(fontWeight: FontWeight.bold),
                               ),
+                              const SizedBox(height: 2),
+                              Text(formattedDate),
                             ],
                           ),
                         ),
                       ],
                     ),
-                  ),
-                ),
-              ),
-
-              // End time section
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: 10, bottom: 10),
-                    child: Column(
-                      children: [
-                        Text('End time'),
-                        const SizedBox(height: 2),
-                        Text(
-                          '${DateFormat('h:mm a').format(_futureTime ?? DateTime.now())}',
-                          style: TextStyle(fontWeight: FontWeight.bold),
+                    // Duration section
+                    Card(
+                      color: Colors.white,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 25),
+                        decoration: BoxDecoration(
+                          color: booking_white,
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        const SizedBox(height: 2),
-                        Text(formattedDate),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.only(top: 10, bottom: 10),
+                              child: const Text('Duration'),
+                            ),
+                            DropdownButtonHideUnderline(
+                              child: DropdownButton<String>(
+                                value: _selectedUnitEnd,
+                                onChanged: (newValue) {
+                                  setState(() {
+                                    _selectedUnitEnd = newValue!;
+                                    // Calculate future time based on the selected duration
+                                    int index =
+                                        _unitEnds.indexOf(_selectedUnitEnd);
+                                    _futureTime = calculateFutureTime(
+                                        widget.selectedTime ?? DateTime.now(),
+                                        index);
+
+                                    String? unitPrice =
+                                        _unitEndPriceMap[_selectedUnitEnd];
+                                    widget.onUnitPriceSelected(unitPrice ?? '');
+                                  });
+                                },
+                                items: _unitEnds.map((unitEnd) {
+                                  return DropdownMenuItem<String>(
+                                    value: unitEnd,
+                                    child: Row(
+                                      children: [
+                                        Text(unitEnd),
+                                        const SizedBox(width: 10),
+                                        Text(unitType),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    // End time section
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Column(
+                            children: [
+                              const Text('End time'),
+                              const SizedBox(height: 2),
+                              Text(
+                                DateFormat('h:mm a')
+                                    .format(_futureTime ?? DateTime.now()),
+                                style:
+                                    const TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(height: 2),
+                              Text(formattedDate),
+                            ],
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -157,10 +253,12 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
 
   // Calculate future time based on current time and duration index
   DateTime calculateFutureTime(DateTime timeNow, int index) {
-    String durationString = _duration[index];
-    int hours = int.parse(durationString.split(' ')[0]);
-    Duration duration = Duration(hours: hours);
-    DateTime futureTime = timeNow.add(duration);
-    return futureTime;
+    if (_unitEnds.isNotEmpty && index < _unitEnds.length) {
+      int hours = int.parse(_unitEnds[index].split(' ')[0]);
+      print('hours : ${hours}');
+      return timeNow.add(Duration(hours: hours));
+    } else {
+      return timeNow;
+    }
   }
 }
