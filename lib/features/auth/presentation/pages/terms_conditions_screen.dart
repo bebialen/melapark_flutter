@@ -19,15 +19,21 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
     controller = WebViewController()
       ..loadRequest(
         Uri.parse(UrlConstants.termsNConditions),
-      );
+      )
+      ..setBackgroundColor(Colors.white);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F),),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: Color(0xff3E7C0F),
+          ),
           onPressed: () {
             context.pop();
           },

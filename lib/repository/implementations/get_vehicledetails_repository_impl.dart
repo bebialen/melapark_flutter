@@ -1,12 +1,10 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/get_vehicledetails_model.dart';
-import '../getProfileDetails_repository.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../getVehicleDetails_repository.dart';
 
 class GetVehicleDetailsRepositoryImpl implements GetVehicleDetailsRepository {
@@ -15,8 +13,10 @@ class GetVehicleDetailsRepositoryImpl implements GetVehicleDetailsRepository {
   @override
   Future<DataState<VehicleResponse>> getVehicleDetails() async {
     try {
+      final token = await SharedPreferencesHelper.getLoginToken();
+
       final httpResponse =
-      await _GetVehicleDetailsApiService.getVehicleDetails(token: Token);
+          await _GetVehicleDetailsApiService.getVehicleDetails(token: token);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {

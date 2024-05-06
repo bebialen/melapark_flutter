@@ -2,16 +2,13 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/getcompanydetailsmodel.dart';
-import '../../models/getenterprisedetailsmodel.dart';
 import '../getcompanydetails_rpository.dart';
-import '../getenterprisedetails_repository.dart';
-
 
 class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
   final BookingsService _getcompanydetailsservice;
@@ -19,10 +16,11 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
   @override
   Future<DataState<GetCompanyDetailsApiResponse>> getCompanyDetails() async {
     try {
-      final httpResponse = await _getcompanydetailsservice.getCompanyDetails(
-        token: tokenKey,
-        orgid: OrgId,
+      final token = await SharedPreferencesHelper.getLoginToken();
 
+      final httpResponse = await _getcompanydetailsservice.getCompanyDetails(
+        token: token,
+        orgid: OrgId,
       );
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {

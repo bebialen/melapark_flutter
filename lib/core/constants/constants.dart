@@ -5,13 +5,12 @@ const String categoryQuery = 'general';
 const String termsNConditionBaseUrl = 'https://elvicto.in';
 const String termsNConditions =
     '$termsNConditionBaseUrl/privacy_policy/privacy_policy.html';
-
 const String appTitle = 'Elvicto Winpark';
-
 const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
-const String tokenKey = '9bb01c55-06b3-11ef-a113-06c1cd647290';
+// <<<<<<< HEAD
+const String tokenKey = '3dd95637-0b08-11ef-a113-06c1cd647290';
+// =======
+// >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee
 const String latQuery = '8.550029';
 const String lngQuery = '76.916704';
 const String orgId = 'c7d6b0e4-713d-11ed-b14c-06c1cd647290';
-
-

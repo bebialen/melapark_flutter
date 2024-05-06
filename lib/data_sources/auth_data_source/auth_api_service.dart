@@ -5,6 +5,7 @@ import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
 import 'package:winpark/models/post/VerifyOtpModel.dart';
+import 'package:winpark/models/verify_otp_response.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 part 'auth_api_service.g.dart';
@@ -12,14 +13,12 @@ part 'auth_api_service.g.dart';
 @RestApi(baseUrl: elvictoBaseUrl)
 abstract class AuthenticationService {
   factory AuthenticationService(Dio dio) = _AuthenticationService;
-  
+
   @POST('/api/usr_logincheck')
-  Future<HttpResponse<LoginModel>> loginUser({
-    @Field("phone") String? phone
-  });
+  Future<HttpResponse<LoginModel>> loginUser({@Field("phone") String? phone});
 
   @POST('/api/usr_verifyotp')
-  Future<HttpResponse<VerifyOtpModel>> verifyOtp({
+  Future<HttpResponse<VerifyOtpResponse>> verifyOtp({
     @Field("phone") String? phone,
     @Field("otp") String? otp,
   });

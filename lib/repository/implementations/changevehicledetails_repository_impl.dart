@@ -6,7 +6,8 @@ import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
 import '../changevehicledetails_repository.dart';
 
-class ChangeVehicleDetailsRepositoryImpl implements ChangeVehicleDetailsRepository {
+class ChangeVehicleDetailsRepositoryImpl
+    implements ChangeVehicleDetailsRepository {
   final BookingsService _ChangeVehicleDetailsApiService;
   Map<String, dynamic> requestBody = {
     "token": Token,
@@ -20,7 +21,7 @@ class ChangeVehicleDetailsRepositoryImpl implements ChangeVehicleDetailsReposito
   Future<DataState<ChangeVehicleDetailsResponse>> changeVehicleDetails() async {
     try {
       final httpResponse =
-      await _ChangeVehicleDetailsApiService.saveVehicleDetails(requestBody);
+          await _ChangeVehicleDetailsApiService.saveVehicleDetails(requestBody);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data as ChangeVehicleDetailsResponse);
       } else {

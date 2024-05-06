@@ -51,7 +51,7 @@ class _AuthenticationService implements AuthenticationService {
   }
 
   @override
-  Future<HttpResponse<VerifyOtpModel>> verifyOtp({
+  Future<HttpResponse<VerifyOtpResponse>> verifyOtp({
     String? phone,
     String? otp,
   }) async {
@@ -65,7 +65,7 @@ class _AuthenticationService implements AuthenticationService {
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<VerifyOtpModel>>(Options(
+        _setStreamType<HttpResponse<VerifyOtpResponse>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -81,7 +81,7 @@ class _AuthenticationService implements AuthenticationService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = VerifyOtpModel.fromJson(_result.data!);
+    final value = VerifyOtpResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }

@@ -5,6 +5,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
+import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 
@@ -38,6 +39,7 @@ class ProfilePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = BlocProvider.of<AuthenticationBloc>(context);
     return Scaffold(
       key: _scaffoldKey,
       body: Column(children: [
@@ -105,7 +107,8 @@ class ProfilePage extends StatelessWidget {
                 // Navigate to the MyBookingPage
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => MyBookinglist()),
+                  MaterialPageRoute(
+                      builder: (context) => const MyBookinglist()),
                 );
               },
             ),
@@ -187,7 +190,7 @@ class ProfilePage extends StatelessWidget {
                 ),
               ),
               onTap: () {
-                showLogoutDialog(context);
+                showLogoutDialog(context, authBloc);
               },
             ),
           ],
@@ -196,18 +199,19 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  void showLogoutDialog(BuildContext context) {
+  void showLogoutDialog(
+      BuildContext context, AuthenticationBloc authenticationBloc) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Text('Are you sure you want to logout?'),
+          content: const Text('Are you sure you want to logout?'),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
-              child: Text(
+              child: const Text(
                 'NO',
                 style: TextStyle(
                   color: booking_green, // Change color to blue
@@ -216,12 +220,9 @@ class ProfilePage extends StatelessWidget {
             ),
             TextButton(
               onPressed: () {
-                // Perform logout functionality here
-                // For demonstration, let's navigate back to the previous screen
-                Navigator.of(context).pop(); // Close the dialog
-                Navigator.of(context).pop(); // Close the current screen
+                authenticationBloc.add(LogoutEvent());
               },
-              child: Text('YES',
+              child: const Text('YES',
                   style: TextStyle(
                     color: booking_green,
                   )),

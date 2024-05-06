@@ -1,9 +1,9 @@
 class RouterPath {
   static const init = '/';
 
-  static const termsConfirm = 'termsConfirm';
-  static const termsNConditions = 'terms_conditions';
-  static const intro = 'intro';
+  static const termsConfirm = '/termsConfirm';
+  static const termsNConditions = '/terms_conditions';
+  static const intro = '/intro';
 
   static const login = '/login';
   static const userRegister = 'userRegister';

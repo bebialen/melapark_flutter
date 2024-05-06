@@ -2,22 +2,25 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/resources/data_state.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/getenterprisedetailsmodel.dart';
 import '../getenterprisedetails_repository.dart';
 
-
 class GetEnterpriseRepositoryImpl implements GetEnterpriseDetailsRepository {
   final BookingsService _getenterprisedetailsservice;
   GetEnterpriseRepositoryImpl(this._getenterprisedetailsservice);
   @override
-  Future<DataState<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails() async {
+  Future<DataState<GetEnterpriseDetailsApiResponse>>
+      getEnterpriseDetails() async {
     try {
-      final httpResponse = await _getenterprisedetailsservice.getEnterpriseDetails(
-        token: tokenKey,
+      final token = await SharedPreferencesHelper.getLoginToken();
+
+      final httpResponse =
+          await _getenterprisedetailsservice.getEnterpriseDetails(
+        token: token,
       );
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {

@@ -16,8 +16,7 @@ import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 
-import 'package:winpark/models/getparkingslist_model.dart'
-as ParkingsListResponse;
+import 'package:winpark/models/getparkingslist_model.dart' as ParkingsListResponse;
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/ribbonbutton.dart';
@@ -27,8 +26,12 @@ int selectedIndex = 0;
 CarouselController carouselController = CarouselController();
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
+// <<<<<<< HEAD
   final String token;
   final Organization? organization;
+// =======
+//   final Organization organization;
+// >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee
   final double? lat;
   final double? lng;
 
@@ -125,6 +128,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
+                                    SizedBox(width: 5,),
 
                                   const Text(
                                     'Value added services',
@@ -339,18 +343,16 @@ class _CarousalWidgetState extends State<CarousalWidget> {
                       top: 10,
                       child: Stack(
                         children: [
-                        //   DotsIndicator(
-                        //     dotsCount: state.getParkingsListApiResponse
-                        //   ?.parkingSpaces[selectedIndex].imageUrl.length ??
-                        // 0,
-                        //     position: 0.5,
-                        //     decorator: DotsDecorator(
-                        //       // Inactive dot colors
-                        //       colors: [Colors.grey[300]!, Colors.grey[600]!, Colors.grey[900]!],
-                        //       // Active dot colors
-                        //       activeColors: [Colors.red[300]!, Colors.red[600]!, Colors.red[900]!],
-                        //     ),
-                        //   ),
+                          // DotsIndicator(
+                          //   dotsCount: 3,
+                          //   // position: 0.5,
+                          //   decorator: DotsDecorator(
+                          //     // Inactive dot colors
+                          //     colors: [Colors.grey[300]!, Colors.grey[600]!, Colors.grey[900]!],
+                          //     // Active dot colors
+                          //     activeColors: [Colors.red[300]!, Colors.red[600]!, Colors.red[900]!],
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
@@ -417,7 +419,8 @@ class _CarousalWidgetState extends State<CarousalWidget> {
                   });
                 },
                 enableInfiniteScroll: true,
-                autoPlayInterval: const Duration(seconds: 1),
+                autoPlayInterval: const Duration(seconds: 10),
+                // autoPlay: true,
                 autoPlayAnimationDuration:
                 const Duration(milliseconds: 2000),
                 pauseAutoPlayOnTouch: true,
