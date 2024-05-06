@@ -8,7 +8,7 @@ class BottomAppBarWidget extends StatefulWidget {
   final String? selectedUnitPrice;
   final Function onTap;
 
-  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap});
+  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap, DateTime? selectedDate});
 
   @override
   State<BottomAppBarWidget> createState() => _BottomAppBarWidgetState();

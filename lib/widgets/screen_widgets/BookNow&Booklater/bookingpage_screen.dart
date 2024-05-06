@@ -3,11 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_state.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
@@ -48,24 +53,56 @@ class _BookingPageState extends State<BookingPage> {
   DateTime? _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
   DateTime? _selectedDate = DateTime.now();
   String? selectedUnitPrice;
+  String? _selectedUnitEnd;
+  String? _unitType;
+
+  void onBooking(BuildContext context) async {
+    final bookingStartedBloc = context.read<BookingStartedBloc>();
+    final amount = selectedUnitPrice ?? ''; // Use selectedUnitPrice
+    final vehid = _selectedVehicle?.id ?? ''; // Use _selectedVehicle
+    final token = await SharedPreferencesHelper.getLoginToken();
+    final bookdate = DateFormat('MM-dd-yyyy').format(_selectedDate!);
+    final booktime = DateFormat('h:mm a').format(_selectedTime!);
+    final duration = _selectedUnitEnd;
+    final durationType = _unitType;
+
+    print('context: $context');
+    print('token: $token');
+    print('parkingSpaceId: ${widget.parkingSpaceId}');
+    print('amount: $amount');
+    print('vehid: $vehid');
+    print('bookdate: $bookdate');
+    print('booktime: $booktime');
+    print('duration: $duration');
+    print('durationType: $durationType');
+
+    bookingStartedBloc.add(
+      PostBookingStarted(
+        token.toString(),
+        widget.parkingSpaceId,
+        vehid.toString(),
+        bookdate,
+        booktime,
+        duration! + durationType!,
+        amount,
+      ),
+    );
+  }
+
+  void onDurationChanged(String selectedUnitEnd, String unitType) {
+    setState(() {
+      _selectedUnitEnd = selectedUnitEnd;
+      _unitType = unitType;
+    });
+  }
 
   void initState() {
     super.initState();
-
-    print('--------initings------');
-    // final prebookBloc = BlocProvider.of<PrebookDetailsBloc>(context);
-    // prebookBloc.add(const GetPrebookDetails());
-    // if(prebookBloc.state.preBookDetailsApiResponse != null) {
-    //   setInitialState(prebookBloc.state.preBookDetailsApiResponse);
-    // }
   }
 
   @override
   void dispose() {
-    print('--------initings------');
     super.dispose();
-    // final prebookBloc = BlocProvider.of<PrebookDetailsBloc>(context);
-    // prebookBloc.add(const GetPrebookDetails());
   }
 
   setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
@@ -76,14 +113,45 @@ class _BookingPageState extends State<BookingPage> {
     if (typeDef != null) {
       setState(() {
         selectedUnitPrice = typeDef.unitForInitialDuration.price;
+        _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+        _unitType = preBookDetailsApiResponse.getTariff.tariffunit;
       });
+    }
+  }
+
+  void launchUPI(BuildContext context) async {
+    final upiUrl = 'upi://pay?pa=vishalrp364@oksbi&pn=Vishal R&tr=123456789&am=1.00&cu=INR';
+
+    if (await canLaunch(upiUrl)) {
+      await launch(upiUrl);
+    } else {
+      // Handle the case when no UPI app is available
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('No UPI app found on the device'),
+        ),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<PrebookDetailsBloc>(
-      create: (context) => sl()..add(GetPrebookDetails()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<PrebookDetailsBloc>(
+            create: (context) => sl()..add(GetPrebookDetails())),
+        BlocProvider<BookingStartedBloc>(
+            create: (context) => sl()
+              ..add(PostBookingStarted(
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+                '',
+              ))),
+      ],
       child: Scaffold(
         appBar: CustomAppBar(title: widget.organization.orgname.toString()),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
@@ -118,7 +186,8 @@ class _BookingPageState extends State<BookingPage> {
                         onIndexChanged: (index) {
                           setState(() {
                             selectedIndex = index;
-                            _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
+                            _selectedTime = getNearestFutureMultipleOfFifteen(
+                                DateTime.now());
                           });
                         },
                       ),
@@ -195,7 +264,8 @@ class _BookingPageState extends State<BookingPage> {
                       child: buildConditionalWidget(selectedIndex, state),
                     ),
 
-                    combineDateTime(_selectedDate, _selectedTime)!.isBefore(getNearestFutureMultipleOfFifteen(DateTime.now()))
+                    combineDateTime(_selectedDate, _selectedTime)!.isBefore(
+                            getNearestFutureMultipleOfFifteen(DateTime.now()))
                         ? Text(
                             'Booking is not allowed for the selected time period')
                         : Row(
@@ -241,8 +311,28 @@ class _BookingPageState extends State<BookingPage> {
 
           return SizedBox();
         }),
-        bottomNavigationBar: Visibility(visible:!combineDateTime(_selectedDate, _selectedTime)!.isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
-            child: BottomAppBarWidget(selectedUnitPrice: selectedUnitPrice, onTap: () => showBottomSheet(context))),
+        bottomNavigationBar: Visibility(
+            visible: !combineDateTime(_selectedDate, _selectedTime)!
+                .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
+            //   child: BottomAppBarWidget(selectedUnitPrice: selectedUnitPrice, onTap: () => showBottomSheet(context))),
+            child: BlocConsumer<BookingStartedBloc, BookingStartedState>(
+              builder: (context, state) {
+                return BottomAppBarWidget(
+                    selectedUnitPrice: selectedUnitPrice,
+                    selectedDate: _selectedDate,
+                    // selectedTime:_selectedTime,
+                    onTap: () async {
+                      showBottomSheet(context);
+                    });
+              },
+              listener: (BuildContext context, BookingStartedState state) {
+                if (state is BookingStartedDone) {
+                  print('API Success: ${state.bookingStartedApiResponse}');
+                } else if (state is BookingStartedError) {
+                  print('API Error: ${state.error}');
+                }
+              },
+            )),
       ),
     );
   }
@@ -250,21 +340,39 @@ class _BookingPageState extends State<BookingPage> {
   void showBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (BuildContext context) {
+      builder: (BuildContext bottomSheetContext) {
+        // Use bottom sheet context
         return Container(
           height: 200,
           color: Colors.white,
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: <Widget>[
-                Text('Hello from Bottom Sheet!'),
-                ElevatedButton(
-                  onPressed: () {
-                    // Close the bottom sheet
-                    Navigator.pop(context);
-                  },
-                  child: Text('Close'),
+              children: [
+                Text('Confirm Booking'),
+                Column(
+                  children: [
+                    Row(
+                      children: [
+                        TextButton(
+                          onPressed: () {
+                           onBooking(bottomSheetContext); // Pass bottomSheetContext
+                           // Navigator.pop(bottomSheetContext);
+                            launchUPI(bottomSheetContext);
+                          },
+                          child: Text('UPI/Wallet',textAlign: TextAlign.center,),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        TextButton(
+                          onPressed: () {},
+                          child: Text('DebitCard/CreditCard',textAlign: TextAlign.center,),
+                        ),
+                      ],
+                    )
+                  ],
                 ),
               ],
             ),
@@ -278,48 +386,41 @@ class _BookingPageState extends State<BookingPage> {
     List<UnitData> unitDataList = [];
     List<Vehicle>? vehicles = state.preBookDetailsApiResponse?.vehicleDetails;
     String? unitType;
-
-// Get the unitType from the Tariff object
+    // Get the unitType from the Tariff object
     if (state.preBookDetailsApiResponse?.getTariff != null) {
       unitType = state.preBookDetailsApiResponse?.getTariff.details.unitType;
     }
+    String? selectedVehicleType = _selectedVehicle?.vehicleType;
+// Get the Tariff object
+    Tariff? tariff = state.preBookDetailsApiResponse?.getTariff;
 
-// Iterate over each Vehicle object
-    for (Vehicle vehicle in vehicles!) {
-      String vehicleType = vehicle.vehicleType;
-      print('Vehicle Type: $vehicleType');
+// Iterate over each Typedef object
+    for (Typedef typeDef in tariff!.details.typeDefs) {
+      // Check if the vehType matches the selected vehicle type
+      if (typeDef.vehType == selectedVehicleType) {
+        // Iterate over each Unit object
+        for (Unit unit in typeDef.unitValues.units) {
+          // Check if the chargingMethod is 'Fixed'
+          if (unit.chargingMethod == 'Fixed') {
+            String price = unit.price;
+            String unitEnd = unit.unitEnd;
+            print('Price: $price, Unit End: $unitEnd');
 
-      // Get the Tariff object
-      Tariff? tariff = state.preBookDetailsApiResponse?.getTariff;
-
-      // Iterate over each Typedef object
-      for (Typedef typeDef in tariff!.details.typeDefs) {
-        // Check if the vehType matches the current Vehicle
-        if (typeDef.vehType == vehicleType) {
-          // Iterate over each Unit object
-          for (Unit unit in typeDef.unitValues.units) {
-            // Check if the chargingMethod is 'Fixed'
-            if (unit.chargingMethod == 'Fixed') {
-              String price = unit.price;
-              String unitEnd = unit.unitEnd;
-              print('Price: $price, Unit End: $unitEnd');
-
-              // Add the unitType to the UnitData instance
-              unitDataList.add(UnitData(
-                  unitEnd: unitEnd,
-                  unitPrice: price,
-                  unitType: unitType ?? ''));
-            }
+            // Add the unitType to the UnitData instance
+            unitDataList.add(UnitData(
+                unitEnd: unitEnd, unitPrice: price, unitType: unitType ?? ''));
           }
         }
       }
     }
 
-    print('########${combineDateTime(_selectedDate, _selectedTime)},${getNearestFutureMultipleOfFifteen(DateTime.now())}');
     return TimeAndDurationWidget(
       status: index == 0 ? 'booknow' : 'booklater',
-      showDurationView: combineDateTime(_selectedDate, _selectedTime)!.isAfter(getNearestFutureMultipleOfFifteen(DateTime.now())) ||
-          combineDateTime(_selectedDate, _selectedTime)!.isAtSameMomentAs(getNearestFutureMultipleOfFifteen(DateTime.now())),
+      showDurationView: combineDateTime(_selectedDate, _selectedTime)!
+              .isAfter(getNearestFutureMultipleOfFifteen(DateTime.now())) ||
+          combineDateTime(_selectedDate, _selectedTime)!.isAtSameMomentAs(
+              getNearestFutureMultipleOfFifteen(DateTime.now())),
+      onDurationChanged: onDurationChanged,
       onDateChanged: (selectedDate) {
         setState(() {
           _selectedDate = selectedDate;
@@ -339,30 +440,7 @@ class _BookingPageState extends State<BookingPage> {
       },
       selectedTime: combineDateTime(_selectedDate, _selectedTime),
     );
-
-    // else {
-    //   return DateTimeWidget(
-    //     onDateChanged: (selectedDate) {
-    //       setState(() {
-    //         _selectedDate = selectedDate;
-    //       });
-    //     },
-    //     onChanged: (selectedTime) {
-    //       setState(() {
-    //         _selectedTime = selectedTime;
-    //       });
-    //     },
-    //     selectedTime: combineDateTime(_selectedDate, _selectedTime),
-    //     unitDataList: unitDataList,
-    //     onUnitPriceSelected: (unitPrice) {
-    //       setState(() {
-    //         selectedUnitPrice = unitPrice;
-    //       });
-    //     },
-    //   );
-    // }
   }
-
 }
 
 class UnitData {
