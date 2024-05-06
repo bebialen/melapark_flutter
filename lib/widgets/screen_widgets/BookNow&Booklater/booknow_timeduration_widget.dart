@@ -5,6 +5,7 @@ import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_scr
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datetime_widget.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 import '../../../core/constants/Ui_Colors.dart';
+import '../../../core/constants/text_constants.dart';
 
 class TimeAndDurationWidget extends StatefulWidget {
   TimeAndDurationWidget({
@@ -137,7 +138,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                   padding: const EdgeInsets.only(left: 20),
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: const Text('Select Duration'),
+                    child: const Text(selectDuration),
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -152,7 +153,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text('Start time'),
+                              const Text(startTime),
                               const SizedBox(height: 2),
                               Text(
                                 formattedTime,
@@ -180,7 +181,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           children: [
                             const Padding(
                               padding: EdgeInsets.only(top: 10, bottom: 10),
-                              child: const Text('Duration'),
+                              child: const Text(duration),
                             ),
                             DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
@@ -226,7 +227,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text('End time'),
+                              const Text(endTime),
                               const SizedBox(height: 2),
                               Text(
                                 DateFormat('h:mm a')

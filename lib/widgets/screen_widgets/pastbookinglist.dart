@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 
+import '../../core/constants/text_constants.dart';
 import '../../models/pastbooking_model.dart';
 
 const space_md = SizedBox(height: 15);
@@ -75,7 +76,7 @@ class PastBookingListWidget extends StatelessWidget {
                       top: 25,
                       right: 30,
                       child: Text(
-                        'Slot no',
+                        slotNo,
                       )),
 
                 ],

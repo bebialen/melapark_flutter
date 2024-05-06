@@ -7,6 +7,8 @@ import 'package:winpark/screens/myprofile_screen.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
+import 'core/constants/text_constants.dart';
+
 class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
 
@@ -96,7 +98,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             child: createTab(
               context,
               'assets/images/home_icon_new.png',
-              'Home',
+              home,
               0,
             ),
           ),
@@ -104,7 +106,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             child: createTab(
               context,
               'assets/images/logo_offcl.png',
-              'Booking',
+              booking,
               1,
             ),
           ),
@@ -112,14 +114,14 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             child: createTab(
               context,
               'assets/images/notification_icon_new.png',
-              'Notifications',
+              notifications,
               2,
             ),
           ),
           Tab(
             child: createTab(context,
                 'assets/images/user_icon_new.png',
-                 'Profile',
+                profile,
                 3),
           )
         ],

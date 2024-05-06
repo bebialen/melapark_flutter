@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
@@ -41,7 +42,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Change Profile'),
+        title: Text(changeProfile),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
@@ -71,7 +72,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 // Show a snackbar to indicate successful saving
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Profile details saved successfully'),
+                    content: Text(profileSuccess),
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -80,14 +81,14 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 // Show a snackbar to indicate an error occurred
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Failed to save profile details: $error'),
+                    content: Text('$profileFailed $error'),
                     duration: Duration(seconds: 2),
                   ),
                 );
               }
             },
             child: Text(
-              'Save',
+             save,
               style: TextStyle(color: Colors.black),
             ),
           ),
@@ -110,19 +111,19 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,
-                hintText: 'Name',
-                labelText: 'Name',
+                hintText: name,
+                labelText: name,
               ),
               SizedBox(height: 10),
               CircularTextField(
                 controller: emailController,
-                hintText: 'Email',
-                labelText: 'Email',
+                hintText: email,
+                labelText: email,
               ),
               SizedBox(height: 10),
               if (widget.userProfile.phone != null)
                 CircularTextField(
-                  hintText: 'Phone',
+                  hintText: phone,
                   labelText: widget.userProfile.phone ?? '',
                 ),
               SizedBox(height: 10),

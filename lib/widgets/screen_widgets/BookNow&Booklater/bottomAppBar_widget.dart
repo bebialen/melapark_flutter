@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
+import '../../../core/constants/text_constants.dart';
 import '../../notification.dart';
 
 class BottomAppBarWidget extends StatefulWidget {
@@ -32,7 +33,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  'Total',
+                  total,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 16,
@@ -79,7 +80,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
                   widget.onTap();
                 },
                 child: Text(
-                  'Confirm Pay',
+                  confirmPay,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 18, // Set font size for button text

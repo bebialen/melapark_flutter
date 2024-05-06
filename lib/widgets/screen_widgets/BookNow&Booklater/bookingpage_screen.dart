@@ -13,6 +13,7 @@ import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/router_constants.dart';
+import '../../../core/constants/text_constants.dart';
 import '../../../features/auth/presentation/pages/terms_conditions_accept_screen.dart';
 import '../../../features/widgets/booknow_widgets/togglebuttonbooking.dart';
 import 'package:intl/intl.dart';
@@ -130,7 +131,7 @@ class _BookingPageState extends State<BookingPage> {
                       padding: EdgeInsets.only(left: 20),
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: Text('Select Vehicle to Park'),
+                        child: Text(selectVehicle),
                       ),
                     ),
                     const SizedBox(
@@ -197,7 +198,7 @@ class _BookingPageState extends State<BookingPage> {
 
                     combineDateTime(_selectedDate, _selectedTime)!.isBefore(getNearestFutureMultipleOfFifteen(DateTime.now()))
                         ? Text(
-                            'Booking is not allowed for the selected time period')
+                        bookingDenied)
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
@@ -211,7 +212,7 @@ class _BookingPageState extends State<BookingPage> {
                                 },
                               ),
                               const Text(
-                                'I agree to the ',
+                                iAgree,
                                 style: TextStyle(
                                     color: Colors.blueGrey,
                                     fontSize: 11,
@@ -223,7 +224,7 @@ class _BookingPageState extends State<BookingPage> {
                                       .pushNamed(RouterPath.termsNConditions);
                                 },
                                 child: const Text(
-                                  'terms and conditions',
+                                 tnc,
                                   style: TextStyle(
                                     color: booking_green,
                                     fontWeight: FontWeight.bold,
@@ -258,7 +259,7 @@ class _BookingPageState extends State<BookingPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Text('Hello from Bottom Sheet!'),
+                Text('Hello from Bottom Sheet!'), //if changed please add to text_constants.dart
                 ElevatedButton(
                   onPressed: () {
                     // Close the bottom sheet

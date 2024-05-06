@@ -5,6 +5,7 @@ import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_scr
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
+import '../../../core/constants/text_constants.dart';
 import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
 
@@ -69,7 +70,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
               padding: EdgeInsets.only(left: 20),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Text('Select date'),
+                child: Text(selectDate),
               ),
             ),
             // Horizontal list of dates

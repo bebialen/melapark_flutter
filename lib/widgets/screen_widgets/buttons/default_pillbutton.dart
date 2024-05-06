@@ -3,6 +3,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/text_constants.dart';
+
 class DefaultPillButton extends StatelessWidget {
   DefaultPillButton({super.key});
 
@@ -16,7 +18,7 @@ class DefaultPillButton extends StatelessWidget {
         border: Border.all(color: Colors.green), // Assuming light green color
       ),
       child: Text(
-        'default',
+        defaultpill,
         style: TextStyle(color: Colors.white),
       ),
     );

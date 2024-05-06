@@ -5,6 +5,8 @@ import 'package:introduction_screen/introduction_screen.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class AppIntroScreen extends StatefulWidget {
   const AppIntroScreen({super.key});
   @override
@@ -42,31 +44,31 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
       freeze: true,
       pages: [
         PageViewModel(
-          title: "Easy Parking",
+          title: easyParking,
           image: _buildImage(AssetsConstants.parking),
           decoration: pageDecoration,
           bodyWidget: const Text(
-            "You can park your vehicles.",
+            parkVehicle,
             style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
           ),
         ),
         PageViewModel(
-          title: "Value Added Services",
+          title: vat,
           image: _buildImage(AssetsConstants.services),
           decoration: pageDecoration,
           bodyWidget: const Text(
-            "Make use of the value added service while parking.",
+            para1,
             style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
           ),
         ),
         PageViewModel(
-          title: "Easy Payment",
+          title:easyPayment,
           image: _buildImage(AssetsConstants.payment),
           decoration: pageDecoration,
           bodyWidget: const Text(
-            "Go Cashless for parking.",
+            para2,
             style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
           ),
@@ -80,9 +82,9 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
       showBackButton: false,
       //rtl: true, // Display as right-to-left
       back: const Icon(Icons.arrow_back),
-      skip: const Text('Skip', style: TextStyle(fontWeight: FontWeight.w600)),
-      next: const Text('Next', style: TextStyle(fontWeight: FontWeight.w600)),
-      done: const Text('Done', style: TextStyle(fontWeight: FontWeight.w600)),
+      skip: const Text(skip, style: TextStyle(fontWeight: FontWeight.w600)),
+      next: const Text(next, style: TextStyle(fontWeight: FontWeight.w600)),
+      done: const Text(done, style: TextStyle(fontWeight: FontWeight.w600)),
       curve: Curves.fastLinearToSlowEaseIn,
       controlsMargin: const EdgeInsets.all(16),
       controlsPadding: kIsWeb

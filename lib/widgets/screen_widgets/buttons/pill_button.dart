@@ -3,6 +3,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/text_constants.dart';
+
 class VerifiedPillButton extends StatelessWidget {
   const VerifiedPillButton({super.key});
 
@@ -16,7 +18,7 @@ class VerifiedPillButton extends StatelessWidget {
         border: Border.all(color: Colors.green), // Assuming light green color
       ),
       child: Text(
-        'verified',
+        verified,
         style: TextStyle(color: Colors.white),
       ),
     );

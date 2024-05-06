@@ -6,6 +6,8 @@ import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
 import 'package:winpark/widgets/custom_list.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 
+import '../core/constants/text_constants.dart';
+
 class DailyBookings extends StatelessWidget {
   const DailyBookings({Key? key}) : super(key: key);
 
@@ -22,7 +24,7 @@ class DailyBookings extends StatelessWidget {
                   pageTitle: Row(
                     children: [
                       Text(
-                        'Current bookings',
+                        currentBooking,
                         style: TextStyle(color: Colors.white),
                       ),
                     ],
