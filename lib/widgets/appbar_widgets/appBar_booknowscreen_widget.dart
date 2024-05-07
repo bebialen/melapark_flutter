@@ -23,14 +23,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       title: Text(
         title,
-        textAlign: TextAlign.start, // Align the text to the start (left)
-        style: const TextStyle(
+        overflow: TextOverflow.ellipsis, // Handle overflow with ellipsis
+        style: TextStyle(
           color: Colors.black87,
-          fontSize: 22,
+          fontSize: 18,
           fontWeight: FontWeight.w500,
         ),
       ),
-      centerTitle: false, // Ensure the title is aligned to the start
+      centerTitle: false, // Ensure the title is aligned to the start (left)
     );
   }
 }

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_state.dart';
@@ -11,32 +10,31 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
-import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
+import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
-
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/router_constants.dart';
-import '../../../features/auth/presentation/pages/terms_conditions_accept_screen.dart';
 import '../../../features/widgets/booknow_widgets/togglebuttonbooking.dart';
 import 'package:intl/intl.dart';
-
-import '../../../models/pre_book_details.dart';
-import '../../../models/pre_book_details.dart';
-import '../../../usecases/gte_prebook_details.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
-import 'booklater_datetime_widget.dart';
 import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
+import 'package:flutter/services.dart';
+import 'package:upi_india/upi_india.dart';
 
 class BookingPage extends StatefulWidget {
   final Organization organization;
   final String parkingSpaceId;
+  final String parkingSpaceName;
 
   const BookingPage(
-      {Key? key, required this.organization, required this.parkingSpaceId})
+      {Key? key,
+      required this.organization,
+      required this.parkingSpaceId,
+      required this.parkingSpaceName})
       : super(key: key);
 
   @override
@@ -44,7 +42,6 @@ class BookingPage extends StatefulWidget {
 }
 
 class _BookingPageState extends State<BookingPage> {
-  // State variables to track whether "Book Now" and "Book Later" buttons are clicked
   bool isBookNowClicked = true;
   bool _isChecked = false;
   int index = 0;
@@ -57,36 +54,25 @@ class _BookingPageState extends State<BookingPage> {
   String? _unitType;
 
   void onBooking(BuildContext context) async {
-    final bookingStartedBloc = context.read<BookingStartedBloc>();
-    final amount = selectedUnitPrice ?? ''; // Use selectedUnitPrice
-    final vehid = _selectedVehicle?.id ?? ''; // Use _selectedVehicle
+    final amount = selectedUnitPrice ?? '';
+    final vehid = _selectedVehicle?.id ?? '';
     final token = await SharedPreferencesHelper.getLoginToken();
     final bookdate = DateFormat('MM-dd-yyyy').format(_selectedDate!);
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
 
-    print('context: $context');
-    print('token: $token');
-    print('parkingSpaceId: ${widget.parkingSpaceId}');
-    print('amount: $amount');
-    print('vehid: $vehid');
-    print('bookdate: $bookdate');
-    print('booktime: $booktime');
-    print('duration: $duration');
-    print('durationType: $durationType');
-
-    bookingStartedBloc.add(
-      PostBookingStarted(
-        token.toString(),
-        widget.parkingSpaceId,
-        vehid.toString(),
-        bookdate,
-        booktime,
-        duration! + durationType!,
-        amount,
-      ),
-    );
+    context.read<BookingStartedBloc>().add(
+          PostBookingStarted(
+            token.toString(),
+            widget.parkingSpaceId,
+            vehid.toString(),
+            bookdate,
+            booktime,
+            duration! + durationType!,
+            amount,
+          ),
+        );
   }
 
   void onDurationChanged(String selectedUnitEnd, String unitType) {
@@ -119,41 +105,23 @@ class _BookingPageState extends State<BookingPage> {
     }
   }
 
-  void launchUPI(BuildContext context) async {
-    final upiUrl = 'upi://pay?pa=vishalrp364@oksbi&pn=Vishal R&tr=123456789&am=1.00&cu=INR';
-
-    if (await canLaunch(upiUrl)) {
-      await launch(upiUrl);
-    } else {
-      // Handle the case when no UPI app is available
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('No UPI app found on the device'),
-        ),
-      );
-    }
+  void AfterBookingStarted(
+      BuildContext context, String? paymentid, String? bookingid) async {
+    print(
+        'Im here in launchUPI paymentid: ${paymentid} booking id :${bookingid}');
+    // launchUPI('vishalrp364@oksbi', 'Dummy payment', 1, 'Test Transaction');
   }
 
   @override
   Widget build(BuildContext context) {
+
     return MultiBlocProvider(
       providers: [
         BlocProvider<PrebookDetailsBloc>(
             create: (context) => sl()..add(GetPrebookDetails())),
-        BlocProvider<BookingStartedBloc>(
-            create: (context) => sl()
-              ..add(PostBookingStarted(
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-                '',
-              ))),
       ],
       child: Scaffold(
-        appBar: CustomAppBar(title: widget.organization.orgname.toString()),
+        appBar: CustomAppBar(title: widget.parkingSpaceName.toString()),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {
@@ -176,10 +144,8 @@ class _BookingPageState extends State<BookingPage> {
               child: Container(
                 color: background_offwhite,
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment
-                      .start, // Optional: vertically align to center
-                  crossAxisAlignment:
-                      CrossAxisAlignment.center, // Align children to center
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Center(
                       child: ToggleButtonsSample(
@@ -208,8 +174,7 @@ class _BookingPageState extends State<BookingPage> {
                     Padding(
                       padding: const EdgeInsets.only(left: 20),
                       child: SizedBox(
-                        height:
-                            50, // Set a fixed height to limit the height of the ListView
+                        height: 50,
                         child: ListView(
                           scrollDirection: Axis.horizontal,
                           children: state
@@ -232,7 +197,7 @@ class _BookingPageState extends State<BookingPage> {
                                   decoration: BoxDecoration(
                                     color: isSelected
                                         ? booking_green
-                                        : background_offwhite, // Assuming green color
+                                        : background_offwhite,
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
                                         color: isSelected
@@ -240,8 +205,7 @@ class _BookingPageState extends State<BookingPage> {
                                             : booking_offgrey), // Assuming light green color
                                   ),
                                   child: Text(
-                                    vehicleDetail
-                                        .vehicleNo, // You may replace this with vehicle detail text
+                                    vehicleDetail.vehicleNo,
                                     style: TextStyle(
                                         color: isSelected
                                             ? background_offwhite
@@ -312,28 +276,76 @@ class _BookingPageState extends State<BookingPage> {
           return SizedBox();
         }),
         bottomNavigationBar: Visibility(
-            visible: !combineDateTime(_selectedDate, _selectedTime)!
-                .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
-            //   child: BottomAppBarWidget(selectedUnitPrice: selectedUnitPrice, onTap: () => showBottomSheet(context))),
-            child: BlocConsumer<BookingStartedBloc, BookingStartedState>(
-              builder: (context, state) {
-                return BottomAppBarWidget(
-                    selectedUnitPrice: selectedUnitPrice,
-                    selectedDate: _selectedDate,
-                    // selectedTime:_selectedTime,
-                    onTap: () async {
-                      showBottomSheet(context);
-                    });
-              },
-              listener: (BuildContext context, BookingStartedState state) {
-                if (state is BookingStartedDone) {
-                  print('API Success: ${state.bookingStartedApiResponse}');
-                } else if (state is BookingStartedError) {
-                  print('API Error: ${state.error}');
-                }
-              },
-            )),
+          visible: !combineDateTime(_selectedDate, _selectedTime)!
+              .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
+          child: BottomAppBarWidget(
+            selectedUnitPrice: selectedUnitPrice,
+            selectedDate: _selectedDate,
+            onTap: () async {
+              if (_isChecked == true) {
+                showBottomSheet(context);
+              } else {
+                showBottomDialog(context);
+              }
+            },
+          ),
+        ),
       ),
+    );
+  }
+
+  void showBottomDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      barrierColor: Colors.transparent, // Slightly darkens the background for focus
+      builder: (context) {
+        return Dialog(
+          alignment: Alignment.bottomCenter,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.zero,
+          ),
+          backgroundColor: Colors.black,
+          child: Padding(
+            padding: EdgeInsets.only(top: 12, bottom: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.max,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Container( // Specify the desired width for the text
+                  child: Row(
+                    children: [
+                      Text(
+                        'Please accept the terms',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                        ),
+                        textAlign: TextAlign.start,
+                      ),
+                      Text(
+                        ' and conditions to proceed.',
+                        style: TextStyle(color: Colors.white, fontSize: 9),
+                        textAlign: TextAlign.center,
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: Text(
+                          'CLOSE',
+                          style: TextStyle(color: booking_green, fontSize: 10),textAlign:  TextAlign.start,
+                        ),
+                      ),
+                    ],
+                  ),
+                ), // Adds space between the text and the button
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 
@@ -341,34 +353,112 @@ class _BookingPageState extends State<BookingPage> {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext bottomSheetContext) {
-        // Use bottom sheet context
         return Container(
-          height: 200,
-          color: Colors.white,
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16), topRight: Radius.circular(16)),
+              color: Colors.white),
+          height: 120,
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('Confirm Booking'),
                 Column(
                   children: [
                     Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        TextButton(
-                          onPressed: () {
-                           onBooking(bottomSheetContext); // Pass bottomSheetContext
-                           // Navigator.pop(bottomSheetContext);
-                            launchUPI(bottomSheetContext);
+                        BlocConsumer<BookingStartedBloc, BookingStartedState>(
+                          builder: (context, state) {
+                            return TextButton(
+                              onPressed: () {
+                                onBooking(context);
+                              },
+                              child: Text(
+                                'UPI',
+                                style: TextStyle(
+                                  color: booking_green,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w300,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            );
                           },
-                          child: Text('UPI/Wallet',textAlign: TextAlign.center,),
+                          listener: (context, state) {
+                            if (state is BookingStartedDone) {
+                              Navigator.of(context, rootNavigator: true).pop();
+                              print(
+                                  'payment id: ${state.bookingStartedApiResponse?.bookingStartedData.paymentid}');
+                              print(
+                                  'booking id: ${state.bookingStartedApiResponse?.bookingStartedData.bookingid}');
+                              String? paymentid = state
+                                  .bookingStartedApiResponse
+                                  ?.bookingStartedData
+                                  .paymentid
+                                  .toString();
+                              String? bookingid = state
+                                  .bookingStartedApiResponse
+                                  ?.bookingStartedData
+                                  .bookingid
+                                  .toString();
+                              AfterBookingStarted(
+                                  context, paymentid, bookingid);
+                            } else if (state is BookingStartedError) {
+                              print('API Error: ${state.error}');
+                            } else if (state is BookingStartedLoading) {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return AlertDialog(
+                                    content: Text('Booking Started'),
+                                  );
+                                },
+                              );
+                            }
+                          },
                         ),
                       ],
                     ),
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Container(
+                          height: 1,
+                          width: MediaQuery.of(context).size.width - 40,
+                          color: Colors.black38,
+                        ),
+                        SizedBox(
+                          width: 5,
+                        )
+                      ],
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         TextButton(
-                          onPressed: () {},
-                          child: Text('DebitCard/CreditCard',textAlign: TextAlign.center,),
+                          onPressed: () {
+                            print('TicketPageScreen');
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => TicketPageScreen()),
+                            );
+                          },
+                          child: Text(
+                            'Netbanking/Credit/Dedit',
+                            style: TextStyle(
+                              color: booking_green,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w300,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
                         ),
                       ],
                     )
@@ -384,29 +474,20 @@ class _BookingPageState extends State<BookingPage> {
 
   Widget buildConditionalWidget(int index, PrebookDetailsState state) {
     List<UnitData> unitDataList = [];
-    List<Vehicle>? vehicles = state.preBookDetailsApiResponse?.vehicleDetails;
     String? unitType;
-    // Get the unitType from the Tariff object
     if (state.preBookDetailsApiResponse?.getTariff != null) {
       unitType = state.preBookDetailsApiResponse?.getTariff.details.unitType;
     }
     String? selectedVehicleType = _selectedVehicle?.vehicleType;
-// Get the Tariff object
     Tariff? tariff = state.preBookDetailsApiResponse?.getTariff;
 
-// Iterate over each Typedef object
     for (Typedef typeDef in tariff!.details.typeDefs) {
-      // Check if the vehType matches the selected vehicle type
       if (typeDef.vehType == selectedVehicleType) {
-        // Iterate over each Unit object
         for (Unit unit in typeDef.unitValues.units) {
-          // Check if the chargingMethod is 'Fixed'
           if (unit.chargingMethod == 'Fixed') {
             String price = unit.price;
             String unitEnd = unit.unitEnd;
             print('Price: $price, Unit End: $unitEnd');
-
-            // Add the unitType to the UnitData instance
             unitDataList.add(UnitData(
                 unitEnd: unitEnd, unitPrice: price, unitType: unitType ?? ''));
           }
@@ -429,7 +510,6 @@ class _BookingPageState extends State<BookingPage> {
       unitDataList: unitDataList,
       onUnitPriceSelected: (unitPrice) {
         setState(() {
-          print('-------setting selected unit price ${unitPrice}');
           selectedUnitPrice = unitPrice;
         });
       },
