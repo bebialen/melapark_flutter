@@ -36,33 +36,37 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               widget.vehicleDetailsApiResponse!.vehicles.length,
                   (index) {
                 final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
-                return Column(
-                  children: [
-                    GFButton(
-                      onPressed: () {
-                        setState(() {
-                          if (selectedVehicleIndex == index) {
-                            // If the button is already selected, just toggle the widget visibility
-                            showBottomWidget = !showBottomWidget;
-                          } else {
-                            // If a different button is selected, update the selection and show the widget
-                            selectedVehicleIndex = index;
-                            showBottomWidget = true;
-                          }
-                        });
-                      },
-                      text: vehicle.vehicleNo ?? '',
-                      shape: GFButtonShape.pills,
-                      type: GFButtonType.outline,
-                      color: selectedVehicleIndex == index
-                          ? Colors.green : Colors.grey, // Change color based on selection
-                    ),
-                    SizedBox(width: 40)
-                  ],
+                return Padding(
+                  padding: EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                  child: Column(
+                    children: [
+                      GFButton(
+                        onPressed: () {
+                          setState(() {
+                            if (selectedVehicleIndex == index) {
+                              // If the button is already selected, just toggle the widget visibility
+                              showBottomWidget = !showBottomWidget;
+                            } else {
+                              // If a different button is selected, update the selection and show the widget
+                              selectedVehicleIndex = index;
+                              showBottomWidget = true;
+                            }
+                          });
+                        },
+                        text: vehicle.vehicleNo ?? '',
+                        shape: GFButtonShape.pills,
+                        type: GFButtonType.outline,
+                        color: selectedVehicleIndex == index
+                            ? Colors.green
+                            : Colors.grey, // Change color based on selection
+                      ),
+                    ],
+                  ),
                 );
               },
             ),
-          ),
+          )
+
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

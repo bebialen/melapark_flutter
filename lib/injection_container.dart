@@ -196,9 +196,9 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteGetVehicleDetailsBloc>(
       () => RemoteGetVehicleDetailsBloc(sl()));
 
-  sl.registerSingleton<ChangeVehicleDetailsRepository>(
-      ChangeVehicleDetailsRepositoryImpl(sl())
-          as ChangeVehicleDetailsRepository);
+  // sl.registerSingleton<ChangeVehicleDetailsRepository>(
+  //     ChangeVehicleDetailsRepositoryImpl(sl())
+  //         as ChangeVehicleDetailsRepository);
   sl.registerSingleton<ChangeVehicleDetailsUsecase>(
       ChangeVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteChangeVehicleDetailsBloc>(

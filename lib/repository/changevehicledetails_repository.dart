@@ -8,7 +8,4 @@ abstract class ChangeVehicleDetailsRepository {
 
 //save vehicle details
 
-abstract class SaveVehicleDetailsRepository {
-  Future<dynamic> saveVehicleDetails(Map<String, dynamic> body);
-}
 

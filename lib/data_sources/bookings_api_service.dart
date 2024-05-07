@@ -17,6 +17,7 @@ import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
 import '../models/post/BookingStartedModel.dart';
+import '../models/post/savevehicledetails_response_model.dart';
 part 'bookings_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)
@@ -99,7 +100,7 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_saveprofile')
-
+// <<<<<<< HEAD
   Future<dynamic> editProfileDetails(
     @Body() Map<String, dynamic> body,
   );
@@ -108,6 +109,11 @@ abstract class BookingsService {
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
     @Body() Map<String, dynamic> body,
   );
+
+// @POST('/api/usr_bookingstarted')
+// Future<dynamic> bookingStarted(
+//   @Body() Map<String, dynamic> body,
+// );
 
 
   @POST('/api/usr_bookingstarted')

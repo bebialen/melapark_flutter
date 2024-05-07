@@ -41,6 +41,7 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
               value: item,
               child: Text(item),
             );
+
           }).toList(),
           onChanged: (newValue) {
             setState(() {
@@ -53,6 +54,7 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
             labelText: widget.labelText,
             hintStyle: TextStyle(fontSize: 14),
             filled: true,
+
             fillColor: Colors.white,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             enabledBorder: OutlineInputBorder(

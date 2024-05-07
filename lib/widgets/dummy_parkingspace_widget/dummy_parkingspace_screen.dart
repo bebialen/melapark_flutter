@@ -1,10 +1,6 @@
-
-
-
 import 'dart:ui';
 import 'package:carousel_slider/carousel_options.dart';
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,7 +11,6 @@ import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/router_constants.dart';
-
 import 'package:winpark/models/getparkingslist_model.dart' as ParkingsListResponse;
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
@@ -166,14 +161,114 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
       body:CustomScrollView(
         slivers: [
 
-          SliverAppBar(
-            pinned: true,
-            floating: false,
-            expandedHeight: 200,
-            backgroundColor: Colors.green,
-            flexibleSpace: FlexibleSpaceBar(
-              background: CarousalWidget(),
-            ),
+          BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
+            builder: (_, state) {
+              if (state is RemoteGetParkingsListLoading) {
+                return const SliverToBoxAdapter(
+                    child: Center(child: CupertinoActivityIndicator()));
+              }
+              if (state is RemoteGetParkingsListError) {
+                return const SliverToBoxAdapter(
+                    child: Center(child: Icon(Icons.refresh)));
+              }
+              if (state is RemoteGetParkingsListDone) {
+                final parkingSpaces =
+                    state.getParkingsListApiResponse!.parkingSpaces;
+                return SliverAppBar(
+                  automaticallyImplyLeading: false,
+                  pinned: true,
+                  backgroundColor: Colors.green,
+                  expandedHeight: 200,
+                  leading: Positioned(
+                    child: Stack(
+                      children: [
+
+                        Positioned.fill(
+                          left:15,
+                          right: 15,
+                          // bottom: 15,
+                          // top: 10,
+                          child: Container(
+                            width: 5, // Adjust the width as needed
+                            height: 5, // Adjust the height as needed
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.green,
+                            ),
+                          ),
+                        ),
+                        Center(
+                          child: IconButton(
+                            onPressed: () {
+                              GoRouter.of(context).go('/home');
+                            },
+                            icon: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.white,
+                            ),
+                            highlightColor: Colors.cyanAccent,
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+
+
+
+
+                  flexibleSpace: FlexibleSpaceBar(
+                    // titlePadding: EdgeInsets.fromLTRB(30,0, 0, 10),
+                    // centerTitle: true,
+                    title: Container(
+                      // constraints: BoxConstraints.tightForFinite(width: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+
+                          IconButton(
+                              onPressed: () {
+                                double lat = parkingSpaces[selectedIndex].latitude ?? 0.0;
+                                double lng = parkingSpaces[selectedIndex].longitude ?? 0.0;
+                                MapsLauncher.launchCoordinates(lat, lng, 'Your Destination is here');
+                              },
+                              iconSize: 15,
+                              icon: Icon(Icons.location_on),
+                              padding: EdgeInsets.zero, // This line might not be necessary, but you can keep it for clarity
+                              constraints: BoxConstraints(), // This line might not be necessary, but you can keep it for clarity
+                              color: Colors.white,
+                            ),
+
+                          Text(
+                            parkingSpaces[selectedIndex].location,
+                            textAlign: TextAlign.start,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                              // fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(width: 5),
+                          const Icon(Icons.timer_outlined, color: Colors.white,size: 15,),
+                          const Text('Timing 24/7', style: TextStyle(color: Colors.white,fontSize: 10),
+
+                          ),
+                          // const SizedBox(width: 50),
+
+                        ],
+                      ),
+                    ),
+                    background: CarousalWidget(),
+                    stretchModes: [StretchMode.fadeTitle],
+                    collapseMode: CollapseMode.parallax,
+                    titlePadding: EdgeInsets.symmetric(horizontal: 10),
+                    // expandedTitleScale: 2,
+                  ),
+
+                );
+              }
+              return const SliverToBoxAdapter(
+                  child: Text('No profile Details available'));
+            },
           ),
 
 
@@ -356,56 +451,52 @@ class _CarousalWidgetState extends State<CarousalWidget> {
                         ],
                       ),
                     ),
-                    Positioned(
-                      bottom: 10,
-                      left: 10,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 0),
-                        child: Column(
-                          children: [
-                            Column(
-                              children: [
-                                // Text()
-                              ],
-                            ),
-                            Row(
-                              children: [
-                                IconButton(
-                                  onPressed: () {
-                                    double lat = state.getParkingsListApiResponse
-                                        ?.parkingSpaces[index].latitude ??
-                                        0.0;
-                                    double lng = state.getParkingsListApiResponse
-                                        ?.parkingSpaces[index].longitude ??
-                                        0.0;
-                                    MapsLauncher.launchCoordinates(
-                                        lat, lng, 'your Destination is  here');
-                                  },
-                                  icon: const Icon(Icons.location_on),
-                                  color: Colors.white,
-                                ),
-                                Text(
-                                  parkingSpace!.location,
-                                  textAlign: TextAlign.start,
-                                  style: const TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                const Icon(Icons.timer_outlined,
-                                    color: Colors.white),
-                                const Text(
-                                  'Timing 24/7',
-                                  style: TextStyle(color: Colors.white),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
+                    // Positioned(
+                    //   bottom: 10,
+                    //   left: 10,
+                    //   child: Container(
+                    //     padding: const EdgeInsets.symmetric(vertical: 0),
+                    //     child: Column(
+                    //       children: [
+                    //
+                    //         Row(
+                    //           children: [
+                    //             IconButton(
+                    //               onPressed: () {
+                    //                 double lat = state.getParkingsListApiResponse
+                    //                     ?.parkingSpaces[index].latitude ??
+                    //                     0.0;
+                    //                 double lng = state.getParkingsListApiResponse
+                    //                     ?.parkingSpaces[index].longitude ??
+                    //                     0.0;
+                    //                 MapsLauncher.launchCoordinates(
+                    //                     lat, lng, 'your Destination is  here');
+                    //               },
+                    //               icon: const Icon(Icons.location_on),
+                    //               color: Colors.white,
+                    //             ),
+                    //             Text(
+                    //               parkingSpace!.location,
+                    //               textAlign: TextAlign.start,
+                    //               style: const TextStyle(
+                    //                 color: Colors.white,
+                    //                 fontSize: 16,
+                    //                 fontWeight: FontWeight.bold,
+                    //               ),
+                    //             ),
+                    //             const SizedBox(width: 10),
+                    //             const Icon(Icons.timer_outlined,
+                    //                 color: Colors.white),
+                    //             const Text(
+                    //               'Timing 24/7',
+                    //               style: TextStyle(color: Colors.white),
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ],
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 );
 
@@ -414,9 +505,9 @@ class _CarousalWidgetState extends State<CarousalWidget> {
               options: CarouselOptions(
                 viewportFraction: 1,
                 onPageChanged: (index, reason) {
-                  setState(() {
-                    selectedIndex = index;
-                  });
+                  // setState(() {
+                  //   selectedIndex = index;
+                  // });
                 },
                 enableInfiniteScroll: true,
                 autoPlayInterval: const Duration(seconds: 10),

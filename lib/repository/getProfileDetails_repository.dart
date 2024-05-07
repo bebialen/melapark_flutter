@@ -5,3 +5,4 @@ abstract class GetProfileDetailsRepository {
   Future<DataState<ProfileResponse>> getProfileDetails();
 }
 
+

@@ -412,12 +412,24 @@ class _BookingsService implements BookingsService {
 
   @override
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
-      Map<String, dynamic> body) async {
+    String? token,
+    String? vehtype,
+    String? vehmake,
+    String? vehmodel,
+    int? isprimary,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(body);
+    final _data = {
+      'token': token,
+      'vehtype': vehtype,
+      'vehmake': vehmake,
+      'vehmodel': vehmodel,
+      'isprimary': isprimary,
+    };
+    _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
         _setStreamType<HttpResponse<SaveVehicleDetailsResponse>>(Options(
       method: 'POST',
@@ -436,6 +448,52 @@ class _BookingsService implements BookingsService {
               baseUrl,
             ))));
     final value = SaveVehicleDetailsResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<BookingStartedModel>> bookingStarted({
+    String? token,
+    String? parkingid,
+    String? vehid,
+    String? bookingdate,
+    String? bookingtime,
+    required String duration,
+    required String amount,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'parkingid': parkingid,
+      'vehid': vehid,
+      'bookingdate': bookingdate,
+      'bookingtime': bookingtime,
+      'duration': duration,
+      'amount': amount,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<BookingStartedModel>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_bookingstarted',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = BookingStartedModel.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
@@ -469,11 +527,4 @@ class _BookingsService implements BookingsService {
 
     return Uri.parse(dioBaseUrl).resolveUri(url).toString();
   }
-
-  @override
-  Future<HttpResponse<BookingStartedModel>> bookingStarted({String? token, String? parkingid, String? vehid, String? bookingdate, String? bookingtime, String? duration, String? amount}) {
-    // TODO: implement bookingStarted
-    throw UnimplementedError();
-  }
-
 }
