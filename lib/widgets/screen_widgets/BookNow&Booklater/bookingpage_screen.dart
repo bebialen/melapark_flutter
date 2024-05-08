@@ -23,7 +23,8 @@ import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
-import 'package:upi_india/upi_india.dart';
+
+
 
 class BookingPage extends StatefulWidget {
   final Organization organization;
@@ -52,6 +53,7 @@ class _BookingPageState extends State<BookingPage> {
   String? selectedUnitPrice;
   String? _selectedUnitEnd;
   String? _unitType;
+
 
   void onBooking(BuildContext context) async {
     final amount = selectedUnitPrice ?? '';
@@ -121,7 +123,7 @@ class _BookingPageState extends State<BookingPage> {
             create: (context) => sl()..add(GetPrebookDetails())),
       ],
       child: Scaffold(
-        appBar: CustomAppBar(title: widget.parkingSpaceName.toString()),
+        appBar: CustomAppBar(title: widget.parkingSpaceName.toString(),backgroundColor: background_offwhite,arrowColor: booking_green,titleColor: Colors.black87,),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {

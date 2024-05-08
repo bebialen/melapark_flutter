@@ -5,7 +5,13 @@ import 'package:winpark/widgets/notification.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
 
-  CustomAppBar({Key? key, required this.title}) : super(key: key);
+  final Color backgroundColor;
+
+  final Color arrowColor;
+
+  final Color titleColor;
+
+  CustomAppBar({Key? key, required this.title, required this.backgroundColor, required this.arrowColor, required this.titleColor}) : super(key: key);
 
   @override
   Size get preferredSize => Size.fromHeight(56.0);
@@ -13,10 +19,10 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: background_offwhite,
+      backgroundColor: backgroundColor ?? background_offwhite,
       elevation: 0.0,
       leading: IconButton(
-        icon: Icon(Icons.arrow_back, color: booking_green),
+        icon: Icon(Icons.arrow_back, color: arrowColor),
         onPressed: () {
           Navigator.pop(context);
         },
@@ -25,7 +31,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
         title,
         overflow: TextOverflow.ellipsis, // Handle overflow with ellipsis
         style: TextStyle(
-          color: Colors.black87,
+          color: titleColor,
           fontSize: 18,
           fontWeight: FontWeight.w500,
         ),

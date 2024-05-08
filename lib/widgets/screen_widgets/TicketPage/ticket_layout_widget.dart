@@ -1,36 +1,390 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
+import 'customClipper.dart';
+import 'customPainter.dart';
 
 class TicketLayoutWidget extends StatelessWidget {
+  // Add the TicketData information as properties
+  final String paymentID;
+  final String name;
+  final String contact;
+  final String vehicle;
+  final String location;
+  final String subLocation;
+  final String bookingStatus;
+  final String amount;
+
+  TicketLayoutWidget({
+    required this.paymentID,
+    required this.name,
+    required this.contact,
+    required this.vehicle,
+    required this.location,
+    required this.subLocation,
+    required this.bookingStatus,
+    required this.amount,
+  });
+
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(1),
-        child: Container(
-          decoration: BoxDecoration(borderRadius: BorderRadius.only(topRight: Radius.circular(10),topLeft: Radius.circular(10),bottomRight: Radius.circular(10),bottomLeft: Radius.circular(10)),color: background_offwhite,),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Column(
-                    children: [
-                      Text('Payment ID: 205'),
-                      Text('Technopark'),
-                      Text('Kazhakoottam'),
-                      Divider(height: 2,color: booking_grey500,),
-                      Text('Name'),
-                      Text('Contact'),
-                      Text('Vehicle'),
-                      Text('Booking Status'),
-
-
-                    ],
+    return SingleChildScrollView(
+      child: Container(
+        padding: EdgeInsets.all(10),
+        child: Center(
+          child: ClipPath(
+            clipper: DolDurmaClipper(holeRadius: 30, bottom: 165),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(1),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(10),
+                        topLeft: Radius.circular(10),
+                        bottomRight: Radius.circular(10),
+                        bottomLeft: Radius.circular(10)),
+                    color: Colors.white,
                   ),
-                ],
-              )
-            ],
+                  child: Padding(
+                    padding: const EdgeInsets.all(15.0),
+                    child: Column(
+                      children: [
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  children: [
+                                    Text('Payment ID:',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Colors.black54)),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                    Column(
+                                      children: [
+                                        Text('$paymentID',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 18)),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                Column(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () {
+                                        // Define the behavior for the tap event
+                                        print('Image tapped');
+                                      },
+                                      child: Image.asset(
+                                        'assets/images/kebab.png', // Set the path to your image asset
+                                        height:
+                                            30.0, // Set the desired height of the image
+                                        width:
+                                            30.0, // Set the desired width of the image
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 20),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Column(
+                                  children: [
+                                    Text(location,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                    Text(subLocation,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Colors.black54)),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: 0.5,
+                              width: MediaQuery.of(context).size.width - 60,
+                              color: Colors.black12,
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 12.0), // Bottom padding of 8.0
+                                  child: Text('Name:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 12.0), // Bottom padding of 8.0
+                                  child: Text('Contact:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 12.0), // Bottom padding of 8.0
+                                  child: Text('Vehicle:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 0.0), // Bottom padding of 8.0
+                                  child: Text('Booking Status:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 10.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Text(name,
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 16)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 10.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Text(contact,
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 16)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 10.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Text(vehicle,
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 16)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 0.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Text(bookingStatus,
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 16)),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: 0.5,
+                              width: MediaQuery.of(context).size.width - 60,
+                              color: Colors.black12,
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 20),
+                      TicketSlotWidget(
+                        dateTime: 'May 07, 09:32 AM',
+                        duration: '2 hour',
+                        endTime: 'May 07, 11:32 AM',
+                        location: 'Park Center',
+                        slotNumber: '23 A',
+                      ),
+                      SizedBox(height: 15),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Container(
+                              child: Text(
+                                  'Parking slot will be assigned at parking gate',
+                                  textAlign: TextAlign.start,
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12,
+                                      color: Colors.black38)),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 17),
+                        CustomPaint(
+                          size: Size(MediaQuery.of(context).size.width - 40, 1),
+                          painter:
+                              DashedLinePainter(dashWidth: 7.5, dashSpace: 12),
+                        ),
+                        SizedBox(height: 15),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Text("Amount Details",
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w500, fontSize: 16)),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 8.0), // Bottom padding of 8.0
+                                  child: Text('Service Charge:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 8.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.currency_rupee_outlined,
+                                          size: Checkbox.width),
+                                      Text(amount,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 18)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Container(
+                              height: 0.5,
+                              width: MediaQuery.of(context).size.width - 60,
+                              color: Colors.black12,
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 10),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      top: 8.0,bottom: 4.0), // Bottom padding of 8.0
+                                  child: Text('Total:',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 14,
+                                          color: Colors.black54)),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 8.0), // Bottom padding of 8.0
+                                  child: Text('(Including GST)',
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12,
+                                          color: Colors.black38)),
+                                )
+                              ],
+                            ),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      bottom: 8.0,
+                                      left: 10.0,
+                                      right: 0.0,
+                                      top: 0.0), // Bottom and left padding
+                                  child: Row(
+                                    children: [
+                                      Icon(Icons.currency_rupee_outlined,
+                                          size: Checkbox.width),
+                                      Text(amount,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 18)),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
