@@ -130,8 +130,11 @@ class ParkingSpaceList extends StatelessWidget {
             // Pass both the index and organization object to the function
             navigateToInsideParkingSpaceScreen(context, index, organization);
           },
-          child: ParkingspaceWidget(
-            parkingspace: organization,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 15,right: 15),
+            child: ParkingspaceWidget(
+              parkingspace: organization,
+            ),
           ),
         );
       },
@@ -148,6 +151,8 @@ class ParkingSpaceList extends StatelessWidget {
       // Access the organization name (assuming it's a property of the Organization class)
       final String orgname = organization.orgname ?? 'Unknown';
       print('Organization Name: $orgname');
+      final String orgID =organization.id ?? '';
+      print('organisation id : ${orgID}');
 
       // Navigate to the editVehicle route using GoRouter
       context.pushNamed(RouterPath.parkingsLists, extra: organization);

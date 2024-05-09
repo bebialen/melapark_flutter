@@ -15,6 +15,7 @@ import 'package:dio/dio.dart';
 import '../models/getcompanydetailsmodel.dart';
 import '../models/getenterprisedetailsmodel.dart';
 import '../models/getorgdetailsmodel.dart';
+import '../models/mybooking_detail_model.dart';
 import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
@@ -140,6 +141,9 @@ abstract class BookingsService {
     @Field("razorpayid") String? razorpayid,
   });
 
-
+  @GET('/api/usr_getbookingdetails')
+  Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
+      {@Query("token") String? token,
+        @Query("bookingid") String? bookingid});
 
 }

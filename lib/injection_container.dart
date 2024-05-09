@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/blocks/getmybookingdetail/mybookingdetail_event.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
@@ -13,6 +14,8 @@ import 'package:winpark/repository/implementations/booking_payment_repository_im
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
+import 'package:winpark/repository/mybookingdetail_repository.dart';
 import 'package:winpark/usecases/bookingpayment_usecase.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
@@ -25,6 +28,7 @@ import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 
 import 'package:winpark/repository/implementations/notification_repository_impl.dart';
 import 'package:winpark/repository/notification_repository.dart';
+import 'package:winpark/usecases/get_mybookingdetail.dart';
 import 'package:winpark/usecases/get_notification.dart';
 
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
@@ -65,6 +69,7 @@ import 'package:winpark/usecases/get_vehicledetails.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 import 'package:winpark/usecases/changevehicledetails.dart';
 import 'blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
+import 'blocks/getmybookingdetail/mybookingdetail_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/usecases/get_pastbookings.dart';
 import 'package:winpark/usecases/get_prebook_timing.dart';
@@ -220,5 +225,12 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<BookingPaymentUseCase>(BookingPaymentUseCase(sl()));
   sl.registerFactory<BookingStartedBloc>(
           () => BookingStartedBloc(sl()));
+
+
+  sl.registerSingleton<MyBookingDetailRepository>(
+      MyBookingDetailRepositoryImpl(sl()));
+  sl.registerSingleton<GetMyBookingDetailUseCase>(GetMyBookingDetailUseCase(sl()));
+  sl.registerFactory<MyBookingDetailBloc>(
+          () => MyBookingDetailBloc(sl()));
 
 }
