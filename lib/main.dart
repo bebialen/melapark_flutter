@@ -6,6 +6,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 
 import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
@@ -19,6 +21,7 @@ import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
+import 'package:winpark/models/booking_model.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
@@ -33,6 +36,7 @@ import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'blocks/prebook_detials/prebook_details_event.dart';
 import 'screens/current_bookings.dart';
 import 'screens/parkingspaces.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -80,8 +84,7 @@ Future<void> main() async {
       BlocProvider<RemoteGetEnterpriseDetailsBloc>(
           create: (context) => sl()..add(const getEnterpriseDetails())),
 
-      BlocProvider<PrebookDetailsBloc>(
-          create: (context) => sl()),
+      BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(
           create: (context) => sl()..add(const GetPrebookTiming())),
       BlocProvider<RemoteGetVehicleDetailsBloc>(
@@ -89,7 +92,10 @@ Future<void> main() async {
       BlocProvider<RemoteChangeVehicleDetailsBloc>(
           create: (context) => sl()..add(const changeVehicleDetails())),
       BlocProvider<RemoteGetParkingsListBloc>(
-          create: (context) => sl()..add(const GetParkingsList()))
+          create: (context) => sl()..add(const GetParkingsList())),
+      BlocProvider<PrebookDetailsBloc>(
+          create: (context) => sl()..add(GetPrebookDetails())),
+      BlocProvider<BookingStartedBloc>(create: (context) => sl()),
 
       // BlocProvider<RemotePastBookingsBloc>(
       //     create: (context) => sl()..add(const GetPastBookings())),
