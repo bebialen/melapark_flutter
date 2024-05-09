@@ -54,8 +54,7 @@ class CurrentBookingList extends StatelessWidget {
         }
         if (state is RemoteBookingsDone) {
           return BookingListWidget(
-              bookingDetailsApiResponse: state
-                  .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+              bookingDetailsApiResponse: state.bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
         }
         return const SizedBox();
       },

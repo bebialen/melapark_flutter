@@ -3,6 +3,8 @@ import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/get_vehicledetails_model.dart';
 import 'package:winpark/models/notification_model.dart';
+import 'package:winpark/models/post/BookingCancelModel.dart';
+import 'package:winpark/models/post/BookingConfirmModel.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/models/pre_book_timing.dart';
 
@@ -111,14 +113,31 @@ abstract class BookingsService {
 
 
   @POST('/api/usr_bookingstarted')
-  Future<HttpResponse<BookingStartedModel>> bookingStarted({
+  Future<HttpResponse<BookingStartedApiResponse>> bookingStarted({
     @Field("token") String? token,
-    @Field("parkingid") String? parkingid,
+    @Field("parkingspaceid") String? parkingspaceid,
     @Field('vehid') String? vehid,
-    @Field('bookingdate') String? bookingdate,
-    @Field('bookingtime') String? bookingtime,
-    @Field('duration') String duration,
-    @Field('amount') String amount,
+    @Field('bookdate') String? bookingdate,
+    @Field('booktime') String? bookingtime,
+    @Field('duration') String? duration,
+    @Field('amount') String? amount,
+  });
+
+  @POST('/api/usr_bookingconfirm')
+  Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm({
+    @Field("token") String? token,
+    @Field("bookingid") String? bookingid,
+    @Field("paymentid") String? paymentid,
+    @Field("razorpayid") String? razorpayid,
+    @Field('amount') String? amount,
+  });
+
+  @POST('/api/usr_bookingcancel')
+  Future<HttpResponse<BookingCancelApiResponse>> bookingCancel({
+    @Field("token") String? token,
+    @Field("bookingid") String? bookingid,
+    @Field("paymentid") String? paymentid,
+    @Field("razorpayid") String? razorpayid,
   });
 
 

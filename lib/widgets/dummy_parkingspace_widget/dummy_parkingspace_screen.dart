@@ -156,12 +156,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           ),
                           Positioned(
                             bottom:
-                                10, // Adjust position of the container vertically
+                                10,
                             left:
-                                10, // Adjust position of the container horizontally
+                                10,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 0), // Adjust padding as needed
+                                  vertical: 0),
                               child: Column(
                                 children: [
                                   Row(
@@ -322,7 +322,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 "parkingSpaceId": state
                                     .getParkingsListApiResponse
                                     ?.parkingSpaces[index]
-                                    .parkingSpaceId
+                                    .parkingSpaceId,
+                                "parkingSpaceName":state.getParkingsListApiResponse?.parkingSpaces[index].parkingSpaceName
                               });
                           setState(() {
                             _selectedIndex = index;
