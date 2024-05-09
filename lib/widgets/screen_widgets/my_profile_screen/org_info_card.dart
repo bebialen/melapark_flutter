@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/router_constants.dart';
+import '../../../core/constants/text_constants.dart';
 import '../EditOrgDetailsWidget.dart';
 import '../my_profile_screen/colours.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
@@ -25,7 +26,7 @@ class OrgInfoCard extends StatelessWidget {
               padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
               child: Row(
                 children: <Widget>[
-                  const Text('Organisation Info'),
+                  const Text(orgInfo),
                 ],
               ),
             ),

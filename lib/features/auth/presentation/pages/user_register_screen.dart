@@ -9,6 +9,8 @@ import 'package:winpark/features/auth/presentation/bloc/register_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_state.dart';
 import 'package:winpark/widgets/custom_button.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class UserRegistrationScreen extends StatefulWidget {
   const UserRegistrationScreen({super.key});
 
@@ -82,7 +84,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                     children: [
                                       const SizedBox(height: 30.0),
                                       const Text(
-                                        "Hello",
+                                        hello,
                                         style: TextStyle(
                                           color: Colors.grey,
                                           fontSize: 20.0,
@@ -90,7 +92,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         ),
                                       ),
                                       const Text(
-                                        "Register!",
+                                        reg,
                                         style: TextStyle(
                                           color: Colors.black54,
                                           fontSize: 30.0,
@@ -135,7 +137,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                     )
                                                   ],
                                                 )
-                                              : const Text("Phone Number"),
+                                              : const Text(phonenumber),
                                           prefix: Padding(
                                             padding: const EdgeInsets.only(
                                                 right: 10),
@@ -194,7 +196,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         keyboardType:
                                             TextInputType.emailAddress,
                                         decoration: InputDecoration(
-                                          labelText: 'Email',
+                                          labelText: email,
                                           border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(10.0),
@@ -224,7 +226,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         keyboardType:
                                             TextInputType.emailAddress,
                                         decoration: InputDecoration(
-                                          labelText: 'Full Name',
+                                          labelText: fullName,
                                           border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(10.0),

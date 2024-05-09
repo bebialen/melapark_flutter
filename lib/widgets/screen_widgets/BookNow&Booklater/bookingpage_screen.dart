@@ -5,20 +5,21 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_state.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
-import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/router_constants.dart';
+import '../../../core/constants/text_constants.dart';
 import '../../../features/widgets/booknow_widgets/togglebuttonbooking.dart';
 import 'package:intl/intl.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
+import '../TicketPage/ticketpage_screen.dart';
 import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
@@ -167,7 +168,7 @@ class _BookingPageState extends State<BookingPage> {
                       padding: EdgeInsets.only(left: 20),
                       child: Align(
                         alignment: Alignment.centerLeft,
-                        child: Text('Select Vehicle to Park'),
+                        child: Text(selectVehicle),
                       ),
                     ),
                     const SizedBox(
@@ -233,7 +234,7 @@ class _BookingPageState extends State<BookingPage> {
                     combineDateTime(_selectedDate, _selectedTime)!.isBefore(
                             getNearestFutureMultipleOfFifteen(DateTime.now()))
                         ? Text(
-                            'Booking is not allowed for the selected time period')
+                        bookingDenied)
                         : Row(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
@@ -247,7 +248,7 @@ class _BookingPageState extends State<BookingPage> {
                                 },
                               ),
                               const Text(
-                                'I agree to the ',
+                                iAgree,
                                 style: TextStyle(
                                     color: Colors.blueGrey,
                                     fontSize: 11,
@@ -259,7 +260,7 @@ class _BookingPageState extends State<BookingPage> {
                                       .pushNamed(RouterPath.termsNConditions);
                                 },
                                 child: const Text(
-                                  'terms and conditions',
+                                 tnc,
                                   style: TextStyle(
                                     color: booking_green,
                                     fontWeight: FontWeight.bold,

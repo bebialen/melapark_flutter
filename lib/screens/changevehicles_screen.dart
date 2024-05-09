@@ -8,6 +8,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.
 
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
+import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
 class ChangeVehicleDetailsPage extends StatelessWidget {
@@ -24,7 +25,7 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     double appBarHeight = screenHeight * 0.15;
     return AppBar(
-      title: Text('Change Profile'),
+      title: Text(changeProfile),
       leading: IconButton(
         icon: Icon(Icons.arrow_back),
         onPressed: () {
@@ -53,7 +54,7 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
 
           }
           return const SizedBox(
-            child: Text('No profile Details available'),
+            child: Text(noProfile),
           );
         });
   }

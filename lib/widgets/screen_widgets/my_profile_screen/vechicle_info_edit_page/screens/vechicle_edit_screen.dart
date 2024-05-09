@@ -8,6 +8,7 @@ import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/drop_down.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/pillselection.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/toggle_button.dart';
+import '../../../../../core/constants/text_constants.dart';
 import '../../../../../models/GetProfileDetails.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/vehicle_number_textfield.dart';
@@ -59,7 +60,7 @@ class _ChangeVehicleDetailsWidgetState
               },
               icon: Icon(Icons.add),
             ),
-            Text('Click here to add new vehicle')
+            Text(addVehicle)
           ],
         ),
         if (showBottomWidget) BottomWidget(),
@@ -75,14 +76,14 @@ class BottomWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        RoundedDropdownField(items: ["hello", "hii"]),
+        RoundedDropdownField(items: [smallYes,smallNo]),
         SizedBox(height:10),
         RoundedDropdownField(items: []),
         SizedBox(height: 10),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Vehicle Number'),
+            Text(vehicleNumber),
             SizedBox(height: 10,),
             VehicleNumberTextField(),
           ],
