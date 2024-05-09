@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 
 import 'package:flutter_svg/svg.dart';
@@ -35,38 +37,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     _currentIndex = 0;
   }
 
-  // Helper function to create a tab
-  Widget createTab(BuildContext context, String imagePath, String label, int index) {
-    final bool isSelected = _tabController.index == index;
 
-    return Container(
-      // The container takes up the full space of the tab
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(5),
-        // Rounded corners
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          // Display the icon with color depending on the tab selection
-          Image.asset(
-            imagePath,
-            width: 22,
-            height: 22,
-            color: isSelected ? Colors.green : Colors.black87,
-          ),
-          // Display the label only if the tab is selected
-          if (isSelected) Padding(
-            padding: const EdgeInsets.only(top: 2),
-            child: Text(
-              label,
-              style: TextStyle(color: Colors.green,fontSize: 12.0),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,51 +57,105 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           ],
         ),
       ),
-      bottomNavigationBar: TabBar(
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        controller: _tabController,
-        tabs: [
-          Tab(
-            child: createTab(
-              context,
-              'assets/images/home_icon_new.png',
-              home,
-              0,
-            ),
+      bottomNavigationBar: Material(
+        elevation: 8.0,
+        child: Container(
+          height: 60, // Adjust height as desired
+          color: Colors.white, // Set a background color for the container
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              // Home Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/home_icon_new.png',
+                  home,
+                  0,
+                  _currentIndex,
+                ),
+              ),
+              // Booking Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/logo_offcl.png',
+                  booking,
+                  1,
+                  _currentIndex,
+                ),
+              ),
+              // Notifications Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/notification_icon_new.png',
+                  notifications,
+                  2,
+                  _currentIndex,
+                ),
+              ),
+              // Profile Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/user_icon_new.png',
+                  profile,
+                  3,
+                  _currentIndex,
+                ),
+              ),
+            ],
           ),
-          Tab(
-            child: createTab(
-              context,
-              'assets/images/logo_offcl.png',
-              booking,
-              1,
-            ),
-          ),
-          Tab(
-            child: createTab(
-              context,
-              'assets/images/notification_icon_new.png',
-              notifications,
-              2,
-            ),
-          ),
-          Tab(
-            child: createTab(context,
-                'assets/images/user_icon_new.png',
-                profile,
-                3),
-          )
-        ],
-        unselectedLabelColor: Colors.transparent,
-        labelColor: Colors.green,
-        indicator: BoxDecoration(),
+        ),
       ),
+
     );
   }
+  Widget buildTabItem(BuildContext context, String iconPath, String label, int index, int currentIndex) {
+    final bool isSelected = currentIndex == index;
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        // Add padding around the icon for better spacing
+        IconButton(
+          padding: EdgeInsets.zero, // Remove padding around the icon
+          onPressed: () {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          icon: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 25,
+                width: 25,
+                child: Image.asset(
+                  iconPath,
+                  color: isSelected ? booking_green : Colors.black87,
+                  fit: BoxFit.contain,
+                ),
+              ),
+              if (isSelected) // Show text only if selected
+                Padding(
+                  padding: const EdgeInsets.only(top: 4), // Adjust top padding as needed
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      color: booking_green,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
 
   @override
   void dispose() {

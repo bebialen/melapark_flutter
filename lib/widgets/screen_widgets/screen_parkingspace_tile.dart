@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/models/booking_model.dart';
 
+import '../../core/constants/Ui_Colors.dart';
 import '../../core/constants/text_constants.dart';
 
 class ParkingspaceWidget extends StatelessWidget {
@@ -21,89 +22,164 @@ class ParkingspaceWidget extends StatelessWidget {
         ? Padding(
             padding: const EdgeInsets.only(top: 15),
             child: Card(
-              elevation: 4.0,
-              shadowColor: Colors.white,
-              surfaceTintColor: Colors.white,
-              color: Colors.white,
+              elevation: 2,
+              surfaceTintColor: background_offwhite,
+              color: background_offwhite,
               child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(16)),
-                  color: Colors.white,
+                  borderRadius: BorderRadius.all(Radius.circular(15)),
+                  color: booking_white,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                bottom: 4.0), // Adjust padding between texts
-                            child: Row(
-                              children: [
-                                if (parkingspace != null &&
-                                    parkingspace!.displaytag.isNotEmpty &&
-                                    parkingspace!.displaytag != "Public") ...[
-                                  Container(
-                                    color: Colors
-                                        .deepOrange, // Set the background color to orange
+                child: Column(
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (parkingspace != null) ...[
+                              if (parkingspace!.displaytag.isNotEmpty &&
+                                  parkingspace!.displaytag != "Public") ...[
+                                // This block will only be included if the condition is true
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8.0,),
+                                  child: Container(
+                                    color: Colors.deepOrange,
                                     padding: const EdgeInsets.only(
-                                        left: 4,
-                                        top: 2), // Optional: Add padding
+                                        left: 15,
+                                        top: 2), // Padding inside the Container
                                     child: Text(
                                       parkingspace!.displaytag,
                                       style: const TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors
-                                            .white, // Customize text color as needed
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w400,
+                                        fontStyle: FontStyle.italic,
+                                        color: Colors.white, // Customize text color as needed
                                       ),
                                     ),
                                   ),
-                                  Image.asset(
-                                    'assets/images/bookmark-2.png', // Replace with your image path
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8.0),
+                                  child: Image.asset(
+                                    'assets/images/bookmark-2.png',
                                     width:
-                                        36.5, // Adjust image width as needed
+                                        32, // Customize image width as needed
                                     height:
-                                        36.5, // Adjust image height as needed
+                                        32, // Customize image height as needed
                                   ),
-                                ],
+                                ),
                               ],
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                bottom: 4.0), // Adjust padding between texts
-                            child: Text('KSRTC'),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(
-                                bottom: 4.0), // Adjust padding between texts
-                            child: Text('Guruvayor'),
-                          ),
-                          Text(
-                              'car , bike'), // No bottom padding needed as it's the last item
-                        ],
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(
-                            8.0), // Adjust the padding value as needed
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Icon(
-                              Icons.phone,
-                              color: Colors.blue,
-                            ),
-                            SizedBox(height: 20),
-                            Text('0.18 KM'),
+                              // Always show the text, regardless of the displaytag value
+                              Visibility(
+                                visible: parkingspace!.displaytag.isNotEmpty &&
+                                    parkingspace!.displaytag == "Public",
+                                child: Padding(
+                                  padding: const EdgeInsets.only( left: 14.0,top: 14.0,
+                                      bottom: 4.0),
+                                  child: Text(
+                                    parkingspace!.orgname,
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontFamily: 'Montserrat',
+                                      fontWeight: FontWeight.w600,
+                                      color: booking_grey500
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ],
                         ),
+                        // Other children of the outer Row go here
+                        Padding(
+                          padding: const EdgeInsets.only(right: 14.0, top: 8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Image(
+                                image: AssetImage('assets/images/call.png'),
+                                width: 18,
+                                height: 18,
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        if (parkingspace != null &&
+                            parkingspace!.displaytag.isNotEmpty &&
+                            parkingspace!.displaytag != "Public") ...[
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: 14.0,
+                                bottom: 6.0), // Adjust padding between texts
+                            child: Text(
+                              parkingspace!.orgname,
+                              style: const TextStyle(
+                                  fontSize: 14,
+                                fontFamily: 'Montserrat',
+                                fontWeight: FontWeight.w600,
+                                color: booking_grey500
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                              left: 14.0,
+                              bottom: 6.0), // Adjust padding between texts
+                          child: Text(parkingspace!.location,style: const TextStyle(
+                            fontFamily: 'Segoe UI',
+                            fontWeight: FontWeight.w500,
+                            fontStyle: FontStyle.normal,
+                            color: booking_grey500,
+                          ),),
+                        ),
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 16, right: 16, bottom: 8),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Image(
+                            image: AssetImage(
+                              parkingspace!.vehicletype == 'car'
+                                  ? 'assets/images/vehicle.png'
+                                  : parkingspace!.vehicletype == 'bike'
+                                  ? 'assets/images/icon_bike_new.png'
+                                  : 'assets/images/vehicle.png', // Default image if no match
+                            ),
+                            height: 30,
+                            width: 30,// Adjusts the image to fill the specified width and height
+                            color: booking_greenlight, // Optional color overlay, if needed
+                          ),
+
+
+
+                          Text(
+                            parkingspace!.distanceinkm,
+                            style: const TextStyle(
+                              fontFamily: 'Segoe UI',
+                              fontWeight: FontWeight.w600,
+                              fontStyle: FontStyle.normal,
+                              color: booking_grey500,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    )
+                  ],
                 ),
               ),
             ),
