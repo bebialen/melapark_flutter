@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_state.dart';
 
+import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/EditOrgDetailsWidget.dart';
 
 class EditOrgDetailsPage extends StatelessWidget {
@@ -20,7 +21,7 @@ class EditOrgDetailsPage extends StatelessWidget {
     double screenHeight = MediaQuery.of(context).size.height;
     double appBarHeight = screenHeight * 0.15;
     return AppBar(
-      title: Text('Organization'),
+      title: Text(organization),
       leading: IconButton(
         icon: Icon(Icons.arrow_back),
         onPressed: () {

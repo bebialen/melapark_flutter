@@ -5,6 +5,7 @@ import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/location/location_services_bloc.dart';
 
 import '../blocks/location/location_services_event.dart';
+import '../core/constants/text_constants.dart';
 import '../permissions/location_permission/printCurrentLocation.dart';
 
 class Parkingspaces extends StatelessWidget {
@@ -62,7 +63,7 @@ class Parkingspaces extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(left: 19.0),
                 child: Text(
-                  'No GPS',
+                  noGps,
                   style: TextStyle(color: Colors.white),
                 ),
               ),

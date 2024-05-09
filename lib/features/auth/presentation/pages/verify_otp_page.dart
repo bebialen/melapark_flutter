@@ -5,6 +5,8 @@ import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
@@ -53,7 +55,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
               Column(
                 children: [
                   const Text(
-                    "Verification Code",
+                    verificationCode,
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
@@ -61,7 +63,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   ),
                   const SizedBox(height: 0),
                   Text(
-                    "Enter verification code sent to +91 ${widget.extraData?['phone']}",
+                    "$verificationCodeSent ${widget.extraData?['phone']}",
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -83,7 +85,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       ),
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
-                        labelText: 'Enter OTP',
+                        labelText:enterOtp,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.0),
                         ),
@@ -105,7 +107,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   CustomButton(
                     shape: ButtonShape.semiRounded,
                     color: const Color(0xff3E7C0F),
-                    text: "Verify",
+                    text: verify,
                     onPressed: () {
                       context.read<AuthenticationBloc>().add(
                             OtpVerifyEvent(widget.extraData?['phone']!, otp),
@@ -122,14 +124,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Didn't receive OTP?",
+                          noOtp,
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: Colors.black54),
                         ),
                         Text(
-                          "Resend OTP 57",
+                          resend,//change if functionality changes
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,

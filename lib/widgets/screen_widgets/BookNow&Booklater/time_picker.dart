@@ -8,6 +8,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/notification.dart';
 
 import '../../../core/common_utils.dart';
+import '../../../core/constants/text_constants.dart';
 
 class TimeSelector extends StatefulWidget {
   final Function(DateTime?) onChanged;
@@ -60,7 +61,7 @@ class _TimeSelectorState extends State<TimeSelector> {
           padding: EdgeInsets.only(left: 20),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text('Select Start time'),
+            child: Text(selectStartTime),
           ),
         ),
         //  Text(widget.currentTime.toString()),

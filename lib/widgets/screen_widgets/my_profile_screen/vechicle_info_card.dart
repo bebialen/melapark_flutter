@@ -5,6 +5,8 @@ import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
+import '../../../core/constants/text_constants.dart';
+
 class VehicleInfoCard extends StatelessWidget {
   final List<Vehicle> vehicles;
 
@@ -26,7 +28,7 @@ class VehicleInfoCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
               child: const Row(
                 children: <Widget>[
-                  Text('Vehicle Info'),
+                  Text(vehicleInfo),
                 ],
               ),
             ),

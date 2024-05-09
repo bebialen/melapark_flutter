@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/models/getenterprisedetailsmodel.dart';
 
+import '../../core/constants/text_constants.dart';
+
 class SearchBarApp extends StatefulWidget {
   final GetEnterpriseDetailsApiResponse? getEnterpriseDetailsApiResponse;
 
@@ -46,7 +48,7 @@ class _SearchBarAppState extends State<SearchBarApp> {
                       controller.openView();
                     },
                     leading: const Icon(Icons.search),
-                    hintText: 'Search here', // Set the hintText
+                    hintText:searchHere, // Set the hintText
                   );
                 },
                 suggestionsBuilder: (BuildContext context, SearchController controller) {

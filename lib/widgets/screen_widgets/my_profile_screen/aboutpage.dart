@@ -1,6 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/text_constants.dart';
+
 class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -8,7 +10,7 @@ class AboutPage extends StatelessWidget {
       debugShowCheckedModeBanner: false, // Set to false to hide the debug banner
       home: Scaffold(
         appBar: AppBar(
-          title: Text('About'),
+          title: Text(about),
           leading: IconButton(
             icon: Icon(Icons.arrow_back),
             onPressed: () {
@@ -40,8 +42,7 @@ class AboutPage extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 4,
-                      child: Text(
-                        'WinPark is a unified parking management app that helps the user for self-managed parking. Currently, it is available at Technopark and will be available for smart cities in the near future. The app can be downloaded from the play store, and users can register the app using a mobile number. With this app, users can search, book, and make a payment for parking.',
+                      child: Text(aboutParaA,
                         style: TextStyle(
                           fontSize: 14.0,
                           color: Colors.black,
@@ -76,7 +77,7 @@ class AboutPage extends StatelessWidget {
                       Expanded(
                         flex: 3,
                         child: Text(
-                          'In addition to parking car wash, EV charging etc. are also available as VAS service',
+                          aboutParaB,
                           style: TextStyle(
                             fontSize: 14.0,
                             color: Colors.black,

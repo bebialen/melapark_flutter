@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
+import '../../../core/constants/text_constants.dart';
 import '../../../widgets/screen_widgets/buttons/default_pillbutton.dart';
 
 
@@ -9,14 +10,14 @@ List<Widget> booking = <Widget>[
   Padding(
     padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
     child: const Text(
-      'Book Now',
+      bookNow,
       style: TextStyle(fontSize: 15),
     ),
   ),
   Padding(
     padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
     child: const Text(
-      'Book Later',
+      bookLater,
       style: TextStyle(fontSize: 15),
     ),
   ),

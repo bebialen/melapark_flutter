@@ -2,6 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
   final Function(File) onImageChanged; // Callback function to notify the parent widget of the new image
@@ -36,7 +38,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
             onPressed: () {
               pickImage();
             },
-            child: Text('Change Profile Picture'),
+            child: Text(profileChange),
           ),
         ],
       ),
@@ -58,7 +60,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       // Notify the parent widget of the new image
       widget.onImageChanged(imageFile);
     } catch (e) {
-      print('Failed to pick image: $e');
+      print('$profileChangeFailed $e');
     }
   }
 }

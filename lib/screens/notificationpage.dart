@@ -5,6 +5,7 @@ import 'package:winpark/widgets/notification.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/notification/remote_notification_bloc.dart';
 import '../blocks/notification/remote_notification_state.dart';
+import '../core/constants/text_constants.dart';
 
 class NotificationPage extends StatelessWidget {
   const NotificationPage({Key? key}) : super(key: key);
@@ -20,7 +21,7 @@ class NotificationPage extends StatelessWidget {
                 pageTitle: const Row(
                   children: [
                     Text(
-                      'Notifications',
+                      notifications,
                       style: TextStyle(color: Colors.white),
                     ),
                   ],

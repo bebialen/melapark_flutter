@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../../core/constants/text_constants.dart';
+
 class CustomToggleButton extends StatefulWidget {
   final bool isGreenToggle;
   final ValueChanged<bool>? onChanged;
@@ -79,7 +81,7 @@ class _PillContainerWithSwitchesState extends State<PillContainerWithSwitches> {
             children: [
               CustomToggleButton(
                 isGreenToggle: isYesToggled,
-                text:'yes',
+                text:smallYes,
                 onChanged: (value) {
                   _onToggled(true); // Notify when "Yes" button is pressed
                 },
@@ -87,7 +89,7 @@ class _PillContainerWithSwitchesState extends State<PillContainerWithSwitches> {
               SizedBox(width:5),
               CustomToggleButton(
                 isGreenToggle: isNoToggled,
-                text: 'no',
+                text: smallNo,
 
                 onChanged: (value) {
                   _onToggled(false); // Notify when "No" button is pressed

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/models/getorgdetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
+import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
@@ -27,7 +28,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
       children: [
         SizedBox(height: 10),
         Text(
-          'Select a Organization to edit', // Add your text here
+          selectOrg, // Add your text here
           style: TextStyle(
             fontSize: 12, // Adjust the font size as needed
           ),
@@ -64,7 +65,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 },
                 icon: Icon(Icons.add),
               ),
-              Text('Click here to add Organization  ',style:TextStyle(color: Colors.green,))
+              Text((clickAddOrg),style:TextStyle(color: Colors.green,))
             ],
           ),
         ),

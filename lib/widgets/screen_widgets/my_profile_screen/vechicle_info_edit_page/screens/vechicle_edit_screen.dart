@@ -3,6 +3,13 @@ import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
+import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/drop_down.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/pillselection.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/toggle_button.dart';
+import '../../../../../core/constants/text_constants.dart';
+import '../../../../../models/GetProfileDetails.dart';
+
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
 import '../widgets/swich.dart';
@@ -80,7 +87,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               },
               icon: Icon(Icons.add),
             ),
-            Text('Click here to add new vehicle')
+            Text(addVehicle)
           ],
         ),
         if (showBottomWidget) buildBottomWidget(),
@@ -117,10 +124,15 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
     return Column(
       children: [
+
+        RoundedDropdownField(items: [smallYes,smallNo]),
+        SizedBox(height:10),
+        RoundedDropdownField(items: []),
         SizedBox(height: 10),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+
             Text('Vehicle Number'),
             SizedBox(height: 10),
 
@@ -157,6 +169,11 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               controller2: controller2,
               controller3: controller3,
             ),
+
+
+            Text(vehicleNumber),
+            SizedBox(height: 10,),
+            // VehicleNumberTextField(),
 
           ],
         ),
