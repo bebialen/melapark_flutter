@@ -5,6 +5,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/models/booking_model.dart';
 
+import '../../core/constants/text_constants.dart';
+
 class ParkingspaceWidget extends StatelessWidget {
   final Organization? parkingspace;
 
@@ -114,7 +116,7 @@ class ParkingspaceWidget extends StatelessWidget {
     if (await canLaunch(phoneUri.toString())) {
       await launch(phoneUri.toString());
     } else {
-      print('Could not launch the phone dialer for: $phoneUri');
+      print('$failedLaunch $phoneUri');
       // Optionally, you can use a Snackbar or other UI notification
       // to inform the user of the failure to launch the dialer.
     }

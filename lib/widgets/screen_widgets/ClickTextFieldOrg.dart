@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/widgets/screen_widgets/searchbuttonorg.dart';
 
+import '../../core/constants/text_constants.dart';
+
 const Color booking_green = Color(0xFF3E7C0F);
 
 class ClickTextFieldOrg extends StatelessWidget {
@@ -41,7 +43,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                       controller: controller,
                       readOnly: true,
                       decoration: InputDecoration(
-                        hintText: 'Enterprise Name',
+                        hintText: enterpriseName,
                         hintStyle: TextStyle(fontSize: 14), // Set hint color here
                         filled: true,
                         fillColor: Colors.white,
@@ -78,7 +80,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                       controller: controller,
                       readOnly: true,
                       decoration: InputDecoration(
-                        hintText: 'Organization Name',
+                        hintText: organizationName,
                         hintStyle: TextStyle(fontSize: 14), // Set hint color here
                         filled: true,
                         fillColor: Colors.white,
@@ -105,8 +107,8 @@ class ClickTextFieldOrg extends StatelessWidget {
                 child: TextFormField(
                   controller: controller,
                   decoration: InputDecoration(
-                    hintText: 'Organization Email',
-                    labelText: 'Organization Email',
+                    hintText: organizationEmail,
+                    labelText: organizationEmail,
                     labelStyle: TextStyle(fontSize: 14,), // Set hint color here
                     hintStyle: TextStyle(fontSize: 14,),
                     fillColor: Colors.grey[200],
@@ -130,8 +132,8 @@ class ClickTextFieldOrg extends StatelessWidget {
                 child: TextFormField(
                   controller: controller,
                   decoration: InputDecoration(
-                    hintText: 'Employee Id',
-                    labelText: 'Employee Id (Optional)',
+                    hintText: employeeId,
+                    labelText: employeeIdLabel,
                     labelStyle: TextStyle(fontSize: 14,), // Set hint color here
                     hintStyle: TextStyle(fontSize: 14,), // Set hint color here
                     fillColor: Colors.grey[200],

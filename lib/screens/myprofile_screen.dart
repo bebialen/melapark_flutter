@@ -9,6 +9,7 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 
+import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 
@@ -51,7 +52,7 @@ class ProfilePage extends StatelessWidget {
                 pageTitle: const Row(
                   children: [
                     Text(
-                      'My profile',
+                      myProfile,
                       style: TextStyle(color: Colors.white),
                     ),
                   ],
@@ -69,7 +70,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'Invite Friends',
+                inviteFriends,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -79,12 +80,10 @@ class ProfilePage extends StatelessWidget {
               ),
               onTap: () {
                 // Define the text to be shared
-                final String text =
-                    'Check out my new Android app: https://play.google.com/store/apps/details?id=com.example.myapp and My IOS app:https://www.apple.com/store/apps/details?id=com.example.myapp';
-                // Optionally, define a subject for sharing via email
-                final String subject = 'Invite to My App';
+                final String text = appLink;          // Optionally, define a subject for sharing via email
+                final String subjecttext = subject;
                 // Use the share_plus plugin to share the text
-                Share.share(text, subject: subject);
+                Share.share(text, subject: subjecttext);
               },
             ),
             const Divider(), // Add a divider
@@ -95,7 +94,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'My Booking',
+                myBooking,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -120,7 +119,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'Feedback/Reviews',
+                feedback,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -137,7 +136,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'Support Call',
+                supportCall,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -157,7 +156,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'About',
+                about,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -181,7 +180,7 @@ class ProfilePage extends StatelessWidget {
                 height: 24, // Adjust the height as needed
               ),
               title: const Text(
-                'Logout',
+                logout,
                 style: TextStyle(
                   color: Colors.black,
                   fontFamily: 'Montserrat', // Specify Montserrat font
@@ -205,14 +204,14 @@ class ProfilePage extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: const Text('Are you sure you want to logout?'),
+          content: const Text(exitQn),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop(); // Close the dialog
               },
               child: const Text(
-                'NO',
+                no,
                 style: TextStyle(
                   color: booking_green, // Change color to blue
                 ),
@@ -222,7 +221,7 @@ class ProfilePage extends StatelessWidget {
               onPressed: () {
                 authenticationBloc.add(LogoutEvent());
               },
-              child: const Text('YES',
+              child: const Text(yes,
                   style: TextStyle(
                     color: booking_green,
                   )),
@@ -251,7 +250,7 @@ class ProfilePage extends StatelessWidget {
         );
       }
       return const SizedBox(
-        child: Text('No profile Details available'),
+        child: Text(noProfile),
       );
     });
   }

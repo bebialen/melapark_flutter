@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class NonAuthenticatedWrapper extends StatelessWidget {
   const NonAuthenticatedWrapper({Key? key}) : super(key: key);
 
@@ -11,14 +13,14 @@ class NonAuthenticatedWrapper extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text("You are not logged in."),
+            const Text(notLog),
             ElevatedButton(
               onPressed: () {
                 // Navigate to login screen or handle authentication logic
                 // For example:
                 context.go('/non-auth');
               },
-              child: const Text('Log In'),
+              child: const Text(logIn),
             ),
           ],
         ),

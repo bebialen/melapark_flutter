@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
 
+import '../../../core/constants/text_constants.dart';
 import '../../../models/GetProfileDetails.dart';
 
 class PersonalInfoCard extends StatelessWidget {
@@ -27,7 +28,7 @@ class PersonalInfoCard extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
-                  const Text('Personal Info'),
+                  const Text(personalInfo),
                 ],
               ),
             ),

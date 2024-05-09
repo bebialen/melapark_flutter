@@ -24,6 +24,7 @@ import 'package:winpark/widgets/dummy_parkingspace_widget/ribbonbutton.dart';
 import 'dart:convert';
 
 import '../../core/constants/notificationconstants.dart';
+import '../../core/constants/text_constants.dart';
 import '../Custom_list.dart';
 
 class DummyParkingspaceScreen extends StatefulWidget {
@@ -44,7 +45,7 @@ class DummyParkingspaceScreen extends StatefulWidget {
   _DummyParkingspaceScreenState createState() =>
       _DummyParkingspaceScreenState();
 }
-
+const String twentyfourseven="24/7";
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
   CarouselController _carouselController = CarouselController();
@@ -63,12 +64,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'About',
+                    about,
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 180),
                   RibbonButton(
-                    text: 'Booknow',
+                    text: bookNowButton,
                     onTap: () {
                       navigateToBookingPage(_selectedIndex);
                     },
@@ -84,11 +85,11 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 child: Column(
                   children: [
                     const Text(
-                      'Value added services',
+                      vat,
                       overflow: TextOverflow.clip,
                     ),
                     const SizedBox(height: 20),
-                    PillTag(text: 'null'),
+                    PillTag(text:nul),
                   ],
                 ),
               ),
@@ -181,7 +182,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       const Icon(Icons.timer_outlined,
                                           color: Colors.white),
                                       const Text(
-                                        'Timing 24/7',
+                                        '$timing$twentyfourseven',
                                         style: TextStyle(color: Colors.white),
                                       ),
                                     ],
@@ -213,7 +214,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   );
                 }
                 return const SizedBox(
-                  child: Text('No profile Details available'),
+                  child: Text(noProfile),
                 );
               })),
           Expanded(child: BlocBuilder<RemoteGetParkingsListBloc,
@@ -272,7 +273,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                         ?.parkingSpaces[index].longitude ??
                                     0.0;
                                 MapsLauncher.launchCoordinates(
-                                    lat, lng, 'your Destination is  here');
+                                    lat, lng,destination);
                               },
                               icon: const Icon(Icons.location_on),
                             ),
@@ -306,8 +307,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             const SizedBox(width: 10),
                             Text(
                               parkingspace?.availability != 0
-                                  ? 'Available'
-                                  : 'Not Available',
+                                  ? available
+                                  : notAvailable,
                               style: const TextStyle(color: Colors.lightGreen),
                             ),
                             const SizedBox(height: 20),
@@ -336,7 +337,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               );
             }
             return const SizedBox(
-              child: Text('No profile Details available'),
+              child: Text(noProfile),
             );
           })),
         ],

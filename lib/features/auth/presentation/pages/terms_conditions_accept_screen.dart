@@ -5,6 +5,8 @@ import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class TermsConditonAcceptScreen extends StatefulWidget {
   const TermsConditonAcceptScreen({super.key});
 
@@ -48,7 +50,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       },
                     ),
                     const Text(
-                      'I have read and agree to the ',
+                      readAndAgree,
                       style: TextStyle(
                           color: Colors.black54,
                           fontSize: 11,
@@ -59,7 +61,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         context.pushNamed(RouterPath.termsNConditions);
                       },
                       child: const Text(
-                        'terms and conditions',
+                        tnc,
                         style: TextStyle(
                           color: Color(0xff3E7C0F),
                           fontWeight: FontWeight.bold,
@@ -104,7 +106,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       ),
                     ),
                     child: Text(
-                      'Next',
+                      next,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w300,

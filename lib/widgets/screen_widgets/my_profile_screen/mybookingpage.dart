@@ -5,6 +5,7 @@ import '../../../blocks/bookings/remote_booking_event.dart';
 import '../../../blocks/bookings/remote_bookings_state.dart';
 import '../../../blocks/pastbooking/remote_pastbooking_event.dart';
 import '../../../blocks/pastbooking/remote_pastbookings_state.dart';
+import '../../../core/constants/text_constants.dart';
 import '../../Custom_list.dart';
 import '../pastbookinglist.dart';
 const Color booking_green = Color(0xFF3E7C0F);
@@ -13,8 +14,8 @@ class MyBookinglist extends StatelessWidget {
   const MyBookinglist({Key? key}) : super(key: key);
 
   static const List<Tab> myTabs = <Tab>[
-    Tab(text: 'Active'),
-    Tab(text: 'Past'),
+    Tab(text: active),
+    Tab(text:past),
   ];
 
   @override
@@ -30,7 +31,7 @@ class MyBookinglist extends StatelessWidget {
             },
           ),
           title: const Text(
-            'My Booking',
+            myBooking,
             style: TextStyle(
               fontSize: 18.0, // Custom font size
             ),

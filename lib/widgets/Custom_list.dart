@@ -1,6 +1,7 @@
 // ignore_for_file: constant_identifier_names
 
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/booking_detail_model.dart';
 
 const space_md = SizedBox(height: 15);
@@ -74,7 +75,7 @@ class BookingListWidget extends StatelessWidget {
                       top: 25,
                       right: 130,
                       child: Text(
-                        'Slot no',
+                        slotNo,
                       )),
                   Positioned(
                     bottom: 7,

@@ -9,6 +9,8 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:winpark/widgets/notification.dart';
 
+import '../../../../core/constants/text_constants.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -84,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "To Continue",
+                            contin,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 20.0,
@@ -92,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ),
                           Text(
-                            "Log In!",
+                            login,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 30.0,
@@ -126,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         //labelText: 'Phone Number',
                         floatingLabelBehavior: FloatingLabelBehavior.always,
 
-                        label: const Text("Phone Number"),
+                        label: const Text(phonenumber),
                         prefixIcon: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10),
                           child: Row(
@@ -182,7 +184,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomButton(
                       shape: ButtonShape.rounded,
                       color: const Color(0xff3E7C0F),
-                      text: "Login",
+                      text: logn,
                       onPressed: () {
                         context.read<AuthenticationBloc>().add(
                               LoginEvent(phoneNumber, () {
@@ -197,12 +199,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       textColor: Colors.white,
                     ),
                     const SizedBox(height: 16.0),
-                    const Text('or'),
+                    const Text(or),
                     const SizedBox(height: 16.0),
                     CustomButton(
                       shape: ButtonShape.rounded,
                       color: Colors.white,
-                      text: "Continue with Google",
+                      text: continueWithGoogle,
                       iconPath: AssetsConstants.google,
                       onPressed: () {},
                       height: 44,
@@ -217,13 +219,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            "Don't have an account? ",
+                            dontHaveAccount,
                             style: TextStyle(
                               color: booking_grey,
                             ),
                           ),
                           Text(
-                            "Register",
+                            register,
                             style: TextStyle(
                               color: booking_green,
                             ),
