@@ -126,8 +126,7 @@ class ParkingSpaceList extends StatelessWidget {
         final organization = organizations?[index];
 
         return InkWell(
-          onTap: () {
-            // Pass both the index and organization object to the function
+          onTap: () {// Pass both the index and organization object to the function
             navigateToInsideParkingSpaceScreen(context, index, organization);
           },
           child: ParkingspaceWidget(

@@ -4,8 +4,6 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/org_info_card.d
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
 
-import '../buttons/default_pillbutton.dart';
-
 class ProfileWidget extends StatelessWidget {
   final ProfileResponse? profileDetailsApiResponse;
 

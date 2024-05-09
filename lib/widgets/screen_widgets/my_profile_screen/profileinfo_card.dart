@@ -26,44 +26,94 @@ class PersonalInfoCard extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
+                mainAxisAlignment: MainAxisAlignment.spaceBetween, //Adjust alignment as needed
                 children: <Widget>[
                   const Text('Personal Info'),
                 ],
               ),
             ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                // SizedBox(
+                //   width: 40,
+                //   height: 40,
+                //   child: ElevatedButton(
+                //
+                //     onPressed: () {
+                //       Navigator.push(
+                //         context,
+                //         MaterialPageRoute(builder: (context) => ProfileEditWidget(userProfile: UserProfile(fullName: profileName, email: email, imageUrl: profileImage))),
+                //       );
+                //       // Navigate to the ProfileEditWidget page
+                //
+                //     },
+                //     style: ElevatedButton.styleFrom(
+                //       backgroundColor: Colors.white,
+                //       padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+                //       shape: RoundedRectangleBorder(
+                //         borderRadius: BorderRadius.circular(10),
+                //       ),
+                //     ),
+                //     child: Row(
+                //       mainAxisSize: MainAxisSize.min,
+                //       children: [
+                //         Image.asset(
+                //           'assets/images/edit_pencil.png',
+                //           width: 20, // Adjust width as needed
+                //           height: 20, // Adjust height as needed
+                //         ),
+                //         SizedBox(width: 0), // Adjust spacing as needed
+                //         // Text('Edit Profile'),
+                //       ],
+                //     ),
+                //   ),
+                // ),
+              ],
+            ),
             Column(
               children: <Widget>[
                 ListTile(
                   leading: CircleAvatar(
+                    maxRadius: 30,
                     backgroundImage: NetworkImage(profileImage), // Load image from network
                   ),
                   title: Text(profileName,),
                   subtitle: Text(email),
-                  trailing: ElevatedButton(
-                    onPressed: () {
-                      // Navigate to the ProfileEditWidget page
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (context) => ProfileEditWidget(userProfile: UserProfile(fullName: profileName, email: email, imageUrl: profileImage))),
-                      );
-                    },
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Image.asset(
-                          'assets/images/edit_pencil.png',
-                          width: 20, // Adjust width as needed
-                          height: 20, // Adjust height as needed
+                  trailing: Padding(
+                    padding: const EdgeInsets.fromLTRB(0,0, 20,15),
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: ElevatedButton(
+
+                        onPressed: () {
+                          // Navigate to the ProfileEditWidget page
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (context) => ProfileEditWidget(userProfile: UserProfile(fullName: profileName, email: email, imageUrl: profileImage))),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          padding: EdgeInsets.fromLTRB(0,10,0,10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                        SizedBox(width: 0), // Adjust spacing as needed
-                        // Text('Edit Profile'),
-                      ],
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Image.asset(
+                              'assets/images/edit_pencil.png',
+                              width: 20, // Adjust width as needed
+                              height: 20, // Adjust height as needed
+                            ),
+                            SizedBox(width: 0), // Adjust spacing as needed
+                            // Text('Edit Profile'),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
 

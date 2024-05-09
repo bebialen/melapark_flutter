@@ -3,33 +3,15 @@ import 'package:flutter/material.dart';
 import '../../../../Custom_list.dart';
 
 class VehicleNumberTextField extends StatelessWidget {
-  final String? hintText1;
-  final String? labelText1;
-  final bool obscureText1;
-  final String? hintText2;
-  final String? labelText2;
-  final bool obscureText2;
-  final String? hintText3;
-  final String? labelText3;
-  final bool obscureText3;
-  final String? initialText1;
-  final String? initialText2;
-  final String? initialText3;
+  final TextEditingController controller1;
+  final TextEditingController controller2;
+  final TextEditingController controller3;
 
   const VehicleNumberTextField({
     Key? key,
-    this.hintText1,
-    this.labelText1,
-    this.obscureText1 = false,
-    this.hintText2,
-    this.labelText2,
-    this.obscureText2 = false,
-    this.hintText3,
-    this.labelText3,
-    this.obscureText3 = false,
-    this.initialText1,
-    this.initialText2,
-    this.initialText3,
+    required this.controller1,
+    required this.controller2,
+    required this.controller3,
   }) : super(key: key);
 
   @override
@@ -46,11 +28,8 @@ class VehicleNumberTextField extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: TextField(
-                    // obscureText: obscureText,
-                    controller: TextEditingController(text: initialText1),
+                    controller: controller1,
                     decoration: InputDecoration(
-                      // hintText: hintText1,
-                      // labelText: labelText1,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 10),
@@ -68,11 +47,8 @@ class VehicleNumberTextField extends StatelessWidget {
                 SizedBox(width: 10), // Add spacing between text fields
                 Expanded(
                   child: TextField(
-                    // obscureText: obscureText,
-                    controller: TextEditingController(text: initialText2),
+                    controller: controller2,
                     decoration: InputDecoration(
-                      // hintText: hintText2,
-                      // labelText: labelText2,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 5),
@@ -91,11 +67,8 @@ class VehicleNumberTextField extends StatelessWidget {
                 Expanded(
                   flex: 2,
                   child: TextField(
-                    // obscureText: obscureText,
-                    controller: TextEditingController(text: initialText3),
+                    controller: controller3,
                     decoration: InputDecoration(
-                      // hintText: hintText3,
-                      // labelText: labelText3,
                       filled: true,
                       fillColor: Colors.grey[200],
                       contentPadding: EdgeInsets.symmetric(horizontal: 10),
@@ -118,3 +91,4 @@ class VehicleNumberTextField extends StatelessWidget {
     );
   }
 }
+

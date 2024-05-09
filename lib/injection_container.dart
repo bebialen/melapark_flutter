@@ -10,6 +10,8 @@ import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
+import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -60,6 +62,8 @@ import 'package:winpark/usecases/get_parkingspace.dart';
 import 'package:winpark/usecases/get_vehicledetails.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 import 'package:winpark/usecases/changevehicledetails.dart';
+import 'package:winpark/usecases/savevehicledetails.dart';
+import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
 import 'blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/usecases/get_pastbookings.dart';
@@ -72,7 +76,7 @@ import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
 import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
-import 'blocks/savevehicledetails/remote_savevehicledetails_bloc.dart';
+import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'usecases/request_location_service.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -199,10 +203,10 @@ Future<void> initializeDependencies() async {
   // sl.registerSingleton<ChangeVehicleDetailsRepository>(
   //     ChangeVehicleDetailsRepositoryImpl(sl())
   //         as ChangeVehicleDetailsRepository);
-  sl.registerSingleton<ChangeVehicleDetailsUsecase>(
-      ChangeVehicleDetailsUsecase(sl()));
-  sl.registerFactory<RemoteChangeVehicleDetailsBloc>(
-      () => RemoteChangeVehicleDetailsBloc(sl()));
+  // sl.registerSingleton<ChangeVehicleDetailsUsecase>(
+  //     ChangeVehicleDetailsUsecase(sl()));
+  // sl.registerFactory<RemoteChangeVehicleDetailsBloc>(
+  //     () => RemoteChangeVehicleDetailsBloc(sl()));
   //get parkingSpaces
 
   sl.registerSingleton<GetParkingsListRepository>(
@@ -210,4 +214,18 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetParkingsListUseCase>(GetParkingsListUseCase(sl()));
   sl.registerFactory<RemoteGetParkingsListBloc>(
       () => RemoteGetParkingsListBloc(sl()));
+
+
+  //save vehicle details
+
+  sl.registerSingleton<SaveVehicleDetailsRepository>(
+      SaveVehicleDetailsRepositoryImpl(sl())
+      as SaveVehicleDetailsRepository);
+  sl.registerSingleton<SaveVehicleDetailsUsecase>(
+      SaveVehicleDetailsUsecase(sl()));
+  sl.registerFactory<RemoteSaveVehicleDetailsBloc>(
+          () => RemoteSaveVehicleDetailsBloc(sl()));
+
+
+
 }

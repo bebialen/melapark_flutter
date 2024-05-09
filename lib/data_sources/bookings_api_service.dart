@@ -105,10 +105,36 @@ abstract class BookingsService {
     @Body() Map<String, dynamic> body,
   );
 //save vehicle details
+
   @POST('/api/usr_savevehdetails')
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
-    @Body() Map<String, dynamic> body,
-  );
+  {
+  @Field("token") String? token,
+  @Field("vehtype") String? vehtype,
+  @Field("vehno") String? vehno,
+  @Field("vehmake") String? vehmake,
+  @Field("vehmodel") String? vehmodel
+});
+
+  // @POST('/api/usr_deletevehdetails')
+  // Future<HttpResponse<SaveVehicleDetailsResponse>>deleteVehicleDetails(
+  //     {
+  //       @Field("token") String? token,
+  //       @Field("id") String? id,
+  //
+  //     });
+
+  // "token": tokenKey,
+  // "vehtype": "Car",
+  // "vehno": "jk2323",
+  // "vehmake":"Sedan",
+  // "vehmodel": "Corolla",
+
+
+//   @POST('/api/usr_savevehdetails')
+//   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
+//     @Body() Map<String, dynamic> body,
+//   );
 
 // @POST('/api/usr_bookingstarted')
 // Future<dynamic> bookingStarted(
@@ -116,17 +142,14 @@ abstract class BookingsService {
 // );
 
 
-  @POST('/api/usr_bookingstarted')
-  Future<HttpResponse<BookingStartedModel>> bookingStarted({
-    @Field("token") String? token,
-    @Field("parkingid") String? parkingid,
-    @Field('vehid') String? vehid,
-    @Field('bookingdate') String? bookingdate,
-    @Field('bookingtime') String? bookingtime,
-    @Field('duration') String duration,
-    @Field('amount') String amount,
-  });
-
-
-
+  // @POST('/api/usr_bookingstarted')
+  // Future<HttpResponse<BookingStartedModel>> bookingStarted({
+  //   @Field("token") String? token,
+  //   @Field("parkingid") String? parkingid,
+  //   @Field('vehid') String? vehid,
+  //   @Field('bookingdate') String? bookingdate,
+  //   @Field('bookingtime') String? bookingtime,
+  //   @Field('duration') String duration,
+  //   @Field('amount') String amount,
+  // });
 }

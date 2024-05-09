@@ -4,13 +4,13 @@ import 'package:winpark/models/post/savevehicledetails_response_model.dart';
 import '../core/resources/data_state.dart';
 
 abstract class SaveVehicleDetailsRepository {
-  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails();
+  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(
+      String? token, String?vehtype, String?vehno, String?vehmake, String?vehmodel
+      );
 }
 
 
 
 
-// abstract class GetProfileDetailsRepository {
-//   Future<DataState<ProfileResponse>> getProfileDetails();
-// }
-//
+
+

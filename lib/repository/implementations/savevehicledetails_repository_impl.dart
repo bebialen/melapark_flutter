@@ -1,6 +1,9 @@
-import 'dart:html';
+
+
+import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:winpark/core/constants/constants.dart';
 
 import '../../core/constants/notificationconstants.dart';
 import '../../core/resources/data_state.dart';
@@ -9,23 +12,15 @@ import '../../models/get_vehicledetails_model.dart';
 import '../../models/post/savevehicledetails_response_model.dart';
 import '../save_vehicleDetails_repository.dart';
 
-class SaveVehicleDetailsRepositoryImpl
-    implements SaveVehicleDetailsRepository {
+class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
   final BookingsService _SaveVehicleDetailsApiService;
-  Map<String, dynamic> requestBody = {
-    "token": Token,
-    // "vehtype": ,
-    // "vehno": ,
-    // "vehmake",
-    // "vehmodel": "Corolla",
-  };
+
   SaveVehicleDetailsRepositoryImpl(this._SaveVehicleDetailsApiService);
   @override
-  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails() async {
+  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(String?token, String?vehtype, String?vehno, String?vehmake, String?vehmodel) async {
     try {
-      final httpResponse =
-      await _SaveVehicleDetailsApiService.saveVehicleDetails(requestBody);
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
+      final httpResponse = await _SaveVehicleDetailsApiService.saveVehicleDetails(token: token,vehtype: vehtype, vehno: vehno, vehmake: vehmake,vehmodel: vehmodel );
+      if (httpResponse.response.statusCode ==HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {
         return DataFailed(DioException(

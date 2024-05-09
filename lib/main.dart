@@ -21,6 +21,8 @@ import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
+import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
+import 'blocks/changevehicledetails/remote_changevehicledetails_event.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_event.dart';
 import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
@@ -33,14 +35,15 @@ import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'screens/current_bookings.dart';
 import 'screens/parkingspaces.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
-import 'blocks/savevehicledetails/remote_savevehicledetails_bloc.dart';
-import 'blocks/savevehicledetails/remote_savevehicledetails_event.dart';
+
 
 import '../blocks/pastbooking/remote_pastbooking_event.dart';
 import '../blocks/pastbooking/remote_pastbookings_bloc.dart';
@@ -86,8 +89,11 @@ Future<void> main() async {
           create: (context) => sl()..add(const GetPrebookTiming())),
       BlocProvider<RemoteGetVehicleDetailsBloc>(
           create: (context) => sl()..add(const getVehicleDetails())),
-      BlocProvider<RemoteChangeVehicleDetailsBloc>(
-          create: (context) => sl()..add(const changeVehicleDetails())),
+      // BlocProvider<RemoteChangeVehicleDetailsBloc>(
+      //     create: (context) => sl()..add(const changeVehicleDetails())),
+      BlocProvider<RemoteSaveVehicleDetailsBloc>(create: (context) => sl()),
+      // BlocProvider<RemoteSaveVehicleDetailsBloc>(
+      //     create: (context) => sl()..add( saveVehicleDetails())),
       BlocProvider<RemoteGetParkingsListBloc>(
           create: (context) => sl()..add(const GetParkingsList()))
 

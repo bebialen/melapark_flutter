@@ -10,12 +10,8 @@ import '../widgets/vehicle_number_textfield.dart';
 
 class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
-
-
-
   ChangeVehicleDetailsWidget({Key? key, this.vehicleDetailsApiResponse})
       : super(key: key);
-
   @override
   _ChangeVehicleDetailsWidgetState createState() =>
       _ChangeVehicleDetailsWidgetState();
@@ -91,16 +87,11 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
       ],
     );
   }
-
-
-
-
   Widget buildBottomWidget() {
     var vehicle_type = ['bike', 'auto', 'Car'];
     var vehicle_segment = [ 'Hatchback', 'SUV', 'undefined','Sedan',];
 
     var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
-
     // Initialize selected values with null
     String? selectedVehicleType;
     String? selectedVehicleSegment;
@@ -120,6 +111,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
         break;
       }
     }
+    TextEditingController controller1 = TextEditingController(text: vehicles?.vehicleNo?.substring(0, 4));
+    TextEditingController controller2 = TextEditingController(text: vehicles?.vehicleNo?.substring(4, 5));
+    TextEditingController controller3 = TextEditingController(text: vehicles?.vehicleNo?.substring(6));
 
     return Column(
       children: [
@@ -159,9 +153,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             SizedBox(height: 30),
             VehicleNumberTextField(
 
-              initialText1: vehicles?.vehicleNo?.substring(0, 4) ?? "Enter your vehicle number",
-              initialText2: vehicles?.vehicleNo?.substring(4, 5) ?? "Enter your vehicle number",
-              initialText3: vehicles?.vehicleNo?.substring(6) ?? "Enter your vehicle number",
+              controller1: controller1,
+              controller2: controller2,
+              controller3: controller3,
             ),
 
           ],
