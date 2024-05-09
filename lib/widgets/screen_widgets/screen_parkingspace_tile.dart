@@ -99,10 +99,15 @@ class ParkingspaceWidget extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Image(
-                                image: AssetImage('assets/images/call.png'),
-                                width: 18,
-                                height: 18,
+                              GestureDetector(
+                                onTap: (){
+                                  launchPhoneDialer(parkingspace!.phone);
+                                },
+                                child: Image(
+                                  image: AssetImage('assets/images/call.png'),
+                                  width: 20,
+                                  height: 20,
+                                ),
                               ),
                             ],
                           ),
@@ -187,7 +192,7 @@ class ParkingspaceWidget extends StatelessWidget {
         : const SizedBox();
   }
 
-  void _launchPhoneDialer(String phoneNumber) async {
+  void launchPhoneDialer(String phoneNumber) async {
     final Uri phoneUri = Uri(scheme: 'tel', path: phoneNumber);
     if (await canLaunch(phoneUri.toString())) {
       await launch(phoneUri.toString());

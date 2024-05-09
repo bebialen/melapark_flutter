@@ -1,4 +1,4 @@
-import 'dart:ui';
+
 
 import 'package:flutter/material.dart';
 
@@ -9,7 +9,9 @@ import 'package:winpark/screens/myprofile_screen.dart';
 import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
+import 'core/constants/Ui_Colors.dart';
 import 'core/constants/text_constants.dart';
+
 
 class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
@@ -134,7 +136,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                 width: 25,
                 child: Image.asset(
                   iconPath,
-                  color: isSelected ? booking_green : Colors.black87,
+                  color: isSelected ? booking_green500 : booking_grey500,
                   fit: BoxFit.contain,
                 ),
               ),
@@ -144,7 +146,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   child: Text(
                     label,
                     style: TextStyle(
-                      color: booking_green,
+                      color: booking_green500,
                       fontSize: 12,
                     ),
                   ),
