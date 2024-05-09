@@ -18,79 +18,82 @@ class BottomAppBarWidget extends StatefulWidget {
 class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 75,
-      color: booking_white, // Set the background color to white
-      padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-      // Optional padding
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          // Total and amount section
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  total,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: booking_grey500,
-                    fontWeight: FontWeight.normal,
-                  ),
-                ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.currency_rupee_outlined,
+    return Material(
+      elevation: 8.0,
+      child: Container(
+        height: 75,
+        color: booking_white, // Set the background color to white
+        padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        // Optional padding
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Total and amount section
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    total,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 16,
                       color: booking_grey500,
-                      size: Checkbox.width,
+                      fontWeight: FontWeight.normal,
                     ),
-                    Text(
-                      widget.selectedUnitPrice ?? '0.0', // Use the received selectedUnitPrice or show '0.0' if null
-                      style: TextStyle(
+                  ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.currency_rupee_outlined,
                         color: booking_grey500,
-                        fontSize: 18, // Set the desired font size
-                        fontWeight: FontWeight.normal,
+                        size: Checkbox.width,
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          // Confirm Pay button section
-          Container(
-            alignment: Alignment.centerRight,
-            width: 200,
-            height: 50,
-            decoration: BoxDecoration(
-              color: booking_green, // Set button background color
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: booking_green,
+                      Text(
+                        widget.selectedUnitPrice ?? '0.0', // Use the received selectedUnitPrice or show '0.0' if null
+                        style: TextStyle(
+                          color: booking_grey500,
+                          fontSize: 18, // Set the desired font size
+                          fontWeight: FontWeight.normal,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
-            child: Center(
-              child: TextButton(
-                onPressed: () {
-                  // Add functionality for the button tap
-                  widget.onTap();
-                },
-                child: Text(
-                  confirmPay,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18, // Set font size for button text
-                    fontWeight: FontWeight.w300,
+            // Confirm Pay button section
+            Container(
+              alignment: Alignment.centerRight,
+              width: 220,
+              height: 50,
+              decoration: BoxDecoration(
+                color: booking_green, // Set button background color
+                borderRadius: BorderRadius.circular(26),
+                border: Border.all(
+                  color: booking_green,
+                ),
+              ),
+              child: Center(
+                child: TextButton(
+                  onPressed: () {
+                    // Add functionality for the button tap
+                    widget.onTap();
+                  },
+                  child: Text(
+                    confirmPay,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 18, // Set font size for button text
+                      fontWeight: FontWeight.w300,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

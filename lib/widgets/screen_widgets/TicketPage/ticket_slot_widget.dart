@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class TicketSlotWidget extends StatelessWidget {
-  final String dateTime;
+  final String startDate;
   final String duration;
-  final String endTime;
-  final String location;
-  final String slotNumber;
+  final String endDate;
+  final String parkinglotName;
+  final String parkingNumber;
 
   TicketSlotWidget({
-    required this.dateTime,
+    required this.startDate,
     required this.duration,
-    required this.endTime,
-    required this.location,
-    required this.slotNumber,
+    required this.endDate,
+    required this.parkinglotName,
+    required this.parkingNumber,
   });
 
   @override
@@ -42,7 +42,7 @@ class TicketSlotWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
                     child: Text(
-                      dateTime,
+                      startDate,
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
@@ -64,7 +64,7 @@ class TicketSlotWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
                     child: Text(
-                      endTime,
+                      endDate,
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
@@ -90,7 +90,7 @@ class TicketSlotWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
                     child: Text(
-                      location,
+                      parkinglotName,
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
@@ -101,7 +101,7 @@ class TicketSlotWidget extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
                     child: Text(
-                      slotNumber,
+                      parkingNumber,
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,

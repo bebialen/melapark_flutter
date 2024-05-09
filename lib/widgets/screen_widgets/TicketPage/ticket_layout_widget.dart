@@ -13,9 +13,14 @@ class TicketLayoutWidget extends StatelessWidget {
   final String contact;
   final String vehicle;
   final String location;
-  final String subLocation;
+  final String parkinglotName;
   final String bookingStatus;
   final String amount;
+
+  final String startDate;
+  final String endDate;
+  final String duration;
+  final String parkingNumber;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -23,9 +28,13 @@ class TicketLayoutWidget extends StatelessWidget {
     required this.contact,
     required this.vehicle,
     required this.location,
-    required this.subLocation,
+    required this.parkinglotName,
     required this.bookingStatus,
     required this.amount,
+    required this.startDate,
+    required this.duration,
+    required  this.endDate,
+    required this.parkingNumber,
   });
 
   @override
@@ -107,7 +116,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                         style: TextStyle(
                                             fontWeight: FontWeight.w500,
                                             fontSize: 16)),
-                                    Text(subLocation,
+                                    Text(parkinglotName,
                                         style: TextStyle(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 14,
@@ -238,11 +247,11 @@ class TicketLayoutWidget extends StatelessWidget {
                         ),
                         SizedBox(height: 20),
                       TicketSlotWidget(
-                        dateTime: 'May 07, 09:32 AM',
-                        duration: '2 hour',
-                        endTime: 'May 07, 11:32 AM',
-                        location: 'Park Center',
-                        slotNumber: '23 A',
+                        startDate: startDate,
+                        duration: duration,
+                        endDate: endDate,
+                        parkinglotName:parkinglotName,
+                        parkingNumber:parkingNumber,
                       ),
                       SizedBox(height: 15),
                         Row(
@@ -306,7 +315,8 @@ class TicketLayoutWidget extends StatelessWidget {
                                     children: [
                                       Icon(Icons.currency_rupee_outlined,
                                           size: Checkbox.width),
-                                      Text(amount,
+ //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
+                                      Text('0.0',
                                           style: TextStyle(
                                               fontWeight: FontWeight.w500,
                                               fontSize: 18)),

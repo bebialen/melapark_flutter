@@ -124,6 +124,7 @@ class _BookingPageState extends State<BookingPage> {
             create: (context) => sl()..add(GetPrebookDetails())),
       ],
       child: Scaffold(
+        backgroundColor: background_offwhite,
         appBar: CustomAppBar(title: widget.parkingSpaceName.toString(),backgroundColor: background_offwhite,arrowColor: booking_green,titleColor: Colors.black87,),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
@@ -296,61 +297,50 @@ class _BookingPageState extends State<BookingPage> {
       ),
     );
   }
-
   void showBottomDialog(BuildContext context) {
-    showDialog(
+    showModalBottomSheet(
       context: context,
-      barrierDismissible: true,
-      barrierColor: Colors.transparent, // Slightly darkens the background for focus
+      barrierColor: Colors.transparent, // Use a transparent background for the sheet
       builder: (context) {
-        return Dialog(
-          alignment: Alignment.bottomCenter,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.zero,
-          ),
-          backgroundColor: Colors.black,
-          child: Padding(
-            padding: EdgeInsets.only(top: 12, bottom: 12),
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Container( // Specify the desired width for the text
-                  child: Row(
-                    children: [
-                      Text(
-                        'Please accept the terms',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 10,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                      Text(
-                        ' and conditions to proceed.',
-                        style: TextStyle(color: Colors.white, fontSize: 9),
-                        textAlign: TextAlign.center,
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          Navigator.of(context).pop();
-                        },
-                        child: Text(
-                          'CLOSE',
-                          style: TextStyle(color: booking_green, fontSize: 10),textAlign:  TextAlign.start,
-                        ),
-                      ),
-                    ],
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 8),
+          child: Container(
+            padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom), // Adjust for any keyboard
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+              color: booking_grey500,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Please accept the terms and conditions to proceed.',
+                      style: TextStyle(color: Colors.white, fontSize: 13),
+                      textAlign: TextAlign.start,
+                    ),
                   ),
-                ), // Adds space between the text and the button
-              ],
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text(
+                      'CLOSE',
+                      style: TextStyle(color: green_light, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         );
       },
+      isScrollControlled: true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
+
 
   void showBottomSheet(BuildContext context) {
     showModalBottomSheet(
