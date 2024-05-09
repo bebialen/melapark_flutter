@@ -1,0 +1,55 @@
+import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
+
+class CustomBottomTicketPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return BottomAppBar(
+      color: Colors.white,
+      shadowColor: Colors.white,
+      surfaceTintColor: Colors.white,
+      padding: EdgeInsets.all(8),
+      elevation: 8.0,
+      child: Row(
+        mainAxisAlignment:
+            MainAxisAlignment.spaceBetween, // Distribute space evenly
+        children: [
+          Padding(
+            padding:
+                const EdgeInsets.only(left: 16.0), // Adjust padding as needed
+            child: Text(
+              'Click to open',
+              style: TextStyle(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: booking_grey500),
+            ),
+          ),
+
+          Center(
+            child: GestureDetector(
+              onTap: () {
+                print('Image button pressed');
+              },
+              child: Image(
+                image: AssetImage(
+                    'assets/images/bb_btn_icon.png'),
+              ),
+            ),
+          ),
+          Padding(
+            padding:
+                const EdgeInsets.only(right: 16.0), // Adjust padding as needed
+            child: Text(
+              'Boom Barrier',
+              style: TextStyle(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: booking_grey500),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

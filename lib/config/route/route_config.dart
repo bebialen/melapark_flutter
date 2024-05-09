@@ -19,6 +19,7 @@ import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
+import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
@@ -140,13 +141,17 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           return BookingPage(
               organization: org,
               parkingSpaceId:
-                  state.uri.queryParameters['parkingSpaceId'] ?? "");
+                  state.uri.queryParameters['parkingSpaceId'] ?? "",
+              parkingSpaceName:state.uri.queryParameters['parkingSpaceName'] ?? "");
         },
       ),
       GoRoute(
           name: RouterPath.orgDetails,
           path: RouterPath.orgDetails,
           builder: (context, state) => const EditOrgDetailsPage()),
+      GoRoute(
+        path:RouterPath.ticketPage,
+          builder: (context, state) => TicketPageScreen()),
     ],
   );
 }

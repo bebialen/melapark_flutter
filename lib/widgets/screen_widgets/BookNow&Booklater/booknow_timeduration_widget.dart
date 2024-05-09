@@ -15,6 +15,7 @@ class TimeAndDurationWidget extends StatefulWidget {
     required this.onUnitPriceSelected,
     required this.onTimeChanged,
     required this.showDurationView,
+    required this.onDurationChanged,
     this.selectedTime,
   }) : super(key: key);
 
@@ -22,6 +23,7 @@ class TimeAndDurationWidget extends StatefulWidget {
   final String status;
   final List<UnitData> unitDataList;
   final Function(String) onUnitPriceSelected;
+  final Function(String, String) onDurationChanged;
   final bool showDurationView;
 
   final Function(DateTime?) onTimeChanged;
@@ -65,7 +67,6 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     unitType = widget.unitDataList.isNotEmpty
         ? widget.unitDataList.first.unitType
         : '';
-
   }
 
   @override
@@ -100,14 +101,15 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     }
   }
 
-  onBuild(){
+  onBuild() {
     widget.showTimePicker = widget.status == 'booklater';
     formattedTime =
         DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
     formattedDate =
         DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
     int index = _unitEnds.indexOf(_selectedUnitEnd);
-    _futureTime = calculateFutureTime(widget.selectedTime?? DateTime.now(), index);
+    _futureTime =
+        calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
   }
 
   @override
@@ -156,8 +158,8 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                               const SizedBox(height: 2),
                               Text(
                                 formattedTime,
-                                style:
-                                    const TextStyle(fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 2),
                               Text(formattedDate),
@@ -198,7 +200,10 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                     String? unitPrice =
                                         _unitEndPriceMap[_selectedUnitEnd];
                                     widget.onUnitPriceSelected(unitPrice ?? '');
+
                                   });
+                                  widget.onDurationChanged(
+                                      _selectedUnitEnd, unitType);
                                 },
                                 items: _unitEnds.map((unitEnd) {
                                   return DropdownMenuItem<String>(
@@ -231,8 +236,8 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                               Text(
                                 DateFormat('h:mm a')
                                     .format(_futureTime ?? DateTime.now()),
-                                style:
-                                    const TextStyle(fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 2),
                               Text(formattedDate),

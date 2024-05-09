@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
@@ -7,11 +8,14 @@ import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
+import 'package:winpark/repository/Booking_payment_repository.dart';
+import 'package:winpark/repository/implementations/booking_payment_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
 import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
 import 'package:winpark/repository/save_vehicleDetails_repository.dart';
+import 'package:winpark/usecases/bookingpayment_usecase.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -216,6 +220,7 @@ Future<void> initializeDependencies() async {
       () => RemoteGetParkingsListBloc(sl()));
 
 
+
   //save vehicle details
 
   sl.registerSingleton<SaveVehicleDetailsRepository>(
@@ -226,6 +231,13 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteSaveVehicleDetailsBloc>(
           () => RemoteSaveVehicleDetailsBloc(sl()));
 
+
+
+  sl.registerSingleton<BookingPaymentRepository>(
+      BookingPaymentRepositoryImplementation(sl()) as BookingPaymentRepository);
+  sl.registerSingleton<BookingPaymentUseCase>(BookingPaymentUseCase(sl()));
+  sl.registerFactory<BookingStartedBloc>(
+          () => BookingStartedBloc(sl()));
 
 
 }
