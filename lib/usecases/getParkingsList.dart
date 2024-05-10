@@ -6,12 +6,15 @@ import 'package:winpark/repository/parkingspace_repository.dart';
 
 import '../repository/parkingslist_repository.dart';
 
-class GetParkingsListUseCase implements UseCase<DataState<ParkingsListResponse>, void> {
+class GetParkingsListUseCase {
   final GetParkingsListRepository _parkingsListRepository;
 
   GetParkingsListUseCase(this._parkingsListRepository);
+
   @override
-  Future<DataState<ParkingsListResponse>> call({void params}) {
-    return _parkingsListRepository.getParkingsList();
+  Future<DataState<ParkingsListResponse>> getParkingsList(String? token,String? lat,String? lng,String? orgId) {
+    return _parkingsListRepository.getParkingsList(token,lat,lng,orgId);
   }
+
+
 }

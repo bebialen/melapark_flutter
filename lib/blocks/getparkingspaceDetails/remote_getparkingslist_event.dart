@@ -4,5 +4,10 @@ abstract class RemoteGetParkingsListEvent {
 
 class GetParkingsList extends RemoteGetParkingsListEvent {
 
-  const GetParkingsList();
+  final String token;
+  final String lat;
+  final String lng;
+  final String orgId;
+
+  const GetParkingsList(this.token,this.lat,this.lng,this.orgId);
 }

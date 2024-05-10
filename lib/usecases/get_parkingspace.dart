@@ -3,13 +3,12 @@ import 'package:winpark/core/usecases/usecase.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/repository/parkingspace_repository.dart';
 
-class GetParkingspaceUseCase
-    implements UseCase<DataState<BookingApiResponse>, void> {
+class GetParkingspaceUseCase {
   final ParkingspaceRepository _parkingspaceRepository;
 
   GetParkingspaceUseCase(this._parkingspaceRepository);
   @override
-  Future<DataState<BookingApiResponse>> call({void params}) {
-    return _parkingspaceRepository.getParkingspace();
+  Future<DataState<BookingApiResponse>> getParkingspace(String lat, String? lng) {
+    return _parkingspaceRepository.getParkingspace(lat,lng);
   }
 }

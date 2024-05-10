@@ -111,6 +111,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   return const Center(child: Icon(Icons.refresh));
                 }
                 if (state is RemoteGetParkingsListDone) {
+
                   return CarouselSlider.builder(
                     itemCount: state.getParkingsListApiResponse
                         ?.parkingSpaces[_selectedIndex].imageUrl.length,
@@ -347,6 +348,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
   void navigateToBookingPage(int index) {
     GoRouter.of(context).go('/booking-page');
+
     // Navigator.push(
     //   context,
     //   MaterialPageRoute(
