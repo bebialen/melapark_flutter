@@ -9,7 +9,7 @@ abstract class RemoteParkingspaceState extends Equatable {
   const RemoteParkingspaceState({this.parkingspaces, this.error});
 
   @override
-  List<Object> get props => [parkingspaces!, error!];
+  List<Object?> get props => [parkingspaces!, error];
 }
 
 class RemoteParkingspaceLoading extends RemoteParkingspaceState {

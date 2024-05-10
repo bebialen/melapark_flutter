@@ -31,10 +31,7 @@ class BookingListWidget extends StatelessWidget {
                     children: <Widget>[
                       ListTile(
                         contentPadding: const EdgeInsets.fromLTRB(10, 5, 5, 11),
-                        title: Text(
-                          bookingDetailsApiResponse
-                                  ?.bookingDetails[index].parkingLotName ??
-                              "",
+                        title: Text(bookingDetailsApiResponse?.bookingDetails[index].parkingLotName ?? "",
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                             color: black_md,
