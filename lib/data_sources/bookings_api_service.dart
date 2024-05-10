@@ -15,6 +15,7 @@ import 'package:dio/dio.dart';
 import '../models/getcompanydetailsmodel.dart';
 import '../models/getenterprisedetailsmodel.dart';
 import '../models/getorgdetailsmodel.dart';
+import '../models/mybooking_detail_model.dart';
 import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
@@ -113,13 +114,15 @@ abstract class BookingsService {
   {
   @Field("token") String? token,
   @Field("vehtype") String? vehtype,
-  @Field("vehmake") String? vehmake,
-  @Field("vehmodel") String? vehmodel,
+  @Field("segment") String? segment,
+  @Field("vehno") String? vehno,
+  // @Field("vehmake") String? vehmake,
+  // @Field("vehmodel") String? vehmodel,
   //  @Field("vehcolor") String? vehcolor,
   @Field("isprimary") int? isprimary,
   @Field("isowner") int? isowner,
   // @Field("isverified") String? isverified
-  @Field("segment") String? segment,
+  
 });
 
   // @POST('/api/usr_deletevehdetails')
@@ -177,6 +180,9 @@ abstract class BookingsService {
     @Field("razorpayid") String? razorpayid,
   });
 
-
+  @GET('/api/usr_getbookingdetails')
+  Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
+      {@Query("token") String? token,
+        @Query("bookingid") String? bookingid});
 
 }

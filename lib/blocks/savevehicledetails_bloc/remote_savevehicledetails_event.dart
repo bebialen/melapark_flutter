@@ -5,10 +5,9 @@ abstract class RemoteSaveVehicleDetailsEvent {
 class SaveVehicleDetailsEvent extends RemoteSaveVehicleDetailsEvent {
 String? token;
 String?vehtype;
-String?vehmake;
-String?vehmodel; 
+String?segment;
+String?vehno; 
 int?isprimary;
 int?isowner;
-String?segment;
-  SaveVehicleDetailsEvent(this.token, this.vehtype, this.vehmake, this.vehmodel, this.isprimary, this.isowner, this.segment);
+  SaveVehicleDetailsEvent(this.token, this.vehtype, this.segment, this.vehno, this.isprimary, this.isowner);
 }

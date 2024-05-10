@@ -5,7 +5,7 @@ import '../core/resources/data_state.dart';
 
 abstract class SaveVehicleDetailsRepository {
   Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(
-      String? token, String?vehtype, String?vehmake, String?vehmodel, int?isprimary, int?isowner, String?segment
+      String? token, String?vehtype, String?segment, String?vehno, int?isprimary, int?isowner, 
       );
 }
 

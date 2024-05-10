@@ -19,7 +19,7 @@ class RemoteSaveVehicleDetailsBloc
 }
 
   void onSaveVehicleDetails(SaveVehicleDetailsEvent event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    final dataState = await _saveVehicleDetailsUseCase.saveVehicleDetails(event.token, event.vehtype, event.vehmake, event.vehmodel, event.isprimary, event.isowner,event.segment );
+    final dataState = await _saveVehicleDetailsUseCase.saveVehicleDetails(event.token, event.vehtype, event.segment, event.vehno, event.isprimary, event.isowner );
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsDone(dataState.data!));
       print(dataState);

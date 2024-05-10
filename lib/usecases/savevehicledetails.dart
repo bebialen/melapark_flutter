@@ -14,7 +14,7 @@ class SaveVehicleDetailsUsecase{
 
   @override
   Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(
-String? token, String?vehtype, String?vehmake, String?vehmodel, int?isprimary, int?isowner, String?segment) {
-    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(token, vehtype,vehmake,vehmodel,isprimary, isowner, segment );
+String? token, String?vehtype, String?segment, String?vehno, int?isprimary, int?isowner,) {
+    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(token, vehtype,segment,vehno,isprimary, isowner);
   }
 }
