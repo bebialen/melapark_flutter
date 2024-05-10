@@ -7,14 +7,20 @@ import '../models/post/savevehicledetails_response_model.dart';
 import '../repository/changevehicledetails_repository.dart';
 import '../repository/save_vehicleDetails_repository.dart';
 
-class SaveVehicleDetailsUsecase{
+class SaveVehicleDetailsUsecase {
   final SaveVehicleDetailsRepository _saveVehicleDetailsEntityRepository;
 
   SaveVehicleDetailsUsecase(this._saveVehicleDetailsEntityRepository);
 
   @override
   Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(
-String? token, String?vehtype, String?segment, String?vehno, int?isprimary, int?isowner,) {
-    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(token, vehtype,segment,vehno,isprimary, isowner);
+    String? vehtype,
+    String? segment,
+    String? vehno,
+    int? isprimary,
+    int? isowner,
+  ) {
+    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(
+        vehtype, segment, vehno, isprimary, isowner);
   }
 }

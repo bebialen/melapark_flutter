@@ -21,14 +21,15 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
       _ChangeVehicleDetailsWidgetState();
 }
 
-class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget> {
+class _ChangeVehicleDetailsWidgetState
+    extends State<ChangeVehicleDetailsWidget> {
   int selectedVehicleIndex = -1; // Initialize with -1 to indicate no selection
   bool showBottomWidget = false;
   String? selectedVehicleType;
   String? selectedVehicleSegment;
-  String?initialControllerText1;
-  String?initialControllerText2;
-  String?initialControllerText3;
+  String? initialControllerText1;
+  String? initialControllerText2;
+  String? initialControllerText3;
   bool switchValue = false;
 
   @override
@@ -40,10 +41,13 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           child: Row(
             children: List.generate(
               widget.vehicleDetailsApiResponse!.vehicles.length,
-                  (index) {
-                final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+              (index) {
+                final vehicle =
+                    widget.vehicleDetailsApiResponse!.vehicles[index];
                 return Padding(
-                  padding: EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                  padding: const EdgeInsets.only(
+                      right: 8.0,
+                      left: 2), // Adjust the right padding as needed
                   child: Column(
                     children: [
                       GFButton(
@@ -52,18 +56,15 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                             if (selectedVehicleIndex == index) {
                               showBottomWidget = !showBottomWidget;
 
-
                               // If the button is already selected, just toggle the widget visibility
-
                             } else {
-
                               // If a different button is selected, update the selection and show the widget
-                              initialControllerText1= vehicle.vehicleNo?.substring(0, 4);
-                              initialControllerText2 = vehicle.vehicleNo?.substring(4, 5);
-                              initialControllerText3 = vehicle.vehicleNo?.substring(6);
-
-
-
+                              initialControllerText1 =
+                                  vehicle.vehicleNo?.substring(0, 4);
+                              initialControllerText2 =
+                                  vehicle.vehicleNo?.substring(4, 5);
+                              initialControllerText3 =
+                                  vehicle.vehicleNo?.substring(6);
 
                               selectedVehicleIndex = index;
                               // showBottomWidget = true;
@@ -98,9 +99,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                 // Toggle the bottom widget visibility when the add button is pressed
                 // showBottomWidget = !showBottomWidget;
               },
-              icon: Icon(Icons.add),
+              icon: const Icon(Icons.add),
             ),
-            Text('Click here to add new vehicle')
+            const Text('Click here to add new vehicle')
           ],
         ),
         if (showBottomWidget) buildBottomWidget(),
@@ -110,11 +111,20 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
   Widget buildBottomWidget() {
     var vehicle_type = ['Select a vehicle Type', 'bike', 'auto', 'Car'];
-    var vehicle_segment = ['Select Vehicle Segment','Hatchback', 'SUV', 'undefined', 'Sedan'];
+    var vehicle_segment = [
+      'Select Vehicle Segment',
+      'Hatchback',
+      'SUV',
+      'undefined',
+      'Sedan'
+    ];
 
-    TextEditingController controller1 = TextEditingController(text: initialControllerText1);
-    TextEditingController controller2 = TextEditingController(text: initialControllerText2);
-    TextEditingController controller3 = TextEditingController(text: initialControllerText3);
+    TextEditingController controller1 =
+        TextEditingController(text: initialControllerText1);
+    TextEditingController controller2 =
+        TextEditingController(text: initialControllerText2);
+    TextEditingController controller3 =
+        TextEditingController(text: initialControllerText3);
 
     return Column(
       children: [
@@ -132,6 +142,10 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               labelText: 'Vehicle Type',
               hintText: 'Select',
               onChanged: (newValue) {
+                print("setting veh no$newValue");
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeVehType(newValue));
                 setState(() {
                   selectedVehicleType = newValue;
                 });
@@ -145,46 +159,57 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               labelText: 'Segment',
               hintText: 'Select',
               onChanged: (newValue) {
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeSegment(newValue));
                 setState(() {
                   selectedVehicleSegment = newValue;
-                  print(selectedVehicleSegment);
                 });
               },
             ),
 
-            SizedBox(height: 40),
+            const SizedBox(height: 40),
             Container(
-              padding: EdgeInsets.fromLTRB(15, 0, 80, 0),
+              padding: const EdgeInsets.fromLTRB(15, 0, 80, 0),
               child: VehicleNumberTextField(
                 controller1: controller1,
                 controller2: controller2,
                 controller3: controller3,
               ),
             ),
-
           ],
         ),
-        SizedBox(height: 30,),
+        const SizedBox(
+          height: 30,
+        ),
 
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text('Set As Default'),
-            SizedBox(width: 185,),
+            const Text('Set As Default'),
+            const SizedBox(
+              width: 185,
+            ),
             SwitchExample(defaultValue: switchValue),
-
           ],
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
         Column(
           children: [
-            SizedBox(height: 10,),
-            Text('Are You the Owner?'),
-            SizedBox(height: 10,),
+            const SizedBox(
+              height: 10,
+            ),
+            const Text('Are You the Owner?'),
+            const SizedBox(
+              height: 10,
+            ),
             ToggleSwitch(
               minWidth: 90.0,
               cornerRadius: 20.0,
-              activeBgColors: [[Colors.green[800]!], [Colors.green[800]!]],
+              activeBgColors: [
+                [Colors.green[800]!],
+                [Colors.green[800]!]
+              ],
               activeFgColor: Colors.white,
               inactiveBgColor: Colors.grey,
               inactiveFgColor: Colors.white,
@@ -193,28 +218,26 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               radiusStyle: true,
               onToggle: (index) {
                 print('switched to: $index');
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeisOwner(index == 0 ? 1 : 0));
               },
             ),
-            SizedBox(height: 10,),
-
+            const SizedBox(
+              height: 10,
+            ),
             ElevatedButton(
-                onPressed: (){
-                  String concatenatedText = '${controller1.text}${controller2.text}${controller3.text}';
-                  if (selectedVehicleType != null && selectedVehicleSegment != null) {
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(
-                        SaveVehicleDetailsEvent(
-                            tokenKey,
-                            selectedVehicleType!,
-                            selectedVehicleSegment!,
-                            concatenatedText,
-                            1,
-                            1
-                        )
-                    );
+                onPressed: () {
+                  String concatenatedText =
+                      '${controller1.text}${controller2.text}${controller3.text}';
+                  if (selectedVehicleType != null &&
+                      selectedVehicleSegment != null) {
+                    // context.read<RemoteSaveVehicleDetailsBloc>().add(
+                    //     SaveVehicleDetailsEvent(selectedVehicleType!,
+                    //         selectedVehicleSegment!, concatenatedText, 1, 1));
                   }
                 },
-                child: Text('Save')
-            )
+                child: const Text('Save'))
           ],
         )
       ],
