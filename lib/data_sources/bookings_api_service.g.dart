@@ -414,9 +414,11 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
     String? token,
     String? vehtype,
-    String? vehno,
     String? vehmake,
     String? vehmodel,
+    int? isprimary,
+    int? isowner,
+    String? segment,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -425,9 +427,11 @@ class _BookingsService implements BookingsService {
     final _data = {
       'token': token,
       'vehtype': vehtype,
-      'vehno': vehno,
       'vehmake': vehmake,
       'vehmodel': vehmodel,
+      'isprimary': isprimary,
+      'isowner': isowner,
+      'segment': segment,
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(

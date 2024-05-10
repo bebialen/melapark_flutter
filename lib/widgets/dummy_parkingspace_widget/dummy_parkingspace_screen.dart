@@ -23,12 +23,8 @@ int selectedIndex = 0;
 CarouselController carouselController = CarouselController();
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
-// <<<<<<< HEAD
   final String token;
   final Organization? organization;
-// =======
-//   final Organization organization;
-// >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee
   final double? lat;
   final double? lng;
 

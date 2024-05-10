@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
-import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/drop_down.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/pillselection.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/toggle_button.dart';
-import '../../../../../core/constants/text_constants.dart';
-import '../../../../../models/GetProfileDetails.dart';
-
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import '../../../../../core/constants/constants.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
 import '../widgets/swich.dart';
@@ -33,42 +30,44 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
     return Column(
       children: [
         SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: List.generate(
-              widget.vehicleDetailsApiResponse!.vehicles.length,
-                  (index) {
-                final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
-                return Padding(
-                  padding: EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
-                  child: Column(
-                    children: [
-                      GFButton(
-                        onPressed: () {
-                          setState(() {
-                            if (selectedVehicleIndex == index) {
-                              // If the button is already selected, just toggle the widget visibility
-                              showBottomWidget = !showBottomWidget;
-                            } else {
-                              // If a different button is selected, update the selection and show the widget
-                              selectedVehicleIndex = index;
-                              showBottomWidget = true;
-                            }
-                          });
-                        },
-                        text: vehicle.vehicleNo ?? '',
-                        shape: GFButtonShape.pills,
-                        type: GFButtonType.outline,
-                        color: selectedVehicleIndex == index
-                            ? Colors.green
-                            : Colors.grey, // Change color based on selection
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          )
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: List.generate(
+                widget.vehicleDetailsApiResponse!.vehicles.length,
+                    (index) {
+                  final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+                  return Padding(
+                    padding: EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                    child: Column(
+                      children: [
+                        GFButton(
+                          onPressed: () {
+                            setState(() {
+                              if (selectedVehicleIndex == index) {
+                                null;
+                                // If the button is already selected, just toggle the widget visibility
+                                // showBottomWidget = !showBottomWidget;
+                              } else {
+                                // If a different button is selected, update the selection and show the widget
+                                null;
+                                // selectedVehicleIndex = index;
+                                // showBottomWidget = true;
+                              }
+                            });
+                          },
+                          text: vehicle.vehicleNo ?? '',
+                          shape: GFButtonShape.pills,
+                          type: GFButtonType.outline,
+                          color: selectedVehicleIndex == index
+                              ? Colors.green
+                              : Colors.grey, // Change color based on selection
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            )
 
         ),
         Row(
@@ -77,8 +76,8 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             IconButton(
               onPressed: () {
                 setState(() {
-                  selectedVehicleIndex = -1;
-                  // showBottomWidget = false;
+                  // selectedVehicleIndex = -1;
+                  showBottomWidget = !showBottomWidget;
                   // Handle logic for adding new vehicle
                 });
 
@@ -87,59 +86,60 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               },
               icon: Icon(Icons.add),
             ),
-            Text(addVehicle)
+            Text('Click here to add new vehicle')
           ],
         ),
         if (showBottomWidget) buildBottomWidget(),
       ],
     );
   }
+
   Widget buildBottomWidget() {
     var vehicle_type = ['bike', 'auto', 'Car'];
     var vehicle_segment = [ 'Hatchback', 'SUV', 'undefined','Sedan',];
 
-    var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
-    // Initialize selected values with null
+    // var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
+    // // Initialize selected values with null
     String? selectedVehicleType;
     String? selectedVehicleSegment;
-
+    //
     // Check for selected vehicle type
-    for (String vehicleType in vehicle_type) {
-      if (vehicles?.vehicleType == vehicleType) {
-        selectedVehicleType = vehicleType;
-        break;
-      }
-    }
+    // for (String vehicleType in vehicle_type) {
+    //   if (vehicles?.vehicleType == vehicleType) {
+    //     selectedVehicleType = vehicleType;
+    //     break;
+    //   }
+    // }
+    //
+    // // Check for selected vehicle segment
+    // for (String vehicleSegment in vehicle_segment) {
+    //   if (vehicles?.segment == vehicleSegment) {
+    //     selectedVehicleSegment = vehicleSegment;
+    //     break;
+    //   }
+    // }
+    TextEditingController controller1 = TextEditingController(text: null);
+    TextEditingController controller2 = TextEditingController(text: null);
+    TextEditingController controller3 = TextEditingController(text: null);
 
-    // Check for selected vehicle segment
-    for (String vehicleSegment in vehicle_segment) {
-      if (vehicles?.segment == vehicleSegment) {
-        selectedVehicleSegment = vehicleSegment;
-        break;
-      }
-    }
-    TextEditingController controller1 = TextEditingController(text: vehicles?.vehicleNo?.substring(0, 4));
-    TextEditingController controller2 = TextEditingController(text: vehicles?.vehicleNo?.substring(4, 5));
-    TextEditingController controller3 = TextEditingController(text: vehicles?.vehicleNo?.substring(6));
+
+    // Concatenate text from multiple controllers
+
+
 
     return Column(
       children: [
-
-        RoundedDropdownField(items: [smallYes,smallNo]),
-        SizedBox(height:10),
-        RoundedDropdownField(items: []),
         SizedBox(height: 10),
         Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-
             Text('Vehicle Number'),
             SizedBox(height: 10),
 
             // Dropdown for vehicle type
             RoundedDropdownField(
               items: vehicle_type,
-              value: selectedVehicleType,
+              value: vehicle_type[1],
               labelText: 'Vehicle Type',
               hintText: 'Select',
               onChanged: (newValue) {
@@ -152,12 +152,14 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             // Dropdown for vehicle segment
             RoundedDropdownField(
               items: vehicle_segment,
-              value: selectedVehicleSegment,
+              value: vehicle_segment[1],
               labelText: 'Segment',
               hintText: 'Select',
               onChanged: (newValue) {
                 setState(() {
                   selectedVehicleSegment = newValue;
+                  print(selectedVehicleSegment);
+
                 });
               },
             ),
@@ -170,11 +172,6 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               controller3: controller3,
             ),
 
-
-            Text(vehicleNumber),
-            SizedBox(height: 10,),
-            // VehicleNumberTextField(),
-
           ],
         ),
 
@@ -183,7 +180,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text('Set As Default'),
-            SwitchExample(defaultValue: vehicles?.isPrimary == 1 ? true : false),
+            SwitchExample(defaultValue: false),
 
           ],
         ),
@@ -198,20 +195,149 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               cornerRadius: 20.0,
               activeBgColors: [[Colors.green[800]!], [Colors.green[800]!]],
               activeFgColor: Colors.white,
-              initialLabelIndex: vehicles?.isPrimary ==1 ? 1 : 0,
-
               inactiveBgColor: Colors.grey,
               inactiveFgColor: Colors.white,
               totalSwitches: 2,
               labels: ['Yes', 'No'],
               radiusStyle: true,
               onToggle: (index) {
+
                 print('switched to: $index');
               },
             ),
+
+            ElevatedButton(onPressed: (){
+              String concatenatedText = '${controller1.text}${controller2.text}${controller3.text}';
+              // context.read<RemoteSaveVehicleDetailsBloc>().add(
+              //     SaveVehicleDetailsEvent(tokenKey,selectedVehicleType, concatenatedText, '', "",));
+              print(selectedVehicleType);
+            }, child: Text('Save'))
           ],
         )
       ],
     );
+  // Widget buildBottomWidget() {
+  //   var vehicle_type = ['bike', 'auto', 'Car'];
+  //   var vehicle_segment = [ 'Hatchback', 'SUV', 'undefined','Sedan',];
+  //
+  //   var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
+  //   // Initialize selected values with null
+  //   String? selectedVehicleType;
+  //   String? selectedVehicleSegment;
+  //
+  //   // Check for selected vehicle type
+  //   for (String vehicleType in vehicle_type) {
+  //     if (vehicles?.vehicleType == vehicleType) {
+  //       selectedVehicleType = vehicleType;
+  //       break;
+  //     }
+  //   }
+  //
+  //   // Check for selected vehicle segment
+  //   for (String vehicleSegment in vehicle_segment) {
+  //     if (vehicles?.segment == vehicleSegment) {
+  //       selectedVehicleSegment = vehicleSegment;
+  //       break;
+  //     }
+  //   }
+  //   TextEditingController controller1 = TextEditingController(text: vehicles?.vehicleNo?.substring(0, 4));
+  //   TextEditingController controller2 = TextEditingController(text: vehicles?.vehicleNo?.substring(4, 5));
+  //   TextEditingController controller3 = TextEditingController(text: vehicles?.vehicleNo?.substring(6));
+  //
+  //
+  //   // Concatenate text from multiple controllers
+  //   String concatenatedText = '${controller1.text}${controller2.text}${controller3.text}';
+  //
+  //
+  //   return Column(
+  //     children: [
+  //       SizedBox(height: 10),
+  //       Column(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           Text('Vehicle Number'),
+  //           SizedBox(height: 10),
+  //
+  //           // Dropdown for vehicle type
+  //           RoundedDropdownField(
+  //             items: vehicle_type,
+  //             value: selectedVehicleType,
+  //             labelText: 'Vehicle Type',
+  //             hintText: 'Select',
+  //             onChanged: (newValue) {
+  //               setState(() {
+  //                 selectedVehicleType = newValue;
+  //               });
+  //             },
+  //           ),
+  //
+  //           // Dropdown for vehicle segment
+  //           RoundedDropdownField(
+  //             items: vehicle_segment,
+  //             value: selectedVehicleSegment,
+  //             labelText: 'Segment',
+  //             hintText: 'Select',
+  //             onChanged: (newValue) {
+  //               setState(() {
+  //                 selectedVehicleSegment = newValue;
+  //               });
+  //             },
+  //           ),
+  //
+  //           SizedBox(height: 30),
+  //           VehicleNumberTextField(
+  //
+  //             controller1: controller1,
+  //             controller2: controller2,
+  //             controller3: controller3,
+  //           ),
+  //
+  //         ],
+  //       ),
+  //
+  //
+  //       Row(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           Text('Set As Default'),
+  //           SwitchExample(defaultValue: vehicles?.isPrimary == 1 ? true : false),
+  //
+  //         ],
+  //       ),
+  //       SizedBox(height: 10),
+  //       // Toggle switch for indicating whether the user is the owner
+  //       Column(
+  //         children: [
+  //           Text('Are You the Owner?'),
+  //           ToggleSwitch(
+  //             minWidth: 90.0,
+  //
+  //             cornerRadius: 20.0,
+  //             activeBgColors: [[Colors.green[800]!], [Colors.green[800]!]],
+  //             activeFgColor: Colors.white,
+  //             initialLabelIndex: vehicles?.isPrimary ==1 ? 1 : 0,
+  //
+  //             inactiveBgColor: Colors.grey,
+  //             inactiveFgColor: Colors.white,
+  //             totalSwitches: 2,
+  //             labels: ['Yes', 'No'],
+  //             radiusStyle: true,
+  //             onToggle: (index) {
+  //               print('switched to: $index');
+  //             },
+  //           ),
+  //
+  //           ElevatedButton(onPressed: (){
+  //             context.read<RemoteSaveVehicleDetailsBloc>().add(
+  //               SaveVehicleDetailsEvent(tokenKey,'Car', concatenatedText, '', "",));
+  //           }, child: Text('Save'))
+  //         ],
+  //       )
+  //     ],
+  //   );
+
   }
 }
+
+
+

@@ -113,9 +113,13 @@ abstract class BookingsService {
   {
   @Field("token") String? token,
   @Field("vehtype") String? vehtype,
-  @Field("vehno") String? vehno,
   @Field("vehmake") String? vehmake,
-  @Field("vehmodel") String? vehmodel
+  @Field("vehmodel") String? vehmodel,
+  //  @Field("vehcolor") String? vehcolor,
+  @Field("isprimary") int? isprimary,
+  @Field("isowner") int? isowner,
+  // @Field("isverified") String? isverified
+  @Field("segment") String? segment,
 });
 
   // @POST('/api/usr_deletevehdetails')

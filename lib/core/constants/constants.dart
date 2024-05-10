@@ -1,3 +1,5 @@
+import '../../widgets/shared_pref_helper.dart';
+
 const String newsAPIBaseUrl = 'https://newsapi.org/v2/';
 const String newsAPIKey = '9aededf3b15c4df9a0ed18635320275f';
 const String countryQuery = 'us';
@@ -8,7 +10,18 @@ const String termsNConditions =
 const String appTitle = 'Elvicto Winpark';
 const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
 // <<<<<<< HEAD
-const String tokenKey = '3dd95637-0b08-11ef-a113-06c1cd647290';
+// Future<void> login_token = SharedPreferencesHelper.getLoginToken();
+
+// print(login_token);
+// Future<void> Token = SharedPreferencesHelper.getLoginToken();
+
+
+const String Token = "7fa6eaa0-0de8-11ef-a113-06c1cd647290";
+const String tokenKey = "7fa6eaa0-0de8-11ef-a113-06c1cd647290";
+
+
+
+// const String tokenKey = login_token.toString() ;
 // =======
 // >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee
 const String latQuery = '8.550029';

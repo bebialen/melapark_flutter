@@ -17,9 +17,9 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
 
   SaveVehicleDetailsRepositoryImpl(this._SaveVehicleDetailsApiService);
   @override
-  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(String?token, String?vehtype, String?vehno, String?vehmake, String?vehmodel) async {
+  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(String? token, String?vehtype, String?vehmake, String?vehmodel, int?isprimary, int?isowner, String?segment) async {
     try {
-      final httpResponse = await _SaveVehicleDetailsApiService.saveVehicleDetails(token: token,vehtype: vehtype, vehno: vehno, vehmake: vehmake,vehmodel: vehmodel );
+      final httpResponse = await _SaveVehicleDetailsApiService.saveVehicleDetails(token: token,vehtype: vehtype, vehmake:vehmake, vehmodel: vehmodel,isprimary: isprimary, isowner: isowner, segment: segment );
       if (httpResponse.response.statusCode ==HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {

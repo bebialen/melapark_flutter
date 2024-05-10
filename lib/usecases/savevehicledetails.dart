@@ -13,7 +13,8 @@ class SaveVehicleDetailsUsecase{
   SaveVehicleDetailsUsecase(this._saveVehicleDetailsEntityRepository);
 
   @override
-  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(String? token, String?vehtype, String?vehno, String?vehmake, String?vehmodel) {
-    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(token, vehtype,vehno,vehmake,vehmodel );
+  Future<DataState<SaveVehicleDetailsResponse>> saveVehicleDetails(
+String? token, String?vehtype, String?vehmake, String?vehmodel, int?isprimary, int?isowner, String?segment) {
+    return _saveVehicleDetailsEntityRepository.saveVehicleDetails(token, vehtype,vehmake,vehmodel,isprimary, isowner, segment );
   }
 }

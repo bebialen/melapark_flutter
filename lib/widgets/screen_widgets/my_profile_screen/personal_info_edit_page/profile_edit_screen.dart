@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/constants.dart';
 
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
@@ -54,7 +55,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               // Make a POST request using the service
               try {
                 Map<String, dynamic> requestBody = {
-                  "token": Token,
+                  "token": tokenKey,
                   "fullname": nameController.text,
                   "imgurl": pickedImageFile,
                   "email": emailController.text,
