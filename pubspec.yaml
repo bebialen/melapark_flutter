@@ -53,6 +53,7 @@ dependencies:
   flutter_svg: ^2.0.6
   geocoding: ^2.0.5
   share_plus: ^8.0.3
+
   toggle_switch: ^2.3.0
   getwidget: ^4.0.0
   image_picker: ^0.8.4+4
@@ -63,8 +64,11 @@ dependencies:
   google_maps_flutter: ^2.2.8
   map_launcher: ^3.3.0
   maps_launcher: ^2.2.1
+
   shared_preferences: ^2.2.3
   flutter_native_splash: ^2.4.0
+  draggable_customized_btn_navy_bar: ^1.1.0
+  dots_indicator: ^2.1.2
 
 
 dev_dependencies:

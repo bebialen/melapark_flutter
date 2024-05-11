@@ -118,7 +118,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
         }
         if (state is RemoteParkingspaceError) {
           return IconButton(
-            icon: Icon(Icons.refresh), onPressed: () {  },
+            icon: Icon(Icons.refresh),
+            onPressed: () {},
           );
         }
         if (state is RemoteParkingspaceDone) {
@@ -136,11 +137,8 @@ class ParkingSpaceList extends StatelessWidget {
 
   const ParkingSpaceList({Key? key, this.organizations}) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
-
-
     return ListView.builder(
       padding: EdgeInsets.zero,
       itemCount: organizations?.length ?? 0,
@@ -169,9 +167,9 @@ class ParkingSpaceList extends StatelessWidget {
     final lng = '76.89761254257218';
     final orgId = organizations?[index].id;
 
-    context.read<RemoteGetParkingsListBloc>().add(GetParkingsList(token.toString(), lat, lng, orgId!));
+    context
+        .read<RemoteGetParkingsListBloc>()
+        .add(GetParkingsList(token.toString(), lat, lng, orgId!));
     context.pushNamed(RouterPath.parkingsLists, extra: organization);
-
   }
-
 }

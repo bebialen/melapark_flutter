@@ -30,7 +30,10 @@ class _PillSelectorState extends State<PillSelector> {
           borderRadius: BorderRadius.circular(20), // Adjust the radius for pill shape
           border: Border.all(color: Colors.green), // Add border color
         ),
-        width: 100, // Adjust width as needed
+        width: 100,
+        height: 45,// Adjust width as needed
+
+
       ),
     );
   }

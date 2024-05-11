@@ -3,5 +3,6 @@ abstract class PrebookDetailsEvent {
 }
 
 class GetPrebookDetails extends PrebookDetailsEvent {
-  const GetPrebookDetails();
+  final String parkingSpaceId;
+  GetPrebookDetails({required this.parkingSpaceId});
 }

@@ -24,7 +24,7 @@ class RibbonButton extends StatelessWidget {
           borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
           border: Border.all(color:Colors.green.shade800 ),
         ),
-        width: 100,
+        width: 145,
       ),
     );
   }

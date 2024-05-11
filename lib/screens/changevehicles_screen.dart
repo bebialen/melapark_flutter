@@ -1,62 +1,101 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
-
+import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
+import 'package:winpark/core/constants/constants.dart';
+import 'package:winpark/core/constants/notificationconstants.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
-import '../core/constants/text_constants.dart';
+import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
 class ChangeVehicleDetailsPage extends StatelessWidget {
   const ChangeVehicleDetailsPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppbar(context),
-      body: _buildBody(),
-    );
-  }
-
-  AppBar _buildAppbar(BuildContext context) {
-    double screenHeight = MediaQuery.of(context).size.height;
-    double appBarHeight = screenHeight * 0.15;
-    return AppBar(
-      title: Text(changeProfile),
-      leading: IconButton(
-        icon: Icon(Icons.arrow_back),
-        onPressed: () {
-          // Navigate back when the back button is pressed
-          Navigator.pop(context);
+    return BlocListener<RemoteSaveVehicleDetailsBloc,
+        RemoteSaveVehicleDetailsState>(
+      listener: (context, state) {
+        if (state is RemoteSaveVehicleDetailsDone) {
+          context.pop(true);
+        }
+      },
+      child: BlocBuilder<RemoteGetVehicleDetailsBloc,
+          RemoteGetVehicleDetailsState>(
+        builder: (context, state) {
+          if (state is RemoteGetVehicleDetailsLoading) {
+            return const Center(
+              child: CupertinoActivityIndicator(),
+            );
+          } else if (state is RemoteGetVehicleDetailsError) {
+            return const Center(
+              child: Icon(Icons.refresh),
+            );
+          } else if (state is RemoteGetVehicleDetailsDone) {
+            return Scaffold(
+              appBar: AppBar(
+                title: const Text('Vehicle'),
+                actions: [
+                  IconButton(
+                    onPressed: () {},
+                    icon: const Icon(Icons.delete),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context
+                          .read<RemoteSaveVehicleDetailsBloc>()
+                          .add(SaveVehicleDetailsEvent());
+                    },
+                    child: const Text(
+                      'Save',
+                      style: TextStyle(color: Colors.green),
+                    ),
+                  )
+                ],
+                leading: IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                ),
+              ),
+              body: _buildBody(),
+            );
+          } else {
+            return const SizedBox(
+              child: Text('No profile details available'),
+            );
+          }
         },
       ),
     );
   }
-  _buildBody() {
-    return BlocBuilder<RemoteGetVehicleDetailsBloc, RemoteGetVehicleDetailsState>(
-        builder: (_, state) {
-          if (state is RemoteGetVehicleDetailsLoading) {
-            return const Center(child: CupertinoActivityIndicator());
-            // return const Center(child: ProfileWidget());
 
-
-          }
-          if (state is RemoteGetVehicleDetailsError) {
-            return const Center(child: Icon(Icons.refresh));
-          }
-          if (state is RemoteGetVehicleDetailsDone) {
-            return ChangeVehicleDetailsWidget(
-                vehicleDetailsApiResponse: state.getVehicleDetails!
-              );
-
-          }
-          return const SizedBox(
-            child: Text(noProfile),
+  Widget _buildBody() {
+    return BlocBuilder<RemoteGetVehicleDetailsBloc,
+        RemoteGetVehicleDetailsState>(
+      builder: (context, state) {
+        if (state is RemoteGetVehicleDetailsLoading) {
+          return const Center(
+            child: CupertinoActivityIndicator(),
           );
-        });
+        } else if (state is RemoteGetVehicleDetailsError) {
+          return const Center(
+            child: Icon(Icons.refresh),
+          );
+        } else if (state is RemoteGetVehicleDetailsDone) {
+          return ChangeVehicleDetailsWidget(
+              vehicleDetailsApiResponse: state.getVehicleDetails);
+        } else {
+          return const SizedBox(
+            child: Text('No profile details available'),
+          );
+        }
+      },
+    );
   }
 }
-

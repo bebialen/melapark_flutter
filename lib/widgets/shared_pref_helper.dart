@@ -6,7 +6,7 @@ class SharedPreferencesHelper {
 
   static Future<String?> getLoginToken() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_loginTokenKey);
+    return prefs.getString(_loginTokenKey).toString();
   }
 
   static Future<void> saveLoginToken(String token) async {

@@ -117,6 +117,7 @@ class AuthenticationBloc
         if (dataState.data!.authToken != null) {
           emit(AuthOtpVerified(dataState.data!));
           SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
+          print(dataState.data!);
         }
       } else if (dataState is DataFailed) {
         // emit(AuthError(dataState.error!));

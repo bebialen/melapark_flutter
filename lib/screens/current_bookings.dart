@@ -2,7 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
+import 'package:winpark/blocks/bookings/remote_bookings_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
+import 'package:winpark/injection_container.dart';
 import 'package:winpark/widgets/custom_list.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 
@@ -13,27 +15,29 @@ class DailyBookings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  const Scaffold(
-      body: Column(
-          // decoration:
-          //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
-          children: [
-            Expanded(
-                flex: 1,
-                child: ScreenBuilderWidget(
-                  pageTitle: Row(
-                    children: [
-                      Text(
-                        currentBooking,
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ],
-                  ),
-                  child: CurrentBookingList(),
-                ))
-          ]),
+    return BlocProvider<RemoteBookingsBloc>(
+      create: (context) => sl()..add(const GetBookings()),
+      child: const Scaffold(
+        body: Column(
+            // decoration:
+            //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+            children: [
+              Expanded(
+                  flex: 1,
+                  child: ScreenBuilderWidget(
+                    pageTitle: Row(
+                      children: [
+                        Text(
+                          currentBooking,
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                    child: CurrentBookingList(),
+                  ))
+            ]),
+      ),
     );
-
   }
 }
 
@@ -54,7 +58,8 @@ class CurrentBookingList extends StatelessWidget {
         }
         if (state is RemoteBookingsDone) {
           return BookingListWidget(
-              bookingDetailsApiResponse: state.bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+              bookingDetailsApiResponse: state
+                  .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
         }
         return const SizedBox();
       },

@@ -15,8 +15,17 @@ class BookingStartedBloc
 
   void onBookingStarted(
       PostBookingStarted event, Emitter<BookingStartedState> emit) async {
-    final dataState = await _getBookingPaymentUseCase.bookingStarted(event.token,event.parkingspaceid,event.vehid,event.bookingdate,event.bookingtime,event.duration,event.amount);
+    emit(BookingStartedLoading());
+    final dataState = await _getBookingPaymentUseCase.bookingStarted(
+        event.parkingspaceid,
+        event.vehid,
+        event.bookingdate,
+        event.bookingtime,
+        event.duration,
+        event.amount);
+    print(dataState);
     if (dataState is DataSuccess && dataState.data!.status) {
+      print('emitting booking started done');
       emit(BookingStartedDone(dataState.data!));
     }
     if (dataState is DataFailed) {

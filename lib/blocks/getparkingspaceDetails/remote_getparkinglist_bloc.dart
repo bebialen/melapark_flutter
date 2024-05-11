@@ -3,7 +3,6 @@ import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_eve
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/resources/data_state.dart';
 
-
 import '../../usecases/getParkingsList.dart';
 
 class RemoteGetParkingsListBloc
@@ -25,7 +24,3 @@ class RemoteGetParkingsListBloc
     }
   }
 }
-
-
-
-

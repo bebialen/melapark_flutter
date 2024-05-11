@@ -1,99 +1,108 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 
 import '../../../../Custom_list.dart';
 
 class VehicleNumberTextField extends StatelessWidget {
-  final String? hintText;
-  final String? labelText;
-  final bool obscureText;
+  final TextEditingController controller1;
+  final TextEditingController controller2;
+  final TextEditingController controller3;
 
   const VehicleNumberTextField({
     Key? key,
-    this.hintText,
-    this.labelText,
-    this.obscureText = false,
+    required this.controller1,
+    required this.controller2,
+    required this.controller3,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        padding: EdgeInsets.fromLTRB(50, 0, 100, 10),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  flex:2 ,
-                  child: TextField(
-                    obscureText: obscureText,
-                    decoration: InputDecoration(
-                      hintText: hintText,
-                      labelText: labelText,
-                      filled: true,
-                      fillColor: Colors.grey[200],
-                      contentPadding: EdgeInsets.symmetric(horizontal: 10),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: green_lg),
-                      ),
+    return Container(
+      // padding: EdgeInsets.fromLTRB(0, 0, 100, 10),
+      child: Column(
+        // mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                flex: 2,
+                child: TextField(
+                  onChanged: (val) {
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo(val));
+                  },
+                  controller: controller1,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.grey[200],
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: Colors.black),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: green_lg),
                     ),
                   ),
                 ),
-                SizedBox(width: 10), // Add spacing between text fields
-                Expanded(
-                  child: TextField(
-                    obscureText: obscureText,
-                    decoration: InputDecoration(
-                      hintText: hintText,
-                      labelText: labelText,
-                      filled: true,
-                      fillColor: Colors.grey[200],
-                      contentPadding: EdgeInsets.symmetric(horizontal: 5),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.green),
-                      ),
+              ),
+              const SizedBox(width: 10), // Add spacing between text fields
+              Expanded(
+                child: TextField(
+                  onChanged: (val) {
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo2(val));
+                  },
+                  controller: controller2,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.grey[200],
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 5),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: Colors.black),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: Colors.green),
                     ),
                   ),
                 ),
-                SizedBox(width: 10), // Add spacing between text fields
-                Expanded(
-                  flex: 2,
-                  child: TextField(
-                    obscureText: obscureText,
-                    decoration: InputDecoration(
-                      hintText: hintText,
-                      labelText: labelText,
-                      filled: true,
-                      fillColor: Colors.grey[200],
-                      contentPadding: EdgeInsets.symmetric(horizontal: 10),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.black),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Colors.lightGreen),
-                      ),
+              ),
+              const SizedBox(width: 10), // Add spacing between text fields
+              Expanded(
+                flex: 2,
+                child: TextField(
+                  onChanged: (val) {
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo3(val));
+                  },
+                  controller: controller3,
+                  decoration: InputDecoration(
+                    filled: true,
+                    fillColor: Colors.grey[200],
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: Colors.black),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: Colors.lightGreen),
                     ),
                   ),
                 ),
-                
-              ],
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -1,10 +1,10 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
+import '../../models/get_vehicledetails_model.dart';
 import '../changevehicledetails_repository.dart';
 
 class ChangeVehicleDetailsRepositoryImpl
@@ -22,9 +22,9 @@ class ChangeVehicleDetailsRepositoryImpl
   Future<DataState<ChangeVehicleDetailsResponse>> changeVehicleDetails() async {
     try {
       final httpResponse =
-          await _ChangeVehicleDetailsApiService.saveVehicleDetails(requestBody);
+          await _ChangeVehicleDetailsApiService.saveVehicleDetails();
       if (httpResponse.response.statusCode == HttpStatus.ok) {
-        return DataSuccess(httpResponse.data);
+        return DataSuccess(httpResponse.data as ChangeVehicleDetailsResponse);
       } else {
         return DataFailed(DioException(
             error: httpResponse.response.statusMessage,
@@ -37,3 +37,13 @@ class ChangeVehicleDetailsRepositoryImpl
     }
   }
 }
+
+
+
+
+
+
+
+
+
+

@@ -18,7 +18,9 @@ class OrgInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
+
       child: Card(
+        color: Colors.white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -35,25 +37,68 @@ class OrgInfoCard extends StatelessWidget {
               children: [
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      context.pushNamed(RouterPath.orgDetails);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                      const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
+                  child: SizedBox(
+                    height: 40,
+                    width:40,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        // Navigate to the ProfileEditWidget page
+                        context.pushNamed(RouterPath.editVehicle);
+                      },
+
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+
+                        padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+
+                        children: [
+                          Image.asset(
+                            'assets/images/edit_pencil.png',
+                            width: 20, // Adjust width as needed
+                            height: 20, // Adjust height as needed
+                          ),
+                          SizedBox(width: 0), // Adjust spacing as needed
+                          // Text('Edit Profile'),
+                        ],
                       ),
                     ),
-                    child: Icon(Icons.edit),
                   ),
+
+                  // child: ElevatedButton(
+                  //   onPressed: () {
+                  //     context.pushNamed(RouterPath.orgDetails);
+                  //   },
+                  //   style: ElevatedButton.styleFrom(
+                  //     shape: RoundedRectangleBorder(
+                  //       borderRadius: BorderRadius.circular(10),
+                  //     ),
+                  //   ),
+                  //   child: Icon(Icons.edit),
+                  // ),
                 ),
               ],
             ),
             Column(
               children: organizations.map((organization) {
                 return ListTile(
-                  leading: CircleAvatar(backgroundColor: Colors.deepPurple),
+                  leading: CircleAvatar(
+                    maxRadius: 30,
+                    backgroundColor: Colors.lightGreen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0), // Adjust the padding as needed
+                      child: ImageIcon(
+                        AssetImage('assets/images/organization_icon_new.png'),
+                        color: Colors.green.shade800,
+                      ),
+                    ),
+                  ),
                   title: Text(organization.orgName ?? ""),
                   subtitle: Text(organization.email ?? ""),
                   trailing:
@@ -61,6 +106,7 @@ class OrgInfoCard extends StatelessWidget {
                 );
               }).toList(),
             ),
+            SizedBox(height: 10,)
           ],
         ),
       ),

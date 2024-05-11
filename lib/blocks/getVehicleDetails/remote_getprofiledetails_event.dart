@@ -5,3 +5,7 @@ abstract class RemoteGetVehicleDetailsEvent {
 class getVehicleDetails extends RemoteGetVehicleDetailsEvent {
   const getVehicleDetails();
 }
+
+
+
+

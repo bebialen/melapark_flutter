@@ -2,13 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 
-abstract class RemoteGetProfileDetailsState extends Equatable {
+abstract class RemoteGetProfileDetailsState {
   final ProfileResponse? getProfileDetails;
   final DioException? error;
   const RemoteGetProfileDetailsState({this.getProfileDetails, this.error});
-
-  @override
-  List<Object> get props => [getProfileDetails!, error!];
 }
 
 class RemoteGetProfileDetailsLoading extends RemoteGetProfileDetailsState {
@@ -16,8 +13,7 @@ class RemoteGetProfileDetailsLoading extends RemoteGetProfileDetailsState {
 }
 
 class RemoteGetProfileDetailsDone extends RemoteGetProfileDetailsState {
-  const RemoteGetProfileDetailsDone(
-      ProfileResponse getProfileDetails)
+  const RemoteGetProfileDetailsDone(ProfileResponse getProfileDetails)
       : super(getProfileDetails: getProfileDetails);
 }
 

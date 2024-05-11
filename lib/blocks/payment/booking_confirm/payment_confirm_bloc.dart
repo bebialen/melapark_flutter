@@ -1,4 +1,3 @@
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
@@ -16,7 +15,12 @@ class BookingConfirmBloc
 
   void onBookingConfirm(
       PostBookingConfirm event, Emitter<BookingConfirmState> emit) async {
-    final dataState = await _getBookingPaymentUseCase.bookingConfirm(event.token,event.bookingid,event.paymentid,event.razorpayid,event.amount);
+    final dataState = await _getBookingPaymentUseCase.bookingConfirm(
+        event.bookingid,
+        event.paymentid,
+        event.razorpayid,
+        event.amount,
+        event.paymentType);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(BookingConfirmDone(dataState.data!));
     }

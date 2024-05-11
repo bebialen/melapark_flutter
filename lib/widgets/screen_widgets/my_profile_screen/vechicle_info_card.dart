@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
@@ -19,7 +22,9 @@ class VehicleInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
+        color: Colors.white,
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
@@ -34,18 +39,41 @@ class VehicleInfoCard extends StatelessWidget {
               children: [
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-                  child: ElevatedButton(
-                    onPressed: () {
-                      // Navigate to the VehicleInfoEditWidget using GoRouter
-                      context.pushNamed(RouterPath.editVehicle);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                      const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
+                  child: SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        // Navigate to the ProfileEditWidget page
+                        final bool? result =
+                            await context.pushNamed(RouterPath.editVehicle);
+                        if (result ?? false) {
+                          context
+                              .read<RemoteGetProfileDetailsBloc>()
+                              .add(const getProfileDetails());
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            'assets/images/edit_pencil.png',
+                            width: 20, // Adjust width as needed
+                            height: 20, // Adjust height as needed
+                          ),
+                          SizedBox(width: 0), // Adjust spacing as needed
+                          // Text('Edit Profile'),
+                        ],
                       ),
                     ),
-                    child: const Icon(Icons.edit),
                   ),
                 ),
               ],
@@ -55,12 +83,24 @@ class VehicleInfoCard extends StatelessWidget {
             Column(
               children: vehicles.map((vehicle) {
                 return ListTile(
-                  leading: const CircleAvatar(backgroundColor: Colors.green),
+                  leading: CircleAvatar(
+                    maxRadius: 25,
+                    backgroundColor: Colors.lightGreen,
+                    child: Padding(
+                      padding: const EdgeInsets.all(
+                          8.0), // Adjust the padding as needed
+                      child: ImageIcon(
+                        AssetImage('assets/images/icon_car_new.png'),
+                        color: Colors.green.shade800,
+                      ),
+                    ),
+                  ),
                   title: Text(vehicle.vehicleNo ?? ""),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );
               }).toList(),
             ),
+            const SizedBox(height: 20),
           ],
         ),
       ),

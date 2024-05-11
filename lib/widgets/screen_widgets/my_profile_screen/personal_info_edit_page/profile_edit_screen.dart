@@ -1,14 +1,14 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:winpark/core/constants/constants.dart';
+
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
-
+import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../../core/constants/notificationconstants.dart';
 
 class ProfileEditWidget extends StatefulWidget {
@@ -32,10 +32,12 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   @override
   void initState() {
     super.initState();
-    nameController = TextEditingController(text: widget.userProfile.fullName ?? '');
-    emailController = TextEditingController(text: widget.userProfile.email ?? '');
-    phoneController = TextEditingController(text: widget.userProfile.phone ?? '');
-
+    nameController =
+        TextEditingController(text: widget.userProfile.fullName ?? '');
+    emailController =
+        TextEditingController(text: widget.userProfile.email ?? '');
+    phoneController =
+        TextEditingController(text: widget.userProfile.phone ?? '');
   }
 
   @override
@@ -55,8 +57,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             onPressed: () async {
               // Make a POST request using the service
               try {
+                final token = await SharedPreferencesHelper.getLoginToken();
                 Map<String, dynamic> requestBody = {
-                  "token": Token,
+                  "token": token,
                   "fullname": nameController.text,
                   "imgurl": pickedImageFile,
                   "email": emailController.text,
@@ -88,7 +91,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               }
             },
             child: Text(
-             save,
+              save,
               style: TextStyle(color: Colors.black),
             ),
           ),

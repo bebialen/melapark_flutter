@@ -20,6 +20,7 @@ import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
 import '../models/post/BookingStartedModel.dart';
+import '../models/post/savevehicledetails_response_model.dart';
 part 'bookings_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)
@@ -92,7 +93,7 @@ abstract class BookingsService {
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
       {@Query("token") String? token,
-        @Query("parkingspaceid") String? parkingSpaceId});
+      @Query("parkingspaceid") String? parkingSpaceId});
 
   @GET('/api/usr_getprebooktiming')
   Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({
@@ -102,16 +103,49 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_saveprofile')
-  Future<dynamic> editProfileDetails(@Body() Map<String, dynamic> body,);
+// <<<<<<< HEAD
+  Future<dynamic> editProfileDetails(
+    @Body() Map<String, dynamic> body,
+  );
+//save vehicle details
 
   @POST('/api/usr_savevehdetails')
-  Future<dynamic> saveVehicleDetails(@Body() Map<String, dynamic> body,);
+  Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
+    @Field("token") String? token,
+    @Field("vehtype") String? vehtype,
+    @Field("segment") String? segment,
+    @Field("vehno") String? vehno,
+    // @Field("vehmake") String? vehmake,
+    // @Field("vehmodel") String? vehmodel,
+    //  @Field("vehcolor") String? vehcolor,
+    @Field("isprimary") int? isprimary,
+    @Field("isowner") int? isowner,
+    // @Field("isverified") String? isverified
+  });
+
+  // @POST('/api/usr_deletevehdetails')
+  // Future<HttpResponse<SaveVehicleDetailsResponse>>deleteVehicleDetails(
+  //     {
+  //       @Field("token") String? token,
+  //       @Field("id") String? id,
+  //
+  //     });
+
+  // "token": tokenKey,
+  // "vehtype": "Car",
+  // "vehno": "jk2323",
+  // "vehmake":"Sedan",
+  // "vehmodel": "Corolla",
+
+//   @POST('/api/usr_savevehdetails')
+//   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
+//     @Body() Map<String, dynamic> body,
+//   );
 
 // @POST('/api/usr_bookingstarted')
 // Future<dynamic> bookingStarted(
 //   @Body() Map<String, dynamic> body,
 // );
-
 
   @POST('/api/usr_bookingstarted')
   Future<HttpResponse<BookingStartedApiResponse>> bookingStarted({
@@ -125,13 +159,13 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_bookingconfirm')
-  Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm({
-    @Field("token") String? token,
-    @Field("bookingid") String? bookingid,
-    @Field("paymentid") String? paymentid,
-    @Field("razorpayid") String? razorpayid,
-    @Field('amount') String? amount,
-  });
+  Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm(
+      {@Field("token") String? token,
+      @Field("bookingid") String? bookingid,
+      @Field("paymentid") int? paymentid,
+      @Field("payid") String? razorpayid,
+      @Field('amount') double? amount,
+      @Field('paytype') String? paytype});
 
   @POST('/api/usr_bookingcancel')
   Future<HttpResponse<BookingCancelApiResponse>> bookingCancel({
@@ -143,7 +177,5 @@ abstract class BookingsService {
 
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
-      {@Query("token") String? token,
-        @Query("bookingid") String? bookingid});
-
+      {@Query("token") String? token, @Query("bookingid") String? bookingid});
 }
