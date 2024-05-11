@@ -15,7 +15,7 @@ class RemoteParkingspacesBloc
 
   void onGetParkingspaces(
       GetParkingspaces event, Emitter<RemoteParkingspaceState> emit) async {
-    final dataState = await _getParkingspaceUseCase();
+    final dataState = await _getParkingspaceUseCase.getParkingspace(event.lat,event.lng);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteParkingspaceDone(dataState.data!));
     }

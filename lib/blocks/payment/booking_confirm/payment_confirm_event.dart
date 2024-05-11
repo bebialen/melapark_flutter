@@ -1,15 +1,13 @@
-
 abstract class BookingConfirmEvent {
   const BookingConfirmEvent();
 }
 
 class PostBookingConfirm extends BookingConfirmEvent {
-
-  final String token;
   final String bookingid;
-  final String paymentid;
+  final int paymentid;
   final String razorpayid;
-  final String amount;
-  const PostBookingConfirm(this.token, this.bookingid, this.paymentid, this.razorpayid, this.amount);
-
+  final double amount;
+  final String paymentType;
+  const PostBookingConfirm(this.bookingid, this.paymentid, this.razorpayid,
+      this.amount, this.paymentType);
 }

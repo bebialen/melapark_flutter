@@ -11,17 +11,26 @@ class BookingPaymentUseCase {
 
   BookingPaymentUseCase(this._BookingPaymentRepository);
 
-  Future<DataState<BookingStartedApiResponse>> bookingStarted(String? token, String? parkingspaceid, String? vehid,String? bookingdate,String? bookingtime,String duration,String amount ) {
-    return _BookingPaymentRepository.bookingStarted(token,parkingspaceid,vehid,bookingdate,bookingtime,duration,amount);
+  Future<DataState<BookingStartedApiResponse>> bookingStarted(
+      String? parkingspaceid,
+      String? vehid,
+      String? bookingdate,
+      String? bookingtime,
+      String duration,
+      String amount) {
+    return _BookingPaymentRepository.bookingStarted(
+        parkingspaceid, vehid, bookingdate, bookingtime, duration, amount);
   }
-  Future<DataState<BookingConfirmApiResponse>> bookingConfirm(String? token,String? bookingid,String? paymentid,String? razorpayid,String amount){
-    return _BookingPaymentRepository.bookingConfirm(token, bookingid, paymentid, razorpayid, amount);
+
+  Future<DataState<BookingConfirmApiResponse>> bookingConfirm(String? bookingid,
+      int? paymentid, String? razorpayid, double amount, String payType) {
+    return _BookingPaymentRepository.bookingConfirm(
+        bookingid, paymentid, razorpayid, amount, payType);
   }
 
-  Future<DataState<BookingCancelApiResponse>> bookingCancel(String? token,String? bookingid,String? paymentid,String? razorpayid){
-    return _BookingPaymentRepository.bookingCancel(token, bookingid, paymentid, razorpayid);
+  Future<DataState<BookingCancelApiResponse>> bookingCancel(
+      String? bookingid, String? paymentid, String? razorpayid) {
+    return _BookingPaymentRepository.bookingCancel(
+        bookingid, paymentid, razorpayid);
   }
-
-
-
 }

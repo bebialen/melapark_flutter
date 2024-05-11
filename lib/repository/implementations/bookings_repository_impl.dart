@@ -38,12 +38,12 @@ class BookingsRepositoryImpl implements BookingsRepository {
   }
 
   @override
-  Future<DataState<PreBookDetailsApiResponse>> getPreBookDeatils() async {
+  Future<DataState<PreBookDetailsApiResponse>> getPreBookDeatils(
+      String parkingSpaceId) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _bookingsService.getPreBookDetails(
-          token: token, parkingSpaceId: 'b17fa549-7146-11ed-b14c-06c1cd647290');
-      debugPrint('$httpResponse');
+          token: token, parkingSpaceId: parkingSpaceId);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         debugPrint('${DataSuccess(httpResponse.data)}');
         return DataSuccess(httpResponse.data);

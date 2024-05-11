@@ -15,7 +15,7 @@ class RemoteGetParkingsListBloc
 
   void onGetParkingsList(
       GetParkingsList event, Emitter<RemoteGetParkingsListState> emit) async {
-    final dataState = await _GetParkingsListUseCase.call();
+    final dataState = await _GetParkingsListUseCase.getParkingsList(event.token, event.lat, event.lng, event.orgId);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteGetParkingsListDone(dataState.data!));
     }

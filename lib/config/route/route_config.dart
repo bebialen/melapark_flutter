@@ -116,7 +116,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         name: RouterPath.parkingsLists,
         builder: (context, state) {
           Organization org = state.extra as Organization;
-          return DummyParkingspaceScreen(organization: org, token:tokenKey,);
+          return DummyParkingspaceScreen(
+            organization: org,
+          );
         },
       ),
 
@@ -139,9 +141,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           Organization org = state.extra as Organization;
           return BookingPage(
               organization: org,
-              parkingSpaceId:
-                  state.uri.queryParameters['parkingSpaceId'] ?? "",
-              parkingSpaceName:state.uri.queryParameters['parkingSpaceName'] ?? "");
+              parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
+              parkingSpaceName:
+                  state.uri.queryParameters['parkingSpaceName'] ?? "");
         },
       ),
       GoRoute(
@@ -149,7 +151,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.orgDetails,
           builder: (context, state) => const EditOrgDetailsPage()),
       GoRoute(
-        path:RouterPath.ticketPage,
+          path: RouterPath.ticketPage,
           builder: (context, state) => TicketPageScreen()),
     ],
   );

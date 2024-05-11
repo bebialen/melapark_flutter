@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
+import 'package:winpark/blocks/parkingspace/remote_parkingspace_event.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/permissions/location_permission/printCurrentLocation.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
+import '../injection_container.dart';
 import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 
 // class BlockDataBuilder extends StatelessWidget {
@@ -87,10 +93,21 @@ import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 //   }
 // }
 
-class BlockDataBuilder extends StatelessWidget {
-  const BlockDataBuilder({
-    Key? key,
-  }) : super(key: key);
+class BlockDataBuilder extends StatefulWidget {
+  const BlockDataBuilder({Key? key}) : super(key: key);
+
+  @override
+  _BlockDataBuilderState createState() => _BlockDataBuilderState();
+}
+
+class _BlockDataBuilderState extends State<BlockDataBuilder> {
+  @override
+  void initState() {
+    super.initState();
+    final lng = '8.515761138788667';
+    final lat = '76.89761254257218';
+    context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(lat, lng));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,7 +117,10 @@ class BlockDataBuilder extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         }
         if (state is RemoteParkingspaceError) {
-          return const Center(child: Icon(Icons.refresh));
+          return IconButton(
+            icon: Icon(Icons.refresh),
+            onPressed: () {},
+          );
         }
         if (state is RemoteParkingspaceDone) {
           return ParkingSpaceList(
@@ -126,11 +146,11 @@ class ParkingSpaceList extends StatelessWidget {
         final organization = organizations?[index];
 
         return InkWell(
-          onTap: () {// Pass both the index and organization object to the function
+          onTap: () {
             navigateToInsideParkingSpaceScreen(context, index, organization);
           },
           child: Padding(
-            padding: const EdgeInsets.only(left: 15,right: 15),
+            padding: const EdgeInsets.only(left: 15, right: 15),
             child: ParkingspaceWidget(
               parkingspace: organization,
             ),
@@ -141,20 +161,15 @@ class ParkingSpaceList extends StatelessWidget {
   }
 
   void navigateToInsideParkingSpaceScreen(
-      BuildContext context, int index, Organization? organization) {
-    if (organization != null) {
-      // Print the index and the values from the organization object
-      print('Index: $index');
-      print('Organization: ${organization.toString()}');
+      BuildContext context, int index, Organization? organization) async {
+    final token = await SharedPreferencesHelper.getLoginToken();
+    final lat = '8.515786375076232';
+    final lng = '76.89761254257218';
+    final orgId = organizations?[index].id;
 
-      // Access the organization name (assuming it's a property of the Organization class)
-      final String orgname = organization.orgname ?? 'Unknown';
-      print('Organization Name: $orgname');
-      final String orgID =organization.id ?? '';
-      print('organisation id : ${orgID}');
-
-      // Navigate to the editVehicle route using GoRouter
-      context.pushNamed(RouterPath.parkingsLists, extra: organization);
-    }
+    context
+        .read<RemoteGetParkingsListBloc>()
+        .add(GetParkingsList(token.toString(), lat, lng, orgId!));
+    context.pushNamed(RouterPath.parkingsLists, extra: organization);
   }
 }
