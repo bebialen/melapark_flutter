@@ -5,13 +5,11 @@ import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
 
 import '../../models/post/savevehicledetails_response_model.dart';
 
-abstract class RemoteSaveVehicleDetailsState extends Equatable {
+abstract class RemoteSaveVehicleDetailsState {
   final SaveVehicleDetailsResponse? saveVehicleDetails;
   final DioException? error;
-  const RemoteSaveVehicleDetailsState({this.saveVehicleDetails, this.error});
 
-  @override
-  List<Object> get props => [saveVehicleDetails!, error!];
+  const RemoteSaveVehicleDetailsState({this.saveVehicleDetails, this.error});
 }
 
 class RemoteSaveVehicleDetailsLoading extends RemoteSaveVehicleDetailsState {
@@ -26,4 +24,12 @@ class RemoteSaveVehicleDetailsDone extends RemoteSaveVehicleDetailsState {
 
 class RemoteSaveVehicleDetailsError extends RemoteSaveVehicleDetailsState {
   const RemoteSaveVehicleDetailsError(DioException error) : super(error: error);
+}
+
+class VehTypeChanged extends RemoteSaveVehicleDetailsState {
+  const VehTypeChanged(String vehType) : super();
+}
+
+class SubmittingVehicleForm extends RemoteSaveVehicleDetailsState {
+  const SubmittingVehicleForm() : super();
 }

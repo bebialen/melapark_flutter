@@ -17,7 +17,7 @@ class BookingStartedLoading extends BookingStartedState {
 }
 
 class BookingStartedDone extends BookingStartedState {
-  const BookingStartedDone(BookingStartedApiResponse bookingsStarted)
+  BookingStartedDone(BookingStartedApiResponse bookingsStarted)
       : super(bookingStartedApiResponse: bookingsStarted);
 }
 

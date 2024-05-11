@@ -14,7 +14,8 @@ class PrebookDetailsBloc
 
   void onGetPrebookDetails(
       GetPrebookDetails event, Emitter<PrebookDetailsState> emit) async {
-    final dataState = await getPrebookDetails.call();
+    final dataState =
+        await getPrebookDetails.call(params: event.parkingSpaceId);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(PrebookDetailsDone(dataState.data!));
     }

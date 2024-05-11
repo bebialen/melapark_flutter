@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:winpark/blocks/getmybookingdetail/mybookingdetail_event.dart';
+import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
@@ -219,32 +220,24 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteGetParkingsListBloc>(
       () => RemoteGetParkingsListBloc(sl()));
 
-
-
   //save vehicle details
 
   sl.registerSingleton<SaveVehicleDetailsRepository>(
-      SaveVehicleDetailsRepositoryImpl(sl())
-      as SaveVehicleDetailsRepository);
+      SaveVehicleDetailsRepositoryImpl(sl()) as SaveVehicleDetailsRepository);
   sl.registerSingleton<SaveVehicleDetailsUsecase>(
       SaveVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteSaveVehicleDetailsBloc>(
-          () => RemoteSaveVehicleDetailsBloc(sl()));
-
-
+      () => RemoteSaveVehicleDetailsBloc(sl()));
 
   sl.registerSingleton<BookingPaymentRepository>(
       BookingPaymentRepositoryImplementation(sl()) as BookingPaymentRepository);
   sl.registerSingleton<BookingPaymentUseCase>(BookingPaymentUseCase(sl()));
-  sl.registerFactory<BookingStartedBloc>(
-          () => BookingStartedBloc(sl()));
-
-
+  sl.registerFactory<BookingStartedBloc>(() => BookingStartedBloc(sl()));
+  sl.registerFactory<BookingConfirmBloc>(() => BookingConfirmBloc(sl()));
 
   sl.registerSingleton<MyBookingDetailRepository>(
       MyBookingDetailRepositoryImpl(sl()));
-  sl.registerSingleton<GetMyBookingDetailUseCase>(GetMyBookingDetailUseCase(sl()));
-  sl.registerFactory<MyBookingDetailBloc>(
-          () => MyBookingDetailBloc(sl()));
-
+  sl.registerSingleton<GetMyBookingDetailUseCase>(
+      GetMyBookingDetailUseCase(sl()));
+  sl.registerFactory<MyBookingDetailBloc>(() => MyBookingDetailBloc(sl()));
 }

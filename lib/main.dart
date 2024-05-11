@@ -102,11 +102,10 @@ Future<void> main() async {
           create: (context) => sl()..add(const changeVehicleDetails())),
       // BlocProvider<RemoteGetParkingsListBloc>(
       //     create: (context) => sl()..add(const GetParkingsList())),
-
       BlocProvider<RemoteGetParkingsListBloc>(
           create: (context) => sl()),
       BlocProvider<PrebookDetailsBloc>(
-          create: (context) => sl()..add(GetPrebookDetails())),
+          create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: ''))),
       BlocProvider<BookingStartedBloc>(create: (context) => sl()),
 
       // BlocProvider<RemotePastBookingsBloc>(

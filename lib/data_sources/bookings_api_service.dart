@@ -93,7 +93,7 @@ abstract class BookingsService {
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
       {@Query("token") String? token,
-        @Query("parkingspaceid") String? parkingSpaceId});
+      @Query("parkingspaceid") String? parkingSpaceId});
 
   @GET('/api/usr_getprebooktiming')
   Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({
@@ -110,20 +110,18 @@ abstract class BookingsService {
 //save vehicle details
 
   @POST('/api/usr_savevehdetails')
-  Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
-  {
-  @Field("token") String? token,
-  @Field("vehtype") String? vehtype,
-  @Field("segment") String? segment,
-  @Field("vehno") String? vehno,
-  // @Field("vehmake") String? vehmake,
-  // @Field("vehmodel") String? vehmodel,
-  //  @Field("vehcolor") String? vehcolor,
-  @Field("isprimary") int? isprimary,
-  @Field("isowner") int? isowner,
-  // @Field("isverified") String? isverified
-  
-});
+  Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
+    @Field("token") String? token,
+    @Field("vehtype") String? vehtype,
+    @Field("segment") String? segment,
+    @Field("vehno") String? vehno,
+    // @Field("vehmake") String? vehmake,
+    // @Field("vehmodel") String? vehmodel,
+    //  @Field("vehcolor") String? vehcolor,
+    @Field("isprimary") int? isprimary,
+    @Field("isowner") int? isowner,
+    // @Field("isverified") String? isverified
+  });
 
   // @POST('/api/usr_deletevehdetails')
   // Future<HttpResponse<SaveVehicleDetailsResponse>>deleteVehicleDetails(
@@ -139,7 +137,6 @@ abstract class BookingsService {
   // "vehmake":"Sedan",
   // "vehmodel": "Corolla",
 
-
 //   @POST('/api/usr_savevehdetails')
 //   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails(
 //     @Body() Map<String, dynamic> body,
@@ -149,8 +146,6 @@ abstract class BookingsService {
 // Future<dynamic> bookingStarted(
 //   @Body() Map<String, dynamic> body,
 // );
-
-
 
   @POST('/api/usr_bookingstarted')
   Future<HttpResponse<BookingStartedApiResponse>> bookingStarted({
@@ -164,13 +159,13 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_bookingconfirm')
-  Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm({
-    @Field("token") String? token,
-    @Field("bookingid") String? bookingid,
-    @Field("paymentid") String? paymentid,
-    @Field("razorpayid") String? razorpayid,
-    @Field('amount') String? amount,
-  });
+  Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm(
+      {@Field("token") String? token,
+      @Field("bookingid") String? bookingid,
+      @Field("paymentid") int? paymentid,
+      @Field("payid") String? razorpayid,
+      @Field('amount') double? amount,
+      @Field('paytype') String? paytype});
 
   @POST('/api/usr_bookingcancel')
   Future<HttpResponse<BookingCancelApiResponse>> bookingCancel({
@@ -182,7 +177,5 @@ abstract class BookingsService {
 
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
-      {@Query("token") String? token,
-        @Query("bookingid") String? bookingid});
-
+      {@Query("token") String? token, @Query("bookingid") String? bookingid});
 }

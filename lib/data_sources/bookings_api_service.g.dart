@@ -504,9 +504,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm({
     String? token,
     String? bookingid,
-    String? paymentid,
+    int? paymentid,
     String? razorpayid,
-    String? amount,
+    double? amount,
+    String? paytype,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -516,8 +517,9 @@ class _BookingsService implements BookingsService {
       'token': token,
       'bookingid': bookingid,
       'paymentid': paymentid,
-      'razorpayid': razorpayid,
+      'payid': razorpayid,
       'amount': amount,
+      'paytype': paytype,
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
