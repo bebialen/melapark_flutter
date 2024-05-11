@@ -116,7 +116,11 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         name: RouterPath.parkingsLists,
         builder: (context, state) {
           Organization org = state.extra as Organization;
+
           return DummyParkingspaceScreen(organization: org, token:tokenKey,);
+
+          // return DummyParkingspaceScreen(organization: org,);
+
         },
       ),
 

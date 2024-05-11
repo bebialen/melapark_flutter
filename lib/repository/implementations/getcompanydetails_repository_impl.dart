@@ -20,7 +20,7 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
 
       final httpResponse = await _getcompanydetailsservice.getCompanyDetails(
         token: token,
-        orgid: OrgId,
+      //  orgid: OrgId,
       );
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {

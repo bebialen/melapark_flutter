@@ -23,8 +23,12 @@ int selectedIndex = 0;
 CarouselController carouselController = CarouselController();
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
+// <<<<<<< HEAD
   final String token;
   final Organization? organization;
+// =======
+//   final Organization organization;
+// >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee
   final double? lat;
   final double? lng;
 
@@ -67,7 +71,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               if (state is RemoteGetParkingsListDone) {
                 return Container(
                   decoration: BoxDecoration(
-
                     color: Colors.white,
                     borderRadius: BorderRadius.only(
                       topRight: Radius.circular(25),
@@ -175,14 +178,13 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     state.getParkingsListApiResponse!.parkingSpaces;
                 return SliverAppBar(
                   automaticallyImplyLeading: false,
-
                   pinned: true,
                   backgroundColor: Colors.green,
-                  floating: false,
                   expandedHeight: 200,
                   leading: Positioned(
                     child: Stack(
                       children: [
+
                         Positioned.fill(
                           left:15,
                           right: 15,
@@ -220,7 +222,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     // titlePadding: EdgeInsets.fromLTRB(30,0, 0, 10),
                     // centerTitle: true,
                     title: Container(
-                      padding: EdgeInsets.fromLTRB(10, 0, 0, 0),
+                      padding: EdgeInsets.fromLTRB(15, 0, 0, 0),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -270,6 +272,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         imageUrls: parkingSpaces[selectedIndex].imageUrl,
                         latitude: parkingSpaces[selectedIndex].latitude ?? 0.0,
                         longitude: parkingSpaces[selectedIndex].longitude ?? 0.0,
+                        // position: parkingSpaces[selectedIndex].imageUrl[index],
                       ),
                     ),
                     stretchModes: [StretchMode.fadeTitle],
@@ -299,7 +302,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     child: Icon(Icons.refresh));
               }
               if (state is RemoteGetParkingsListDone) {
-                final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                final parkingSpaces =
+                    state.getParkingsListApiResponse!.parkingSpaces;
                 return SliverList(
                   delegate: SliverChildBuilderDelegate(
                         (context, index) {
@@ -314,53 +318,45 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         clipBehavior: Clip.hardEdge,
                         child: Container(
                           decoration: BoxDecoration(
-                            color: Colors.white,
                             border: Border(
                               left: BorderSide(
                                 width: 12,
-
                                 color: selectedIndex == index ? Colors.green : Colors.white,
                               ),
                             ),
                           ),
                           child: ListTile(
-
                             tileColor: Colors.white,
                             title: Container(
-
-                              child: SizedBox(
-                                height: 35,
-                                width: 70,
-                                child: Row(
-                                  children: [
-                                    IconButton(
-                                      onPressed: () {
-                                        double lat = parkingSpace.latitude ?? 0.0;
-                                        double lng = parkingSpace.longitude ?? 0.0;
-                                        MapsLauncher.launchCoordinates(lat, lng, 'Your Destination is here');
-                                      },
-                                      icon: const Icon(Icons.location_on),
-                                    ),
-                                    Expanded(
-                                      child: Wrap(
-                                        children: [
-                                          Text(
-                                            parkingSpace.parkingSpaceName ?? "",
-                                            style: const TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 12,
-                                            ),
+                              child: Row(
+                                children: [
+                                  IconButton(
+                                    onPressed: () {
+                                      double lat = parkingSpace.latitude ?? 0.0;
+                                      double lng = parkingSpace.longitude ?? 0.0;
+                                      MapsLauncher.launchCoordinates(lat, lng, 'Your Destination is here');
+                                    },
+                                    icon: const Icon(Icons.location_on),
+                                  ),
+                                  Expanded(
+                                    child: Wrap(
+                                      children: [
+                                        Text(
+                                          parkingSpace.parkingSpaceName ?? "",
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 12,
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
                             ),
                             subtitle: Row(
                               children: [
-                                SizedBox(width: 15),
+                                SizedBox(width: 5),
                                 Image.asset('assets/images/icon_bike_new.png', height: 20, width: 20),
                                 SizedBox(width: 5),
                                 Image.asset('assets/images/rickshaw_icon.png', height: 20, width: 20, color: Colors.green.shade800),
@@ -370,7 +366,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             ),
                             trailing: Column(
                               children: [
-                                // const SizedBox(height: 10),
+                                const SizedBox(height: 10),
                                 Text(
                                   parkingSpace.availability != 0 ? 'Available' : 'Not Available',
                                   style: const TextStyle(color: Colors.lightGreen),
@@ -397,15 +393,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 child: Text('No profile Details available'),
               );
             },
-          ),
-
-          SliverFillRemaining(
-            fillOverscroll: false,
-            // hasScrollBody:false,
-            child: SizedBox(
-              height: 10,
-              child: Text('')
-            ),
           )
 
 
@@ -460,53 +447,29 @@ class CarousalWidget extends StatelessWidget {
               width: double.infinity,
               height: double.infinity,
             ),
+
             Container(
               padding: EdgeInsets.fromLTRB(0, 80, 0, 0),
               child: Center(
                 child: DotsIndicator(
+
+
                   dotsCount: imageUrls.length,
                   position: index.toDouble(),
                   decorator: DotsDecorator(
-                    activeColor: Colors.white,
-                    // color: Colors.black45, // Set to transparent to hide filled dots
-                    size: Size.square(8.0),
-                    activeSize: Size.square(8.0),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(4.0),
-                      side: BorderSide(color: Colors.black, width: 1.0), // Border color and width
-                    ),
-                    spacing: EdgeInsets.all(4.0), // Adjust spacing between dots
+
+                    // Inactive dot colors
+                    activeColor:Colors.black ,
+                    // Àctive dot colors
                   ),
                 ),
               ),
-            ),
+            )
+
+            // Add other widgets as needed for carousel items
           ],
         );
       },
-
-      //       Container(
-      //         padding: EdgeInsets.fromLTRB(0, 80, 0, 0),
-      //         child: Center(
-      //           child: DotsIndicator(
-      //
-      //
-      //             dotsCount: imageUrls.length,
-      //             position: index.toDouble(),
-      //             decorator: DotsDecorator(
-      //
-      //               // Inactive dot colors
-      //               activeColor:Colors.black ,
-      //
-      //               // Àctive dot colors
-      //             ),
-      //           ),
-      //         ),
-      //       )
-      //
-      //       // Add other widgets as needed for carousel items
-      //     ],
-      //   );
-      // },
       carouselController: carouselController,
       options: CarouselOptions(
         viewportFraction: 1,

@@ -106,7 +106,7 @@ class OrgInfoCard extends StatelessWidget {
                 );
               }).toList(),
             ),
-            SizedBox(height: 10,)
+            SizedBox(height: 40,)
           ],
         ),
       ),

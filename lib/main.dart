@@ -70,7 +70,7 @@ Future<void> main() async {
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
       BlocProvider<RemoteParkingspacesBloc>(
-          create: (context) => sl()..add(const GetParkingspaces())),
+          create: (context) => sl()),
       BlocProvider<RemoteBookingsBloc>(
           create: (context) => sl()..add(const GetBookings())),
       BlocProvider<RemoteNotificationBloc>(
@@ -98,8 +98,13 @@ Future<void> main() async {
       BlocProvider<RemoteSaveVehicleDetailsBloc>(create: (context) => sl()),
       // BlocProvider<RemoteSaveVehicleDetailsBloc>(
       //     create: (context) => sl()..add( saveVehicleDetails())),
+      BlocProvider<RemoteChangeVehicleDetailsBloc>(
+          create: (context) => sl()..add(const changeVehicleDetails())),
+      // BlocProvider<RemoteGetParkingsListBloc>(
+      //     create: (context) => sl()..add(const GetParkingsList())),
+
       BlocProvider<RemoteGetParkingsListBloc>(
-          create: (context) => sl()..add(const GetParkingsList())),
+          create: (context) => sl()),
       BlocProvider<PrebookDetailsBloc>(
           create: (context) => sl()..add(GetPrebookDetails())),
       BlocProvider<BookingStartedBloc>(create: (context) => sl()),

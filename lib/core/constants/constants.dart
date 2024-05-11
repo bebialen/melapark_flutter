@@ -9,6 +9,7 @@ const String termsNConditions =
     '$termsNConditionBaseUrl/privacy_policy/privacy_policy.html';
 const String appTitle = 'Elvicto Winpark';
 const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
+
 // <<<<<<< HEAD
 // Future<void> login_token = SharedPreferencesHelper.getLoginToken();
 
@@ -18,9 +19,6 @@ const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
 
 const String Token = "7fa6eaa0-0de8-11ef-a113-06c1cd647290";
 const String tokenKey = "7fa6eaa0-0de8-11ef-a113-06c1cd647290";
-
-
-
 // const String tokenKey = login_token.toString() ;
 // =======
 // >>>>>>> a9decf60cf9b345495dde0b0ab65b73530d9adee

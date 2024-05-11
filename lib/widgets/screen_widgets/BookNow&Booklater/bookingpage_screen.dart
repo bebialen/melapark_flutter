@@ -110,9 +110,7 @@ class _BookingPageState extends State<BookingPage> {
 
   void AfterBookingStarted(
       BuildContext context, String? paymentid, String? bookingid) async {
-    print(
-        'Im here in launchUPI paymentid: ${paymentid} booking id :${bookingid}');
-    // launchUPI('vishalrp364@oksbi', 'Dummy payment', 1, 'Test Transaction');
+    print('Im here in launchUPI paymentid: ${paymentid} booking id :${bookingid}');
   }
 
   @override
