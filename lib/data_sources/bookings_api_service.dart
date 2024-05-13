@@ -57,11 +57,11 @@ abstract class BookingsService {
     @Query("token") String? token,
   });
 
-  // //saveprofile
-  // @GET('/api/usr_getpastbooking')
-  // Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
-  //   @Query("token") String? token,
-  // });
+  //mybookingpage
+  @GET('/api/usr_getpastbooking')
+  Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings({
+    @Query("token") String? token,
+  });
 
 //Alans territory dont come in;':)'
 
