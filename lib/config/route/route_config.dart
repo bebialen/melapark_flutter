@@ -153,8 +153,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.orgDetails,
           builder: (context, state) => const EditOrgDetailsPage()),
       GoRoute(
+          name: RouterPath.ticketPage,
           path: RouterPath.ticketPage,
-          builder: (context, state) => TicketPageScreen()),
+          builder: (context, state) => TicketPageScreen(
+              bookingId: state.uri.queryParameters['bookingId'] ?? "")),
     ],
   );
 }

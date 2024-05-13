@@ -28,10 +28,13 @@ class PhoneNumberTextField extends StatelessWidget {
         controller: controller,
         obscureText: obscureText,
         maxLength: 10,
+
         keyboardType: TextInputType.numberWithOptions(),
         decoration: InputDecoration(
           hintText: hintText,
+
           labelText: labelText,
+
           prefixText: prefixText,
           prefixStyle: TextStyle(color: Colors.black),// Set the prefixText value
           filled: true,

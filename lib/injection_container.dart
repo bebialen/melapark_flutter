@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:winpark/blocks/getmybookingdetail/mybookingdetail_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
@@ -15,8 +14,10 @@ import 'package:winpark/repository/implementations/booking_payment_repository_im
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/pastbooking_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
+import 'package:winpark/repository/pastbooking_repository.dart';
 import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
 import 'package:winpark/repository/mybookingdetail_repository.dart';
@@ -81,6 +82,7 @@ import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
 import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
+import 'blocks/pastbooking/remote_pastbooking_event.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'usecases/request_location_service.dart';
 import 'blocks/location/location_services_bloc.dart';
@@ -139,14 +141,10 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetBookingsUseCase>(GetBookingsUseCase(sl()));
   sl.registerFactory<RemoteBookingsBloc>(() => RemoteBookingsBloc(sl()));
 
-  // sl.registerSingleton<PastBookingsRepository>(PastBookingsRepositoryImpl(sl()));
-  // sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
-  // sl.registerFactory<RemotePastBookingsBloc>(() => RemotePastBookingsBloc(sl()));
-  // sl.registerSingleton<PastBookingsRepository>(
-  //     PastBookingsRepositoryImpl(sl()));
-  // sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
-  // sl.registerFactory<RemotePastBookingsBloc>(
-  //     () => RemotePastBookingsBloc(sl()));
+  sl.registerSingleton<PastBookingsRepository>(PastBookingsRepositoryImpl(sl()));
+  sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
+  sl.registerFactory<RemotePastBookingsBloc>(() => RemotePastBookingsBloc(sl()));
+
 
   sl.registerSingleton<GetPrebookDetailsUseCase>(
       GetPrebookDetailsUseCase(sl()));

@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
@@ -69,10 +70,15 @@ Future<void> main() async {
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
+
       BlocProvider<RemoteParkingspacesBloc>(
           create: (context) => sl()),
       BlocProvider<RemoteBookingsBloc>(
           create: (context) => sl()..add(const GetBookings())),
+
+      BlocProvider<RemoteParkingspacesBloc>(create: (context) => sl()),
+      BlocProvider<BookingConfirmBloc>(create: (context) => sl()),
+
       BlocProvider<RemoteNotificationBloc>(
           create: (context) => sl()..add(const GetNotification())),
       BlocProvider<LocationServiceBloc>(
@@ -107,9 +113,8 @@ Future<void> main() async {
       BlocProvider<PrebookDetailsBloc>(
           create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: ''))),
       BlocProvider<BookingStartedBloc>(create: (context) => sl()),
-
-      // BlocProvider<RemotePastBookingsBloc>(
-      //     create: (context) => sl()..add(const GetPastBookings())),
+      BlocProvider<RemoteBookingsBloc>(
+          create: (context) => sl()..add(const GetBookings())),
       // BlocProvider<PrebookDetailsBloc>(
       //     create: (context) => sl()..add(const GetPrebookDetails())),
       // BlocProvider<PrebookTimingBloc>(

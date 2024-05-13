@@ -1,5 +1,7 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../blocks/bookings/remote_booking_event.dart';
 import '../../../blocks/bookings/remote_bookings_state.dart';
@@ -8,7 +10,6 @@ import '../../../blocks/pastbooking/remote_pastbookings_state.dart';
 import '../../../core/constants/text_constants.dart';
 import '../../Custom_list.dart';
 import '../pastbookinglist.dart';
-const Color booking_green = Color(0xFF3E7C0F);
 
 class MyBookinglist extends StatelessWidget {
   const MyBookinglist({Key? key}) : super(key: key);
@@ -24,8 +25,9 @@ class MyBookinglist extends StatelessWidget {
       length: myTabs.length,
       child: Scaffold(
         appBar: AppBar(
+          surfaceTintColor: Colors.white,
           leading: IconButton(
-            icon: Icon(Icons.arrow_back),
+            icon: Icon(Icons.arrow_back,color: Colors.green,),
             onPressed: () {
               Navigator.of(context).pop();
             },
@@ -33,13 +35,16 @@ class MyBookinglist extends StatelessWidget {
           title: const Text(
             myBooking,
             style: TextStyle(
-              fontSize: 18.0, // Custom font size
+                fontSize: 18.0,
+                fontFamily: 'Montserrat-Regular',
+                color: Colors.black// Custom font size
             ),
           ),
+          centerTitle: false, // Aligns the title to the left end
           bottom: const TabBar(
             tabs: myTabs,
             labelStyle: TextStyle(
-              fontSize: 18.0, // Custom font size
+              fontSize: 16.0, // Custom font size
               fontFamily: 'Montserrat',
             ),
             indicatorColor:booking_green,
@@ -49,12 +54,8 @@ class MyBookinglist extends StatelessWidget {
           ),
         ),
         body: TabBarView(
-    // children: myTabs.map((Tab tab) {
-    // final String label = tab.text!.toLowerCase();
-    //
-    // return label == 'active' ? Center(
           children:[
-        BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
+            BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
               builder: (_, state) {
                 if (state is RemoteBookingsLoading) {
                   return const Center(child: CircularProgressIndicator());
@@ -69,7 +70,7 @@ class MyBookinglist extends StatelessWidget {
                 }
                 return const SizedBox();
               },
-    ),
+            ),
             BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
               builder: (_, state) {
                 if (state is RemotePastBookingsLoading) {
