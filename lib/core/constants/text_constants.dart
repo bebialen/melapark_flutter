@@ -76,7 +76,7 @@ const no= "NO";
 const yes= "YES";
 const launchFailed="Could not launch";
 const appLink="Check out my new Android app: https://play.google.com/store/apps/details?id=com.example.myapp and My IOS app:https://www.apple.com/store/apps/details?id=com.example.myapp";
-const subject="Invite to My App";
+const subjects="Invite to My App";
 
 //NotificationPage
 const notifications= "Notifications";
