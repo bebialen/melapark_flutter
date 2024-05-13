@@ -12,6 +12,7 @@ import 'package:go_router/go_router.dart';
 import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/getparkingslist_model.dart'
     as ParkingsListResponse;
@@ -90,22 +91,31 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 fontWeight: FontWeight.bold, fontSize: 15),
                           ),
                           const SizedBox(width: 145),
-                          RibbonButton(
-                            text: 'Book now',
-                            onTap: () {
-                              context.pushNamed(RouterPath.bookingPage,
-                                  extra: widget.organization,
-                                  queryParameters: {
-                                    "parkingSpaceId": state
-                                        .getParkingsListApiResponse
-                                        ?.parkingSpaces[selectedIndex]
-                                        .parkingSpaceId,
-                                    "parkingSpaceName": state
-                                        .getParkingsListApiResponse
-                                        ?.parkingSpaces[selectedIndex]
-                                        .parkingSpaceName
-                                  });
-                            },
+                          Visibility(
+                            visible: widget.organization?.reservation !=0,
+                            child: RibbonButton(
+                              text: 'Book now',
+                              onTap: () {
+                                print('----------widget.organization.reservation---------${widget.organization?.reservation}');
+                                final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                                final parkingSpace = parkingSpaces[_selectedIndex];
+                                print('getparkingList APi response :${parkingSpace.availability != 0}');
+                                if (parkingSpace.availability != 0) {
+                                  context.pushNamed(RouterPath.bookingPage,
+                                      extra: widget.organization,
+                                      queryParameters: {
+                                        "parkingSpaceId": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceId,
+                                        "parkingSpaceName": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceName
+                                      });
+                                }
+                              },
+                            ),
                           ),
                         ],
                       ),
@@ -380,9 +390,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 Text(
                                   parkingSpace.availability != 0
                                       ? 'Available'
-                                      : 'Not Available',
-                                  style:
-                                      const TextStyle(color: Colors.lightGreen),
+                                      : 'Full',
+                                  style: TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                      color: parkingSpace.availability != 0
+                                          ? booking_green
+                                          : Colors.red),
                                 ),
                                 const SizedBox(height: 15),
                                 Text(parkingSpace.distanceInKm),

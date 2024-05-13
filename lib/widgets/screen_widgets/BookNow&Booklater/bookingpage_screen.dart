@@ -90,10 +90,12 @@ class _BookingPageState extends State<BookingPage> {
   void onBooking(BuildContext context) async {
     final amount = selectedUnitPrice ?? '';
     final vehid = _selectedVehicle?.id ?? '';
-    final bookdate = DateFormat('MM-dd-yyyy').format(_selectedDate!);
+    final bookdate = DateFormat('dd-MM-yyyy').format(_selectedDate!);
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
+
+    print('bookdate && booktime-----------------${bookdate}${booktime}');
 
     context.read<BookingStartedBloc>().add(
           PostBookingStarted(widget.parkingSpaceId, vehid.toString(), bookdate,
@@ -463,26 +465,28 @@ class _BookingPageState extends State<BookingPage> {
                           },
                           listener: (context, state) {
                             if (state is BookingStartedDone) {
-                              int? paymentId = state.bookingStartedApiResponse
-                                  ?.bookingStartedData.paymentid;
-                              String? bookingId = state
-                                  .bookingStartedApiResponse
-                                  ?.bookingStartedData
-                                  .bookingid
-                                  .toString();
-                              print(state.bookingStartedApiResponse
-                                  ?.bookingStartedData);
+                              int? paymentId = state.bookingStartedApiResponse?.bookingStartedData.paymentid;
+                              String? bookingId = state.bookingStartedApiResponse?.bookingStartedData.bookingid.toString();
+                              print('startdate*****************${state.bookingStartedApiResponse?.bookingStartedData}');
                               print(paymentId);
                               print(bookingId);
                               paymentid = paymentId;
                               bookingid = bookingId;
-                              context.pop({
-                                "paymentId": paymentid,
-                                "bookingId": bookingid
+                              context.pop({"paymentId": paymentid, "bookingId": bookingid
                               });
                             } else if (state is BookingStartedError) {
                               print('API Error: ${state.error}');
                             } else if (state is BookingStartedLoading) {
+                              showDialog(
+                                context: context,
+                                builder: (BuildContext context) {
+                                  return const AlertDialog(
+                                    backgroundColor: background_offwhite,
+                                    alignment: Alignment.center,
+                                    content: Text('Booking Started'),
+                                  );
+                                },
+                              );
                               // showDialog(
                               //   context: context,
                               //   builder: (BuildContext context) {
@@ -491,6 +495,7 @@ class _BookingPageState extends State<BookingPage> {
                               //     );
                               //   },
                               // );
+
                             }
                           },
                         ),
