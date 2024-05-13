@@ -453,6 +453,8 @@ class _BookingPageState extends State<BookingPage> {
                                 context: context,
                                 builder: (BuildContext context) {
                                   return const AlertDialog(
+                                    backgroundColor: background_offwhite,
+                                    alignment: Alignment.center,
                                     content: Text('Booking Started'),
                                   );
                                 },
