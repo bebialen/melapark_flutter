@@ -22,7 +22,7 @@ class NotificationPage extends StatelessWidget {
                   children: [
                     Text(
                       notifications,
-                      style: TextStyle(color: Colors.white),
+                      style: TextStyle(color: Colors.white,fontSize: 15,),
                     ),
                   ],
                 ),
