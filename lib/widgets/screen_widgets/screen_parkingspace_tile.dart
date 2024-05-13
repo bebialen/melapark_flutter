@@ -18,6 +18,7 @@ class ParkingspaceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('parkingspace!////////////////// ${parkingspace!.reservation}');
     return parkingspace != null
         ? Padding(
             padding: const EdgeInsets.only(top: 15),
@@ -42,6 +43,7 @@ class ParkingspaceWidget extends StatelessWidget {
                             if (parkingspace != null) ...[
                               if (parkingspace!.displaytag.isNotEmpty &&
                                   parkingspace!.displaytag != "Public") ...[
+
                                 // This block will only be included if the condition is true
                                 Padding(
                                   padding: const EdgeInsets.only(top: 8.0,),
