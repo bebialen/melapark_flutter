@@ -12,3 +12,5 @@ const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
 // const String latQuery = '8.550029';
 // const String lngQuery = '76.916704';
 // const String orgId = 'c7d6b0e4-713d-11ed-b14c-06c1cd647290';
+const razorpayapikey = "rzp_test_HjUBydZaoMIRE0";
+const razorpaysecretkey = "gFF794US6lRafmSn0vMAJTBL";

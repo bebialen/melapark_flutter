@@ -21,9 +21,12 @@ class PreBookDetailsApiResponse {
     return detailsJson.map((json) => Vehicle.fromJson(json)).toList();
   }
 
-  Tariff get getTariff {
-    final dynamic value = response[2][0];
-    return Tariff.fromJson(value);
+  Tariff? get getTariff {
+    final List<dynamic> value = response[2];
+    if (value.isNotEmpty) {
+      return Tariff.fromJson(value[0]);
+    }
+    return null;
   }
 
   DataValue get getDataValue {
@@ -187,18 +190,20 @@ class Typedef {
   });
 
   Unit getPriceForDuration(String duration) {
-    return unitValues.units.firstWhere((element) => element.unitEnd == duration);
+    return unitValues.units
+        .firstWhere((element) => element.unitEnd == duration);
   }
 
-  List<Unit>? get fixedUnits{
-    return unitValues.units.where((element) => element.chargingMethod.toLowerCase() == 'fixed').toList();
+  List<Unit>? get fixedUnits {
+    return unitValues.units
+        .where((element) => element.chargingMethod.toLowerCase() == 'fixed')
+        .toList();
   }
 
   Unit get unitForInitialDuration {
-    return unitValues.units.firstWhere((element) => element.unitEnd == fixedUnits?[0].unitEnd);
+    return unitValues.units
+        .firstWhere((element) => element.unitEnd == fixedUnits?[0].unitEnd);
   }
-
-
 
   factory Typedef.fromJson(Map<String, dynamic> json) {
     return Typedef(
@@ -219,11 +224,11 @@ class UnitValues {
     required this.accumulateCharges,
   });
 
-  get fixedUnits{
-    units.where((element) => element.chargingMethod.toLowerCase() == 'fixed').toList();
+  get fixedUnits {
+    units
+        .where((element) => element.chargingMethod.toLowerCase() == 'fixed')
+        .toList();
   }
-
-
 
   factory UnitValues.fromJson(Map<String, dynamic> json) {
     List<Unit> units = (json['units'] as List)

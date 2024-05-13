@@ -104,7 +104,7 @@ class TicketSlotWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(
                             bottom: 4.0), // Padding around each text
                         child: Text(
-                          parkinglotName,
+                          parkingNumber,
                           style: TextStyle(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
@@ -116,18 +116,6 @@ class TicketSlotWidget extends StatelessWidget {
                         'assets/images/location-pin.png',
                         height: 75,
                         width: 75,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(
-                            bottom: 4.0), // Padding around each text
-                        child: Text(
-                          parkingNumber,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: Colors.white,
-                          ),
-                        ),
                       ),
                     ],
                   )

@@ -16,7 +16,8 @@ class MyBookingDetailRepositoryImpl implements MyBookingDetailRepository {
   MyBookingDetailRepositoryImpl(this._bookingsService);
 
   @override
-  Future<DataState<MyBookingDetailApiResponse>> getMyBookingDetail() async {
+  Future<DataState<MyBookingDetailApiResponse>> getMyBookingDetail(
+      String bookingId) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _bookingsService.getMyBookingDetail(
@@ -39,6 +40,4 @@ class MyBookingDetailRepositoryImpl implements MyBookingDetailRepository {
       return DataFailed(e);
     }
   }
-
-
 }

@@ -3,11 +3,11 @@ import 'package:equatable/equatable.dart';
 
 import '../../../models/post/BookingConfirmModel.dart';
 
-
-abstract class BookingConfirmState extends Equatable {
+abstract class BookingConfirmState {
   final BookingConfirmApiResponse? bookingConfirmApiResponse;
   final DioException? error;
   const BookingConfirmState({this.bookingConfirmApiResponse, this.error});
+
 
   @override
   List<Object?> get props => [bookingConfirmApiResponse!, error];

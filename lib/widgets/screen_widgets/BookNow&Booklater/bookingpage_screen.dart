@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
+import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
+import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
@@ -44,13 +47,7 @@ class BookingPage extends StatefulWidget {
       required this.organization,
       required this.parkingSpaceId,
       required this.parkingSpaceName})
-      : super(key: key) {
-    print("-------------------");
-    print(this.organization);
-    print(this.parkingSpaceId);
-    print(this.parkingSpaceName);
-    print("-------------------");
-  }
+      : super(key: key) {}
 
   @override
   _BookingPageState createState() => _BookingPageState();
@@ -70,14 +67,35 @@ class _BookingPageState extends State<BookingPage> {
   PaymentType? paymentType;
   int? paymentid;
   String? bookingid;
+  final Razorpay _razorpay = Razorpay();
+
+  void _handlePaymentSuccess(PaymentSuccessResponse response) {
+    // Do something when payment succeeds
+    print('razorpay success');
+    confirmBooking(context, paymentid ?? 0, paymentType, bookingid ?? "",
+        response.paymentId ?? "", selectedUnitPrice ?? "");
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) {
+    // Do something when payment fails
+    print('razorpay error');
+    print(response.message);
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    // Do something when an external wallet was selected
+    print(response);
+  }
 
   void onBooking(BuildContext context) async {
     final amount = selectedUnitPrice ?? '';
     final vehid = _selectedVehicle?.id ?? '';
-    final bookdate = DateFormat('MM-dd-yyyy').format(_selectedDate!);
+    final bookdate = DateFormat('dd-MM-yyyy').format(_selectedDate!);
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
+
+    print('bookdate && booktime-----------------${bookdate}${booktime}');
 
     context.read<BookingStartedBloc>().add(
           PostBookingStarted(widget.parkingSpaceId, vehid.toString(), bookdate,
@@ -94,6 +112,9 @@ class _BookingPageState extends State<BookingPage> {
 
   void initState() {
     super.initState();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
   }
 
   @override
@@ -104,13 +125,15 @@ class _BookingPageState extends State<BookingPage> {
   setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
     Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails
         .firstWhere((element) => element.isPrimary == 1);
-    Typedef? typeDef = preBookDetailsApiResponse?.getTariff.details
+    print(primaryVehicle);
+    Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
         .typeDefByVehType(primaryVehicle.vehicleType);
+    print(typeDef);
     if (typeDef != null) {
       setState(() {
         selectedUnitPrice = typeDef.unitForInitialDuration.price;
         _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-        _unitType = preBookDetailsApiResponse.getTariff.tariffunit;
+        _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
       });
     }
   }
@@ -128,7 +151,6 @@ class _BookingPageState extends State<BookingPage> {
         BlocProvider<PrebookDetailsBloc>(
             create: (context) => sl()
               ..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
-        BlocProvider<BookingConfirmBloc>(create: (context) => sl()),
       ],
       child: Scaffold(
         backgroundColor: background_offwhite,
@@ -157,22 +179,36 @@ class _BookingPageState extends State<BookingPage> {
                         state.preBookDetailsApiResponse!.vehicleDetails.first);
 
             return SingleChildScrollView(
-              child: BlocListener<BookingStartedBloc, BookingStartedState>(
-                listener: (context, state) {
-                  if (state is BookingStartedDone) {
-                    int? paymentId = state.bookingStartedApiResponse
-                        ?.bookingStartedData.paymentid;
-                    String? bookingId = state
-                        .bookingStartedApiResponse?.bookingStartedData.bookingid
-                        .toString();
-                    print(state.bookingStartedApiResponse?.bookingStartedData);
-                    print(paymentId);
-                    print(bookingId);
-                    paymentid = paymentId;
-                    bookingid = bookingId;
-                    handleStartedPayment(context, paymentid ?? 0, bookingid);
-                  } else {}
-                },
+              child: MultiBlocListener(
+                listeners: [
+                  BlocListener<BookingStartedBloc, BookingStartedState>(
+                    listener: (context, state) {
+                      if (state is BookingStartedDone) {
+                        int? paymentId = state.bookingStartedApiResponse
+                            ?.bookingStartedData.paymentid;
+                        String? bookingId = state.bookingStartedApiResponse
+                            ?.bookingStartedData.bookingid
+                            .toString();
+                        print(state
+                            .bookingStartedApiResponse?.bookingStartedData);
+                        print(paymentId);
+                        print(bookingId);
+                        paymentid = paymentId;
+                        bookingid = bookingId;
+                        handleStartedPayment(paymentid ?? 0, bookingid);
+                      } else {}
+                    },
+                  ),
+                  BlocListener<BookingConfirmBloc, BookingConfirmState>(
+                    listener: (context, state) {
+                      if (state is BookingConfirmDone) {
+                        print("navigate to ticket");
+                        context.pushNamed(RouterPath.ticketPage,
+                            queryParameters: {"bookingId": bookingid});
+                      } else {}
+                    },
+                  ),
+                ],
                 child: Container(
                   color: background_offwhite,
                   child: Column(
@@ -385,10 +421,8 @@ class _BookingPageState extends State<BookingPage> {
     onBooking(context);
   }
 
-  Future showBottomSheet(
-      BuildContext context,
-      void Function(BuildContext context, int paymentid, String? bookingid)
-          handleStartedPayment) {
+  Future showBottomSheet(BuildContext context,
+      void Function(int paymentid, String? bookingid) handleStartedPayment) {
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext bottomSheetContext) {
@@ -413,6 +447,8 @@ class _BookingPageState extends State<BookingPage> {
                             return TextButton(
                               onPressed: () {
                                 // onBooking(context);
+                                Navigator.of(context, rootNavigator: true)
+                                    .pop();
                                 paymentType = PaymentType.UPI;
                                 confirmPay(context);
                               },
@@ -429,22 +465,14 @@ class _BookingPageState extends State<BookingPage> {
                           },
                           listener: (context, state) {
                             if (state is BookingStartedDone) {
-                              int? paymentId = state.bookingStartedApiResponse
-                                  ?.bookingStartedData.paymentid;
-                              String? bookingId = state
-                                  .bookingStartedApiResponse
-                                  ?.bookingStartedData
-                                  .bookingid
-                                  .toString();
-                              print(state.bookingStartedApiResponse
-                                  ?.bookingStartedData);
+                              int? paymentId = state.bookingStartedApiResponse?.bookingStartedData.paymentid;
+                              String? bookingId = state.bookingStartedApiResponse?.bookingStartedData.bookingid.toString();
+                              print('startdate*****************${state.bookingStartedApiResponse?.bookingStartedData}');
                               print(paymentId);
                               print(bookingId);
                               paymentid = paymentId;
                               bookingid = bookingId;
-                              context.pop({
-                                "paymentId": paymentid,
-                                "bookingId": bookingid
+                              context.pop({"paymentId": paymentid, "bookingId": bookingid
                               });
                             } else if (state is BookingStartedError) {
                               print('API Error: ${state.error}');
@@ -459,6 +487,15 @@ class _BookingPageState extends State<BookingPage> {
                                   );
                                 },
                               );
+                              // showDialog(
+                              //   context: context,
+                              //   builder: (BuildContext context) {
+                              //     return const AlertDialog(
+                              //       content: Text('Booking Started'),
+                              //     );
+                              //   },
+                              // );
+
                             }
                           },
                         ),
@@ -493,6 +530,7 @@ class _BookingPageState extends State<BookingPage> {
                             //   MaterialPageRoute(
                             //       builder: (context) => TicketPageScreen()),
                             // );
+                            Navigator.of(context).pop();
                             paymentType = PaymentType.Razorpay;
                             confirmPay(context);
                           },
@@ -522,20 +560,23 @@ class _BookingPageState extends State<BookingPage> {
     List<UnitData> unitDataList = [];
     String? unitType;
     if (state.preBookDetailsApiResponse?.getTariff != null) {
-      unitType = state.preBookDetailsApiResponse?.getTariff.details.unitType;
+      unitType = state.preBookDetailsApiResponse?.getTariff?.details.unitType;
     }
     String? selectedVehicleType = _selectedVehicle?.vehicleType;
     Tariff? tariff = state.preBookDetailsApiResponse?.getTariff;
 
-    for (Typedef typeDef in tariff!.details.typeDefs) {
-      if (typeDef.vehType == selectedVehicleType) {
-        for (Unit unit in typeDef.unitValues.units) {
-          if (unit.chargingMethod == 'Fixed') {
-            String price = unit.price;
-            String unitEnd = unit.unitEnd;
-            print('Price: $price, Unit End: $unitEnd');
-            unitDataList.add(UnitData(
-                unitEnd: unitEnd, unitPrice: price, unitType: unitType ?? ''));
+    if (tariff != null) {
+      for (Typedef typeDef in tariff!.details.typeDefs) {
+        if (typeDef.vehType == selectedVehicleType) {
+          for (Unit unit in typeDef.unitValues.units) {
+            if (unit.chargingMethod == 'Fixed') {
+              String price = unit.price;
+              String unitEnd = unit.unitEnd;
+              unitDataList.add(UnitData(
+                  unitEnd: unitEnd,
+                  unitPrice: price,
+                  unitType: unitType ?? ''));
+            }
           }
         }
       }
@@ -568,17 +609,18 @@ class _BookingPageState extends State<BookingPage> {
     );
   }
 
-  void handleStartedPayment(
-      BuildContext context, int paymentid, String? bookingid) {
+  void handleStartedPayment(int paymentid, String? bookingid) {
     switch (paymentType) {
       case null:
       // TODO: Handle this case.
       case PaymentType.UPI:
       // TODO: Handle this case.
       case PaymentType.Razorpay:
-      // TODO: Handle this case.
+        print("payment thgrough razorpay");
+        payThroughRazorPay(context, paymentid, paymentType, bookingid);
       case PaymentType.Free:
-        confirmBooking(context, paymentid, paymentType, bookingId, "Free", "0");
+        confirmBooking(
+            context, paymentid, paymentType, bookingid ?? "", "Free", "0");
     }
   }
 
@@ -604,6 +646,18 @@ class _BookingPageState extends State<BookingPage> {
 
     context.read<BookingConfirmBloc>().add(PostBookingConfirm(
         bookingid, paymentid, razorpayid, double.parse(amount), getType()));
+  }
+
+  void payThroughRazorPay(BuildContext context, int paymentid,
+      PaymentType? paymentType, String? bookingid) {
+    var options = {
+      'key': razorpayapikey,
+      'amount': (double.parse(selectedUnitPrice!) * 100).toInt(),
+      'name': 'Winpark',
+      'description': 'Pay for parking',
+      'prefill': {'contact': '8888888888', 'email': 'test@razorpay.com'}
+    };
+    _razorpay.open(options);
   }
 }
 
