@@ -7,6 +7,7 @@ import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../../core/constants/notificationconstants.dart';
@@ -37,13 +38,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     emailController =
         TextEditingController(text: widget.userProfile.email ?? '');
     phoneController =
-        TextEditingController(text: widget.userProfile.phone ?? '');
+        TextEditingController(text: widget.userProfile.phone  ?? '');
+    // print("Your phone number is ${widget.userProfile.phone}");
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Text(changeProfile),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -124,11 +127,17 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 labelText: email,
               ),
               SizedBox(height: 10),
-              if (widget.userProfile.phone != null)
-                CircularTextField(
-                  hintText: phone,
-                  labelText: widget.userProfile.phone ?? '',
-                ),
+
+                // CircularTextField(
+                //   controller: phoneController,
+                //   hintText: phone,
+                //     labelText: phone
+                // ),
+              PhoneNumberTextField(
+                controller: phoneController,
+                labelText: phone,
+                prefixText: '+91',
+              ),
               SizedBox(height: 10),
             ],
           ),

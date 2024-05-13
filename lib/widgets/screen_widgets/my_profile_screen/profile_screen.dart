@@ -18,47 +18,48 @@ class ProfileWidget extends StatelessWidget {
       return Center(child: CircularProgressIndicator());
     }
 
-    return SingleChildScrollView(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          SizedBox(height: 20,),
-          Container(
-            padding: const EdgeInsets.fromLTRB(10,0,10,0),
-            child: Column(
-            
-              children: [
-                PersonalInfoCard(
-                  // profileName: '',
-                  // email: '',
-                  // profileImage: '',
-            
-            
-                  profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
-                  email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
-                  profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
-                ),
-            
-            
-                SizedBox(height: 10,),
-                VehicleInfoCard(
-                  // vehicles: [],
-                  vehicles: profileDetailsApiResponse?.vehicles??[],
-                  // vehicleNumbers: profileDetailsApiResponse!.vehicles
-                  //     .map((vehicle) => vehicle.vehicleNo ?? "")
-                  //     .toList(),
-            
-                ),
-                SizedBox(height: 10,),
-                OrgInfoCard(
-                  organizations: profileDetailsApiResponse?.organizations ?? [],
-            
-                ),
-            
-              ],
+    return Container(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            SizedBox(height: 20,),
+            Container(
+              padding: const EdgeInsets.fromLTRB(10,0,10,0),
+              child: Column(
+
+                children: [
+                  PersonalInfoCard(
+                    // profileName: '',
+                    // email: '',
+                    // profileImage: '',
+                    profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
+                    email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
+                    phone: profileDetailsApiResponse?.userProfiles[0].phone ?? "",
+                    profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
+                  ),
+
+
+                  SizedBox(height: 10,),
+                  VehicleInfoCard(
+                    // vehicles: [],
+                    vehicles: profileDetailsApiResponse?.vehicles??[],
+                    // vehicleNumbers: profileDetailsApiResponse!.vehicles
+                    //     .map((vehicle) => vehicle.vehicleNo ?? "")
+                    //     .toList(),
+
+                  ),
+                  SizedBox(height: 10,),
+                  OrgInfoCard(
+                    organizations: profileDetailsApiResponse?.organizations ?? [],
+
+                  ),
+
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
 

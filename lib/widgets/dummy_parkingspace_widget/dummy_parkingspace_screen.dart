@@ -52,6 +52,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     int maxLength = 20;
     return Scaffold(
       extendBody: true,
@@ -69,6 +70,13 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 return const Center(child: Icon(Icons.refresh));
               }
               if (state is RemoteGetParkingsListDone) {
+                final valueServices = state.getParkingsListApiResponse!
+                    .parkingSpaces[_selectedIndex].vas;
+                final parking = state.getParkingsListApiResponse!
+                    .parkingSpaces[_selectedIndex];
+                print("the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
+
+                final vasList = valueServices.split(',');
                 return Container(
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -101,16 +109,33 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             RibbonButton(
                               text: 'Book now',
                               onTap: () {
-                                context.pushNamed(RouterPath.bookingPage,
-                                    extra: widget.organization,
-                                    queryParameters: {
-                                      "parkingSpaceId": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[_selectedIndex]
-                                          .parkingSpaceId
-                                    });
+                                // parking.availability != 0 ? {} : 'Not Available';
+
+                                if (parking.availability != 0) {
+                                  print(parking.availability);
+                                  context.pushNamed(RouterPath.bookingPage,
+                                      extra: widget.organization,
+                                      queryParameters: {
+                                        "parkingSpaceId": state.getParkingsListApiResponse
+                                            ?.parkingSpaces[_selectedIndex].parkingSpaceId
+                                      }
+                                  );
+                                  // Show Snackbar if parking space is not available
+                                  // ScaffoldMessenger.of(context).showSnackBar(
+                                  //
+
+                                  // );
+                                } else {
+                                  // Navigate to booking page if parking space is available
+                                  SnackBar(
+                                    content: Text('Parking space not available'),
+                                    duration: Duration(seconds: 2),
+                                  );
+
+                                }
                               },
                             ),
+
                           ],
                         ),
                         const SizedBox(height: 25),
@@ -137,13 +162,45 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,children: [
                                   const SizedBox(width:10),
+                                  SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: List.generate(
+                                        vasList.length,
+                                            (index) {
+                                              // final valueServices1 = state.getParkingsListApiResponse!
+                                              //     .parkingSpaces[_selectedIndex].vas;
+                                          // print('the response is${valueServices1}');
+                                          //     print(valueServices);
+                                              return Padding(padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
+                                              child: PillTag(text: vasList[index]));
 
-                                  PillTag(text: state.getParkingsListApiResponse
-                                  !.parkingSpaces[_selectedIndex].vas),
-                                  const SizedBox(width:10),
+
+                                          // print(vasList);
+
+                                          // return Padding(
+                                          //   padding: const EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                                          //   child: Column(
+                                          //     children: List.generate(
+                                          //       vasList.length,
+                                          //           (vasIndex) {
+                                          //         return PillTag(text: vasList[vasIndex]); // trim to remove any leading/trailing spaces
+                                          //       },
+                                          //     ),
+                                          //   ),
+                                          // );
+                                        },
+                                      ),
+                                    ),
 
 
-                                ],)
+
+                                    // PillTag(text: state.getParkingsListApiResponse
+                                  // !.parkingSpaces[_selectedIndex].vas),
+                                  // const SizedBox(width:10),
+
+
+                                  ),],)
                               ],
                             ),
                           ),

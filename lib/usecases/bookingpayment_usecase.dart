@@ -29,7 +29,7 @@ class BookingPaymentUseCase {
   }
 
   Future<DataState<BookingCancelApiResponse>> bookingCancel(
-      String? bookingid, String? paymentid, String? razorpayid, String razorpayid) {
+      String? bookingid, String? paymentid, String? razorpayid) {
     return _BookingPaymentRepository.bookingCancel(
         bookingid, paymentid, razorpayid);
   }

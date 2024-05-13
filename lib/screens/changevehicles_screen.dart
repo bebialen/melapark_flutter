@@ -76,26 +76,28 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
   }
 
   Widget _buildBody() {
-    return BlocBuilder<RemoteGetVehicleDetailsBloc,
-        RemoteGetVehicleDetailsState>(
-      builder: (context, state) {
-        if (state is RemoteGetVehicleDetailsLoading) {
-          return const Center(
-            child: CupertinoActivityIndicator(),
-          );
-        } else if (state is RemoteGetVehicleDetailsError) {
-          return const Center(
-            child: Icon(Icons.refresh),
-          );
-        } else if (state is RemoteGetVehicleDetailsDone) {
-          return ChangeVehicleDetailsWidget(
-              vehicleDetailsApiResponse: state.getVehicleDetails);
-        } else {
-          return const SizedBox(
-            child: Text('No profile details available'),
-          );
-        }
-      },
+    return Container(
+      child: BlocBuilder<RemoteGetVehicleDetailsBloc,
+          RemoteGetVehicleDetailsState>(
+        builder: (context, state) {
+          if (state is RemoteGetVehicleDetailsLoading) {
+            return const Center(
+              child: CupertinoActivityIndicator(),
+            );
+          } else if (state is RemoteGetVehicleDetailsError) {
+            return const Center(
+              child: Icon(Icons.refresh),
+            );
+          } else if (state is RemoteGetVehicleDetailsDone) {
+            return ChangeVehicleDetailsWidget(
+                vehicleDetailsApiResponse: state.getVehicleDetails);
+          } else {
+            return const SizedBox(
+              child: Text('No profile details available'),
+            );
+          }
+        },
+      ),
     );
   }
 }
