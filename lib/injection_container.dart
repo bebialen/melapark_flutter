@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
-import 'package:winpark/blocks/getmybookingdetail/mybookingdetail_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';

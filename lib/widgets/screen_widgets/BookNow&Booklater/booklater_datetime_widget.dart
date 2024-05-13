@@ -10,15 +10,15 @@ import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
 
 class DateTimeWidget extends StatefulWidget {
-   DateTimeWidget({
-    Key? key,
-        required this.onChanged,
-        required this.selectedTime,
-        required this.onDateChanged,
-        required this.unitDataList,
-        required this.onUnitPriceSelected,
-        required this.status}):super(key: key);
-
+  DateTimeWidget(
+      {Key? key,
+      required this.onChanged,
+      required this.selectedTime,
+      required this.onDateChanged,
+      required this.unitDataList,
+      required this.onUnitPriceSelected,
+      required this.status})
+      : super(key: key);
 
   final Function(DateTime?) onChanged;
   final Function(DateTime?) onDateChanged;
@@ -43,7 +43,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   void initState() {
     super.initState();
     widget.showDateWidget = widget.status == 'booklater';
-    selectedUnitPrice = widget.unitDataList[0].unitPrice;
+    selectedUnitPrice = widget.unitDataList[0]?.unitPrice;
   }
 
   @override
@@ -93,8 +93,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child:
-                      DateWidget(
+                      child: DateWidget(
                         date: dateFormat.format(dateList[index]),
                         isSelected: index == selectedIndex,
                       ),

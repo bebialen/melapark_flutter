@@ -11,6 +11,10 @@ import '../../../models/mybooking_detail_model.dart';
 import 'customBottom_TicketPageBar.dart';
 
 class TicketPageScreen extends StatefulWidget {
+  final String bookingId;
+
+  const TicketPageScreen({super.key, required this.bookingId});
+
   @override
   _TicketPageScreenState createState() => _TicketPageScreenState();
 }
@@ -19,7 +23,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<MyBookingDetailBloc>(
-      create: (context) => sl<MyBookingDetailBloc>()..add(GetMyBookingDetail()),
+      create: (context) =>
+          sl<MyBookingDetailBloc>()..add(GetMyBookingDetail(widget.bookingId)),
       child: Scaffold(
         backgroundColor: background_lightGrey,
         appBar: CustomAppBar(
@@ -39,7 +44,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (state is MyBookingDetailDone) {
-              final bookingDetail = state.getMyBookingDetailApiResponse?.myBookingDetails[0];
+              final bookingDetail =
+                  state.getMyBookingDetailApiResponse?.myBookingDetails[0];
               print('bookingDetail-----------:${bookingDetail}');
               return TicketLayoutWidget(
                 paymentID: bookingDetail?.paymentId?.toString() ?? '',
@@ -52,8 +58,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
                 amount: bookingDetail?.amount?.toString() ?? '',
                 startDate: bookingDetail?.startDate?.toString() ?? '',
                 duration: bookingDetail?.duration?.toString() ?? '',
-                endDate:  bookingDetail?.endDate?.toString() ?? '',
-                parkingNumber:  bookingDetail?.parkingNumber?.toString() ?? '',
+                endDate: bookingDetail?.endDate?.toString() ?? '',
+                parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
               );
             }
             if (state is MyBookingDetailError) {

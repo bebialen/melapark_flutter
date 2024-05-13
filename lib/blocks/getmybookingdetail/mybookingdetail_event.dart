@@ -3,5 +3,6 @@ abstract class MyBookingDetailEvent {
 }
 
 class GetMyBookingDetail extends MyBookingDetailEvent {
-  const GetMyBookingDetail();
+  final String bookingId;
+  const GetMyBookingDetail(this.bookingId);
 }
