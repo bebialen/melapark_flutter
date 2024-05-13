@@ -91,27 +91,31 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 fontWeight: FontWeight.bold, fontSize: 15),
                           ),
                           const SizedBox(width: 145),
-                          RibbonButton(
-                            text: 'Book now',
-                            onTap: () {
-                              final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
-                              final parkingSpace = parkingSpaces[_selectedIndex];
-                              print('getparkingList APi response :${parkingSpace.availability != 0}');
-                              if (parkingSpace.availability != 0) {
-                                context.pushNamed(RouterPath.bookingPage,
-                                    extra: widget.organization,
-                                    queryParameters: {
-                                      "parkingSpaceId": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[selectedIndex]
-                                          .parkingSpaceId,
-                                      "parkingSpaceName": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[selectedIndex]
-                                          .parkingSpaceName
-                                    });
-                              }
-                            },
+                          Visibility(
+                            visible: widget.organization?.reservation !=0,
+                            child: RibbonButton(
+                              text: 'Book now',
+                              onTap: () {
+                                print('----------widget.organization.reservation---------${widget.organization?.reservation}');
+                                final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                                final parkingSpace = parkingSpaces[_selectedIndex];
+                                print('getparkingList APi response :${parkingSpace.availability != 0}');
+                                if (parkingSpace.availability != 0) {
+                                  context.pushNamed(RouterPath.bookingPage,
+                                      extra: widget.organization,
+                                      queryParameters: {
+                                        "parkingSpaceId": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceId,
+                                        "parkingSpaceName": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceName
+                                      });
+                                }
+                              },
+                            ),
                           ),
                         ],
                       ),
