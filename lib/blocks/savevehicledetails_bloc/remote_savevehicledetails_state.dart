@@ -26,10 +26,13 @@ class RemoteSaveVehicleDetailsError extends RemoteSaveVehicleDetailsState {
   const RemoteSaveVehicleDetailsError(DioException error) : super(error: error);
 }
 
+
 class VehTypeChanged extends RemoteSaveVehicleDetailsState {
   const VehTypeChanged(String vehType) : super();
 }
 
 class SubmittingVehicleForm extends RemoteSaveVehicleDetailsState {
   const SubmittingVehicleForm() : super();
+
+
 }
