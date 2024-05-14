@@ -55,150 +55,148 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
     int maxLength = 20;
     return Scaffold(
       extendBody: true,
-      bottomNavigationBar: Expanded(
-        child: Container(
-          height: 200,
-          // padding: const EdgeInsets.symmetric(vertical: 40,horizontal: 40),
-          child: BlocBuilder<RemoteGetParkingsListBloc,
-              RemoteGetParkingsListState>(
-            builder: (_, state) {
-              if (state is RemoteGetParkingsListLoading) {
-                return const Center(child: CupertinoActivityIndicator());
-              }
-              if (state is RemoteGetParkingsListError) {
-                return const Center(child: Icon(Icons.refresh));
-              }
-              if (state is RemoteGetParkingsListDone) {
-                final valueServices = state.getParkingsListApiResponse!
-                    .parkingSpaces[_selectedIndex].vas;
-                final parking = state
-                    .getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
-                print(
-                    "the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
+      bottomNavigationBar: Container(
+        height: 200,
+        // padding: const EdgeInsets.symmetric(vertical: 40,horizontal: 40),
+        child: BlocBuilder<RemoteGetParkingsListBloc,
+            RemoteGetParkingsListState>(
+          builder: (_, state) {
+            if (state is RemoteGetParkingsListLoading) {
+              return const Center(child: CupertinoActivityIndicator());
+            }
+            if (state is RemoteGetParkingsListError) {
+              return const Center(child: Icon(Icons.refresh));
+            }
+            if (state is RemoteGetParkingsListDone) {
+              final valueServices = state.getParkingsListApiResponse!
+                  .parkingSpaces[_selectedIndex].vas;
+              final parking = state
+                  .getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
+              print(
+                  "the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
 
-                final vasList = valueServices.split(',');
-                return Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(25),
-                      topLeft: Radius.circular(25),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                          color: Colors.black38,
-                          spreadRadius: 5,
-                          blurRadius: 10),
+              final vasList = valueServices.split(',');
+              return Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topRight: Radius.circular(25),
+                    topLeft: Radius.circular(25),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.black38,
+                        spreadRadius: 5,
+                        blurRadius: 10),
+                  ],
+                ),
+
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                  child: Column(
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(width: 8),
+                          const Text(
+                            'About',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold, fontSize: 15),
+                          ),
+                          const SizedBox(width: 145),
+                          Visibility(
+                            visible: widget.organization?.reservation !=0,
+                            child: RibbonButton(
+                              text: 'Book now',
+                              onTap: () {
+                                print('----------widget.organization.reservation---------${widget.organization?.reservation}');
+                                final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                                final parkingSpace = parkingSpaces[_selectedIndex];
+                                print('getparkingList APi response :${parkingSpace.availability != 0}');
+                                if (parkingSpace.availability != 0) {
+                                  context.pushNamed(RouterPath.bookingPage,
+                                      extra: widget.organization,
+                                      queryParameters: {
+                                        "parkingSpaceId": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceId,
+                                        "parkingSpaceName": state
+                                            .getParkingsListApiResponse
+                                            ?.parkingSpaces[selectedIndex]
+                                            .parkingSpaceName
+                                      });
+                                }
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 25),
+                      Card(
+                        color: Colors.white,
+                        shadowColor: Colors.black,
+                        child: Container(
+                          padding: const EdgeInsets.fromLTRB(0, 10, 0, 40),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+                                  const Text(
+                                    'Value added services',
+                                    overflow: TextOverflow.clip,
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 20),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(width: 10),
+                                  SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: List.generate(
+                                        vasList.length,
+                                        (index) {
+                                          // final valueServices1 = state.getParkingsListApiResponse!
+                                          //     .parkingSpaces[_selectedIndex].vas;
+                                          // print('the response is${valueServices1}');
+                                          //     print(valueServices);
+                                          return Padding(
+                                              padding: EdgeInsets.fromLTRB(
+                                                  0, 0, 5, 0),
+                                              child: PillTag(
+                                                  text: vasList[index]));
+
+
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
 
-                  child: Container(
-                    padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
-                    child: Column(
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(width: 8),
-                            const Text(
-                              'About',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold, fontSize: 15),
-                            ),
-                            const SizedBox(width: 145),
-                            Visibility(
-                              visible: widget.organization?.reservation !=0,
-                              child: RibbonButton(
-                                text: 'Book now',
-                                onTap: () {
-                                  print('----------widget.organization.reservation---------${widget.organization?.reservation}');
-                                  final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
-                                  final parkingSpace = parkingSpaces[_selectedIndex];
-                                  print('getparkingList APi response :${parkingSpace.availability != 0}');
-                                  if (parkingSpace.availability != 0) {
-                                    context.pushNamed(RouterPath.bookingPage,
-                                        extra: widget.organization,
-                                        queryParameters: {
-                                          "parkingSpaceId": state
-                                              .getParkingsListApiResponse
-                                              ?.parkingSpaces[selectedIndex]
-                                              .parkingSpaceId,
-                                          "parkingSpaceName": state
-                                              .getParkingsListApiResponse
-                                              ?.parkingSpaces[selectedIndex]
-                                              .parkingSpaceName
-                                        });
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 25),
-                        Card(
-                          color: Colors.white,
-                          shadowColor: Colors.black,
-                          child: Container(
-                            padding: const EdgeInsets.fromLTRB(0, 10, 0, 40),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    const Text(
-                                      'Value added services',
-                                      overflow: TextOverflow.clip,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold),
-                                    ),
-                                  ],
-                                ),
-                                const SizedBox(height: 20),
-                                Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    const SizedBox(width: 10),
-                                    SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: Row(
-                                        children: List.generate(
-                                          vasList.length,
-                                          (index) {
-                                            // final valueServices1 = state.getParkingsListApiResponse!
-                                            //     .parkingSpaces[_selectedIndex].vas;
-                                            // print('the response is${valueServices1}');
-                                            //     print(valueServices);
-                                            return Padding(
-                                                padding: EdgeInsets.fromLTRB(
-                                                    0, 0, 5, 0),
-                                                child: PillTag(
-                                                    text: vasList[index]));
-
-
-                                          },
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                )
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-
-                  ),
-                );
-              }
-              return const SizedBox(
-                  child: Text('No profile Details available'));
-            },
-          ),
+                ),
+              );
+            }
+            return const SizedBox(
+                child: Text('No profile Details available'));
+          },
         ),
       ),
       body: CustomScrollView(
@@ -386,19 +384,17 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                     },
                                     icon: const Icon(Icons.location_on),
                                   ),
-                                  Expanded(
-                                    child: Wrap(
-                                      children: [
-                                        Text(
-                                          parkingSpace.parkingSpaceName ??
-                                              "",
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 12,
-                                          ),
+                                  Wrap(
+                                    children: [
+                                      Text(
+                                        parkingSpace.parkingSpaceName ??
+                                            "",
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
                                         ),
-                                      ],
-                                    ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
