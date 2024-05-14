@@ -85,13 +85,16 @@ class TicketSlotWidget extends StatelessWidget {
                     children: [
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
-                        child: Text(
-                          parkinglotName,softWrap: true,
-                          maxLines: 3,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: Colors.white,
+                        child: Expanded(
+                          child: Text(
+                            parkinglotName,
+                            softWrap: true,
+                            maxLines: 3,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: Colors.white,
+                            ),
                           ),
                         ),
                       ),

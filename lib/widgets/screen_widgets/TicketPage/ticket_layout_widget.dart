@@ -33,7 +33,7 @@ class TicketLayoutWidget extends StatelessWidget {
     required this.amount,
     required this.startDate,
     required this.duration,
-    required  this.endDate,
+    required this.endDate,
     required this.parkingNumber,
   });
 
@@ -110,19 +110,21 @@ class TicketLayoutWidget extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                Column(
-                                  children: [
-                                    Text(location,
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 16)),
-                                    Text(parkinglotName,
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14,
-                                            color: Colors.black54)),
-                                  ],
-                                )
+                                Text(parkinglotName,
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 16,
+                                        ))
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Text(location,
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.black54,
+                                        fontSize: 14)),
                               ],
                             ),
                           ],
@@ -246,14 +248,14 @@ class TicketLayoutWidget extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: 20),
-                      TicketSlotWidget(
-                        startDate: startDate,
-                        duration: duration,
-                        endDate: endDate,
-                        parkinglotName:parkinglotName,
-                        parkingNumber:parkingNumber,
-                      ),
-                      SizedBox(height: 15),
+                        TicketSlotWidget(
+                          startDate: startDate,
+                          duration: duration,
+                          endDate: endDate,
+                          parkinglotName: parkinglotName,
+                          parkingNumber: parkingNumber,
+                        ),
+                        SizedBox(height: 15),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.end,
@@ -315,7 +317,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                     children: [
                                       Icon(Icons.currency_rupee_outlined,
                                           size: Checkbox.width),
- //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
+                                      //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
                                       Text('0.0',
                                           style: TextStyle(
                                               fontWeight: FontWeight.w500,
@@ -347,7 +349,8 @@ class TicketLayoutWidget extends StatelessWidget {
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.only(
-                                      top: 8.0,bottom: 4.0), // Bottom padding of 8.0
+                                      top: 8.0,
+                                      bottom: 4.0), // Bottom padding of 8.0
                                   child: Text('Total:',
                                       style: TextStyle(
                                           fontWeight: FontWeight.w400,

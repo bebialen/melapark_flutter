@@ -53,7 +53,7 @@ class BookingPage extends StatefulWidget {
   _BookingPageState createState() => _BookingPageState();
 }
 
-class _BookingPageState extends State<BookingPage> {
+class _BookingPageState extends State<BookingPage> with SingleTickerProviderStateMixin {
   bool isBookNowClicked = true;
   bool _isChecked = false;
   int index = 0;
@@ -68,6 +68,7 @@ class _BookingPageState extends State<BookingPage> {
   int? paymentid;
   String? bookingid;
   final Razorpay _razorpay = Razorpay();
+  late AnimationController _controller;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -97,10 +98,13 @@ class _BookingPageState extends State<BookingPage> {
 
     print('bookdate && booktime-----------------${bookdate}${booktime}');
 
-    context.read<BookingStartedBloc>().add(
-          PostBookingStarted(widget.parkingSpaceId, vehid.toString(), bookdate,
-              booktime, duration! + durationType!, amount),
-        );
+    context.read<BookingStartedBloc>().add(PostBookingStarted(
+        widget.parkingSpaceId,
+        vehid.toString(),
+        bookdate,
+        booktime,
+        duration! + durationType!,
+        amount));
   }
 
   void onDurationChanged(String selectedUnitEnd, String unitType) {
@@ -115,10 +119,16 @@ class _BookingPageState extends State<BookingPage> {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+
+    _controller = AnimationController(
+      duration: const Duration(seconds: 1), // Duration for one rotation
+      vsync: this, // This is typically the State object
+    )..repeat(); // Repeat the animation indefinitely
   }
 
   @override
   void dispose() {
+    _controller.dispose();
     super.dispose();
   }
 
@@ -182,21 +192,27 @@ class _BookingPageState extends State<BookingPage> {
               child: MultiBlocListener(
                 listeners: [
                   BlocListener<BookingStartedBloc, BookingStartedState>(
-                    listener: (context, state) {
+                    listener: (context, state) async {
+                      if (state is BookingStartedError) {
+                        print('in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
+                      }
+                      if (state is BookingStartedLoading) {
+                        Icons.refresh;
+                      }
                       if (state is BookingStartedDone) {
-                        int? paymentId = state.bookingStartedApiResponse
-                            ?.bookingStartedData.paymentid;
-                        String? bookingId = state.bookingStartedApiResponse
-                            ?.bookingStartedData.bookingid
-                            .toString();
-                        print(state
-                            .bookingStartedApiResponse?.bookingStartedData);
-                        print(paymentId);
-                        print(bookingId);
-                        paymentid = paymentId;
-                        bookingid = bookingId;
-                        handleStartedPayment(paymentid ?? 0, bookingid);
-                      } else {}
+                        bookingStartedDialog();
+                        await Future.delayed(Duration(seconds: 1));
+                        Navigator.pop(context);
+                        if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+                          int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                          String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
+                          paymentid = paymentId;
+                          bookingid = bookingId;
+                          handleStartedPayment(paymentid ?? 0, bookingid);
+                        } else {
+                          overBookingdialogBox();
+                        }
+                      }
                     },
                   ),
                   BlocListener<BookingConfirmBloc, BookingConfirmState>(
@@ -223,6 +239,7 @@ class _BookingPageState extends State<BookingPage> {
                               _selectedTime = getNearestFutureMultipleOfFifteen(
                                   DateTime.now());
                             });
+                            print('selectedTime--------${_selectedTime}');
                           },
                         ),
                       ),
@@ -355,8 +372,11 @@ class _BookingPageState extends State<BookingPage> {
                   paymentType = PaymentType.Free;
                   confirmPay(context);
                 } else {
-                  Map<String, String> val =
-                      await showBottomSheet(context, handleStartedPayment);
+                  Map<String, String> val = await showBottomSheet(context, handleStartedPayment);
+                  if(val == null){
+                    print('no value is in bottom app bar widget*****************************');
+                  }
+
                 }
               } else {
                 showBottomDialog(context);
@@ -463,40 +483,43 @@ class _BookingPageState extends State<BookingPage> {
                               ),
                             );
                           },
-                          listener: (context, state) {
-                            if (state is BookingStartedDone) {
-                              int? paymentId = state.bookingStartedApiResponse?.bookingStartedData.paymentid;
-                              String? bookingId = state.bookingStartedApiResponse?.bookingStartedData.bookingid.toString();
-                              print('startdate*****************${state.bookingStartedApiResponse?.bookingStartedData}');
-                              print(paymentId);
-                              print(bookingId);
+                          listener: (context, state) async {
+                            /*
+                            if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+
+                              int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                              String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                               paymentid = paymentId;
                               bookingid = bookingId;
                               context.pop({"paymentId": paymentid, "bookingId": bookingid
                               });
-                            } else if (state is BookingStartedError) {
+                            }
+
+                             */
+                            if (state is BookingStartedDone) {
+                              bookingStartedDialog();
+                              await Future.delayed(Duration(seconds: 1));
+                              Navigator.pop(context);
+                              if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+                                int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                                String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
+                                paymentid = paymentId;
+                                bookingid = bookingId;
+                                handleStartedPayment(paymentid ?? 0, bookingid);
+                              } else {
+                                overBookingdialogBox();
+                              }
+                            }
+                            /*
+                            else if (state is BookingStartedError) {
                               print('API Error: ${state.error}');
                             } else if (state is BookingStartedLoading) {
-                              showDialog(
-                                context: context,
-                                builder: (BuildContext context) {
-                                  return const AlertDialog(
-                                    backgroundColor: background_offwhite,
-                                    alignment: Alignment.center,
-                                    content: Text('Booking Started'),
-                                  );
-                                },
-                              );
-                              // showDialog(
-                              //   context: context,
-                              //   builder: (BuildContext context) {
-                              //     return const AlertDialog(
-                              //       content: Text('Booking Started'),
-                              //     );
-                              //   },
-                              // );
-
+                              bookingStartedDialog();
+                            } else {
+                              overBookingdialogBox();
                             }
+
+                             */
                           },
                         ),
                       ],
@@ -658,6 +681,122 @@ class _BookingPageState extends State<BookingPage> {
       'prefill': {'contact': '8888888888', 'email': 'test@razorpay.com'}
     };
     _razorpay.open(options);
+  }
+void bookingStartedDialog(){
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+              0), // Set border radius to 0 for square edges
+        ),
+        child: Container(
+          padding: EdgeInsets.zero,
+          decoration: BoxDecoration(color: Colors.white),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    AnimatedBuilder(
+                      animation: _controller,
+                      builder: (BuildContext context, Widget? child) {
+                        return RotationTransition(
+                          turns: _controller,
+                          child: Icon(
+                            Icons.refresh, // Icon you want to display
+                            color: Colors.blue, // Color of the icon
+                            size: 24, // Size of the icon
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                SizedBox(width: 12),
+                Column(mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text('Booking Started',
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                )
+                // Add some space between the icon and text
+              ],
+            ),
+          ),
+        ),
+      );
+    },
+  );
+}
+  void overBookingdialogBox() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration: BoxDecoration(color: Colors.white),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'You have a booking already for the same vehicle for the selected period, please check your current bookings.',
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                      },
+                      child: Text(
+                        'OK',
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }
 
