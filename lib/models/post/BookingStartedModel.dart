@@ -40,8 +40,14 @@ class BookingStartedApiResponse {
     );
   }
 
-  BookingStartedModel get bookingStartedData {
+  BookingStartedModel? get bookingStartedData {
     final dynamic value = response[1][0];
-    return BookingStartedModel.fromJson(value);
+    print('value in model ${value}');
+    if (value == null) {
+      return null;
+    } else {
+      return BookingStartedModel.fromJson(value);
+    }
   }
+
 }
