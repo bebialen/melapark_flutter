@@ -112,35 +112,31 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   fontWeight: FontWeight.bold, fontSize: 15),
                             ),
                             const SizedBox(width: 145),
-                            RibbonButton(
-                              text: 'Book now',
-                              onTap: () {
-                                // parking.availability != 0 ? {} : 'Not Available';
-
-                                if (parking.availability != 0) {
-                                  print(parking.availability);
-                                  context.pushNamed(RouterPath.bookingPage,
-                                      extra: widget.organization,
-                                      queryParameters: {
-                                        "parkingSpaceId": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .parkingSpaceId
-                                      });
-                                  // Show Snackbar if parking space is not available
-                                  // ScaffoldMessenger.of(context).showSnackBar(
-                                  //
-
-                                  // );
-                                } else {
-                                  // Navigate to booking page if parking space is available
-                                  SnackBar(
-                                    content:
-                                        Text('Parking space not available'),
-                                    duration: Duration(seconds: 2),
-                                  );
-                                }
-                              },
+                            Visibility(
+                              visible: widget.organization?.reservation !=0,
+                              child: RibbonButton(
+                                text: 'Book now',
+                                onTap: () {
+                                  print('----------widget.organization.reservation---------${widget.organization?.reservation}');
+                                  final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                                  final parkingSpace = parkingSpaces[_selectedIndex];
+                                  print('getparkingList APi response :${parkingSpace.availability != 0}');
+                                  if (parkingSpace.availability != 0) {
+                                    context.pushNamed(RouterPath.bookingPage,
+                                        extra: widget.organization,
+                                        queryParameters: {
+                                          "parkingSpaceId": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[selectedIndex]
+                                              .parkingSpaceId,
+                                          "parkingSpaceName": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[selectedIndex]
+                                              .parkingSpaceName
+                                        });
+                                  }
+                                },
+                              ),
                             ),
                           ],
                         ),
@@ -452,7 +448,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                           ? booking_green
                                           : Colors.red),
                                 ),
-                                const SizedBox(height: 15),
+                                const SizedBox(height: 14),
                                 Text(parkingSpace.distanceInKm),
                               ],
                             ),

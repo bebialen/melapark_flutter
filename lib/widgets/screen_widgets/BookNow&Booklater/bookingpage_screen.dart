@@ -373,10 +373,6 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                   confirmPay(context);
                 } else {
                   Map<String, String> val = await showBottomSheet(context, handleStartedPayment);
-                  if(val == null){
-                    print('no value is in bottom app bar widget*****************************');
-                  }
-
                 }
               } else {
                 showBottomDialog(context);

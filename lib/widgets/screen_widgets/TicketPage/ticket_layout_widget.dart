@@ -81,6 +81,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       children: [
                                         Text('$paymentID',
                                             style: TextStyle(
+                                                color: booking_grey500,
                                                 fontWeight: FontWeight.w500,
                                                 fontSize: 18)),
                                       ],
@@ -95,6 +96,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                         print('Image tapped');
                                       },
                                       child: Image.asset(
+                                        color: booking_grey500,
                                         'assets/images/kebab.png', // Set the path to your image asset
                                         height:
                                             30.0, // Set the desired height of the image
@@ -111,7 +113,10 @@ class TicketLayoutWidget extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(parkinglotName,
+                                    softWrap: true,
+                                    maxLines: 3,
                                     style: TextStyle(
+                                      color: booking_grey500,
                                         fontWeight: FontWeight.w500,
                                         fontSize: 16,
                                         ))
@@ -196,6 +201,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       top: 0.0), // Bottom and left padding
                                   child: Text(name,
                                       style: TextStyle(
+                                          color: booking_grey500,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 16)),
                                 ),
@@ -207,6 +213,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       top: 0.0), // Bottom and left padding
                                   child: Text(contact,
                                       style: TextStyle(
+                                          color: booking_grey500,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 16)),
                                 ),
@@ -218,6 +225,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       top: 0.0), // Bottom and left padding
                                   child: Text(vehicle,
                                       style: TextStyle(
+                                          color: booking_grey500,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 16)),
                                 ),
@@ -229,6 +237,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       top: 0.0), // Bottom and left padding
                                   child: Text(bookingStatus,
                                       style: TextStyle(
+                                          color: booking_grey500,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 16)),
                                 ),
@@ -283,6 +292,7 @@ class TicketLayoutWidget extends StatelessWidget {
                           children: [
                             Text("Amount Details",
                                 style: TextStyle(
+                                  color: booking_grey500,
                                     fontWeight: FontWeight.w500, fontSize: 16)),
                           ],
                         ),
@@ -320,6 +330,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
                                       Text('0.0',
                                           style: TextStyle(
+                                              color: booking_grey500,
                                               fontWeight: FontWeight.w500,
                                               fontSize: 18)),
                                     ],
@@ -383,6 +394,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                           size: Checkbox.width),
                                       Text(amount,
                                           style: TextStyle(
+                                              color: booking_grey500,
                                               fontWeight: FontWeight.w500,
                                               fontSize: 18)),
                                     ],

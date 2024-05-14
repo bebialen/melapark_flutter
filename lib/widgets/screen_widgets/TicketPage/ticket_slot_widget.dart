@@ -80,25 +80,23 @@ class TicketSlotWidget extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
-                        child: Expanded(
-                          child: Text(
-                            parkinglotName,
-                            softWrap: true,
-                            maxLines: 3,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              color: Colors.white,
-                            ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Text(
+                          parkinglotName.split(' ').join('\n'),
+                          softWrap: true,
+                          maxLines: 3,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Colors.white,
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -117,8 +115,8 @@ class TicketSlotWidget extends StatelessWidget {
                       ),
                       Image.asset(
                         'assets/images/location-pin.png',
-                        height: 75,
-                        width: 75,
+                        height: 50,
+                        width: 60,
                       ),
                     ],
                   )
@@ -130,4 +128,12 @@ class TicketSlotWidget extends StatelessWidget {
       ),
     );
   }
+}
+String splitString(String input, int maxLength) {
+  // Regular expression to match words with length less than or equal to maxLength
+  RegExp exp = RegExp('.{1,$maxLength}(\\s+|\$)');
+  // Match the regular expression against the input string
+  Iterable<Match> matches = exp.allMatches(input);
+  // Join the matched substrings with newline characters
+  return matches.map((match) => match.group(0)!).join('\n');
 }
