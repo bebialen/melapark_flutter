@@ -1,25 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_state.dart';
-
+import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/EditOrgDetailsWidget.dart';
 
 class EditOrgDetailsPage extends StatelessWidget {
   const EditOrgDetailsPage({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _buildAppbar(context),
+      appBar: _buildAppBar(context),
       body: _buildBody(),
     );
   }
 
-  AppBar _buildAppbar(BuildContext context) {
-    double screenHeight = MediaQuery.of(context).size.height;
-    double appBarHeight = screenHeight * 0.15;
+  AppBar _buildAppBar(BuildContext context) {
     return AppBar(
       title: Text(organization),
       leading: IconButton(
@@ -29,23 +27,41 @@ class EditOrgDetailsPage extends StatelessWidget {
           Navigator.pop(context);
         },
       ),
+      actions: [
+        IconButton(
+          onPressed: () {
+            // Handle delete action
+          },
+          icon: Icon(Icons.delete),
+        ),
+        TextButton(
+          onPressed: () {
+            // Handle save action
+          },
+          child: Text(
+            save,
+            style: TextStyle(color: Colors.green),
+          ),
+        ),
+      ],
     );
   }
 
-  _buildBody() {
+  Widget _buildBody() {
     return BlocBuilder<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
       builder: (_, state) {
         if (state is RemoteGetOrgDetailsLoading) {
-          return const Center(child: CircularProgressIndicator());
+          return Center(child: CircularProgressIndicator());
         }
         if (state is RemoteGetOrgDetailsError) {
-          return const Center(child: Icon(Icons.refresh));
+          return Center(child: Text("Error occurred"));
         }
         if (state is RemoteGetOrgDetailsDone) {
           return EditOrgDetailsWidget(
-              getOrgDetailsApiResponse: state.getOrgDetailsApiResponse);
+            getOrgDetailsApiResponse: state.getOrgDetailsApiResponse,
+          );
         }
-        return const SizedBox();
+        return SizedBox();
       },
     );
   }

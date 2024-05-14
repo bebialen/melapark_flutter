@@ -27,6 +27,7 @@ import 'package:winpark/models/booking_model.dart';
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_event.dart';
+import 'blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_event.dart';
 import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
@@ -39,6 +40,7 @@ import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'blocks/prebook_detials/prebook_details_event.dart';
@@ -92,7 +94,9 @@ Future<void> main() async {
       BlocProvider<RemoteGetCompanyDetailsBloc>(
           create: (context) => sl()..add(const getCompanyDetails())),
       BlocProvider<RemoteGetEnterpriseDetailsBloc>(
-          create: (context) => sl()..add(const getEnterpriseDetails())),
+          create: (context) => sl()..add(const GetEnterpriseDetails())),
+      BlocProvider<RemoteSaveOrgDetailsBloc>(create: (context)=>sl()),
+      BlocProvider<RemoteDeleteOrgDetailsBloc>(create: (context)=>sl()),
 
       BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(

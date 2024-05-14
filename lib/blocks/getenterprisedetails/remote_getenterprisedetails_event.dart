@@ -2,6 +2,6 @@ abstract class RemoteGetEnterpriseDetailsEvent {
   const RemoteGetEnterpriseDetailsEvent();
 }
 
-class getEnterpriseDetails extends RemoteGetEnterpriseDetailsEvent {
-  const getEnterpriseDetails();
+class GetEnterpriseDetails extends RemoteGetEnterpriseDetailsEvent {
+  const GetEnterpriseDetails();
 }

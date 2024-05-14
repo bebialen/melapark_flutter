@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/models/getorgdetailsmodel.dart';
+import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/widgets.dart';
-import 'package:getwidget/components/button/gf_button.dart';
-import 'package:getwidget/shape/gf_button_shape.dart';
-import 'package:getwidget/types/gf_button_type.dart';
+
+final GlobalKey<_AdditionalWidgetState> _additionalWidgetKey = GlobalKey<_AdditionalWidgetState>();
 
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
+  final GetEnterpriseDetailsResponse? getEnterpriseDetailsResponse;
 
-  EditOrgDetailsWidget({Key? key, this.getOrgDetailsApiResponse})
+
+  EditOrgDetailsWidget({Key? key, this.getOrgDetailsApiResponse, this.getEnterpriseDetailsResponse})
       : super(key: key);
 
   @override
   _EditOrgDetailsWidgetState createState() => _EditOrgDetailsWidgetState();
 }
 
-class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
+class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget>   {
+  int selectedOrgIndex = 0;
   bool showAdditionalWidget = false;
+  bool enableFields = false; // Initially, fields are disabled
+  bool isEditing = false; // Flag to determine if we're editing or adding
 
   @override
   Widget build(BuildContext context) {
@@ -30,37 +33,47 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         Text(
           selectOrg, // Add your text here
           style: TextStyle(
-            fontSize: 12, // Adjust the font size as needed
+            fontSize: 12,
           ),
         ),
-        SizedBox(height: 20),
+        SizedBox(height: 10),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: (widget.getOrgDetailsApiResponse?.orgDetails ?? []).map((org) {
-                // Split the organization name by space and take the first word
-                String firstWord = org.orgname.split(' ')[0] ?? '';
-                return GFButton(
-                  onPressed: () {},
-                  text: firstWord,
-                  shape: GFButtonShape.pills,
-                  type: GFButtonType.outline,
-                  color: Colors.green,
-                );
-              }).toList(),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: List.generate(
+              (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
+                  (index) => GFButton(
+                onPressed: () {
+                  setState(() {
+                    selectedOrgIndex = index;
+                    showAdditionalWidget = true;
+                    enableFields = false; // Disable fields when GFButton is pressed
+                  });
+                },
+                text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname.split(' ')[0] ?? '',
+                shape: GFButtonShape.pills,
+                type: GFButtonType.outline,
+                color:  Colors.green,
+              ),
             ),
           ),
-
+        ),
         Container(
-          // padding: EdgeInsets.symmetric( horizontal: 10),
+          // padding:  const EdgeInsets.fromLTRB(15, 50, 15, 40),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
                 onPressed: () {
                   setState(() {
-                    showAdditionalWidget = !showAdditionalWidget;
+
+                    // showAdditionalWidget = true;
+                    // enableFields = true; // Enable fields when + icon is pressed
+                    // isEditing = false; // When + icon is pressed, set to add mode
+                    //  dispose();
+                    // Reset fields in AdditionalWidget
+                    // _additionalWidgetKey.currentState!.resetFields();
                   });
                 },
                 icon: Icon(Icons.add),
@@ -69,58 +82,91 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
             ],
           ),
         ),
-        if (showAdditionalWidget) AdditionalWidget(getOrgDetailsApiResponse: widget.getOrgDetailsApiResponse),
+        if (showAdditionalWidget)
+          AdditionalWidget(
+            //   key: _additionalWidgetKey,
+            getOrgDetailsApiResponse: widget.getOrgDetailsApiResponse,
+            selectedOrgIndex: selectedOrgIndex,
+            enableFields: enableFields, // Pass enableFields to AdditionalWidget
+          )
+        else
+          ClickTextFieldOrg(
+            EnterpriseName: '',
+            OrganizationName: '',
+            OrganizationEmail: '',
+            EmployeeId: '',
+          ),
       ],
     );
   }
 }
 
-class AdditionalWidget extends StatelessWidget {
+class AdditionalWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
+  final int? selectedOrgIndex;
+  final bool enableFields;
 
-  final String? enterpriseName;
-  final String? organizationName;
-  final String? organizationEmail;
-  final String? employeeId;
+  const AdditionalWidget({Key? key, this.getOrgDetailsApiResponse, this.selectedOrgIndex, required this.enableFields,})
+      : super(key: key);
 
-  const AdditionalWidget({
-    Key? key,
-    this.enterpriseName,
-    this.organizationName,
-    this.organizationEmail,
-    this.employeeId,
-    this.getOrgDetailsApiResponse,
-  }) : super(key: key);
+  @override
+  _AdditionalWidgetState createState() => _AdditionalWidgetState();
+}
+
+class _AdditionalWidgetState extends State<AdditionalWidget> {
+  late TextEditingController _enterpriseNameController;
+  late TextEditingController _organizationNameController;
+  late TextEditingController _organizationEmailController;
+  late TextEditingController _employeeIdController;
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize controllers with default values
+    _enterpriseNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ?? '');
+    _organizationNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ?? '');
+    _organizationEmailController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].email ?? '');
+    _employeeIdController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].empid ?? '');
+  }
+
+
+  @override
+  void disposeController() {
+    // Dispose controllers when the widget is removed from the tree
+    _enterpriseNameController.dispose();
+    _organizationNameController.dispose();
+    _organizationEmailController.dispose();
+    _employeeIdController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    if (widget.getOrgDetailsApiResponse == null || widget.selectedOrgIndex == null) {
+      return Container(); // Return an empty container if API response or selected index is null
+    }
+    final orgDetails = widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0];
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-    Padding(
-    padding: EdgeInsets.fromLTRB(10, 20, 10, 0),
-        child: SizedBox(
-          height: 400, // Add height constraint here
-          child: ListView(
-            children: [
-              for (var orgDetails in getOrgDetailsApiResponse?.orgDetails ?? [])
-                if (orgDetails != null)
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      ClickTextFieldOrg(
-                        EnterpriseName: orgDetails.entpname ?? "",
-                        OrganizationName: orgDetails.orgname ?? '',
-                        OrganizationEmail: orgDetails.email ?? '',
-                        EmployeeId: orgDetails.empid ?? '',
-                      ),
-                    //  SizedBox(height: 10),
-                    ],
-                  ),
-            ],
+        Padding(
+          padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
+          child: SizedBox(
+            height: 400,
+            child: ListView(
+              children: [
+                ClickTextFieldOrg(
+                  EnterpriseName: orgDetails?.entpname ?? '',
+                  OrganizationName: orgDetails?.orgname ?? '',
+                  OrganizationEmail: orgDetails?.email ?? '',
+                  EmployeeId: orgDetails?.empid ?? '',
+                  isEditable: widget.enableFields, // Pass isEditable to ClickTextFieldOrg
+
+                ),
+              ],
+            ),
           ),
         ),
-    ),
       ],
     );
   }
