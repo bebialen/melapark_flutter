@@ -2,6 +2,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../core/constants/text_constants.dart';
 
@@ -13,13 +14,13 @@ class DefaultPillButton extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.lightGreen, // Assuming green color
+        color: green_light, // Assuming green color
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.green), // Assuming light green color
+        border: Border.all(color: green), // Assuming light green color
       ),
       child: Text(
         defaultpill,
-        style: TextStyle(color: Colors.white),
+        style: TextStyle(color: booking_white),
       ),
     );
     onTap: () {

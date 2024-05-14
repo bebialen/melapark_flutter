@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/appbar_widgets/AppBarBuilder.dart';
 
 class ScreenBuilderWidget extends StatelessWidget {
@@ -34,7 +35,7 @@ class ScreenBuilderWidget extends StatelessWidget {
           top: appBarHeight - 16,
           child: Container(
             decoration: const BoxDecoration(
-              color: Colors.white,
+              color: booking_white,
               borderRadius: BorderRadius.all(Radius.circular(16)),
             ),
             child: child, // Use the passed child widget here

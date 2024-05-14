@@ -1,8 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/Custom_list.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/colours.dart';
 
 class RibbonButton extends StatelessWidget {
   final String text;
@@ -17,12 +17,12 @@ class RibbonButton extends StatelessWidget {
       child: Container(
         height: 22,
         child: Center(
-          child: Text(text ,style: TextStyle(color: Colors.white),),
+          child: Text(text ,style: TextStyle(color: booking_white),),
         ),
         decoration: BoxDecoration(
-          color: Colors.green.shade800,
+          color: booking_green,
           borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
-          border: Border.all(color:Colors.green.shade800 ),
+          border: Border.all(color:booking_green ),
         ),
         width: 145,
       ),

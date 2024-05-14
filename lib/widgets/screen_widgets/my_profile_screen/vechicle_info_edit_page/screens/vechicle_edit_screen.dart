@@ -6,6 +6,7 @@ import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
@@ -74,8 +75,8 @@ class _ChangeVehicleDetailsWidgetState
                         shape: GFButtonShape.pills,
                         type: GFButtonType.outline,
                         color: selectedVehicleIndex == index
-                            ? Colors.green
-                            : Colors.grey, // Change color based on selection
+                            ? green
+                            : booking_grey, // Change color based on selection
                       ),
                     ],
                   ),
@@ -206,12 +207,12 @@ class _ChangeVehicleDetailsWidgetState
               minWidth: 90.0,
               cornerRadius: 20.0,
               activeBgColors: [
-                [Colors.green[800]!],
-                [Colors.green[800]!]
+                [green],
+                [green]
               ],
-              activeFgColor: Colors.white,
-              inactiveBgColor: Colors.grey,
-              inactiveFgColor: Colors.white,
+              activeFgColor:booking_white,
+              inactiveBgColor: booking_grey,
+              inactiveFgColor: booking_white,
               totalSwitches: 2,
               labels: ['Yes', 'No'],
               radiusStyle: true,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 enum ButtonShape { rectangular, circular, rounded, semiRounded }
 
@@ -37,9 +38,9 @@ class CustomButton extends StatelessWidget {
           shape: MaterialStateProperty.all<OutlinedBorder>(
             _getButtonShape(),
           ),
-          side: color == Colors.white
+          side: color == booking_white
               ? MaterialStateProperty.all<BorderSide>(
-                  BorderSide(color: Colors.grey))
+                  BorderSide(color: booking_grey))
               : null,
         ),
         child: _buildButtonContent(),

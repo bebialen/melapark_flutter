@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/constants/Ui_Colors.dart';
+
 class PillTag extends StatelessWidget {
   final String text;
   final bool isSelected;
@@ -19,10 +21,10 @@ class PillTag extends StatelessWidget {
         decoration: BoxDecoration(
           color:  Colors.green,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: Colors.green),
+          border: Border.all(color: green),
         ),
         child: Center(
-          child: Text(text, style: TextStyle(color:Colors.white),),
+          child: Text(text, style: TextStyle(color:booking_white),),
         ),
       ),
     );

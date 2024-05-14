@@ -48,7 +48,7 @@ class ParkingspaceWidget extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 8.0,),
                                   child: Container(
-                                    color: Colors.deepOrange,
+                                    color: deeporange,
                                     padding: const EdgeInsets.only(
                                         left: 15,
                                         top: 2), // Padding inside the Container
@@ -58,7 +58,7 @@ class ParkingspaceWidget extends StatelessWidget {
                                         fontSize: 14,
                                         fontWeight: FontWeight.w400,
                                         fontStyle: FontStyle.italic,
-                                        color: Colors.white, // Customize text color as needed
+                                        color:booking_white, // Customize text color as needed
                                       ),
                                     ),
                                   ),

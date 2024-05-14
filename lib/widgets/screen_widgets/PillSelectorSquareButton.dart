@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class PillSelectorSquareButton extends StatefulWidget {
   final String? text; // Declare text as final
@@ -29,9 +30,9 @@ class _PillSelectorSquareButtonState extends State<PillSelectorSquareButton> {
             ),
           ),
           decoration: BoxDecoration(
-            color: isSelected ? Colors.green : Colors.white, // Change color based on isSelected
+            color: isSelected ? green : booking_white, // Change color based on isSelected
             borderRadius: BorderRadius.circular(10), // Adjust the radius for pill shape
-            border: Border.all(color: Colors.green), // Add border color
+            border: Border.all(color: green), // Add border color
           ),
           width: 100, // Adjust width as needed
         ),

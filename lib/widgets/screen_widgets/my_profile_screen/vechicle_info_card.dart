@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
@@ -22,7 +23,7 @@ class VehicleInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        color: Colors.white,
+        color: booking_white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -55,7 +56,7 @@ class VehicleInfoCard extends StatelessWidget {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
+                        backgroundColor: booking_white,
                         padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -85,13 +86,13 @@ class VehicleInfoCard extends StatelessWidget {
                 return ListTile(
                   leading: CircleAvatar(
                     maxRadius: 25,
-                    backgroundColor: Colors.lightGreen,
+                    backgroundColor: lightGreen,
                     child: Padding(
                       padding: const EdgeInsets.all(
                           8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/icon_car_new.png'),
-                        color: Colors.green.shade800,
+                        color: booking_green500,
                       ),
                     ),
                   ),

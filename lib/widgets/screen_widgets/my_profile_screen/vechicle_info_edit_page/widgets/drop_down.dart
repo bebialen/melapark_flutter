@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class RoundedDropdownField extends StatefulWidget {
   final List<String> items;
@@ -55,15 +56,15 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
             hintStyle: TextStyle(fontSize: 14),
             filled: true,
 
-            fillColor: Colors.white,
+            fillColor: booking_white,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Colors.black),
+              borderSide: const BorderSide(color: background_black),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Colors.black),
+              borderSide: const BorderSide(color: background_black),
             ),
           ),
         ),
