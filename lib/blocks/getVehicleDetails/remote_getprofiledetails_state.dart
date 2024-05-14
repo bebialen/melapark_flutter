@@ -11,7 +11,7 @@ abstract class RemoteGetVehicleDetailsState extends Equatable {
   const RemoteGetVehicleDetailsState({this.getVehicleDetails, this.error});
 
   @override
-  List<Object> get props => [getVehicleDetails!, error!];
+  List<Object?> get props => [getVehicleDetails!, error];
 }
 
 class RemoteGetVehicleDetailsLoading extends RemoteGetVehicleDetailsState {

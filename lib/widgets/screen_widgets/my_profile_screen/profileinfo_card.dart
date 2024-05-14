@@ -80,16 +80,16 @@ class PersonalInfoCard extends StatelessWidget {
                 ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    backgroundImage: NetworkImage(profileImage), // Load image from network
+                    backgroundImage: NetworkImage(profileImage),
+                    backgroundColor: Colors.green,// Load image from network
                   ),
                   title: Text(profileName,),
                   subtitle: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(email),
                       SizedBox(height: 3,),
-                      Container(
-                        padding: EdgeInsets.fromLTRB(0, 0, 70, 0),
-                          child: Text(phone))
+                      Text(phone)
                     ],
                   ),
                   trailing: Padding(

@@ -64,7 +64,7 @@ class _ChangeVehicleDetailsWidgetState
                               initialControllerText2 =
                                   vehicle.vehicleNo?.substring(4, 5);
                               initialControllerText3 =
-                                  vehicle.vehicleNo?.substring(6);
+                                  vehicle.vehicleNo?.substring(5);
 
                               selectedVehicleIndex = index;
                               // showBottomWidget = true;
@@ -110,7 +110,7 @@ class _ChangeVehicleDetailsWidgetState
   }
 
   Widget buildBottomWidget() {
-    var vehicle_type = ['Select a vehicle Type', 'bike', 'auto', 'Car'];
+    var vehicle_type = ['Select a vehicle Type','Car'];
     var vehicle_segment = [
       'Select Vehicle Segment',
       'Hatchback',

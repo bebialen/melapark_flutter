@@ -29,6 +29,7 @@ class BookingListWidget extends StatelessWidget {
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return Container(
+            decoration: BoxDecoration(color: Colors.white),
             margin: const EdgeInsets.all(12.0),
             child: Center(
               child: Card(
@@ -64,16 +65,11 @@ class BookingListWidget extends StatelessWidget {
                               size: 12, color: booking_green),
                           const SizedBox(width: 4),
                           Text(
-                              (bookingDetailsApiResponse
-                                  ?.bookingDetails[index].startDate ??
-                                  "") +
-                                  (' - '),
+                              (bookingDetailsApiResponse?.bookingDetails[index].startDate ?? "") + (' - '),
                               style:
                               const TextStyle(color: booking_green, fontSize: 12)),
                           Text(
-                              bookingDetailsApiResponse
-                                  ?.bookingDetails[index].endDate ??
-                                  "",
+                              bookingDetailsApiResponse?.bookingDetails[index].endDate ?? "",
                               style:
                               const TextStyle(color: booking_green, fontSize: 12)),
                         ],
