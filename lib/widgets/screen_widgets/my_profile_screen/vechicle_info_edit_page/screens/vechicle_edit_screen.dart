@@ -90,6 +90,8 @@ class _ChangeVehicleDetailsWidgetState
             IconButton(
               onPressed: () {
                 setState(() {
+                  initialControllerText3 = '';
+
                   // selectedVehicleIndex = -1;
                   showBottomWidget = !showBottomWidget;
                   // Handle logic for adding new vehicle
