@@ -146,9 +146,7 @@ class ParkingSpaceList extends StatelessWidget {
         final organization = organizations?[index];
 
         return InkWell(
-
           onTap: () {
-
             navigateToInsideParkingSpaceScreen(context, index, organization);
           },
           child: Padding(
@@ -169,14 +167,12 @@ class ParkingSpaceList extends StatelessWidget {
     final lng = '76.89761254257218';
     final orgId = organizations?[index].id;
 
-    print(orgId);
     context
         .read<RemoteGetParkingsListBloc>()
         .add(GetParkingsList(token.toString(), lat, lng, orgId!));
-
-
-    context.read<RemoteGetParkingsListBloc>().add(GetParkingsList(token.toString(), lat, lng, orgId!));
-
     context.pushNamed(RouterPath.parkingsLists, extra: organization);
   }
 }
+
+
+

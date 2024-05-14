@@ -21,6 +21,9 @@ import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_scr
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 
+import '../../widgets/screen_widgets/searchbuttonorg.dart';
+import '../../widgets/screen_widgets/searchbuttonorgb.dart';
+
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
 
@@ -109,6 +112,16 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.editVehicle,
           name: RouterPath.editVehicle,
           builder: (context, state) => ChangeVehicleDetailsPage()),
+
+      GoRoute(
+          path: RouterPath.searchpage,
+          name: RouterPath.searchpage,
+          builder: (context, state) => SearchBarApp()),
+
+      // GoRoute(
+      //     path: RouterPath.searchpageb,
+      //     name: RouterPath.searchpageb,
+      //     builder: (context, state) => SearchFilterTextFormField()),
 
       // dummy page
       GoRoute(

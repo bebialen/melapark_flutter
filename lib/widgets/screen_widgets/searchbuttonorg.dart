@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:winpark/models/getenterprisedetailsmodel.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
+import 'package:winpark/models/getcompanydetailsmodel.dart';
 
-import '../../core/constants/text_constants.dart';
-
+import '../../models/getenterprisedetailsmodel.dart';
 class SearchBarApp extends StatefulWidget {
-  final GetEnterpriseDetailsApiResponse? getEnterpriseDetailsApiResponse;
-
+  final GetEnterpriseDetailsResponse? getEnterpriseDetailsApiResponse;
   const SearchBarApp({Key? key, this.getEnterpriseDetailsApiResponse}) : super(key: key);
 
   @override
@@ -13,64 +12,86 @@ class SearchBarApp extends StatefulWidget {
 }
 
 class _SearchBarAppState extends State<SearchBarApp> {
-  List<OrganizationModel> enterprises = []; // List to hold enterprise details
-
-  @override
-  void initState() {
-    super.initState();
-    // Initialize enterprises list with data from the API response
-    if (widget.getEnterpriseDetailsApiResponse != null) {
-      enterprises = widget.getEnterpriseDetailsApiResponse!.organizations;
-
-    }
-  }
+  TextEditingController _controller = TextEditingController();
+  // List<String> _filteredOptions = [];
+  //
+  // @override
+  // void initState() {
+  // super.initState();
+  // if (widget.getEnterpriseDetailsResponse != null) {
+  // _filteredOptions.addAll(widget.getEnterpriseDetailsResponse!.organizations
+  //     ?.map((org) => org.orgName ?? '') // Handle nullable strings
+  //     .toList() ?? []); // Use empty list as fallback
+  // }
+  // } void _filterOptions(String query) {
+  //   setState(() {
+  //     _filteredOptions = widget.getEnterpriseDetailsResponse?.organizations
+  //         ?.where((org) =>
+  //     org.orgName?.toLowerCase().contains(query.toLowerCase()) ?? false) // Use null-aware operator and provide a default value
+  //         .map((org) => org.orgName ?? '') // Handle nullable strings
+  //         .toList() ?? []; // Use empty list as fallback
+  //
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        body: Container(
-          padding: const EdgeInsets.fromLTRB(0, 60, 0, 0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SearchAnchor(
-                builder: (BuildContext context, SearchController controller) {
-                  return SearchBar(
-                    controller: controller,
-                    padding: const MaterialStatePropertyAll<EdgeInsets>(
-                      EdgeInsets.symmetric(horizontal: 16.0),
-                    ),
-                    onTap: () {
-                      controller.openView();
-                    },
-                    onChanged: (_) {
-                      controller.openView();
-                    },
-                    leading: const Icon(Icons.search),
-                    hintText:searchHere, // Set the hintText
-                  );
-                },
-                suggestionsBuilder: (BuildContext context, SearchController controller) {
-                  // Return a List of Widgets
-                  return List.generate(
-                    enterprises.length,
-                        (index) {
-                      final enterprise = enterprises[index];
-                      return ListTile(
-                        title: Text(enterprise.orgname),
-                        onTap: () {
-                          setState(() {
-                            controller.closeView(enterprise.orgname);
-                          });
-                        },
-                      );
-                    },
-                  );
-                },
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        ),
+      ),
+      body: Container(
+        padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Material(
+              child: TextFormField(
+                controller: _controller,
+                //  onChanged: _filterOptions,
+                decoration: InputDecoration(
+                  hintText: 'Search here ',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(0),
+                    borderSide: BorderSide(color: Colors.black),
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: 15, // Adjust the vertical padding as needed
+                    horizontal: 20, // Adjust the horizontal padding as needed
+                  ),
+                ),
               ),
-            ],
-          ),
+            ),
+            SizedBox(height: 10),
+            Expanded(
+              child: Material(
+                child: ListView.separated(
+                  itemCount: widget.getEnterpriseDetailsApiResponse?.organizations.length?? 0,
+                  //   itemCount: _filteredOptions.length,
+                  separatorBuilder: (context, index) => Divider(
+                    height: 0.5, // Specify the height of the divider
+                    //     thickness: 1, // Optionally, specify the thickness of the divider
+                  ), // Add a divider between each item
+
+                  itemBuilder: (context, index) {
+                    return Material(
+                      child: ListTile(
+                        title: Text(widget.getEnterpriseDetailsApiResponse!.organizations[index].orgname??''),
+                        //   title: Text(_filteredOptions[index]),
+                        // You can add onTap logic here
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

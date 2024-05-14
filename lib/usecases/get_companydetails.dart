@@ -2,7 +2,7 @@ import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/core/usecases/usecase.dart';
 
 import '../models/getcompanydetailsmodel.dart';
-import '../repository/getcompanydetails_rpository.dart';
+import '../repository/getcompanydetails_repository.dart';
 
 class GetCompanyDetailsUseCase
     implements UseCase<DataState<GetCompanyDetailsApiResponse>, void> {

@@ -5,12 +5,12 @@ import '../models/getenterprisedetailsmodel.dart';
 import '../repository/getenterprisedetails_repository.dart';
 
 class GetEnterpriseDetailsUseCase
-    implements UseCase<DataState<GetEnterpriseDetailsApiResponse>, void> {
+    implements UseCase<DataState<GetEnterpriseDetailsResponse>, void> {
   final GetEnterpriseDetailsRepository _getEnterpriseDetailsRepository;
 
   GetEnterpriseDetailsUseCase(this._getEnterpriseDetailsRepository);
   @override
-  Future<DataState<GetEnterpriseDetailsApiResponse>> call({void params}) {
+  Future<DataState<GetEnterpriseDetailsResponse>> call({void params}) {
     return _getEnterpriseDetailsRepository.getEnterpriseDetails();
   }
 }

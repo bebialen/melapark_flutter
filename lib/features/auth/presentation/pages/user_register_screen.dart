@@ -196,7 +196,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         keyboardType:
                                             TextInputType.emailAddress,
                                         decoration: InputDecoration(
-                                          labelText: email,
+                                          labelText: emails,
                                           border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(10.0),
@@ -226,7 +226,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         keyboardType:
                                             TextInputType.emailAddress,
                                         decoration: InputDecoration(
-                                          labelText: fullName,
+                                          labelText: fullNames,
                                           border: OutlineInputBorder(
                                             borderRadius:
                                                 BorderRadius.circular(10.0),
@@ -249,7 +249,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                       CustomButton(
                                         shape: ButtonShape.rounded,
                                         color: const Color(0xff3E7C0F),
-                                        text: "Register",
+                                        text: reg,
                                         onPressed: () {
                                           context.read<RegistrationBloc>().add(
                                                 UserRegisterEvent(phoneNumber,
