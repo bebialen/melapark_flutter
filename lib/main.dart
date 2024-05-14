@@ -50,6 +50,7 @@ import 'blocks/notification/remote_notification_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
 
+
 import '../blocks/pastbooking/remote_pastbooking_event.dart';
 import '../blocks/pastbooking/remote_pastbookings_bloc.dart';
 
@@ -69,8 +70,15 @@ Future<void> main() async {
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
+
+      BlocProvider<RemoteParkingspacesBloc>(
+          create: (context) => sl()),
+      BlocProvider<RemoteBookingsBloc>(
+          create: (context) => sl()..add(const GetBookings())),
+
       BlocProvider<RemoteParkingspacesBloc>(create: (context) => sl()),
       BlocProvider<BookingConfirmBloc>(create: (context) => sl()),
+
       BlocProvider<RemoteNotificationBloc>(
           create: (context) => sl()..add(const GetNotification())),
       BlocProvider<LocationServiceBloc>(
@@ -100,8 +108,10 @@ Future<void> main() async {
           create: (context) => sl()..add(const changeVehicleDetails())),
       // BlocProvider<RemoteGetParkingsListBloc>(
       //     create: (context) => sl()..add(const GetParkingsList())),
-      BlocProvider<RemoteGetParkingsListBloc>(create: (context) => sl()),
-      BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
+      BlocProvider<RemoteGetParkingsListBloc>(
+          create: (context) => sl()),
+      BlocProvider<PrebookDetailsBloc>(
+          create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: ''))),
       BlocProvider<BookingStartedBloc>(create: (context) => sl()),
       BlocProvider<RemoteBookingsBloc>(
           create: (context) => sl()..add(const GetBookings())),

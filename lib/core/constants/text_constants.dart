@@ -35,7 +35,8 @@ const tnc= "terms and conditions";
 const hello= "Hello";
 const reg= "Register!";
 const email= "Email";
-const fullName= "Full Name";
+const emails="Email (Optional)";
+const fullNames= "Full Name (Optional)";
 
 //Verify Otp Page
 const verificationCode= "Verification Code";

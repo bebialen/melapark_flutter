@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class PhoneNumberTextField extends StatelessWidget {
+  final String? hintText;
+  final String? labelText;
+  final String? prefixText; // New parameter for the phone number code
+  final bool obscureText;
+  final TextEditingController? controller;
+
+  const PhoneNumberTextField({
+    Key? key,
+    this.hintText,
+    this.labelText,
+    this.prefixText, // Initialize the prefixText parameter
+    this.obscureText = false,
+    this.controller,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        // Handle tap event here, you can implement your logic
+        context.go('/non-auth/verify-otp');
+      },
+      child: TextFormField(
+        controller: controller,
+        obscureText: obscureText,
+        maxLength: 10,
+
+        keyboardType: TextInputType.numberWithOptions(),
+        decoration: InputDecoration(
+          hintText: hintText,
+
+          labelText: labelText,
+
+          prefixText: prefixText,
+          prefixStyle: TextStyle(color: Colors.black),// Set the prefixText value
+          filled: true,
+          fillColor: Colors.grey[200],
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(
+                color: Colors.black), // Set the outline border color
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: const BorderSide(
+                color: Colors.black), // Set the outline border color
+          ),
+        ),
+      ),
+    );
+  }
+}

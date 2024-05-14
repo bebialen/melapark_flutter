@@ -24,6 +24,11 @@ class VehicleNumberTextField extends StatelessWidget {
       child: Column(
         // mainAxisAlignment: MainAxisAlignment.start,
         children: [
+          Container(
+            padding: EdgeInsets.fromLTRB(0, 0, 165, 10),
+            child: Text('Vehicle Number'),
+
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

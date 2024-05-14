@@ -7,7 +7,6 @@ import 'package:toggle_switch/toggle_switch.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
-import '../../../../../core/constants/constants.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
 import '../widgets/vehicle_number_textfield.dart';
@@ -226,18 +225,17 @@ class _ChangeVehicleDetailsWidgetState
             const SizedBox(
               height: 10,
             ),
-            ElevatedButton(
-                onPressed: () {
-                  String concatenatedText =
-                      '${controller1.text}${controller2.text}${controller3.text}';
-                  if (selectedVehicleType != null &&
-                      selectedVehicleSegment != null) {
-                    // context.read<RemoteSaveVehicleDetailsBloc>().add(
-                    //     SaveVehicleDetailsEvent(selectedVehicleType!,
-                    //         selectedVehicleSegment!, concatenatedText, 1, 1));
-                  }
-                },
-                child: const Text('Save'))
+            // ElevatedButton(
+            //     onPressed: () {
+            //       // String concatenatedText =
+            //       //     '${controller1.text}${controller2.text}${controller3.text}';
+            //       // if (selectedVehicleType != null &&
+            //       //     selectedVehicleSegment != null) {
+            //         context.read<RemoteSaveVehicleDetailsBloc>().add(
+            //             SaveVehicleDetailsEvent());
+            //       // }
+            //     },
+            //     child: const Text('Save'))
           ],
         )
       ],

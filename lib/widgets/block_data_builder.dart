@@ -166,8 +166,9 @@ class ParkingSpaceList extends StatelessWidget {
     final lat = '8.515786375076232';
     final lng = '76.89761254257218';
     final orgId = organizations?[index].id;
-
-    context.read<RemoteGetParkingsListBloc>().add(GetParkingsList(token.toString(), lat, lng, orgId!));
+    context
+        .read<RemoteGetParkingsListBloc>()
+        .add(GetParkingsList(token.toString(), lat, lng, orgId!));
     context.pushNamed(RouterPath.parkingsLists, extra: organization);
   }
 }

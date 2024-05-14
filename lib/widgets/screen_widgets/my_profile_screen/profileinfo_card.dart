@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
 
-import '../../../core/constants/text_constants.dart';
 import '../../../models/GetProfileDetails.dart';
 
 class PersonalInfoCard extends StatelessWidget {
   final String profileImage; // Image path for the profile picture
   final String profileName; // Title, e.g., name
-  final String email; // Subtitle, e.g., email
+  final String email;
+  final String phone;// Subtitle, e.g., email
 
   const PersonalInfoCard({
     Key? key,
     required this.profileImage,
     required this.profileName,
     required this.email,
+    required this.phone
   }) : super(key: key);
 
   @override
@@ -29,7 +31,7 @@ class PersonalInfoCard extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, //Adjust alignment as needed
                 children: <Widget>[
-                  const Text(personalInfo),
+                  const Text('Personal Info'),
                 ],
               ),
             ),
@@ -80,7 +82,15 @@ class PersonalInfoCard extends StatelessWidget {
                     backgroundImage: NetworkImage(profileImage), // Load image from network
                   ),
                   title: Text(profileName,),
-                  subtitle: Text(email),
+                  subtitle: Column(
+                    children: [
+                      Text(email),
+                      SizedBox(height: 3,),
+                      Container(
+                        padding: EdgeInsets.fromLTRB(0, 0, 70, 0),
+                          child: Text(phone))
+                    ],
+                  ),
                   trailing: Padding(
                     padding: const EdgeInsets.fromLTRB(0,0, 20,15),
                     child: SizedBox(
