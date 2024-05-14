@@ -12,10 +12,10 @@ class RemoteGetEnterpriseDetailsBloc
 
   RemoteGetEnterpriseDetailsBloc(this._getEnterpriseDetailsUseCase)
       : super(const RemoteGetEnterpriseDetailsLoading()) {
-    on<getEnterpriseDetails>(onGetEnterpriseDetails);
+    on<GetEnterpriseDetails>(onGetEnterpriseDetails);
   }
 
-  void onGetEnterpriseDetails(getEnterpriseDetails event,
+  void onGetEnterpriseDetails(GetEnterpriseDetails event,
       Emitter<RemoteGetEnterpriseDetailsState> emit) async {
     final dataState = await _getEnterpriseDetailsUseCase.call();
     if (dataState is DataSuccess && dataState.data!.status) {

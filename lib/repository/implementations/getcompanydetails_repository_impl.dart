@@ -2,13 +2,14 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/getcompanydetailsmodel.dart';
-import '../getcompanydetails_rpository.dart';
+import '../getcompanydetails_repository.dart';
 
 class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
   final BookingsService _getcompanydetailsservice;
@@ -20,7 +21,7 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
 
       final httpResponse = await _getcompanydetailsservice.getCompanyDetails(
         token: token,
-      //  orgid: OrgId,
+        orgid: orgId,
       );
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok) {

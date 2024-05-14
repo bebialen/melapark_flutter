@@ -10,19 +10,24 @@ import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dar
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/repository/Booking_payment_repository.dart';
+import 'package:winpark/repository/deleteorgdetails_repository.dart';
 import 'package:winpark/repository/implementations/booking_payment_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/deleteorgdetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/pastbooking_repository_impl.dart';
+import 'package:winpark/repository/implementations/saveorgdetails_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
 import 'package:winpark/repository/pastbooking_repository.dart';
 import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
 import 'package:winpark/repository/mybookingdetail_repository.dart';
+import 'package:winpark/repository/saveorgdetails_repository.dart';
 
 import 'package:winpark/usecases/bookingpayment_usecase.dart';
+import 'package:winpark/usecases/deleteorgdetails.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -43,7 +48,7 @@ import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/repository/changevehicledetails_repository.dart';
 import 'package:winpark/repository/getProfileDetails_repository.dart';
-import 'package:winpark/repository/getcompanydetails_rpository.dart';
+import 'package:winpark/repository/getcompanydetails_repository.dart';
 import 'package:winpark/repository/getenterprisedetails_repository.dart';
 import 'package:winpark/repository/getorgdetails_repository.dart';
 
@@ -67,8 +72,10 @@ import 'package:winpark/usecases/get_parkingspace.dart';
 import 'package:winpark/usecases/get_vehicledetails.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 import 'package:winpark/usecases/changevehicledetails.dart';
+import 'package:winpark/usecases/saveorgdetails.dart';
 import 'package:winpark/usecases/savevehicledetails.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
+import 'blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import 'blocks/getmybookingdetail/mybookingdetail_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
@@ -83,6 +90,7 @@ import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'blocks/pastbooking/remote_pastbooking_event.dart';
+import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'usecases/request_location_service.dart';
 import 'blocks/location/location_services_bloc.dart';
@@ -181,6 +189,18 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetOrgDetailsUseCase>(GetOrgDetailsUseCase(sl()));
   sl.registerFactory<RemoteGetOrgDetailsBloc>(
       () => RemoteGetOrgDetailsBloc(sl()));
+
+  sl.registerSingleton<SaveOrgDetailsRepository>(
+      SaveOrgDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<SaveOrgDetailsUsecase>(SaveOrgDetailsUsecase(sl()));
+  sl.registerFactory<RemoteSaveOrgDetailsBloc>(
+          () => RemoteSaveOrgDetailsBloc(sl()));
+
+  sl.registerSingleton<DeleteOrgDetailsRepository>(
+      DeleteOrgDetailsRepositoryImpl(sl()));
+  sl.registerSingleton<DeleteOrgDetailsUsecase>(DeleteOrgDetailsUsecase(sl()));
+  sl.registerFactory<RemoteDeleteOrgDetailsBloc>(
+          () => RemoteDeleteOrgDetailsBloc(sl()));
 
   sl.registerSingleton<GetEnterpriseDetailsRepository>(
       GetEnterpriseRepositoryImpl(sl()));

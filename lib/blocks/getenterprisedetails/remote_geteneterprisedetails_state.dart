@@ -5,7 +5,7 @@ import '../../models/getenterprisedetailsmodel.dart';
 import '../../models/getorgdetailsmodel.dart';
 
 abstract class RemoteGetEnterpriseDetailsState extends Equatable {
-  final GetEnterpriseDetailsApiResponse? getEnterpriseDetailsApiResponse;
+  final GetEnterpriseDetailsResponse? getEnterpriseDetailsApiResponse;
   final DioException? error;
   const RemoteGetEnterpriseDetailsState({this.getEnterpriseDetailsApiResponse, this.error});
 
@@ -19,7 +19,7 @@ class RemoteGetEnterpriseDetailsLoading extends RemoteGetEnterpriseDetailsState 
 
 class RemoteGetEnterpriseDetailsDone extends RemoteGetEnterpriseDetailsState {
   const RemoteGetEnterpriseDetailsDone(
-      GetEnterpriseDetailsApiResponse getEnterpriseDetails)
+      GetEnterpriseDetailsResponse getEnterpriseDetails)
       : super(getEnterpriseDetailsApiResponse: getEnterpriseDetails);
 }
 

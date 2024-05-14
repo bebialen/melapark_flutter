@@ -277,7 +277,7 @@ class _BookingsService implements BookingsService {
   }
 
   @override
-  Future<HttpResponse<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails(
+  Future<HttpResponse<GetEnterpriseDetailsResponse>> getEnterpriseDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'token': token};
@@ -285,7 +285,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<GetEnterpriseDetailsApiResponse>>(Options(
+        _setStreamType<HttpResponse<GetEnterpriseDetailsResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
@@ -301,7 +301,7 @@ class _BookingsService implements BookingsService {
               _dio.options.baseUrl,
               baseUrl,
             ))));
-    final value = GetEnterpriseDetailsApiResponse.fromJson(_result.data!);
+    final value = GetEnterpriseDetailsResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
@@ -610,6 +610,88 @@ class _BookingsService implements BookingsService {
               baseUrl,
             ))));
     final value = BookingCancelApiResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<SaveOrgDetailsApiResponse>> saveOrgDetails({
+    String? token,
+    String? orgid,
+    String? email,
+    String? empid,
+    int? compid,
+    int? edit,
+    int? id,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'orgid': orgid,
+      'email': email,
+      'empid': empid,
+      'compid': compid,
+      'edit': edit,
+      'id': id,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<SaveOrgDetailsApiResponse>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_saveorgdetails',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = SaveOrgDetailsApiResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<DeleteOrgDetailsResponse>> deleteOrgDetails({
+    String? token,
+    int? id,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'id': id,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<DeleteOrgDetailsResponse>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_deleteorgdetails',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = DeleteOrgDetailsResponse.fromJson(_result.data!);
     final httpResponse = HttpResponse(value, _result);
     return httpResponse;
   }
