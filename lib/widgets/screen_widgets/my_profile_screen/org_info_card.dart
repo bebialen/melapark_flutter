@@ -45,6 +45,8 @@ class OrgInfoCard extends StatelessWidget {
                       onPressed: () {
                         // Navigate to the ProfileEditWidget page
                         // context.pushNamed(RouterPath.editVehicle);
+                            context.pushNamed(RouterPath.orgDetails);
+
                       },
 
                       style: ElevatedButton.styleFrom(

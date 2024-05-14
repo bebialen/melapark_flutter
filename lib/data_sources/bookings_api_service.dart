@@ -20,6 +20,8 @@ import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
 import '../models/post/BookingStartedModel.dart';
+import '../models/post/DeleteOrgDetailsmodel.dart';
+import '../models/post/saveOrgDetailsModel.dart';
 import '../models/post/savevehicledetails_response_model.dart';
 part 'bookings_api_service.g.dart';
 
@@ -80,7 +82,7 @@ abstract class BookingsService {
   });
 
   @GET('/api//usr_getenterprise')
-  Future<HttpResponse<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails({
+  Future<HttpResponse<GetEnterpriseDetailsResponse>> getEnterpriseDetails({
     @Query("token") String? token,
   });
 
@@ -174,6 +176,24 @@ abstract class BookingsService {
     @Field("paymentid") String? paymentid,
     @Field("razorpayid") String? razorpayid,
   });
+
+  @POST('/api/usr_saveorgdetails')
+  Future<HttpResponse<SaveOrgDetailsApiResponse>> saveOrgDetails({
+    @Field("token") String? token,
+    @Field("orgid") String? orgid,
+    @Field('email') String? email,
+    @Field('empid') String? empid,
+    @Field('compid') int? compid,
+    @Field('edit') int? edit,
+    @Field('id') int? id,
+  });
+
+  @POST('/api/usr_deleteorgdetails')
+  Future<HttpResponse<DeleteOrgDetailsResponse>> deleteOrgDetails({
+    @Field("token") String? token,
+    @Field('id') int? id,
+  });
+
 
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(

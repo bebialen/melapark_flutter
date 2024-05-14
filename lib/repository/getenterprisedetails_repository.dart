@@ -7,5 +7,5 @@ import '../models/getenterprisedetailsmodel.dart';
 
 
 abstract class GetEnterpriseDetailsRepository {
-  Future<DataState<GetEnterpriseDetailsApiResponse>> getEnterpriseDetails();
+  Future<DataState<GetEnterpriseDetailsResponse>> getEnterpriseDetails();
 }

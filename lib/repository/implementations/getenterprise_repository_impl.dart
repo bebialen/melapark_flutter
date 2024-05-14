@@ -13,7 +13,7 @@ class GetEnterpriseRepositoryImpl implements GetEnterpriseDetailsRepository {
   final BookingsService _getenterprisedetailsservice;
   GetEnterpriseRepositoryImpl(this._getenterprisedetailsservice);
   @override
-  Future<DataState<GetEnterpriseDetailsApiResponse>>
+  Future<DataState<GetEnterpriseDetailsResponse>>
       getEnterpriseDetails() async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
