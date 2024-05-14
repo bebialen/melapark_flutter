@@ -5,9 +5,9 @@ class CustomBottomTicketPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
-      color: Colors.white,
-      shadowColor: Colors.white,
-      surfaceTintColor: Colors.white,
+      color: booking_white,
+      shadowColor: booking_white,
+      surfaceTintColor: booking_white,
       padding: EdgeInsets.all(8),
       elevation: 8.0,
       child: Row(

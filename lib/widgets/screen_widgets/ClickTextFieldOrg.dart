@@ -57,11 +57,11 @@ class ClickTextFieldOrg extends StatelessWidget {
                     contentPadding: const EdgeInsets.symmetric(horizontal: 20),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.black),
+                      borderSide: const BorderSide(color: background_black),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.black),
+                      borderSide: const BorderSide(color: background_black),
                     ),
                     suffixIcon: Icon(Icons.arrow_drop_down),
                   ),
@@ -98,11 +98,11 @@ class ClickTextFieldOrg extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 20),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
-                          borderSide: const BorderSide(color: Colors.black),
+                          borderSide: const BorderSide(color: background_black),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
-                          borderSide: const BorderSide(color: Colors.black),
+                          borderSide: const BorderSide(color: background_black),
                         ),
                         suffixIcon: Icon(Icons.arrow_drop_down),
                       ),
@@ -149,7 +149,7 @@ class ClickTextFieldOrg extends StatelessWidget {
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
-              borderSide: const BorderSide(color: Colors.black),
+              borderSide: const BorderSide(color: background_black),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),

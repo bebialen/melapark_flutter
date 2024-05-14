@@ -8,6 +8,7 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import '../core/constants/Ui_Colors.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
 class ChangeVehicleDetailsPage extends StatefulWidget {
@@ -70,7 +71,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                     },
                     child: const Text(
                       'Save',
-                      style: TextStyle(color: Colors.green),
+                      style: TextStyle(color: green),
                     ),
                   )
                 ],

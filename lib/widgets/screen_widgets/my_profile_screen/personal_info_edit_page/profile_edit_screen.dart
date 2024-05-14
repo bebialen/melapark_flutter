@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
 
 import 'package:winpark/core/constants/text_constants.dart';
@@ -46,7 +47,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: booking_white,
         title: Text(changeProfile),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
@@ -95,7 +96,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             },
             child: Text(
               save,
-              style: TextStyle(color: Colors.black),
+              style: TextStyle(color: background_black),
             ),
           ),
         ],

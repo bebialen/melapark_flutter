@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
 
@@ -22,7 +23,7 @@ class PersonalInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        color: Colors.white,
+        color: booking_white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -106,7 +107,7 @@ class PersonalInfoCard extends StatelessWidget {
                           );
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
+                          backgroundColor: booking_white,
                           padding: EdgeInsets.fromLTRB(0,10,0,10),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),

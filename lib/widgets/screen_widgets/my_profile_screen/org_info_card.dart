@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import '../../../core/constants/text_constants.dart';
 import '../EditOrgDetailsWidget.dart';
-import '../my_profile_screen/colours.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/pill_button.dart';
 
@@ -20,7 +20,7 @@ class OrgInfoCard extends StatelessWidget {
     return Center(
 
       child: Card(
-        color: Colors.white,
+        color: booking_white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -50,7 +50,7 @@ class OrgInfoCard extends StatelessWidget {
                       },
 
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.white,
+                        backgroundColor: booking_white,
 
                         padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
@@ -92,12 +92,12 @@ class OrgInfoCard extends StatelessWidget {
                 return ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    backgroundColor: Colors.lightGreen,
+                    backgroundColor: green_light,
                     child: Padding(
                       padding: const EdgeInsets.all(8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/organization_icon_new.png'),
-                        color: Colors.green.shade800,
+                        color: booking_green500,
                       ),
                     ),
                   ),

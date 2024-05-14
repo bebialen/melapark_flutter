@@ -7,7 +7,6 @@ import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
-import 'package:winpark/widgets/notification.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -51,7 +50,7 @@ class _LoginScreenState extends State<LoginScreen> {
         listener: (context, state) {
           if (state is AuthStateInit) {
             const CircularProgressIndicator(
-              color: Colors.black87,
+              color: background_black,
             );
           } else {
             context.pushNamed(RouterPath.verifyOtp,
@@ -77,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Image.asset(AssetsConstants.logo,
-                            height: 100, color: const Color(0xffADDE8C)),
+                            height: 100, color: green_light),
                       ],
                     ),
                     const Padding(
@@ -88,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             contin,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: booking_white,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w300,
                             ),
@@ -96,7 +95,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           Text(
                             login,
                             style: TextStyle(
-                              color: Colors.white,
+                              color: booking_white,
                               fontSize: 30.0,
                               fontWeight: FontWeight.bold,
                             ),
@@ -109,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Container(
                 padding: const EdgeInsets.all(20.0),
-                color: Colors.white,
+                color: booking_white,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -119,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: Colors.black,
+                        color: background_black,
                       ),
                       keyboardType: TextInputType.phone,
                       textAlign: TextAlign.start,
@@ -145,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w500,
-                                  color: Colors.black,
+                                  color: background_black,
                                 ),
                               )
                             ],
@@ -154,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         prefixStyle: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
-                          color: Colors.black,
+                          color: background_black,
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(20.0),
@@ -183,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 16.0),
                     CustomButton(
                       shape: ButtonShape.rounded,
-                      color: const Color(0xff3E7C0F),
+                      color: booking_green,
                       text: logn,
                       onPressed: () {
                         context.read<AuthenticationBloc>().add(
@@ -196,19 +195,19 @@ class _LoginScreenState extends State<LoginScreen> {
                             );
                       },
                       height: 44,
-                      textColor: Colors.white,
+                      textColor: booking_white,
                     ),
                     const SizedBox(height: 16.0),
                     const Text(or),
                     const SizedBox(height: 16.0),
                     CustomButton(
                       shape: ButtonShape.rounded,
-                      color: Colors.white,
+                      color: booking_white,
                       text: continueWithGoogle,
                       iconPath: AssetsConstants.google,
                       onPressed: () {},
                       height: 44,
-                      textColor: Colors.grey,
+                      textColor: booking_grey,
                     ),
                     const SizedBox(height: 16.0),
                     GestureDetector(

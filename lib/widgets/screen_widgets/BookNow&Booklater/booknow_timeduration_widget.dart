@@ -171,7 +171,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     ),
                     // Duration section
                     Card(
-                      color: Colors.white,
+                      color: booking_white,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 25),
                         decoration: BoxDecoration(

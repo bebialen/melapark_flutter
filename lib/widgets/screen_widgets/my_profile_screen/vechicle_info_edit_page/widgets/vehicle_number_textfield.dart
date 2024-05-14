@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../../Custom_list.dart';
 
@@ -43,15 +44,15 @@ class VehicleNumberTextField extends StatelessWidget {
                   controller: controller1,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: Colors.grey[200],
+                    fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.black),
+                      borderSide: const BorderSide(color: background_black),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: green_lg),
+                      borderSide: const BorderSide(color: booking_green),
                     ),
                   ),
                 ),
@@ -67,15 +68,15 @@ class VehicleNumberTextField extends StatelessWidget {
                   controller: controller2,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: Colors.grey[200],
+                    fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 5),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.black),
+                      borderSide: const BorderSide(color: background_black),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.green),
+                      borderSide: const BorderSide(color: green),
                     ),
                   ),
                 ),
@@ -92,15 +93,15 @@ class VehicleNumberTextField extends StatelessWidget {
                   controller: controller3,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor: Colors.grey[200],
+                    fillColor:booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.black),
+                      borderSide: const BorderSide(color: background_black),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Colors.lightGreen),
+                      borderSide: const BorderSide(color: green_light),
                     ),
                   ),
                 ),

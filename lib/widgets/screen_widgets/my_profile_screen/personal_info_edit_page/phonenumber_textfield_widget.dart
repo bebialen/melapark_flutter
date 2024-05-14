@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class PhoneNumberTextField extends StatelessWidget {
   final String? hintText;
@@ -36,19 +37,19 @@ class PhoneNumberTextField extends StatelessWidget {
           labelText: labelText,
 
           prefixText: prefixText,
-          prefixStyle: TextStyle(color: Colors.black),// Set the prefixText value
+          prefixStyle: TextStyle(color: background_black),// Set the prefixText value
           filled: true,
-          fillColor: Colors.grey[200],
+          fillColor: booking_grey200,
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(
-                color: Colors.black), // Set the outline border color
+                color: background_black), // Set the outline border color
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(
-                color: Colors.black), // Set the outline border color
+                color: background_black), // Set the outline border color
           ),
         ),
       ),
