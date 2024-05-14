@@ -4,17 +4,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/core/constants/notificationconstants.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
-class ChangeVehicleDetailsPage extends StatelessWidget {
+class ChangeVehicleDetailsPage extends StatefulWidget {
   const ChangeVehicleDetailsPage({Key? key}) : super(key: key);
 
+  @override
+  _ChangeVehicleDetailsPageState createState() =>
+      _ChangeVehicleDetailsPageState();
+}
+
+class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   @override
   Widget build(BuildContext context) {
     return BlocListener<RemoteSaveVehicleDetailsBloc,
@@ -46,8 +49,7 @@ class ChangeVehicleDetailsPage extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () {
-                      context
-                          .read<RemoteSaveVehicleDetailsBloc>()
+                      context.read<RemoteSaveVehicleDetailsBloc>()
                           .add(SaveVehicleDetailsEvent());
                     },
                     child: const Text(

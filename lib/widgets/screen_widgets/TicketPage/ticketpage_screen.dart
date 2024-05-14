@@ -46,7 +46,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             if (state is MyBookingDetailDone) {
               final bookingDetail =
                   state.getMyBookingDetailApiResponse?.myBookingDetails[0];
-              print('bookingDetail-----------:${bookingDetail}');
+              print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
+              print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
               return TicketLayoutWidget(
                 paymentID: bookingDetail?.paymentId?.toString() ?? '',
                 name: bookingDetail?.fullName ?? '',

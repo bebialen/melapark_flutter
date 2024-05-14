@@ -40,7 +40,8 @@ class TicketSlotWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
+                    padding: const EdgeInsets.only(
+                        bottom: 4.0), // Padding around each text
                     child: Text(
                       startDate,
                       style: TextStyle(
@@ -51,7 +52,8 @@ class TicketSlotWidget extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
+                    padding: const EdgeInsets.only(
+                        bottom: 4.0), // Padding around each text
                     child: Text(
                       'Duration: $duration',
                       style: TextStyle(
@@ -62,7 +64,8 @@ class TicketSlotWidget extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
+                    padding: const EdgeInsets.only(
+                        bottom: 4.0), // Padding around each text
                     child: Text(
                       endDate,
                       style: TextStyle(
@@ -75,42 +78,47 @@ class TicketSlotWidget extends StatelessWidget {
                 ],
               ),
               Column(
-                children: [
-                  Image.asset(
-                    'assets/images/location-pin.png',
-                    height: 75,
-                    width: 75,
-                  ),
-                ],
-              ),
-
-              Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
-                    child: Text(
-                      parkinglotName,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Colors.white,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
+                        child: Text(
+                          parkinglotName,softWrap: true,
+                          maxLines: 3,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 4.0), // Padding around each text
-                    child: Text(
-                      parkingNumber,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 14,
-                        color: Colors.white,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(
+                            bottom: 4.0), // Padding around each text
+                        child: Text(
+                          parkingNumber,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: Colors.white,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-
-
+                      Image.asset(
+                        'assets/images/location-pin.png',
+                        height: 75,
+                        width: 75,
+                      ),
+                    ],
+                  )
                 ],
               ),
             ],
