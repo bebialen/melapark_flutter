@@ -14,9 +14,9 @@ class DefaultPillButton extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: green_light, // Assuming green color
+        color: pill, // Assuming green color
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: green), // Assuming light green color
+        border: Border.all(color: pill), // Assuming light green color
       ),
       child: Text(
         defaultpill,

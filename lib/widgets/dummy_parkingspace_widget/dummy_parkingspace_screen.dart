@@ -411,7 +411,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     (context, index) {
                       final parkingSpace = parkingSpaces[index];
                       return Card(
-                        color: Colors.white,
+                        color: booking_white,
                         margin: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 10),
                         elevation: 10,

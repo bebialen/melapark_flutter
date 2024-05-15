@@ -19,7 +19,7 @@ class PillTag extends StatelessWidget {
         height: 30, // Adjust height as needed
         width: 70, // Adjust width as needed
         decoration: BoxDecoration(
-          color:  Colors.green,
+          color: green,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: green),
         ),
