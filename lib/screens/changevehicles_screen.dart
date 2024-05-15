@@ -8,6 +8,8 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import '../blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
+import '../blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
 class ChangeVehicleDetailsPage extends StatefulWidget {
@@ -54,7 +56,10 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 title: const Text('Vehicle'),
                 actions: [
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.read<RemoteDeleteVehicleDetailsBloc>()
+                          .add(DeleteVehicleDetailsEvent());
+                    },
                     icon: const Icon(Icons.delete),
                   ),
                   TextButton(

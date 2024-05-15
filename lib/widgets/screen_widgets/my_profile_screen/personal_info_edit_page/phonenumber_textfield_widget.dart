@@ -19,37 +19,36 @@ class PhoneNumberTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        // Handle tap event here, you can implement your logic
-        context.go('/non-auth/verify-otp');
+    return TextFormField(
+      onTap: (){
+        print('hello');
+        // context.go('/non-auth/verify-otp');
       },
-      child: TextFormField(
-        controller: controller,
-        obscureText: obscureText,
-        maxLength: 10,
+      readOnly: true,
+      controller: controller,
+      obscureText: obscureText,
+      maxLength: 10,
 
-        keyboardType: TextInputType.numberWithOptions(),
-        decoration: InputDecoration(
-          hintText: hintText,
+      keyboardType: TextInputType.numberWithOptions(),
+      decoration: InputDecoration(
+        hintText: hintText,
 
-          labelText: labelText,
+        labelText: labelText,
 
-          prefixText: prefixText,
-          prefixStyle: TextStyle(color: Colors.black),// Set the prefixText value
-          filled: true,
-          fillColor: Colors.grey[200],
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(
-                color: Colors.black), // Set the outline border color
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(
-                color: Colors.black), // Set the outline border color
-          ),
+        prefixText: prefixText,
+        prefixStyle: TextStyle(color: Colors.black),// Set the prefixText value
+        filled: true,
+        fillColor: Colors.grey[200],
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(
+              color: Colors.black), // Set the outline border color
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(
+              color: Colors.black), // Set the outline border color
         ),
       ),
     );

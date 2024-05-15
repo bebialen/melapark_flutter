@@ -51,9 +51,12 @@ class _ChangeVehicleDetailsWidgetState
                     children: [
                       GFButton(
                         onPressed: () {
+
                           setState(() {
+                            showBottomWidget = false;
                             if (selectedVehicleIndex == index) {
                               showBottomWidget = !showBottomWidget;
+                              selectedVehicleIndex = index;
 
                               // If the button is already selected, just toggle the widget visibility
                             } else {
@@ -66,13 +69,13 @@ class _ChangeVehicleDetailsWidgetState
                                   vehicle.vehicleNo?.substring(5);
 
                               selectedVehicleIndex = index;
-                              // showBottomWidget = true;
+                              // showBottomWidget = !showBottomWidget;
                             }
                           });
                         },
                         text: vehicle.vehicleNo ?? '',
                         shape: GFButtonShape.pills,
-                        type: GFButtonType.outline,
+                        type: GFButtonType.solid,
                         color: selectedVehicleIndex == index
                             ? Colors.green
                             : Colors.grey, // Change color based on selection
@@ -90,10 +93,13 @@ class _ChangeVehicleDetailsWidgetState
             IconButton(
               onPressed: () {
                 setState(() {
+                  initialControllerText1='';
+                  initialControllerText2='';
                   initialControllerText3 = '';
 
                   // selectedVehicleIndex = -1;
                   showBottomWidget = !showBottomWidget;
+                  showBottomWidget = true;
                   // Handle logic for adding new vehicle
                 });
 
