@@ -60,7 +60,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   ),
                   TextButton(
                     onPressed: () {
-
                       context.read<RemoteSaveVehicleDetailsBloc>()
                           .add(SaveVehicleDetailsEvent());
                       setState(() {

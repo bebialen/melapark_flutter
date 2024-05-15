@@ -4,10 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../blocks/bookings/remote_booking_event.dart';
+import '../../../blocks/bookings/remote_bookings_bloc.dart';
 import '../../../blocks/bookings/remote_bookings_state.dart';
 import '../../../blocks/pastbooking/remote_pastbooking_event.dart';
+import '../../../blocks/pastbooking/remote_pastbookings_bloc.dart';
 import '../../../blocks/pastbooking/remote_pastbookings_state.dart';
 import '../../../core/constants/text_constants.dart';
+import '../../../injection_container.dart';
 import '../../Custom_list.dart';
 import '../pastbookinglist.dart';
 
@@ -21,7 +24,16 @@ class MyBookinglist extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DefaultTabController(
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<RemoteBookingsBloc>(
+          create: (context) => sl()..add(const GetBookings()),
+        ),
+        BlocProvider<RemotePastBookingsBloc>(
+          create: (context) => sl()..add(const GetPastBookings()),
+        ),
+      ],
+    child: DefaultTabController(
       length: myTabs.length,
       child: Scaffold(
         appBar: AppBar(
@@ -90,6 +102,7 @@ class MyBookinglist extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }
