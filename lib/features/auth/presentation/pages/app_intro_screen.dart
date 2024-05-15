@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 
@@ -31,13 +32,13 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
       titleTextStyle: TextStyle(fontSize: 28.0, fontWeight: FontWeight.w700),
       bodyTextStyle: bodyStyle,
       bodyPadding: EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 16.0),
-      pageColor: Colors.white,
+      pageColor: booking_white,
       imagePadding: EdgeInsets.zero,
     );
 
     return IntroductionScreen(
       key: introKey,
-      globalBackgroundColor: Colors.white,
+      globalBackgroundColor:booking_white,
       allowImplicitScrolling: false,
       autoScrollDuration: 500000,
       infiniteAutoScroll: false,
@@ -50,7 +51,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
           bodyWidget: const Text(
             parkVehicle,
             style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
+                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
           ),
         ),
         PageViewModel(
@@ -60,7 +61,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
           bodyWidget: const Text(
             para1,
             style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
+                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
           ),
         ),
         PageViewModel(
@@ -70,7 +71,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
           bodyWidget: const Text(
             para2,
             style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: Colors.grey),
+                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
           ),
         ),
       ],
@@ -92,7 +93,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
           : const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 4.0),
       dotsDecorator: const DotsDecorator(
         size: Size(10.0, 10.0),
-        color: Color(0xFFBDBDBD),
+        color: green,
         activeSize: Size(22.0, 10.0),
         activeShape: RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(25.0)),

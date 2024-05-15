@@ -6,6 +6,9 @@ import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
+import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
@@ -51,9 +54,13 @@ class _ChangeVehicleDetailsWidgetState
                     children: [
                       GFButton(
                         onPressed: () {
+                          context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
 
+                          // print(vehicle.id);
                           setState(() {
-                            showBottomWidget = false;
+
+
+                            showBottomWidget=true;
                             if (selectedVehicleIndex == index) {
                               showBottomWidget = !showBottomWidget;
                               selectedVehicleIndex = index;
@@ -77,8 +84,8 @@ class _ChangeVehicleDetailsWidgetState
                         shape: GFButtonShape.pills,
                         type: GFButtonType.solid,
                         color: selectedVehicleIndex == index
-                            ? Colors.green
-                            : Colors.grey, // Change color based on selection
+                            ? green
+                            : booking_grey, // Change color based on selection
                       ),
                     ],
                   ),
@@ -126,12 +133,9 @@ class _ChangeVehicleDetailsWidgetState
       'Sedan'
     ];
 
-    TextEditingController controller1 =
-        TextEditingController(text: initialControllerText1);
-    TextEditingController controller2 =
-        TextEditingController(text: initialControllerText2);
-    TextEditingController controller3 =
-        TextEditingController(text: initialControllerText3);
+    TextEditingController controller1 = TextEditingController(text: initialControllerText1);
+    TextEditingController controller2 = TextEditingController(text: initialControllerText2);
+    TextEditingController controller3 = TextEditingController(text: initialControllerText3);
 
     return Column(
       children: [
@@ -149,6 +153,7 @@ class _ChangeVehicleDetailsWidgetState
               labelText: 'Vehicle Type',
               hintText: 'Select',
               onChanged: (newValue) {
+
                 print("setting veh no$newValue");
                 context
                     .read<RemoteSaveVehicleDetailsBloc>()
@@ -214,12 +219,12 @@ class _ChangeVehicleDetailsWidgetState
               minWidth: 90.0,
               cornerRadius: 20.0,
               activeBgColors: [
-                [Colors.green[800]!],
-                [Colors.green[800]!]
+                [green],
+                [green]
               ],
-              activeFgColor: Colors.white,
-              inactiveBgColor: Colors.grey,
-              inactiveFgColor: Colors.white,
+              activeFgColor:booking_white,
+              inactiveBgColor: booking_grey,
+              inactiveFgColor: booking_white,
               totalSwitches: 2,
               labels: ['Yes', 'No'],
               radiusStyle: true,
@@ -233,17 +238,17 @@ class _ChangeVehicleDetailsWidgetState
             const SizedBox(
               height: 10,
             ),
-            // ElevatedButton(
-            //     onPressed: () {
-            //       // String concatenatedText =
-            //       //     '${controller1.text}${controller2.text}${controller3.text}';
-            //       // if (selectedVehicleType != null &&
-            //       //     selectedVehicleSegment != null) {
-            //         context.read<RemoteSaveVehicleDetailsBloc>().add(
-            //             SaveVehicleDetailsEvent());
-            //       // }
-            //     },
-            //     child: const Text('Save'))
+              // ElevatedButton(
+              //     onPressed: () {
+              //       // String concatenatedText =
+              //       //     '${controller1.text}${controller2.text}${controller3.text}';
+              //       // if (selectedVehicleType != null &&
+              //       //     selectedVehicleSegment != null) {
+              //         context.read<RemoteSaveVehicleDetailsBloc>().add(
+              //             SaveVehicleDetailsEvent());
+              //       // }
+              //     },
+              //     child: const Text('Save'))
           ],
         )
       ],

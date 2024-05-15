@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
-const Color booking_green = Color(0xFF3E7C0F);
-const Color booking_white = Color(0xFFFFFFFF);
+
 
 class ConfirmPayButton extends StatelessWidget {
   final VoidCallback onPressed;

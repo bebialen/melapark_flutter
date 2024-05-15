@@ -7,29 +7,23 @@ import 'package:winpark/core/resources/data_state.dart';
 import '../../usecases/deletevehicledetails.dart';
 import '../../usecases/savevehicledetails.dart';
 
-class RemoteDeleteVehicleDetailsBloc
-    extends Bloc<RemoteDeleteVehicleDetailsEvent, RemoteDeleteVehicleDetailsState> {
+class RemoteDeleteVehicleDetailsBloc extends Bloc<RemoteDeleteVehicleDetailsEvent, RemoteDeleteVehicleDetailsState> {
 
   int? id;
   final DeleteVehicleDetailsUsecase _deleteVehicleDetailsUseCase;
 
-  RemoteDeleteVehicleDetailsBloc(this._deleteVehicleDetailsUseCase)
-      : super(const RemoteDeleteVehicleDetailsLoading()) {
+  RemoteDeleteVehicleDetailsBloc(this._deleteVehicleDetailsUseCase) : super(const RemoteDeleteVehicleDetailsLoading()) {
     on<DeleteVehicleDetailsEvent>(onDeleteVehicleDetails);
-    // on<OnChangeVehType>(onChangeVehType);
-    // on<OnChangeSegment>(onChangeSegment);
-    // on<OnChangeVehNo>(onChangeVehNo);
-    // on<OnChangeVehNo2>(onChangeVehNo2);
-    // on<OnChangeVehNo3>(onChangeVehNo3);
-    // on<OnChangeIsPrimary>(onChangeisPrimary);
-    // on<OnChangeisOwner>(onChangeIsOwner);
+    on<OnChangeId>(onChangeId);
+
   }
 
-  // void onDeleteVehicleDetails(OnDeleteVehicleDetails event,
-  //     Emitter<RemoteDeleteVehicleDetailsState> emit) async {
-  //   print(event.id);
-  //
-  // }
+  void onChangeId(OnChangeId event,
+      Emitter<RemoteDeleteVehicleDetailsState> emit) async {
+    print(event.id);
+    id=event.id;
+
+  }
   //
   // void onChangeSegment(OnChangeSegment event,
   //     Emitter<RemoteSaveVehicleDetailsState> emit) async {
@@ -73,7 +67,8 @@ class RemoteDeleteVehicleDetailsBloc
         id);
     if (dataState is DataSuccess) {
       emit(RemoteDeleteVehicleDetailsDone(dataState.data!));
-      print(dataState);
+      print(dataState.data.toString());
+      print(dataState.data?.response.toString());
     }
     if (dataState is DataSuccess) {
       emit(RemoteDeleteVehicleDetailsLoading());

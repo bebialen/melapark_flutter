@@ -1,12 +1,13 @@
 abstract class RemoteDeleteVehicleDetailsEvent {}
 
 class DeleteVehicleDetailsEvent extends RemoteDeleteVehicleDetailsEvent {
-  DeleteVehicleDetailsEvent();
+  DeleteVehicleDetailsEvent(
+      );
 }
 
-class OnDeleteVehicleDetails extends RemoteDeleteVehicleDetailsEvent {
+class OnChangeId extends RemoteDeleteVehicleDetailsEvent {
   int? id;
-  OnDeleteVehicleDetails(this.id);
+  OnChangeId(this.id);
 }
 //
 // class OnChangeSegment extends RemoteSaveVehicleDetailsEvent {

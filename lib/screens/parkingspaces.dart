@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/block_data_builder.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/location/location_services_bloc.dart';
@@ -45,14 +46,14 @@ class Parkingspaces extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 19.0),
                 child: Text(
                   locationName,
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: booking_white),
                 ),
               ),
               const Padding(
                 padding: EdgeInsets.only(left: 5.0),
                 child: Icon(
                   Icons.location_on,
-                  color: Colors.white,
+                  color: booking_white,
                 ),
               ),
             ],
@@ -64,14 +65,14 @@ class Parkingspaces extends StatelessWidget {
                 padding: EdgeInsets.only(left: 19.0),
                 child: Text(
                   noGps,
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: booking_white),
                 ),
               ),
               Padding(
                 padding: EdgeInsets.only(left: 5.0),
                 child: Icon(
                   Icons.location_off,
-                  color: Colors.white,
+                  color: booking_white,
                 ),
               ),
             ],

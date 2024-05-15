@@ -76,7 +76,7 @@ class NotificationWidget extends StatelessWidget {
                               margin: const EdgeInsets.fromLTRB(0, 0, 4, 0),
                               child: const Icon(
                                 CupertinoIcons.clock_fill,
-                                color: Colors.green,
+                                color: green,
                                 size: 16,
                               ),
                             ),

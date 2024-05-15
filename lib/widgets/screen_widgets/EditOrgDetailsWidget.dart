@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/models/getorgdetailsmodel.dart';
+import '../../core/constants/Ui_Colors.dart';
 import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import '../../core/constants/text_constants.dart';
@@ -78,7 +79,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget>   {
                 },
                 icon: Icon(Icons.add),
               ),
-              Text((clickAddOrg),style:TextStyle(color: Colors.green,))
+              Text((clickAddOrg),style:TextStyle(color: green,))
             ],
           ),
         ),

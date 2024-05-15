@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/notification.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/notification/remote_notification_bloc.dart';
@@ -22,7 +23,7 @@ class NotificationPage extends StatelessWidget {
                   children: [
                     Text(
                       notifications,
-                      style: TextStyle(color: Colors.white,fontSize: 15,),
+                      style: TextStyle(color: booking_white,fontSize: 15,),
                     ),
                   ],
                 ),

@@ -84,7 +84,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
                   child: Text(
                     confirmPay,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: booking_white,
                       fontSize: 18, // Set font size for button text
                       fontWeight: FontWeight.w300,
                     ),

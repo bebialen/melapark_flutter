@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 class CircularTextField extends StatelessWidget {
   final String? hintText;
@@ -25,13 +26,13 @@ class CircularTextField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
-              color: Colors.black), // Set the outline border color
+              color: background_black), // Set the outline border color
         ),
 
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide: const BorderSide(
-              color: Colors.black), // Set the outline border color
+              color: background_black), // Set the outline border color
         ),
       ),
     );

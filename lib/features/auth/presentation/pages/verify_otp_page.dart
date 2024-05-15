@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
@@ -26,10 +27,10 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     final String? phoneNumber = widget.extraData?['phone'];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: booking_white,
+        surfaceTintColor: booking_white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Color(0xff3E7C0F)),
+          icon: const Icon(Icons.arrow_back, color: booking_green),
           onPressed: () {
             context.pop();
           },
@@ -59,7 +60,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black54),
+                        color: dimblack),
                   ),
                   const SizedBox(height: 0),
                   Text(
@@ -67,7 +68,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: Colors.black54),
+                        color: dimblack),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -81,7 +82,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.normal,
-                        color: Colors.black,
+                        color: background_black,
                       ),
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
@@ -106,7 +107,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   const SizedBox(height: 20),
                   CustomButton(
                     shape: ButtonShape.semiRounded,
-                    color: const Color(0xff3E7C0F),
+                    color: booking_green,
                     text: verify,
                     onPressed: () {
                       context.read<AuthenticationBloc>().add(
@@ -115,7 +116,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     },
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: 50,
-                    textColor: Colors.white,
+                    textColor: booking_white,
                   ),
                   const SizedBox(height: 20),
                   const Padding(
@@ -128,14 +129,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54),
+                              color:dimblack),
                         ),
                         Text(
                           resend,//change if functionality changes
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black54),
+                              color: dimblack),
                         ),
                       ],
                     ),
