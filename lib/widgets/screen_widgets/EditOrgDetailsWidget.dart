@@ -25,7 +25,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget>   {
   bool showAdditionalWidget = false;
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
-
+  //  String ?enterpriseNameController;
+  // String ? organizationNameController;
+  // String ? organizationEmailController;
+  // String ?  employeeIdController;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -55,7 +58,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget>   {
                 text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname.split(' ')[0] ?? '',
                 shape: GFButtonShape.pills,
                 type: GFButtonType.outline,
-                color:  Colors.green,
+                color:  booking_green,
               ),
             ),
           ),
@@ -68,7 +71,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget>   {
               IconButton(
                 onPressed: () {
                   setState(() {
-
+                   // enterpriseNameController='';
+                   //  organizationNameController='';
+                   //  organizationEmailController='';
+                   //  employeeIdController='';
                     // showAdditionalWidget = true;
                     // enableFields = true; // Enable fields when + icon is pressed
                     // isEditing = false; // When + icon is pressed, set to add mode
@@ -115,29 +121,29 @@ class AdditionalWidget extends StatefulWidget {
 }
 
 class _AdditionalWidgetState extends State<AdditionalWidget> {
-  late TextEditingController _enterpriseNameController;
-  late TextEditingController _organizationNameController;
-  late TextEditingController _organizationEmailController;
-  late TextEditingController _employeeIdController;
+  late TextEditingController enterpriseNameController;
+  late TextEditingController organizationNameController;
+  late TextEditingController organizationEmailController;
+  late TextEditingController employeeIdController;
 
   @override
   void initState() {
     super.initState();
     // Initialize controllers with default values
-    _enterpriseNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ?? '');
-    _organizationNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ?? '');
-    _organizationEmailController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].email ?? '');
-    _employeeIdController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].empid ?? '');
+    enterpriseNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ?? '');
+    organizationNameController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ?? '');
+    organizationEmailController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].email ?? '');
+    employeeIdController = TextEditingController(text: widget.getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0].empid ?? '');
   }
 
 
   @override
   void disposeController() {
     // Dispose controllers when the widget is removed from the tree
-    _enterpriseNameController.dispose();
-    _organizationNameController.dispose();
-    _organizationEmailController.dispose();
-    _employeeIdController.dispose();
+    enterpriseNameController.dispose();
+    organizationNameController.dispose();
+    organizationEmailController.dispose();
+    employeeIdController.dispose();
     super.dispose();
   }
 
