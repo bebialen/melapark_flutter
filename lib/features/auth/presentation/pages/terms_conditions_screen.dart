@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/urlConstants.dart';
 
 class TermsConditionsScreen extends StatefulWidget {
@@ -20,19 +21,19 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
       ..loadRequest(
         Uri.parse(UrlConstants.termsNConditions),
       )
-      ..setBackgroundColor(Colors.white);
+      ..setBackgroundColor(booking_white);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.white,
+        backgroundColor: booking_white,
+        surfaceTintColor: booking_white,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
-            color: Color(0xff3E7C0F),
+            color: green,
           ),
           onPressed: () {
             context.pop();

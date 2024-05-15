@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';
@@ -59,7 +60,7 @@ class _SearchBarAppState extends State<SearchBarApp> {
                   prefixIcon: Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(0),
-                    borderSide: BorderSide(color: Colors.black),
+                    borderSide: BorderSide(color: background_black),
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                     vertical: 15, // Adjust the vertical padding as needed

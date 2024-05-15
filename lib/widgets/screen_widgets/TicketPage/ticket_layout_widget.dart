@@ -55,7 +55,7 @@ class TicketLayoutWidget extends StatelessWidget {
                         topLeft: Radius.circular(10),
                         bottomRight: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
-                    color: Colors.white,
+                    color:booking_white,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(15.0),
@@ -73,7 +73,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                         style: TextStyle(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 14,
-                                            color: Colors.black54)),
+                                            color: dimblack)),
                                     SizedBox(
                                       width: 10,
                                     ),
@@ -112,13 +112,27 @@ class TicketLayoutWidget extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
+// <<<<<<< HEAD
+//                                 Column(
+//                                   children: [
+//                                     Text(location,
+//                                         style: TextStyle(
+//                                             fontWeight: FontWeight.w500,
+//                                             fontSize: 16)),
+//                                     Text(parkinglotName,
+//                                         style: TextStyle(
+//                                             fontWeight: FontWeight.w400,
+//                                             fontSize: 14,
+//                                             color: dimblack)),
+//                                   ],
+//                                 )
                                 Text(parkinglotName,
                                     softWrap: true,
                                     maxLines: 3,
                                     style: TextStyle(
                                       color: booking_grey500,
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 16,
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
                                         ))
                               ],
                             ),
@@ -128,7 +142,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                 Text(location,
                                     style: TextStyle(
                                         fontWeight: FontWeight.w400,
-                                        color: Colors.black54,
+                                        color: semiblackshade,
                                         fontSize: 14)),
                               ],
                             ),
@@ -141,7 +155,7 @@ class TicketLayoutWidget extends StatelessWidget {
                             Container(
                               height: 0.5,
                               width: MediaQuery.of(context).size.width - 60,
-                              color: Colors.black12,
+                              color: black12,
                             ),
                           ],
                         ),
@@ -252,7 +266,7 @@ class TicketLayoutWidget extends StatelessWidget {
                             Container(
                               height: 0.5,
                               width: MediaQuery.of(context).size.width - 60,
-                              color: Colors.black12,
+                              color: black12,
                             ),
                           ],
                         ),
@@ -276,7 +290,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                   style: TextStyle(
                                       fontWeight: FontWeight.w400,
                                       fontSize: 12,
-                                      color: Colors.black38)),
+                                      color: dimblack)),
                             ),
                           ],
                         ),
@@ -310,7 +324,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       style: TextStyle(
                                           fontWeight: FontWeight.w400,
                                           fontSize: 14,
-                                          color: Colors.black54)),
+                                          color: dimblack)),
                                 ),
                               ],
                             ),
@@ -347,7 +361,7 @@ class TicketLayoutWidget extends StatelessWidget {
                             Container(
                               height: 0.5,
                               width: MediaQuery.of(context).size.width - 60,
-                              color: Colors.black12,
+                              color: black12,
                             ),
                           ],
                         ),
@@ -366,7 +380,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       style: TextStyle(
                                           fontWeight: FontWeight.w400,
                                           fontSize: 14,
-                                          color: Colors.black54)),
+                                          color: dimblack)),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(
@@ -375,7 +389,7 @@ class TicketLayoutWidget extends StatelessWidget {
                                       style: TextStyle(
                                           fontWeight: FontWeight.w400,
                                           fontSize: 12,
-                                          color: Colors.black38)),
+                                          color: dimblack)),
                                 )
                               ],
                             ),

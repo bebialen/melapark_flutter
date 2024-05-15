@@ -7,9 +7,6 @@ import '../../models/pastbooking_model.dart';
 import 'emptywidget.dart';
 
 const space_md = SizedBox(height: 15);
-const green_lg = Color(0xFF3E7C0F);
-
-const black_md = Color.fromARGB(255, 0, 0, 0); // Define black color
 
 class PastBookingListWidget extends StatelessWidget {
   final PastBookingDetailsApiResponse? pastbookingDetailsApiResponse;
@@ -35,7 +32,7 @@ class PastBookingListWidget extends StatelessWidget {
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(12),
               // Example: 12 as the radius value
-              color: Colors.white,
+              color: booking_white,
               boxShadow: [
                 BoxShadow(
                   color: Color.fromRGBO(0, 0, 0, 0.23),
@@ -87,7 +84,7 @@ class PastBookingListWidget extends StatelessWidget {
 
                       children: [
                         const Icon(Icons.access_time_filled,
-                            size: 12, color: green_lg),
+                            size: 12, color: booking_green),
                         const SizedBox(width: 4),
                         Text(
                             (pastbookingDetailsApiResponse
@@ -95,13 +92,13 @@ class PastBookingListWidget extends StatelessWidget {
                                 "") +
                                 (' - '),
                             style:
-                            const TextStyle(color: green_lg, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12)),
                         Text(
                             pastbookingDetailsApiResponse
                                 ?.bookings[index].endDate ??
                                 "",
                             style:
-                            const TextStyle(color: green_lg, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12)),
                       ],
                     ),
                   ),

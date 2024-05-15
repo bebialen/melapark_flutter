@@ -47,7 +47,7 @@ class TicketSlotWidget extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
-                        color: Colors.white,
+                        color: booking_white,
                       ),
                     ),
                   ),
@@ -59,7 +59,7 @@ class TicketSlotWidget extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
-                        color: Colors.white,
+                        color: booking_white,
                       ),
                     ),
                   ),
@@ -71,7 +71,7 @@ class TicketSlotWidget extends StatelessWidget {
                       style: TextStyle(
                         fontWeight: FontWeight.w400,
                         fontSize: 14,
-                        color: Colors.white,
+                        color: booking_white,
                       ),
                     ),
                   ),
@@ -92,7 +92,7 @@ class TicketSlotWidget extends StatelessWidget {
                           style: TextStyle(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: Colors.white,
+                            color: booking_white,
                           ),
                         ),
                       ],
@@ -109,7 +109,7 @@ class TicketSlotWidget extends StatelessWidget {
                           style: TextStyle(
                             fontWeight: FontWeight.w400,
                             fontSize: 14,
-                            color: Colors.white,
+                            color: booking_white,
                           ),
                         ),
                       ),

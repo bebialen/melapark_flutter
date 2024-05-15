@@ -76,7 +76,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   inviteFriends,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     // fontWeight: FontWeight.bold,
@@ -101,7 +101,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   myBooking,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //     fontWeight: FontWeight.bold,
@@ -126,7 +126,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   feedback,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -143,7 +143,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   supportCall,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -163,7 +163,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   about,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -187,7 +187,7 @@ class ProfilePage extends StatelessWidget {
                 title: const Text(
                   logout,
                   style: TextStyle(
-                    color: Colors.black,
+                    color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,

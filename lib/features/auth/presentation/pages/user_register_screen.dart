@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
@@ -55,7 +56,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                   Image.asset(
                     AssetsConstants.logo,
                     height: 75,
-                    color: Colors.white,
+                    color: booking_white,
                   ),
                   const SizedBox(height: 100.0),
                   Center(
@@ -74,7 +75,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20.0),
-                                color: Colors.white,
+                                color: booking_white,
                                 height: MediaQuery.of(context).size.height *
                                     0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
@@ -86,7 +87,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                       const Text(
                                         hello,
                                         style: TextStyle(
-                                          color: Colors.grey,
+                                          color: booking_grey,
                                           fontSize: 20.0,
                                           fontWeight: FontWeight.w300,
                                         ),
@@ -94,7 +95,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                       const Text(
                                         reg,
                                         style: TextStyle(
-                                          color: Colors.black54,
+                                          color: dimblack,
                                           fontSize: 30.0,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -105,7 +106,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         style: const TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.normal,
-                                          color: Colors.black,
+                                          color: background_black,
                                         ),
                                         keyboardType: TextInputType.phone,
                                         textAlign: TextAlign.start,
@@ -132,7 +133,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                         fontSize: 15,
                                                         fontWeight:
                                                             FontWeight.w500,
-                                                        color: Colors.black,
+                                                        color: background_black,
                                                       ),
                                                     )
                                                   ],
@@ -157,7 +158,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                   style: TextStyle(
                                                     fontSize: 15,
                                                     fontWeight: FontWeight.w500,
-                                                    color: Colors.black,
+                                                    color: background_black,
                                                   ),
                                                 )
                                               ],
@@ -166,7 +167,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           prefixStyle: const TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.w500,
-                                            color: Colors.black,
+                                            color: background_black,
                                           ),
                                           border: OutlineInputBorder(
                                             borderRadius:
@@ -191,7 +192,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         style: const TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.normal,
-                                          color: Colors.black,
+                                          color: background_black,
                                         ),
                                         keyboardType:
                                             TextInputType.emailAddress,
@@ -221,7 +222,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         style: const TextStyle(
                                           fontSize: 15,
                                           fontWeight: FontWeight.normal,
-                                          color: Colors.black,
+                                          color: background_black,
                                         ),
                                         keyboardType:
                                             TextInputType.emailAddress,
@@ -248,7 +249,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                       const SizedBox(height: 30.0),
                                       CustomButton(
                                         shape: ButtonShape.rounded,
-                                        color: const Color(0xff3E7C0F),
+                                        color: booking_green500,
                                         text: reg,
                                         onPressed: () {
                                           context.read<RegistrationBloc>().add(
@@ -268,7 +269,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             MediaQuery.of(context).size.width *
                                                 0.9,
                                         height: 50,
-                                        textColor: Colors.white,
+                                        textColor: booking_white,
                                       ),
                                     ],
                                   ),

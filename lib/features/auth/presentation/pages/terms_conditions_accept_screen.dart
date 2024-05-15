@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
@@ -42,7 +43,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   children: [
                     Checkbox(
                       value: _isChecked,
-                      activeColor: const Color(0xff3E7C0F),
+                      activeColor: booking_green,
                       onChanged: (value) {
                         setState(() {
                           _isChecked = value!;
@@ -52,7 +53,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                     const Text(
                       readAndAgree,
                       style: TextStyle(
-                          color: Colors.black54,
+                          color: dimblack,
                           fontSize: 11,
                           fontWeight: FontWeight.w500),
                     ),
@@ -63,7 +64,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       child: const Text(
                         tnc,
                         style: TextStyle(
-                          color: Color(0xff3E7C0F),
+                          color: booking_green,
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
@@ -93,9 +94,9 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                           MaterialStateProperty.resolveWith<Color?>(
                         (states) {
                           if (states.contains(MaterialState.disabled)) {
-                            return const Color(0xffD7D7D7);
+                            return booking_grey;
                           }
-                          return const Color(0xff3E7C0F); // Enabled color
+                          return booking_green; // Enabled color
                         },
                       ),
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
@@ -111,7 +112,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         fontSize: 18,
                         fontWeight: FontWeight.w300,
                         color:
-                            _isChecked ? const Color(0xffD7D7D7) : Colors.white,
+                            _isChecked ? booking_grey200 :booking_white,
                       ),
                     ),
                   ),

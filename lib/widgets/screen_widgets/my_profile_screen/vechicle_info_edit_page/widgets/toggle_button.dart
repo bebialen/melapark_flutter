@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../../../core/constants/text_constants.dart';
 
@@ -28,12 +29,12 @@ class _CustomToggleButtonState extends State<CustomToggleButton> {
         width: 100,
         height: 50,
         decoration: BoxDecoration(
-          color: widget.isGreenToggle ? Colors.green : Colors.grey,
+          color: widget.isGreenToggle ? green : booking_grey,
           borderRadius: BorderRadius.circular(25),
         ),
         child: Center(
           child: Text(widget.text ,
-            style: TextStyle(color: Colors.white),
+            style: TextStyle(color: booking_white),
           ),
         ),
       ),
@@ -70,7 +71,7 @@ class _PillContainerWithSwitchesState extends State<PillContainerWithSwitches> {
       height: 50,
       width: 225,
       decoration: BoxDecoration(
-        color: Colors.grey[300],
+        color: booking_grey500,
         borderRadius: BorderRadius.circular(40),
       ),
       padding: EdgeInsets.all(10),

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../core/constants/text_constants.dart';
 
@@ -23,11 +24,11 @@ class AboutPage extends StatelessWidget {
             padding: EdgeInsets.all(16.0),
             margin: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: booking_white,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.withOpacity(0.5),
+                  color: booking_grey.withOpacity(0.5),
                   spreadRadius: 2,
                   blurRadius: 5,
                   offset: Offset(0, 3),
@@ -45,7 +46,7 @@ class AboutPage extends StatelessWidget {
                       child: Text(aboutParaA,
                         style: TextStyle(
                           fontSize: 14.0,
-                          color: Colors.black,
+                          color:background_black,
                           fontFamily: 'Montserrat',
                         ),
                       ),
@@ -80,7 +81,7 @@ class AboutPage extends StatelessWidget {
                           aboutParaB,
                           style: TextStyle(
                             fontSize: 14.0,
-                            color: Colors.black,
+                            color: background_black,
                             fontFamily: 'Montserrat',
                           ),
                         ),

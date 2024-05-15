@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
+import '../core/constants/Ui_Colors.dart';
 import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/EditOrgDetailsWidget.dart';
 
@@ -40,7 +41,7 @@ class EditOrgDetailsPage extends StatelessWidget {
           },
           child: Text(
             save,
-            style: TextStyle(color: Colors.green),
+            style: TextStyle(color: green),
           ),
         ),
       ],

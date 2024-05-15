@@ -168,7 +168,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
           title: widget.parkingSpaceName.toString(),
           backgroundColor: background_offwhite,
           arrowColor: booking_green,
-          titleColor: Colors.black87,
+          titleColor: dimblack,
         ),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
@@ -331,7 +331,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                                 const Text(
                                   iAgree,
                                   style: TextStyle(
-                                      color: Colors.blueGrey,
+                                      color: dimblack,
                                       fontSize: 11,
                                       fontWeight: FontWeight.w500),
                                 ),
@@ -409,7 +409,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                   const Expanded(
                     child: Text(
                       'Please accept the terms and conditions to proceed.',
-                      style: TextStyle(color: Colors.white, fontSize: 13),
+                      style: TextStyle(color: booking_white, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
                   ),
@@ -446,7 +446,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
           decoration: const BoxDecoration(
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: Colors.white),
+              color: booking_white),
           height: 120,
           child: Center(
             child: Column(
@@ -530,7 +530,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                         Container(
                           height: 1,
                           width: MediaQuery.of(context).size.width - 40,
-                          color: Colors.black38,
+                          color: semiblackshade,
                         ),
                         const SizedBox(
                           width: 5,

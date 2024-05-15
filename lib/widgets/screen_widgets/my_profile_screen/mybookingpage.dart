@@ -25,7 +25,7 @@ class MyBookinglist extends StatelessWidget {
       length: myTabs.length,
       child: Scaffold(
         appBar: AppBar(
-          surfaceTintColor: Colors.white,
+          surfaceTintColor: booking_white,
           leading: IconButton(
             icon: Icon(Icons.arrow_back,color: Colors.green,),
             onPressed: () {
@@ -37,7 +37,7 @@ class MyBookinglist extends StatelessWidget {
             style: TextStyle(
                 fontSize: 18.0,
                 fontFamily: 'Montserrat-Regular',
-                color: Colors.black// Custom font size
+                color: background_black// Custom font size
             ),
           ),
           centerTitle: false, // Aligns the title to the left end

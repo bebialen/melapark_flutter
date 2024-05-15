@@ -75,17 +75,31 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               print(
                   "the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
 
+                // final vasList = valueServices.split(',');
+                // return Container(
+                //   decoration: BoxDecoration(
+                //     color: booking_white,
+                //     borderRadius: BorderRadius.only(
+                //       topRight: Radius.circular(25),
+                //       topLeft: Radius.circular(25),
+                //     ),
+                //     boxShadow: [
+                //       BoxShadow(
+                //           color: semiblackshade,
+                //           spreadRadius: 5,
+                //           blurRadius: 10),
+                //     ],
               final vasList = valueServices.split(',');
               return Container(
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: booking_white,
                   borderRadius: BorderRadius.only(
                     topRight: Radius.circular(25),
                     topLeft: Radius.circular(25),
                   ),
                   boxShadow: [
                     BoxShadow(
-                        color: Colors.black38,
+                        color: semiblackshade,
                         spreadRadius: 5,
                         blurRadius: 10),
                   ],
@@ -130,13 +144,60 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 }
                               },
                             ),
+// <<<<<<< HEAD
+//                           ],
+//                         ),
+//                         const SizedBox(height: 25),
+//                         Card(
+//                           color: booking_white,
+//                           shadowColor: background_black,
+//                           child: Container(
+//                             padding: const EdgeInsets.fromLTRB(0, 10, 0, 40),
+//                             child: Column(
+//                               mainAxisAlignment: MainAxisAlignment.start,
+//                               children: [
+//                                 Row(
+//                                   mainAxisAlignment: MainAxisAlignment.start,
+//                                   children: [
+//                                     SizedBox(
+//                                       width: 5,
+//                                     ),
+//                                     const Text(
+//                                       'Value added services',
+//                                       overflow: TextOverflow.clip,
+//                                       style: TextStyle(
+//                                           fontWeight: FontWeight.bold),
+//                                     ),
+//                                   ],
+//                                 ),
+//                                 const SizedBox(height: 20),
+//                                 Row(
+//                                   crossAxisAlignment: CrossAxisAlignment.start,
+//                                   children: [
+//                                     const SizedBox(width: 10),
+//                                     SingleChildScrollView(
+//                                       scrollDirection: Axis.horizontal,
+//                                       child: Row(
+//                                         children: List.generate(
+//                                           vasList.length,
+//                                           (index) {
+//                                             // final valueServices1 = state.getParkingsListApiResponse!
+//                                             //     .parkingSpaces[_selectedIndex].vas;
+//                                             // print('the response is${valueServices1}');
+//                                             //     print(valueServices);
+//                                             return Padding(
+//                                                 padding: EdgeInsets.fromLTRB(
+//                                                     0, 0, 5, 0),
+//                                                 child: PillTag(
+//                                                     text: vasList[index]));
+// =======
                           ),
                         ],
                       ),
                       const SizedBox(height: 25),
                       Card(
-                        color: Colors.white,
-                        shadowColor: Colors.black,
+                        color: booking_white,
+                        shadowColor: background_black,
                         child: Container(
                           padding: const EdgeInsets.fromLTRB(0, 10, 0, 40),
                           child: Column(
@@ -218,7 +279,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 return SliverAppBar(
                   automaticallyImplyLeading: false,
                   pinned: true,
-                  backgroundColor: Colors.green,
+                  backgroundColor: green,
                   expandedHeight: 200,
                   leading: Positioned(
                     child: Stack(
@@ -231,7 +292,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             height: 5,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: Colors.green,
+                              color: booking_green,
                             ),
                           ),
                         ),
@@ -242,9 +303,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             },
                             icon: const Icon(
                               Icons.arrow_back,
-                              color: Colors.white,
+                              color: booking_white,
                             ),
-                            highlightColor: Colors.cyanAccent,
+                            highlightColor: cyanacc,
                           ),
                         )
                       ],
@@ -275,30 +336,32 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   .zero, // This line might not be necessary, but you can keep it for clarity
                               constraints:
                                   BoxConstraints(), // This line might not be necessary, but you can keep it for clarity
-                              color: Colors.white,
+                              color: booking_white,
                             ),
                           ),
                           Text(
                             parkingSpaces[selectedIndex].location,
                             textAlign: TextAlign.start,
                             style: const TextStyle(
-                              color: Colors.white,
+                              color: booking_white,
                               fontSize: 10,
                             ),
                           ),
                           const SizedBox(width: 5),
                           const Icon(
                             Icons.access_time_outlined,
-                            color: Colors.white,
+                            color: booking_white,
                             size: 15,
                           ),
                           const SizedBox(width: 3),
                           const Text(
                             'Timing 24/7',
+
                             style: TextStyle(
-                              color: Colors.white,
+                              color: booking_white,
                               fontSize: 10,
                             ),
+
                           ),
 
                         ],
@@ -360,13 +423,13 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               left: BorderSide(
                                 width: 12,
                                 color: selectedIndex == index
-                                    ? Colors.green
-                                    : Colors.white,
+                                    ? green
+                                    : booking_white,
                               ),
                             ),
                           ),
                           child: ListTile(
-                            tileColor: Colors.white,
+                            tileColor: booking_white,
                             title: Container(
                               child: Row(
                                 children: [
@@ -409,12 +472,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 Image.asset('assets/images/rickshaw_icon.png',
                                     height: 20,
                                     width: 20,
-                                    color: Colors.green.shade800),
+                                    color: booking_green),
                                 SizedBox(width: 5),
                                 Image.asset('assets/images/car.png',
                                     height: 25,
                                     width: 25,
-                                    color: Colors.green.shade800),
+                                    color:booking_green),
                               ],
                             ),
                             trailing: Column(
@@ -429,7 +492,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       fontStyle: FontStyle.italic,
                                       color: parkingSpace.availability != 0
                                           ? booking_green
-                                          : Colors.red),
+                                          : red),
                                 ),
                                 const SizedBox(height: 14),
                                 Text(parkingSpace.distanceInKm),
@@ -499,7 +562,7 @@ class CarousalWidget extends StatelessWidget {
                   decorator: DotsDecorator(
 
                     // Inactive dot colors
-                    activeColor: Colors.black,
+                    activeColor: background_black,
                     // Àctive dot colors
                   ),
                 ),

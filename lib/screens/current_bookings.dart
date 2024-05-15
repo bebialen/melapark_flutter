@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/bookings/remote_bookings_bloc.dart';
 import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/widgets/custom_list.dart';
 import 'package:winpark/widgets/screen_builder.dart';
@@ -29,7 +30,7 @@ class DailyBookings extends StatelessWidget {
                       children: [
                         Text(
                           currentBooking,
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: booking_white),
                         ),
                       ],
                     ),
