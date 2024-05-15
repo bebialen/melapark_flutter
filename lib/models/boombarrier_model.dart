@@ -1,18 +1,18 @@
-import 'boombarrier_model.dart';
-
-class BoomBarrierModel{
+class BoomBarrierModel {
   String token;
   String bookingId;
 
-  BoomBarrierModel({required this.token,required this.bookingId});
+  BoomBarrierModel({
+    required this.token,
+    required this.bookingId,
+  });
 
   factory BoomBarrierModel.fromJson(Map<String, dynamic> json) {
     return BoomBarrierModel(
       token: json['token'],
-      bookingId: json['bookingid'],
+      bookingId: json['bookingid'], // Corrected key
     );
   }
-
 }
 
 class BoomBarrierApiResponse {
@@ -26,14 +26,13 @@ class BoomBarrierApiResponse {
 
   factory BoomBarrierApiResponse.fromJson(Map<String, dynamic> json) {
     return BoomBarrierApiResponse(
-      status: json['Status'],
-      response: List<dynamic>.from(json['Response']),
+      status: json['status'], // Corrected key
+      response: List<dynamic>.from(json['response']), // Corrected key
     );
   }
 
-  List<BoomBarrierModel> get BoomBarrierModel {
-    final List<dynamic> detailsJson = response[1];
+  List<BoomBarrierModel> getBoomBarrierModels() { // Renamed method to avoid conflicts
+    final List<dynamic> detailsJson = response;
     return detailsJson.map((json) => BoomBarrierModel.fromJson(json)).toList();
   }
 }
-
