@@ -45,6 +45,7 @@ import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'blocks/prebook_detials/prebook_details_event.dart';
 
+import 'blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'screens/current_bookings.dart';
 import 'screens/parkingspaces.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -106,6 +107,7 @@ Future<void> main() async {
       // BlocProvider<RemoteChangeVehicleDetailsBloc>(
       //     create: (context) => sl()..add(const changeVehicleDetails())),
       BlocProvider<RemoteSaveVehicleDetailsBloc>(create: (context) => sl()),
+      BlocProvider<RemoteDeleteVehicleDetailsBloc>(create: (context) => sl()),
       // BlocProvider<RemoteSaveVehicleDetailsBloc>(
       //     create: (context) => sl()..add( saveVehicleDetails())),
       BlocProvider<RemoteChangeVehicleDetailsBloc>(
