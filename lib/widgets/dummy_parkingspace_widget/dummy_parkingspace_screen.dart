@@ -70,10 +70,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
             if (state is RemoteGetParkingsListDone) {
               final valueServices = state.getParkingsListApiResponse!
                   .parkingSpaces[_selectedIndex].vas;
-              final parking = state
-                  .getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
-              print(
-                  "the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
+              final parking = state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
+              print("the available parkings are ${state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].availability}");
 
                 // final vasList = valueServices.split(',');
                 // return Container(
@@ -126,8 +124,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               onTap: () {
                                 print('----------widget.organization.reservation---------${widget.organization?.reservation}');
                                 final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
-                                final parkingSpace = parkingSpaces[_selectedIndex];
-                                print('getparkingList APi response :${parkingSpace.availability != 0}');
+                                final parkingSpace = parkingSpaces[selectedIndex];
+                                print('getparkingList APi response parkingSpace :${parkingSpace.parkingSpaceName.toString()}');
+                                print('getparkingList APi response  parkingSpaceId:${parkingSpace.parkingSpaceId.toString()}');
+                                print('getparkingList APi response  :${parkingSpace.availability}');
                                 if (parkingSpace.availability != 0) {
                                   context.pushNamed(RouterPath.bookingPage,
                                       extra: widget.organization,
@@ -141,6 +141,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                             ?.parkingSpaces[selectedIndex]
                                             .parkingSpaceName
                                       });
+                                }else{
+                                  showBottomDialog(context);
                                 }
                               },
                             ),
@@ -519,6 +521,58 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
           )
         ],
       ),
+    );
+  }
+
+  void showBottomDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      barrierColor:
+      Colors.transparent, // Use a transparent background for the sheet
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Container(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context)
+                    .viewInsets
+                    .bottom), // Adjust for any keyboard
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+              color: booking_grey500,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  const Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.only(left: 10),
+                      child: Text(
+                        'Parking not available.',
+                        style: TextStyle(color: booking_white, fontSize: 14,fontFamily: 'Segoe UI'),
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text(
+                      'CLOSE',
+                      style: TextStyle(color: green_light, fontSize: 14,fontFamily: 'Segoe UI'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      isScrollControlled:
+      true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
 

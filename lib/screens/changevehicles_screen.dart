@@ -1,13 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
+import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import '../blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
+import '../blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
 import '../core/constants/Ui_Colors.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 
@@ -22,24 +24,32 @@ class ChangeVehicleDetailsPage extends StatefulWidget {
 class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   @override
   Widget build(BuildContext context) {
-    return BlocListener<RemoteSaveVehicleDetailsBloc,
-        RemoteSaveVehicleDetailsState>(
-      listener: (context, state) {
-        context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-        ScaffoldMessenger.of(context).showSnackBar(
-
-        SnackBar(
-          content: Text('Vehicle details saved successfully'),
-          duration: Duration(seconds: 2), // Adjust duration as needed
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<RemoteDeleteVehicleDetailsBloc, RemoteDeleteVehicleDetailsState>(
+          listener: (context, state) {
+            context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Vehicle detail Delete successfully'),
+                duration: Duration(seconds: 2), // Adjust duration as needed
+              ),
+            );
+          },
         ),
-      );
-
-        // if (state is RemoteSaveVehicleDetailsDone) {
-        //   context.pop(true);
-        // }
-      },
-      child: BlocBuilder<RemoteGetVehicleDetailsBloc,
-          RemoteGetVehicleDetailsState>(
+        BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
+          listener: (context, state) {
+            context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Vehicle details saved successfully'),
+                duration: Duration(seconds: 2), // Adjust duration as needed
+              ),
+            );
+          },
+        ),
+      ],
+      child: BlocBuilder<RemoteGetVehicleDetailsBloc, RemoteGetVehicleDetailsState>(
         builder: (context, state) {
           if (state is RemoteGetVehicleDetailsLoading) {
             return const Center(
@@ -55,18 +65,22 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 title: const Text('Vehicle'),
                 actions: [
                   IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      // print('om pressed ${}');
+                      print('delete icon pressed');
+                      context.read<RemoteDeleteVehicleDetailsBloc>().add(DeleteVehicleDetailsEvent());
+                    },
                     icon: const Icon(Icons.delete),
                   ),
                   TextButton(
                     onPressed: () {
 
-                      context.read<RemoteSaveVehicleDetailsBloc>()
-                          .add(SaveVehicleDetailsEvent());
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+
                       setState(() {
                         // ChangeVehicleDetailsWidget(
-                        //     vehicleDetailsApiResponse: state.getVehicleDetails);
-
+                        //   vehicleDetailsApiResponse: state.getVehicleDetails
+                        // );
                       });
                     },
                     child: const Text(
@@ -96,8 +110,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
   Widget _buildBody() {
     return Container(
-      child: BlocBuilder<RemoteGetVehicleDetailsBloc,
-          RemoteGetVehicleDetailsState>(
+      child: BlocBuilder<RemoteGetVehicleDetailsBloc, RemoteGetVehicleDetailsState>(
         builder: (context, state) {
           if (state is RemoteGetVehicleDetailsLoading) {
             return const Center(
@@ -109,7 +122,8 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             );
           } else if (state is RemoteGetVehicleDetailsDone) {
             return ChangeVehicleDetailsWidget(
-                vehicleDetailsApiResponse: state.getVehicleDetails);
+              vehicleDetailsApiResponse: state.getVehicleDetails,
+            );
           } else {
             return const SizedBox(
               child: Text('No profile details available'),
@@ -120,3 +134,4 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
     );
   }
 }
+

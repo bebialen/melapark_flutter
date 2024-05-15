@@ -20,21 +20,22 @@ class PhoneNumberTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        // Handle tap event here, you can implement your logic
-        context.go('/non-auth/verify-otp');
+    return TextFormField(
+      onTap: (){
+        print('hello');
+        // context.go('/non-auth/verify-otp');
       },
-      child: TextFormField(
-        controller: controller,
-        obscureText: obscureText,
-        maxLength: 10,
+      readOnly: true,
+      controller: controller,
+      obscureText: obscureText,
+      maxLength: 10,
 
-        keyboardType: TextInputType.numberWithOptions(),
-        decoration: InputDecoration(
-          hintText: hintText,
+      keyboardType: TextInputType.numberWithOptions(),
+      decoration: InputDecoration(
+        hintText: hintText,
 
-          labelText: labelText,
+        labelText: labelText,
+
 
           prefixText: prefixText,
           prefixStyle: TextStyle(color: background_black),// Set the prefixText value
@@ -52,7 +53,7 @@ class PhoneNumberTextField extends StatelessWidget {
                 color: background_black), // Set the outline border color
           ),
         ),
-      ),
+
     );
   }
 }

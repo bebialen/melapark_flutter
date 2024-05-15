@@ -14,7 +14,8 @@ class RemoteSaveOrgDetailsBloc
   }
 
   void onSaveOrgDetails(saveOrgDetails event, Emitter<RemoteSaveOrgDetailsState> emit) async {
-    final dataState = await _saveOrgDetailsUseCase.saveOrgDetails(event.token, event.orgid, event.email, event.empid, event.compid, event.edit,event.id );
+    final dataState = await _saveOrgDetailsUseCase.saveOrgDetails(
+        event.token, event.orgid, event.email, event.empid, event.compid, event.edit,event.id );
     if (dataState is DataSuccess) {
       emit(RemoteSaveOrgDetailsDone(dataState.data!));
       print(dataState);

@@ -45,23 +45,23 @@ class _DateWidgetState extends State<DateWidget> {
             color: booking_white,
             elevation: 4,
             shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(22))),
+                borderRadius: BorderRadius.all(Radius.circular(20))),
             child: Container(
               decoration: BoxDecoration(
                   color: booking_white,
-                  borderRadius: BorderRadius.all(Radius.circular(22))),
+                  borderRadius: BorderRadius.all(Radius.circular(20))),
               child: Column(
                 children: [
                   Container(
                       width: 60,
-                      height: 35,
+                      height: 40,
                       decoration: BoxDecoration(
                           color: widget.isSelected
                               ? booking_green
                               : booking_offgrey,
                           borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(22),
-                              topRight: Radius.circular(22))),
+                              topLeft: Radius.circular(18),
+                              topRight: Radius.circular(18))),
                       child: Padding(
                         padding: const EdgeInsets.all(4),
                         child: Image.asset(

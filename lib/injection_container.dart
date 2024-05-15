@@ -10,11 +10,13 @@ import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dar
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/repository/Booking_payment_repository.dart';
+import 'package:winpark/repository/deleteVehicleDetails_repository.dart';
 import 'package:winpark/repository/deleteorgdetails_repository.dart';
 import 'package:winpark/repository/implementations/booking_payment_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
 import 'package:winpark/repository/bookings_repository.dart';
+import 'package:winpark/repository/implementations/deleteVehicleDetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/deleteorgdetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/pastbooking_repository_impl.dart';
 import 'package:winpark/repository/implementations/saveorgdetails_repository_impl.dart';
@@ -28,6 +30,7 @@ import 'package:winpark/repository/saveorgdetails_repository.dart';
 
 import 'package:winpark/usecases/bookingpayment_usecase.dart';
 import 'package:winpark/usecases/deleteorgdetails.dart';
+import 'package:winpark/usecases/deletevehicledetails.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -92,6 +95,7 @@ import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'blocks/pastbooking/remote_pastbooking_event.dart';
 import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'usecases/request_location_service.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
@@ -246,6 +250,14 @@ Future<void> initializeDependencies() async {
       SaveVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteSaveVehicleDetailsBloc>(
       () => RemoteSaveVehicleDetailsBloc(sl()));
+
+  //delete vehicle details
+  sl.registerSingleton<DeleteVehicleDetailsRepository>(
+      DeleteVehicleDetailsRepositoryImpl(sl()) as DeleteVehicleDetailsRepository);
+  sl.registerSingleton<DeleteVehicleDetailsUsecase>(
+      DeleteVehicleDetailsUsecase(sl()));
+  sl.registerFactory<RemoteDeleteVehicleDetailsBloc>(
+          () => RemoteDeleteVehicleDetailsBloc(sl()));
 
   sl.registerSingleton<BookingPaymentRepository>(
       BookingPaymentRepositoryImplementation(sl()) as BookingPaymentRepository);
