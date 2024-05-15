@@ -70,7 +70,7 @@ class _TimeSelectorState extends State<TimeSelector> {
           color: booking_green,
         ),
         SizedBox(
-          height: 100,
+          height: 80,
           child: RotatedBox(
             quarterTurns: 3,
             child: ListWheelScrollView.useDelegate(

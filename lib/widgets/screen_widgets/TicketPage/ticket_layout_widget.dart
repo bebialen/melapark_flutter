@@ -1,8 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
+import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'customClipper.dart';
 import 'customPainter.dart';
 
@@ -16,11 +19,13 @@ class TicketLayoutWidget extends StatelessWidget {
   final String parkinglotName;
   final String bookingStatus;
   final String amount;
+  final String bookingId;
 
   final String startDate;
   final String endDate;
   final String duration;
   final String parkingNumber;
+  final String razorpayId;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -35,6 +40,8 @@ class TicketLayoutWidget extends StatelessWidget {
     required this.duration,
     required this.endDate,
     required this.parkingNumber,
+    required this.bookingId,
+    required this.razorpayId,
   });
 
   @override
@@ -55,7 +62,7 @@ class TicketLayoutWidget extends StatelessWidget {
                         topLeft: Radius.circular(10),
                         bottomRight: Radius.circular(10),
                         bottomLeft: Radius.circular(10)),
-                    color:booking_white,
+                    color: booking_white,
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(15.0),
@@ -95,13 +102,55 @@ class TicketLayoutWidget extends StatelessWidget {
                                         // Define the behavior for the tap event
                                         print('Image tapped');
                                       },
-                                      child: Image.asset(
-                                        color: booking_grey500,
-                                        'assets/images/kebab.png', // Set the path to your image asset
-                                        height:
-                                            30.0, // Set the desired height of the image
-                                        width:
-                                            30.0, // Set the desired width of the image
+                                      child: PopupMenuButton<String>(
+                                        color: Colors.white,
+                                        icon: Container(
+                                          alignment: Alignment.center,
+                                          decoration: BoxDecoration(color: Colors.white),
+                                          child: Image.asset(
+                                            'assets/images/kebab.png',
+                                            color: booking_green,
+                                            height:30.0, // Set the desired height of the image
+                                            width:30.0,
+                                          ),
+                                        ),
+                                        onSelected: (String value) {
+                                          // Handle the selected value here
+                                        },
+                                        itemBuilder: (BuildContext context) =>
+                                            <PopupMenuEntry<String>>[
+                                          PopupMenuItem<String>(
+                                            value: 'Share',
+                                            child: Text('Share'),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            value: 'Export',
+                                            child: Text('Export'),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            onTap: () async{
+
+                                              bookingCancelDialog(context);
+                                              try {
+                                                // Call your booking cancel API here
+                                                cancelBooking(context); // Assuming cancelBooking is your async API function
+                                                // Booking successfully canceled
+                                              } catch (e) {
+                                                // Handle error
+                                                print('error---------${e}');
+                                              } finally {
+                                                // Hide loading indicator
+                                                Navigator.pop(context);
+                                              }
+                                            },
+                                            value: 'Cancel',
+                                            child: Text('Cancel'),
+                                          ),
+                                          PopupMenuItem<String>(
+                                            value: 'Extend',
+                                            child: Text('Extend'),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
@@ -131,9 +180,9 @@ class TicketLayoutWidget extends StatelessWidget {
                                     maxLines: 3,
                                     style: TextStyle(
                                       color: booking_grey500,
-                                        fontWeight: FontWeight.w400,
-                                        fontSize: 14,
-                                        ))
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 14,
+                                    ))
                               ],
                             ),
                             Row(
@@ -306,8 +355,9 @@ class TicketLayoutWidget extends StatelessWidget {
                           children: [
                             Text("Amount Details",
                                 style: TextStyle(
-                                  color: booking_grey500,
-                                    fontWeight: FontWeight.w500, fontSize: 16)),
+                                    color: booking_grey500,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16)),
                           ],
                         ),
                         SizedBox(height: 10),
@@ -427,6 +477,49 @@ class TicketLayoutWidget extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+
+  }
+
+ void cancelBooking(context) async {
+    print('cancel booking: bookingId: ${bookingId} paymentiD: ${paymentID} razorpayId: ${razorpayId}');
+    context.read<BookingCancelBloc>().add(PostBookingCancel(bookingId, paymentID, razorpayId));
+  }
+
+  void bookingCancelDialog(context){
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            padding: EdgeInsets.zero,
+            decoration: BoxDecoration(color: Colors.white),
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Column(mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text('Booking Started',
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                  // Add some space between the icon and text
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

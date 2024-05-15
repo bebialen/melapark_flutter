@@ -44,11 +44,12 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (state is MyBookingDetailDone) {
-              final bookingDetail =
-                  state.getMyBookingDetailApiResponse?.myBookingDetails[0];
+              final bookingDetail = state.getMyBookingDetailApiResponse?.myBookingDetails[0];
               print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
               print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
               return TicketLayoutWidget(
+                razorpayId:bookingDetail?.payId?.toString() ?? '',
+                bookingId: widget.bookingId ?? '',
                 paymentID: bookingDetail?.paymentId?.toString() ?? '',
                 name: bookingDetail?.fullName ?? '',
                 contact: bookingDetail?.contact ?? '',

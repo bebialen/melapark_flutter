@@ -15,5 +15,5 @@ abstract class BookingPaymentRepository {
   Future<DataState<BookingConfirmApiResponse>> bookingConfirm(String? bookingid,
       int? paymentid, String? razorpayid, double amount, String payType);
   Future<DataState<BookingCancelApiResponse>> bookingCancel(
-      String? bookingid, String? paymentid, String? razorpayid);
+      String? bookingid, String? paymentid, String? razorpayid, );
 }
