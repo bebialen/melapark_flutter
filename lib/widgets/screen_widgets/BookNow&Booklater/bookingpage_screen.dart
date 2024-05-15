@@ -219,8 +219,8 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                     listener: (context, state) {
                       if (state is BookingConfirmDone) {
                         print("navigate to ticket");
-                        context.pushNamed(RouterPath.ticketPage,
-                            queryParameters: {"bookingId": bookingid});
+
+                        context.pushNamed(RouterPath.ticketPage, queryParameters: {"bookingId": bookingid});
                       } else {}
                     },
                   ),
@@ -244,7 +244,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                         ),
                       ),
                       const SizedBox(
-                        height: 10,
+                        height: 5,
                       ),
                       const Padding(
                         padding: EdgeInsets.only(left: 20),
@@ -254,7 +254,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                         ),
                       ),
                       const SizedBox(
-                        height: 10,
+                        height: 5,
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left: 20),
@@ -305,7 +305,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                         ),
                       ),
                       const SizedBox(
-                        height: 10,
+                        height: 5,
                       ),
                       // Add the conditionally rendered Text widget here
                       Padding(
@@ -316,41 +316,44 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
                       combineDateTime(_selectedDate, _selectedTime)!.isBefore(
                               getNearestFutureMultipleOfFifteen(DateTime.now()))
                           ? const Text(bookingDenied)
-                          : Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Checkbox(
-                                  value: _isChecked,
-                                  activeColor: booking_green,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      _isChecked = value!;
-                                    });
-                                  },
-                                ),
-                                const Text(
-                                  iAgree,
-                                  style: TextStyle(
-                                      color: dimblack,
-                                      fontSize: 11,
-                                      fontWeight: FontWeight.w500),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    context
-                                        .pushNamed(RouterPath.termsNConditions);
-                                  },
-                                  child: const Text(
-                                    tnc,
+                          : Padding(
+                            padding: const EdgeInsets.only(left: 7.5),
+                            child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Checkbox(
+                                    value: _isChecked,
+                                    activeColor: booking_green,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _isChecked = value!;
+                                      });
+                                    },
+                                  ),
+                                  const Text(
+                                    iAgree,
                                     style: TextStyle(
-                                      color: booking_green,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 12,
+                                        color: dimblack,
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w500),
+                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      context
+                                          .pushNamed(RouterPath.termsNConditions);
+                                    },
+                                    child: const Text(
+                                      tnc,
+                                      style: TextStyle(
+                                        color: booking_green,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 12,
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
+                                ],
+                              ),
+                          ),
                     ],
                   ),
                 ),
@@ -638,8 +641,7 @@ class _BookingPageState extends State<BookingPage> with SingleTickerProviderStat
         print("payment thgrough razorpay");
         payThroughRazorPay(context, paymentid, paymentType, bookingid);
       case PaymentType.Free:
-        confirmBooking(
-            context, paymentid, paymentType, bookingid ?? "", "Free", "0");
+        confirmBooking(context, paymentid, paymentType, bookingid ?? "", "Free", "0");
     }
   }
 
@@ -707,7 +709,7 @@ void bookingStartedDialog(){
                           turns: _controller,
                           child: Icon(
                             Icons.refresh, // Icon you want to display
-                            color: Colors.blue, // Color of the icon
+                            color: booking_green, // Color of the icon
                             size: 24, // Size of the icon
                           ),
                         );
