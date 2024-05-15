@@ -143,7 +143,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     child: const Text(selectDuration),
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 5),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
@@ -182,7 +182,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const Padding(
-                              padding: EdgeInsets.only(top: 10, bottom: 10),
+                              padding: EdgeInsets.only(top: 5, bottom: 5),
                               child: const Text(duration),
                             ),
                             DropdownButtonHideUnderline(
@@ -212,7 +212,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                     child: Row(
                                       children: [
                                         Text(unitEnd),
-                                        const SizedBox(width: 10),
+                                        const SizedBox(width: 5),
                                         Text(unitType),
                                       ],
                                     ),

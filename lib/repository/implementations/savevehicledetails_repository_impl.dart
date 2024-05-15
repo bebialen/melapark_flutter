@@ -25,8 +25,7 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
   ) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
-      final httpResponse =
-          await _SaveVehicleDetailsApiService.saveVehicleDetails(
+      final httpResponse = await _SaveVehicleDetailsApiService.saveVehicleDetails(
         token: token,
         vehtype: vehtype,
         segment: segment,

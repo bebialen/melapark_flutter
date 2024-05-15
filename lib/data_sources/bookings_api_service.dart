@@ -125,13 +125,13 @@ abstract class BookingsService {
     // @Field("isverified") String? isverified
   });
 
-  // @POST('/api/usr_deletevehdetails')
-  // Future<HttpResponse<SaveVehicleDetailsResponse>>deleteVehicleDetails(
-  //     {
-  //       @Field("token") String? token,
-  //       @Field("id") String? id,
-  //
-  //     });
+  @POST('/api/usr_deletevehdetails')
+  Future<HttpResponse<DeleteVehicleDetailsResponse>>deleteVehicleDetails(
+      {
+        @Field("token") String? token,
+        @Field("id") int? id,
+
+      });
 
   // "token": tokenKey,
   // "vehtype": "Car",

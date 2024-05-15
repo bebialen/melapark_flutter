@@ -92,7 +92,7 @@ class OrgInfoCard extends StatelessWidget {
                 return ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    backgroundColor: green_light,
+                    backgroundColor: lighticon,
                     child: Padding(
                       padding: const EdgeInsets.all(8.0), // Adjust the padding as needed
                       child: ImageIcon(
