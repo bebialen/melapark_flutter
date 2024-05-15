@@ -86,7 +86,7 @@ class VehicleInfoCard extends StatelessWidget {
                 return ListTile(
                   leading: CircleAvatar(
                     maxRadius: 25,
-                    backgroundColor: lightGreen,
+                    backgroundColor: lighticon,
                     child: Padding(
                       padding: const EdgeInsets.all(
                           8.0), // Adjust the padding as needed

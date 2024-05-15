@@ -81,7 +81,7 @@ class PersonalInfoCard extends StatelessWidget {
                   leading: CircleAvatar(
                     maxRadius: 30,
                     backgroundImage: NetworkImage(profileImage),
-                    backgroundColor: Colors.green,// Load image from network
+                    backgroundColor: avt,// Load image from network
                   ),
                   title: Text(profileName,),
                   subtitle: Column(
