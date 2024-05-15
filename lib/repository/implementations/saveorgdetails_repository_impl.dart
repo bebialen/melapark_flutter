@@ -11,10 +11,12 @@ class SaveOrgDetailsRepositoryImpl implements SaveOrgDetailsRepository {
 
   SaveOrgDetailsRepositoryImpl(this._SaveOrgDetailsApiService);
   @override
-  Future<DataState<SaveOrgDetailsApiResponse>> saveOrgDetails(String?token, String?orgid, String?email, String?empid,int?compid,int?edit,int?id
+  Future<DataState<SaveOrgDetailsApiResponse>> saveOrgDetails(
+      String?token, String?orgid, String?email, String?empid,int?compid,int?edit,int?id
       ) async {
     try {
-      final httpResponse = await _SaveOrgDetailsApiService.saveOrgDetails(token: token,orgid: orgid, email: email, empid: empid,compid: compid,id: id );
+      final httpResponse = await _SaveOrgDetailsApiService.saveOrgDetails(
+          token: token,orgid: orgid, email: email, empid: empid,compid: compid,id: id );
       if (httpResponse.response.statusCode ==HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
       } else {
