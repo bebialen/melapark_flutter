@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
 import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';
+
 class SearchBarApp extends StatefulWidget {
-  final GetEnterpriseDetailsResponse? getEnterpriseDetailsApiResponse;
-  const SearchBarApp({Key? key, this.getEnterpriseDetailsApiResponse}) : super(key: key);
+  const SearchBarApp({Key? key}) : super(key: key);
 
   @override
   State<SearchBarApp> createState() => _SearchBarAppState();
@@ -40,7 +44,7 @@ class _SearchBarAppState extends State<SearchBarApp> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -57,10 +61,10 @@ class _SearchBarAppState extends State<SearchBarApp> {
                 //  onChanged: _filterOptions,
                 decoration: InputDecoration(
                   hintText: 'Search here ',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(0),
-                    borderSide: BorderSide(color: background_black),
+                    borderSide: const BorderSide(color: background_black),
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                     vertical: 15, // Adjust the vertical padding as needed
@@ -69,27 +73,40 @@ class _SearchBarAppState extends State<SearchBarApp> {
                 ),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Expanded(
-              child: Material(
-                child: ListView.separated(
-                  itemCount: widget.getEnterpriseDetailsApiResponse?.organizations.length?? 0,
-                  //   itemCount: _filteredOptions.length,
-                  separatorBuilder: (context, index) => Divider(
-                    height: 0.5, // Specify the height of the divider
-                    //     thickness: 1, // Optionally, specify the thickness of the divider
-                  ), // Add a divider between each item
+              child: BlocBuilder<RemoteGetEnterpriseDetailsBloc,
+                  RemoteGetEnterpriseDetailsState>(
+                builder: (_context, state) {
+                  return Material(
+                    child: ListView.separated(
+                      itemCount: state.getEnterpriseDetailsApiResponse
+                              ?.organizations.length ??
+                          0,
+                      //   itemCount: _filteredOptions.length,
+                      separatorBuilder: (context, index) => const Divider(
+                        height: 0.5, // Specify the height of the divider
+                        //     thickness: 1, // Optionally, specify the thickness of the divider
+                      ), // Add a divider between each item
 
-                  itemBuilder: (context, index) {
-                    return Material(
-                      child: ListTile(
-                        title: Text(widget.getEnterpriseDetailsApiResponse!.organizations[index].orgname??''),
-                        //   title: Text(_filteredOptions[index]),
-                        // You can add onTap logic here
-                      ),
-                    );
-                  },
-                ),
+                      itemBuilder: (__context, index) {
+                        return Material(
+                          child: ListTile(
+                            onTap: () {
+                              context.pop(state.getEnterpriseDetailsApiResponse
+                                  ?.organizations[index]);
+                            },
+                            title: Text(state.getEnterpriseDetailsApiResponse
+                                    ?.organizations[index].orgname ??
+                                ''),
+                            //   title: Text(_filteredOptions[index]),
+                            // You can add onTap logic here
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
             ),
           ],

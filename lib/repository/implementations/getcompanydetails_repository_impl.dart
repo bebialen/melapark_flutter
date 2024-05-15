@@ -15,7 +15,8 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
   final BookingsService _getcompanydetailsservice;
   GetCompanyDetailsRepositoryImpl(this._getcompanydetailsservice);
   @override
-  Future<DataState<GetCompanyDetailsApiResponse>> getCompanyDetails() async {
+  Future<DataState<GetCompanyDetailsApiResponse>> getCompanyDetails(
+      String orgId) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
 

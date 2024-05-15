@@ -18,17 +18,16 @@ class OrgInfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-
       child: Card(
         color: booking_white,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: Row(
+              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
+              child: const Row(
                 children: <Widget>[
-                  const Text(orgInfo),
+                  Text(orgInfo),
                 ],
               ),
             ),
@@ -40,33 +39,29 @@ class OrgInfoCard extends StatelessWidget {
                       const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
                   child: SizedBox(
                     height: 40,
-                    width:40,
+                    width: 40,
                     child: ElevatedButton(
                       onPressed: () {
                         // Navigate to the ProfileEditWidget page
                         // context.pushNamed(RouterPath.editVehicle);
-                            context.pushNamed(RouterPath.orgDetails);
-
+                        context.pushNamed(RouterPath.orgDetails);
                       },
-
                       style: ElevatedButton.styleFrom(
                         backgroundColor: booking_white,
-
-                        padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
                         ),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
-
                         children: [
                           Image.asset(
                             'assets/images/edit_pencil.png',
                             width: 20, // Adjust width as needed
                             height: 20, // Adjust height as needed
                           ),
-                          SizedBox(width: 0), // Adjust spacing as needed
+                          const SizedBox(width: 0), // Adjust spacing as needed
                           // Text('Edit Profile'),
                         ],
                       ),
@@ -90,11 +85,12 @@ class OrgInfoCard extends StatelessWidget {
             Column(
               children: organizations.map((organization) {
                 return ListTile(
-                  leading: CircleAvatar(
+                  leading: const CircleAvatar(
                     maxRadius: 30,
                     backgroundColor: lighticon,
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0), // Adjust the padding as needed
+                      padding:
+                          EdgeInsets.all(8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/organization_icon_new.png'),
                         color: booking_green500,
@@ -103,12 +99,15 @@ class OrgInfoCard extends StatelessWidget {
                   ),
                   title: Text(organization.orgName ?? ""),
                   subtitle: Text(organization.email ?? ""),
-                  trailing:
-                      organization.status == 1 ? VerifiedPillButton() : null,
+                  trailing: organization.status == 1
+                      ? const VerifiedPillButton()
+                      : null,
                 );
               }).toList(),
             ),
-            SizedBox(height: 40,)
+            const SizedBox(
+              height: 40,
+            )
           ],
         ),
       ),
