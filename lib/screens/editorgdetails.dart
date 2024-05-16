@@ -1,48 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_state.dart';
 
-import '../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
-import '../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
-import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
-import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_state.dart';
+
 import '../core/constants/Ui_Colors.dart';
 import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/EditOrgDetailsWidget.dart';
 
-class EditOrgDetailsPage extends StatefulWidget {
+class EditOrgDetailsPage extends StatelessWidget {
   const EditOrgDetailsPage({Key? key}) : super(key: key);
-
-  @override
-  _EditOrgDetailsPageState createState() =>
-      _EditOrgDetailsPageState();
-}
-
-class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
   @override
   Widget build(BuildContext context) {
-
-    // return BlocListener(
-    //     listener: [
-    //     BlocListener<RemoteDeleteOrgDetailsBloc, RemoteDeleteOrgDetailsState>(
-    // listener: (context, state) {
-    //   context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
-    //   ScaffoldMessenger.of(context).showSnackBar(
-    //     SnackBar(
-    //       content: Text('Organization details deleted successfully'),
-    //       duration: Duration(seconds: 2), // Adjust duration as needed
-    //     ),
-    //   );
-    // },
-    // ),
-    // ];
     return Scaffold(
-      appBar: _buildAppBar(context),
+      appBar: _buildAppbar(context),
       body: _buildBody(),
     );
   }
 
-  AppBar _buildAppBar(BuildContext context) {
+  AppBar _buildAppbar(BuildContext context) {
+    double screenHeight = MediaQuery.of(context).size.height;
+    double appBarHeight = screenHeight * 0.15;
     return AppBar(
       title: Text(organization),
       leading: IconButton(
@@ -53,42 +31,47 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
         },
       ),
       actions: [
-        IconButton(
-        onPressed: () {
-      // print('om pressed ${}');
-      print('delete icon pressed');
-      context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
-    },
-          icon: Icon(Icons.delete),
-        ),
-        TextButton(
-          onPressed: () {
-            // Handle save action
-          },
-          child: Text(
-            save,
-            style: TextStyle(color: green),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            children: [
+              TextButton(
+                onPressed: () {
+                  // Add your delete action here
+                },
+                child: (Image.asset('assets/images/deleteicon.png') ),
+
+              ),
+              TextButton(
+                onPressed: () {
+                  // Add your save action here
+                },
+                child: Text(
+                  'Save',
+                  style: TextStyle(color:booking_green,fontSize: 15,fontFamily: 'Montserrat'),
+                ),
+              ),
+            ],
           ),
         ),
       ],
     );
   }
 
-  Widget _buildBody() {
+  _buildBody() {
     return BlocBuilder<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
       builder: (_, state) {
         if (state is RemoteGetOrgDetailsLoading) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
         if (state is RemoteGetOrgDetailsError) {
-          return Center(child: Text("Error occurred"));
+          return const Center(child: Icon(Icons.refresh));
         }
         if (state is RemoteGetOrgDetailsDone) {
           return EditOrgDetailsWidget(
-            getOrgDetailsApiResponse: state.getOrgDetailsApiResponse,
-          );
+              getOrgDetailsApiResponse: state.getOrgDetailsApiResponse);
         }
-        return SizedBox();
+        return const SizedBox();
       },
     );
   }
