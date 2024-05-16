@@ -21,6 +21,8 @@ import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_scr
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 
+import '../../screens/current_bookings.dart';
+import '../../screens/currentbookingpage.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
 
@@ -111,12 +113,17 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           path: RouterPath.editVehicle,
           name: RouterPath.editVehicle,
-          builder: (context, state) => ChangeVehicleDetailsPage()),
+          builder: (context, state) => const ChangeVehicleDetailsPage()),
 
       GoRoute(
           path: RouterPath.searchpage,
           name: RouterPath.searchpage,
-          builder: (context, state) => SearchBarApp()),
+          builder: (context, state) => const SearchBarApp()),
+
+      GoRoute(
+          path: RouterPath.searchpageb,
+          name: RouterPath.searchpageb,
+          builder: (context, state) => const SearchOrganizations()),
 
       // GoRoute(
       //     path: RouterPath.searchpageb,
@@ -130,10 +137,11 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         builder: (context, state) {
           Organization org = state.extra as Organization;
 
-
-          return DummyParkingspaceScreen(organization: org, token:tokenKey,);
+          return DummyParkingspaceScreen(
+            organization: org,
+            token: tokenKey,
+          );
           // return DummyParkingspaceScreen(organization: org,);
-
         },
       ),
 
@@ -165,11 +173,18 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           name: RouterPath.orgDetails,
           path: RouterPath.orgDetails,
           builder: (context, state) => const EditOrgDetailsPage()),
+
+      GoRoute(
+          name: RouterPath.DailyBookings,
+          path: RouterPath.DailyBookings,
+          builder: (context, state) => const DailyBookings()),
+
       GoRoute(
           name: RouterPath.ticketPage,
           path: RouterPath.ticketPage,
           builder: (context, state) => TicketPageScreen(
-              bookingId: state.uri.queryParameters['bookingId'] ?? "")),
+              bookingId: state.uri.queryParameters['bookingId'] ?? "",
+              isCancelled: state.uri.queryParameters['isCancelled'] == 'true')),
     ],
   );
 }

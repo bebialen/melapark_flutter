@@ -1,30 +1,41 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/getmybookingdetail/mybookingdetail_state.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/widgets/appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
+
 import '../../../blocks/getmybookingdetail/mybookingdetail_bloc.dart';
 import '../../../blocks/getmybookingdetail/mybookingdetail_event.dart';
+import '../../../blocks/getmybookingdetail/mybookingdetail_state.dart';
+import '../../../core/constants/Ui_Colors.dart';
 import '../../../injection_container.dart';
-import '../../../models/mybooking_detail_model.dart';
+import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'customBottom_TicketPageBar.dart';
 
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
+  final bool isCancelled;
 
-  const TicketPageScreen({super.key, required this.bookingId});
+  const TicketPageScreen({Key? key, required this.bookingId,required this.isCancelled}) : super(key: key);
 
   @override
   _TicketPageScreenState createState() => _TicketPageScreenState();
 }
 
 class _TicketPageScreenState extends State<TicketPageScreen> {
+  late MyBookingDetailBloc _bookingDetailBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _bookingDetailBloc = sl<MyBookingDetailBloc>()..add(GetMyBookingDetail(widget.bookingId));
+  }
+
   @override
   Widget build(BuildContext context) {
+    bool isCancelled = widget.isCancelled;
+    print('isCancelled--------------${isCancelled}');
     return BlocProvider<MyBookingDetailBloc>(
-      create: (context) =>
-          sl<MyBookingDetailBloc>()..add(GetMyBookingDetail(widget.bookingId)),
+      create: (context) => _bookingDetailBloc,
       child: Scaffold(
         backgroundColor: background_lightGrey,
         appBar: CustomAppBar(
@@ -44,11 +55,14 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (state is MyBookingDetailDone) {
-              final bookingDetail =
-                  state.getMyBookingDetailApiResponse?.myBookingDetails[0];
+              final bookingDetail = state.getMyBookingDetailApiResponse?.myBookingDetails[0];
+              print('bookingDetail -----------:${state.getMyBookingDetailApiResponse?.myBookingDetails[0]}');
               print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
               print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
               return TicketLayoutWidget(
+                isCancelled:isCancelled,
+                razorpayId: bookingDetail?.payId?.toString() ?? '',
+                bookingId: widget.bookingId ?? '',
                 paymentID: bookingDetail?.paymentId?.toString() ?? '',
                 name: bookingDetail?.fullName ?? '',
                 contact: bookingDetail?.contact ?? '',
@@ -69,7 +83,9 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             return Container(); // Fallback empty container for other states
           },
         ),
-        bottomNavigationBar: CustomBottomTicketPage(),
+        bottomNavigationBar: Visibility(
+            visible: !isCancelled,
+            child: CustomBottomTicketPage()),
       ),
     );
   }

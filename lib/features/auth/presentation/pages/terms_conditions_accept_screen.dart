@@ -94,7 +94,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                           MaterialStateProperty.resolveWith<Color?>(
                         (states) {
                           if (states.contains(MaterialState.disabled)) {
-                            return booking_grey;
+                            return booking_grey200;
                           }
                           return booking_green; // Enabled color
                         },
@@ -112,7 +112,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         fontSize: 18,
                         fontWeight: FontWeight.w300,
                         color:
-                            _isChecked ? booking_grey200 :booking_white,
+                            _isChecked ? booking_white :booking_grey500,
                       ),
                     ),
                   ),

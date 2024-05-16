@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
@@ -20,12 +23,12 @@ class EditOrgDetailsPage extends StatelessWidget {
 
   AppBar _buildAppBar(BuildContext context) {
     return AppBar(
-      title: Text(organization),
+      title: const Text(organization),
       leading: IconButton(
-        icon: Icon(Icons.arrow_back),
+        icon: const Icon(Icons.arrow_back),
         onPressed: () {
           // Navigate back when the back button is pressed
-          Navigator.pop(context);
+          context.pop();
         },
       ),
       actions: [
@@ -33,13 +36,13 @@ class EditOrgDetailsPage extends StatelessWidget {
           onPressed: () {
             // Handle delete action
           },
-          icon: Icon(Icons.delete),
+          icon: const Icon(Icons.delete),
         ),
         TextButton(
           onPressed: () {
-            // Handle save action
+            context.read<RemoteSaveOrgDetailsBloc>().add(saveOrgDetails());
           },
-          child: Text(
+          child: const Text(
             save,
             style: TextStyle(color: green),
           ),
@@ -52,17 +55,17 @@ class EditOrgDetailsPage extends StatelessWidget {
     return BlocBuilder<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
       builder: (_, state) {
         if (state is RemoteGetOrgDetailsLoading) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
         if (state is RemoteGetOrgDetailsError) {
-          return Center(child: Text("Error occurred"));
+          return const Center(child: Text("Error occurred"));
         }
         if (state is RemoteGetOrgDetailsDone) {
           return EditOrgDetailsWidget(
             getOrgDetailsApiResponse: state.getOrgDetailsApiResponse,
           );
         }
-        return SizedBox();
+        return const SizedBox();
       },
     );
   }

@@ -3,14 +3,35 @@ abstract class RemoteSaveOrgDetailsEvent {
 }
 
 class saveOrgDetails extends RemoteSaveOrgDetailsEvent {
-  String?token;
-  String?orgid;
-  String?email;
-  String?empid;
-  int?compid;
-  int?edit;
-  int?id;
+  saveOrgDetails();
+}
 
-  saveOrgDetails(this.token, this.orgid, this.email,this.empid,this.compid,this.edit,this.id);
+class OnChangeOrgid extends RemoteSaveOrgDetailsEvent {
+  String? orgid;
+  OnChangeOrgid(this.orgid);
+}
 
+class OnChangeEmail extends RemoteSaveOrgDetailsEvent {
+  String? email;
+  OnChangeEmail(this.email);
+}
+
+class OnChangeEmpid extends RemoteSaveOrgDetailsEvent {
+  String? empid;
+  OnChangeEmpid(this.empid);
+}
+
+class OnChangeCompid extends RemoteSaveOrgDetailsEvent {
+  int? compid;
+  OnChangeCompid(this.compid);
+}
+
+class OnChangeEdit extends RemoteSaveOrgDetailsEvent {
+  int? edit;
+  OnChangeEdit(this.edit);
+}
+
+class OnChangeId extends RemoteSaveOrgDetailsEvent {
+  int? id;
+  OnChangeId(this.id);
 }

@@ -31,14 +31,12 @@ class CompanyDetails {
   int? orgid;
   String? orgname;
 
-
   CompanyDetails({this.orgid, this.orgname});
 
   factory CompanyDetails.fromJson(Map<String, dynamic> json) {
     return CompanyDetails(
-      orgid: json['id'],
+      orgid: json['orgid'],
       orgname: json['orgname'],
-
     );
   }
 }

@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
@@ -19,10 +21,12 @@ import 'package:winpark/repository/bookings_repository.dart';
 import 'package:winpark/repository/implementations/deleteVehicleDetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/deleteorgdetails_repository_impl.dart';
 import 'package:winpark/repository/implementations/pastbooking_repository_impl.dart';
+import 'package:winpark/repository/implementations/refundRequested_repository_impl.dart';
 import 'package:winpark/repository/implementations/saveorgdetails_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
 import 'package:winpark/repository/pastbooking_repository.dart';
+import 'package:winpark/repository/refundRequested_repository.dart';
 import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
 import 'package:winpark/repository/mybookingdetail_repository.dart';
@@ -75,6 +79,7 @@ import 'package:winpark/usecases/get_parkingspace.dart';
 import 'package:winpark/usecases/get_vehicledetails.dart';
 import 'package:winpark/usecases/getprofileDetails.dart';
 import 'package:winpark/usecases/changevehicledetails.dart';
+import 'package:winpark/usecases/refundRequested_usecase.dart';
 import 'package:winpark/usecases/saveorgdetails.dart';
 import 'package:winpark/usecases/savevehicledetails.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
@@ -264,6 +269,12 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<BookingPaymentUseCase>(BookingPaymentUseCase(sl()));
   sl.registerFactory<BookingStartedBloc>(() => BookingStartedBloc(sl()));
   sl.registerFactory<BookingConfirmBloc>(() => BookingConfirmBloc(sl()));
+  sl.registerFactory<BookingCancelBloc>(() => BookingCancelBloc(sl()));
+
+  sl.registerSingleton<RefundRequestedRepository>(
+      RefundRequestedRepositoryImpl(sl()) as RefundRequestedRepository);
+  sl.registerSingleton<RefundRequestedUseCase>(RefundRequestedUseCase(sl()));
+  sl.registerFactory<RefundRequestedBloc>(() => RefundRequestedBloc(sl()));
 
   sl.registerSingleton<MyBookingDetailRepository>(
       MyBookingDetailRepositoryImpl(sl()));

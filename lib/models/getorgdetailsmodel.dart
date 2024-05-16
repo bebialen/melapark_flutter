@@ -1,13 +1,12 @@
-
 class GetOrgDetailsModel {
   final int id;
-  final String orgname;
+  final String? orgname;
   final String email;
   final String empid;
   final int status;
   final String orgid;
   final String entpname;
-  final int compid;
+  final int? compid;
 
   const GetOrgDetailsModel({
     required this.id,
@@ -52,6 +51,8 @@ class GetOrgDetailsApiResponse {
 
   List<GetOrgDetailsModel> get orgDetails {
     final List<dynamic> detailsJson = response[1];
-    return detailsJson.map((json) => GetOrgDetailsModel.fromJson(json)).toList();
+    return detailsJson
+        .map((json) => GetOrgDetailsModel.fromJson(json))
+        .toList();
   }
 }

@@ -15,7 +15,8 @@ const Color tab_green = Color(0xFF538B31);
 const booking_grey = Color(0xFF707070);
 const  dimblack = Color(0x8A000000); // used in fonts of t&c page
 const  black12 = Color(0x1F000000);
-Color deeporange = Color(0xFFDC4D01);
+
+const  deeporange = Color(0xFFFF5722);
 
 const  background_black = Color(0xFF000000);
 const green = Color(0xFF4CAF50);
@@ -23,3 +24,6 @@ const green = Color(0xFF4CAF50);
  const cyanacc = Color(0xFF18FFFF);
  const red = Color(0xFFFF0000);
 const lightGreen = Color(0xFF90EE90);
+const avt = Color(0xFF3B8B01);
+const pill = Color(0xFF3E7C0F);
+const lighticon = Color(0xFFCFE3C0);

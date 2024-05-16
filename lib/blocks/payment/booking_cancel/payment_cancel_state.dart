@@ -9,7 +9,7 @@ abstract class BookingCancelState extends Equatable {
   const BookingCancelState({this.bookingCancelApiResponse, this.error});
 
   @override
-  List<Object> get props => [bookingCancelApiResponse!, error!];
+  List<Object?> get props => [bookingCancelApiResponse!, error];
 }
 
 class BookingCancelLoading extends BookingCancelState {

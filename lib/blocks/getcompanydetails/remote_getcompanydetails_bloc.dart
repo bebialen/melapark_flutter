@@ -5,7 +5,6 @@ import 'package:winpark/core/resources/data_state.dart';
 
 import '../../usecases/get_companydetails.dart';
 
-
 class RemoteGetCompanyDetailsBloc
     extends Bloc<RemoteGetCompanyDetailsEvent, RemoteGetCompanyDetailsState> {
   final GetCompanyDetailsUseCase _getCompanyDetailsUseCase;
@@ -17,7 +16,7 @@ class RemoteGetCompanyDetailsBloc
 
   void onGetCompanyDetails(getCompanyDetails event,
       Emitter<RemoteGetCompanyDetailsState> emit) async {
-    final dataState = await _getCompanyDetailsUseCase.call();
+    final dataState = await _getCompanyDetailsUseCase.getData(event.orgid);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteGetCompanyDetailsDone(dataState.data!));
     }

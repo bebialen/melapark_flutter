@@ -101,6 +101,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   ),
                   TextButton(
                     onPressed: () {
+
                       print(_saveVehicleDetailsBloc.vehno2);
                       print(_saveVehicleDetailsBloc.vehno);
                       print(_saveVehicleDetailsBloc.vehno3);
@@ -119,11 +120,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
                       // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
                       // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                      setState(() {
-                        // ChangeVehicleDetailsWidget(
-                        //   vehicleDetailsApiResponse: state.getVehicleDetails
-                        // );
-                      });
+
                     },
                     child: const Text(
                       'Save',
