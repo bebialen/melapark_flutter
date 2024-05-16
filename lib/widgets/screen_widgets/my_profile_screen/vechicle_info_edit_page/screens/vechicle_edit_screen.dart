@@ -37,9 +37,13 @@ class _ChangeVehicleDetailsWidgetState
   @override
   Widget build(BuildContext context) {
     return Column(
+
       children: [
+        SizedBox(height: 5,),
+        Center(child: Text("Select a vehicle to Edit")),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
+
           child: Row(
             children: List.generate(
               widget.vehicleDetailsApiResponse!.vehicles.length,
@@ -51,9 +55,13 @@ class _ChangeVehicleDetailsWidgetState
                       right: 8.0,
                       left: 2), // Adjust the right padding as needed
                   child: Column(
+
                     children: [
+
+                      SizedBox(height: 5,),
                       GFButton(
                         onPressed: () {
+
                           context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
 
                           // print(vehicle.id);
@@ -155,8 +163,7 @@ class _ChangeVehicleDetailsWidgetState
               onChanged: (newValue) {
 
                 print("setting veh no$newValue");
-                context
-                    .read<RemoteSaveVehicleDetailsBloc>()
+                context.read<RemoteSaveVehicleDetailsBloc>()
                     .add(OnChangeVehType(newValue));
                 setState(() {
                   selectedVehicleType = newValue;

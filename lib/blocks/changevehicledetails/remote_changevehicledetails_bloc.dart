@@ -22,6 +22,7 @@ class RemoteChangeVehicleDetailsBloc
     final dataState = await _changeVehicleDetailsUseCase.call();
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteChangeVehicleDetailsDone(dataState.data!));
+
     }
     if (dataState is DataFailed) {
       emit(RemoteChangeVehicleDetailsError(dataState.error!));

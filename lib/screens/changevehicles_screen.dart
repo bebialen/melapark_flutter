@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -24,6 +26,8 @@ class ChangeVehicleDetailsPage extends StatefulWidget {
 class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   @override
   Widget build(BuildContext context) {
+    RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
+
     return MultiBlocListener(
       listeners: [
         BlocListener<RemoteDeleteVehicleDetailsBloc, RemoteDeleteVehicleDetailsState>(
@@ -31,7 +35,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Vehicle detail Delete successfully'),
+                content: Text('Vehicle details Deleted successfully'),
                 duration: Duration(seconds: 2), // Adjust duration as needed
               ),
             );
@@ -48,6 +52,29 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             );
           },
         ),
+        BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
+          listener: (context, state) {
+            if (state is SaveVehicleDetailsNullError) {
+              context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(state.errorMessage),
+                  // Show the error message from the state
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            }
+            //   else{
+            //     context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+            //     ScaffoldMessenger.of(context).showSnackBar(
+            //         SnackBar(
+            //           content: Text('Vehicle details saved successfully'),
+            //           duration: Duration(seconds: 2), // Adjust duration as needed
+            //         ),
+            //     );
+            //   }
+            // },
+          } ),
       ],
       child: BlocBuilder<RemoteGetVehicleDetailsBloc, RemoteGetVehicleDetailsState>(
         builder: (context, state) {
@@ -74,7 +101,24 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   ),
                   TextButton(
                     onPressed: () {
-                      context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+                      print(_saveVehicleDetailsBloc.vehno2);
+                      print(_saveVehicleDetailsBloc.vehno);
+                      print(_saveVehicleDetailsBloc.vehno3);
+                      print(_saveVehicleDetailsBloc.isowner);
+                      print(_saveVehicleDetailsBloc.isprimary);
+                      print(_saveVehicleDetailsBloc.segment);
+                      print(_saveVehicleDetailsBloc.vehtype);
+                      if (_saveVehicleDetailsBloc.vehno!=null && _saveVehicleDetailsBloc.vehno!=''&&
+                      _saveVehicleDetailsBloc.vehno2!=null&&_saveVehicleDetailsBloc.vehno2!=''
+                          &&_saveVehicleDetailsBloc.vehno3!=null&&_saveVehicleDetailsBloc.vehno3!='' ){
+                        context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+
+                      }else{
+                        print('cannot save');
+                      }
+
+                      // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+                      // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
                       setState(() {
                         // ChangeVehicleDetailsWidget(
                         //   vehicleDetailsApiResponse: state.getVehicleDetails

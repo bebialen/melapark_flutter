@@ -1,17 +1,20 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
-
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../../../../core/constants/notificationconstants.dart';
+import '../../../../models/GetProfileDetails.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile userProfile;
@@ -31,6 +34,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   late TextEditingController phoneController;
   File? pickedImageFile; // Define pickedImageFile variable
 
+  String? nameError;
+  String? emailError;
+  String? phoneError;
+
   @override
   void initState() {
     super.initState();
@@ -39,8 +46,58 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     emailController =
         TextEditingController(text: widget.userProfile.email ?? '');
     phoneController =
-        TextEditingController(text: widget.userProfile.phone  ?? '');
-    // print("Your phone number is ${widget.userProfile.phone}");
+        TextEditingController(text: widget.userProfile.phone ?? '');
+  }
+
+  void validateAndSave() async {
+    context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+    setState(() {
+      nameError = nameController.text.isEmpty ? 'Name cannot be empty' : null;
+      emailError = emailController.text.isEmpty ? 'Email cannot be empty' : null;
+      // phoneError = phoneController.text.isEmpty ? 'Phone number cannot be empty' : null;
+    });
+
+    if (nameError != null || emailError != null ) {
+      return;
+    }
+
+    // Make a POST request using the service
+    try {
+      final token = await SharedPreferencesHelper.getLoginToken();
+      Map<String, dynamic> requestBody = {
+        "token": token,
+        "fullname": nameController.text,
+        "imgurl": pickedImageFile,
+        "email": emailController.text,
+        "address": "random one",
+      };
+
+      // Send the updated image file along with the request body
+      if (pickedImageFile != null) {
+        requestBody['imgurl'] = pickedImageFile?.path ?? '';
+      }
+
+      await widget.bookingsService.editProfileDetails(requestBody);
+      Navigator.pop(context);
+
+      // Show a snackbar to indicate successful saving
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(profileSuccess),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    } catch (error) {
+      print('Error: $error');
+
+      // Show a snackbar to indicate an error occurred
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('$profileFailed $error'),
+          duration: Duration(seconds: 2),
+        ),
+      );
+    }
   }
 
   @override
@@ -58,41 +115,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         ),
         actions: [
           TextButton(
-            onPressed: () async {
-              // Make a POST request using the service
-              try {
-                final token = await SharedPreferencesHelper.getLoginToken();
-                Map<String, dynamic> requestBody = {
-                  "token": token,
-                  "fullname": nameController.text,
-                  "imgurl": pickedImageFile,
-                  "email": emailController.text,
-                  "address": "random one",
-                };
+            onPressed: (){
+              validateAndSave();
 
-                // Send the updated image file along with the request body
-                if (pickedImageFile != null) {
-                  requestBody['imgurl'] = pickedImageFile?.path ?? '';
-                }
-
-                await widget.bookingsService.editProfileDetails(requestBody);
-                // Show a snackbar to indicate successful saving
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(profileSuccess),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-              } catch (error) {
-                print('Error: $error');
-                // Show a snackbar to indicate an error occurred
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('$profileFailed $error'),
-                    duration: Duration(seconds: 2),
-                  ),
-                );
-              }
             },
             child: Text(
               save,
@@ -120,25 +145,22 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 controller: nameController,
                 hintText: name,
                 labelText: name,
+                errorText: nameError,
               ),
               SizedBox(height: 10),
               CircularTextField(
                 controller: emailController,
                 hintText: email,
                 labelText: email,
+                errorText: emailError,
               ),
               SizedBox(height: 10),
-
-                // CircularTextField(
-                //   controller: phoneController,
-                //   hintText: phone,
-                //     labelText: phone
-                // ),
-              PhoneNumberTextField(
-                controller: phoneController,
-                labelText: phone,
-                prefixText: '+91',
-              ),
+              // PhoneNumberTextField(
+              //   controller: phoneController,
+              //   labelText: phone,
+              //   prefixText: '+91',
+              //   errorText: phoneError,
+              // ),
               SizedBox(height: 10),
             ],
           ),

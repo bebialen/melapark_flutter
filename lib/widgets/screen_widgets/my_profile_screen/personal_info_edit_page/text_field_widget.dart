@@ -5,10 +5,11 @@ class CircularTextField extends StatelessWidget {
   final String? hintText;
   final String? labelText;
   final bool obscureText;
+  final String? errorText;
   final TextEditingController? controller;
 
   const CircularTextField(
-      {Key? key, this.hintText, this.labelText, this.obscureText = false,this.controller })
+      {Key? key, this.hintText, this.labelText, this.obscureText = false,this.controller, this.errorText })
       : super(key: key);
 
   @override
@@ -19,6 +20,7 @@ class CircularTextField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hintText,
         labelText: labelText,
+        errorText: errorText,
 
         filled: true,
         fillColor: Colors.grey[200],

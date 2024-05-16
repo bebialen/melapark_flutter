@@ -30,8 +30,16 @@ class VehTypeChanged extends RemoteSaveVehicleDetailsState {
   const VehTypeChanged(String vehType) : super();
 }
 
+
+
 class SubmittingVehicleForm extends RemoteSaveVehicleDetailsState {
   const SubmittingVehicleForm() : super();
 
 
+}
+
+class SaveVehicleDetailsNullError extends RemoteSaveVehicleDetailsState{
+  final String errorMessage;
+
+  const SaveVehicleDetailsNullError(this.errorMessage): super();
 }

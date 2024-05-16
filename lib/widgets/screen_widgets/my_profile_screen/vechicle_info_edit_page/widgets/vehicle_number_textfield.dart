@@ -37,12 +37,12 @@ class VehicleNumberTextField extends StatelessWidget {
                 flex: 2,
                 child: TextField(
                   onChanged: (val) {
-                    context
-                        .read<RemoteSaveVehicleDetailsBloc>()
-                        .add(OnChangeVehNo(val));
+                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
                   },
                   controller: controller1,
+
                   decoration: InputDecoration(
+
                     filled: true,
                     fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
@@ -66,8 +66,10 @@ class VehicleNumberTextField extends StatelessWidget {
                         .add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
+
                   decoration: InputDecoration(
                     filled: true,
+                    // errorText: errorTed,
                     fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 5),
                     enabledBorder: OutlineInputBorder(
@@ -86,14 +88,13 @@ class VehicleNumberTextField extends StatelessWidget {
                 flex: 2,
                 child: TextField(
                   onChanged: (val) {
-                    context
-                        .read<RemoteSaveVehicleDetailsBloc>()
-                        .add(OnChangeVehNo3(val));
+                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
                   },
                   controller: controller3,
                   decoration: InputDecoration(
                     filled: true,
                     fillColor:booking_grey200,
+
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
