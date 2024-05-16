@@ -40,7 +40,6 @@ class AuthenticationBloc
     try {
       bool acceptedTerms = await SharedPreferencesHelper.getTermsAccepted();
       String? token = await SharedPreferencesHelper.getLoginToken();
-      print('token : ${token}');
 
       if (token != null && acceptedTerms) {
         emit(const AuthStateInit());
