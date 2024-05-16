@@ -102,11 +102,8 @@ class ClickTextFieldOrg extends StatelessWidget {
                       if (company != null) {
                         organizationNameController.text = company.orgname ?? "";
                         if (context.mounted) {
-                          print(
-                              "############compid${company.}-${company.orgname}");
-                          context
-                              .read<RemoteSaveOrgDetailsBloc>()
-                              .add(OnChangeCompid(company.orgid));
+                         // print("############compid${company.}-${company.orgname}");
+                          context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(company.orgid));
                         }
                       }
                     }
