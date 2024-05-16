@@ -21,6 +21,7 @@ import '../models/pastbooking_model.dart';
 import '../models/getparkingslist_model.dart';
 import '../models/post/BookingStartedModel.dart';
 import '../models/post/DeleteOrgDetailsmodel.dart';
+import '../models/post/RefundRequestedModel.dart';
 import '../models/post/saveOrgDetailsModel.dart';
 import '../models/post/savevehicledetails_response_model.dart';
 part 'bookings_api_service.g.dart';
@@ -176,6 +177,18 @@ abstract class BookingsService {
     @Field("paymentid") String? paymentid,
     @Field("razorpayid") String? razorpayid,
   });
+
+  @POST('/api/usr_refundrequested')
+  Future<HttpResponse<RefundRequestedApiResponse>> refundRequested({
+    @Field("token") String? token,
+    @Field("bookingid") String? bookingid,
+    @Field("payid") String? payid,
+    @Field("amount") String? amount,
+    @Field("charges") String? charges,
+    @Field("canceltime") String? canceltime,
+  });
+
+
 
   @POST('/api/usr_saveorgdetails')
   Future<HttpResponse<SaveOrgDetailsApiResponse>> saveOrgDetails({

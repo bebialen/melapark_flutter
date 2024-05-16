@@ -18,6 +18,7 @@ class BookingCancelBloc
       PostBookingCancel event, Emitter<BookingCancelState> emit) async {
     final dataState = await _getBookingPaymentUseCase.bookingCancel(event.bookingid,event.paymentid,event.razorpayid);
     if (dataState is DataSuccess && dataState.data!.status) {
+      print( dataState.data?.response.toString());
       emit(BookingCancelDone(dataState.data!));
     }
     if (dataState is DataFailed) {

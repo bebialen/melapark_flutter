@@ -651,6 +651,50 @@ class _BookingsService implements BookingsService {
   }
 
   @override
+  Future<HttpResponse<RefundRequestedApiResponse>> refundRequested({
+    String? token,
+    String? bookingid,
+    String? payid,
+    String? amount,
+    String? charges,
+    String? canceltime,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'bookingid': bookingid,
+      'payid': payid,
+      'amount': amount,
+      'charges': charges,
+      'canceltime': canceltime,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<RefundRequestedApiResponse>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_refundrequested',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = RefundRequestedApiResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
   Future<HttpResponse<SaveOrgDetailsApiResponse>> saveOrgDetails({
     String? token,
     String? orgid,

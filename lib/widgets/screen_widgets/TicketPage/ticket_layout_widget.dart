@@ -1,15 +1,25 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart';
+import 'package:winpark/blocks/refundRequested/refundRequested_event.dart';
+import 'package:winpark/blocks/refundRequested/refundRequested_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
+import '../../../blocks/refundRequested/refundRequested_bloc.dart';
+import '../../../core/constants/router_constants.dart';
+import '../../../injection_container.dart';
 import 'customClipper.dart';
 import 'customPainter.dart';
 
-class TicketLayoutWidget extends StatelessWidget {
+class TicketLayoutWidget extends StatefulWidget {
   // Add the TicketData information as properties
   final String paymentID;
   final String name;
@@ -26,6 +36,7 @@ class TicketLayoutWidget extends StatelessWidget {
   final String duration;
   final String parkingNumber;
   final String razorpayId;
+  final bool isCancelled;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -42,479 +53,615 @@ class TicketLayoutWidget extends StatelessWidget {
     required this.parkingNumber,
     required this.bookingId,
     required this.razorpayId,
+    required this.isCancelled,
   });
 
   @override
+  _TicketLayoutWidgetState createState() => _TicketLayoutWidgetState();
+}
+
+class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
+  @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.all(10),
-        child: Center(
-          child: ClipPath(
-            clipper: DolDurmaClipper(holeRadius: 30, bottom: 165),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(1),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(10),
-                        topLeft: Radius.circular(10),
-                        bottomRight: Radius.circular(10),
-                        bottomLeft: Radius.circular(10)),
-                    color: booking_white,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: Column(
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            return SingleChildScrollView(
+              child: Container(
+                padding: EdgeInsets.all(10),
+                child: Center(
+                  child: ClipPath(
+                    clipper: DolDurmaClipper(holeRadius: 30, bottom: 165),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(1),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.only(
+                                topRight: Radius.circular(10),
+                                topLeft: Radius.circular(10),
+                                bottomRight: Radius.circular(10),
+                                bottomLeft: Radius.circular(10)),
+                            color: booking_white,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(15.0),
+                            child: Column(
                               children: [
-                                Row(
+                                Column(
+                                  mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
-                                    Text('Payment ID:',
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14,
-                                            color: dimblack)),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                    Column(
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Text('$paymentID',
+                                        Row(
+                                          children: [
+                                            Text('Payment ID:',
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 14,
+                                                    color: dimblack)),
+                                            SizedBox(
+                                              width: 10,
+                                            ),
+                                            Column(
+                                              children: [
+                                                Text('${widget.paymentID}',
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                        MultiBlocProvider(
+                                          providers: [
+                                            BlocProvider<BookingCancelBloc>(
+                                              create: (context) => sl<BookingCancelBloc>(),
+                                            ),
+                                            BlocProvider<RefundRequestedBloc>(
+                                              create: (context) => sl<RefundRequestedBloc>(),
+                                            ),
+                                          ],
+                                          child: Column(
+                                            children: [
+                                              Visibility(
+                                                visible: !widget.isCancelled, // Show GestureDetector only if isCancelled is true
+                                                child: GestureDetector(
+                                                  onTap: () {
+                                                    // Define the behavior for the tap event
+                                                    print('Image tapped');
+                                                  },
+                                                  child: PopupMenuButton<String>(
+                                                    color: Colors.white,
+                                                    icon: Container(
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                      ),
+                                                      child: Image.asset(
+                                                        'assets/images/kebab.png',
+                                                        color: booking_green,
+                                                        height: 30.0,
+                                                        width: 30.0,
+                                                      ),
+                                                    ),
+                                                    onSelected: (String value) {
+                                                      // Handle the selected value here
+                                                      if (value == 'Cancel') {
+                                                        // Trigger the booking cancel dialog
+                                                        bookingCancelDialog(context);
+                                                      }
+                                                      // Handle other actions if needed
+                                                    },
+                                                    itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                                                      PopupMenuItem<String>(
+                                                        value: 'Share',
+                                                        child: Text('Share'),
+                                                      ),
+                                                      PopupMenuItem<String>(
+                                                        value: 'Support',
+                                                        child: Text('Support'),
+                                                      ),
+                                                      PopupMenuItem<String>(
+                                                        value: 'Cancel',
+                                                        child: Text('Cancel'),
+                                                      ),
+                                                      PopupMenuItem<String>(
+                                                        value: 'Extend',
+                                                        child: Text('Extend'),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: 20),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Text(widget.parkinglotName,
+                                            softWrap: true,
+                                            maxLines: 3,
                                             style: TextStyle(
-                                                color: booking_grey500,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 18)),
+                                              color: booking_grey500,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 14,
+                                            ))
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
+                                      children: [
+                                        Text(widget.location,
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.w400,
+                                                color: semiblackshade,
+                                                fontSize: 14)),
                                       ],
                                     ),
                                   ],
                                 ),
-                                Column(
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    GestureDetector(
-                                      onTap: () {
-                                        // Define the behavior for the tap event
-                                        print('Image tapped');
-                                      },
-                                      child: PopupMenuButton<String>(
-                                        color: Colors.white,
-                                        icon: Container(
-                                          alignment: Alignment.center,
-                                          decoration: BoxDecoration(color: Colors.white),
-                                          child: Image.asset(
-                                            'assets/images/kebab.png',
-                                            color: booking_green,
-                                            height:30.0, // Set the desired height of the image
-                                            width:30.0,
+                                    Container(
+                                      height: 0.5,
+                                      width: MediaQuery.of(context).size.width -
+                                          60,
+                                      color: black12,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 20),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  12.0), // Bottom padding of 8.0
+                                          child: Text('Name:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: Colors.black54)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  12.0), // Bottom padding of 8.0
+                                          child: Text('Contact:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: Colors.black54)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  12.0), // Bottom padding of 8.0
+                                          child: Text('Vehicle:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: Colors.black54)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  0.0), // Bottom padding of 8.0
+                                          child: Text('Booking Status:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: Colors.black54)),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 10.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Text(widget.name,
+                                              style: TextStyle(
+                                                  color: booking_grey500,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 10.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Text(widget.contact,
+                                              style: TextStyle(
+                                                  color: booking_grey500,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 10.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Text(widget.vehicle,
+                                              style: TextStyle(
+                                                  color: booking_grey500,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 0.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Text(widget.bookingStatus,
+                                              style: TextStyle(
+                                                  color: booking_grey500,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 16)),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 20),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 0.5,
+                                      width: MediaQuery.of(context).size.width -
+                                          60,
+                                      color: black12,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 20),
+                                TicketSlotWidget(
+                                  startDate: widget.startDate,
+                                  duration: widget.duration,
+                                  endDate: widget.endDate,
+                                  parkinglotName: widget.parkinglotName,
+                                  parkingNumber: widget.parkingNumber,
+                                ),
+                                SizedBox(height: 15),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Container(
+                                      child: Text(
+                                          'Parking slot will be assigned at parking gate',
+                                          textAlign: TextAlign.start,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 12,
+                                              color: dimblack)),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 17),
+                                CustomPaint(
+                                  size: Size(
+                                      MediaQuery.of(context).size.width - 40,
+                                      1),
+                                  painter: DashedLinePainter(
+                                      dashWidth: 7.5, dashSpace: 12),
+                                ),
+                                SizedBox(height: 15),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Text("Amount Details",
+                                        style: TextStyle(
+                                            color: booking_grey500,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                  ],
+                                ),
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  8.0), // Bottom padding of 8.0
+                                          child: Text('Service Charge:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: dimblack)),
+                                        ),
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 8.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                  Icons.currency_rupee_outlined,
+                                                  size: Checkbox.width),
+                                              //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
+                                              Text('0.0',
+                                                  style: TextStyle(
+                                                      color: booking_grey500,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      fontSize: 18)),
+                                            ],
                                           ),
                                         ),
-                                        onSelected: (String value) {
-                                          // Handle the selected value here
-                                        },
-                                        itemBuilder: (BuildContext context) =>
-                                            <PopupMenuEntry<String>>[
-                                          PopupMenuItem<String>(
-                                            value: 'Share',
-                                            child: Text('Share'),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Container(
+                                      height: 0.5,
+                                      width: MediaQuery.of(context).size.width -
+                                          60,
+                                      color: black12,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 10),
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              top: 8.0,
+                                              bottom:
+                                                  4.0), // Bottom padding of 8.0
+                                          child: Text('Total:',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 14,
+                                                  color: dimblack)),
+                                        ),
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom:
+                                                  8.0), // Bottom padding of 8.0
+                                          child: Text('(Including GST)',
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 12,
+                                                  color: dimblack)),
+                                        )
+                                      ],
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                              bottom: 8.0,
+                                              left: 10.0,
+                                              right: 0.0,
+                                              top:
+                                                  0.0), // Bottom and left padding
+                                          child: Row(
+                                            children: [
+                                              Icon(
+                                                  Icons.currency_rupee_outlined,
+                                                  size: Checkbox.width),
+                                              Text(widget.amount,
+                                                  style: TextStyle(
+                                                      color: booking_grey500,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      fontSize: 18)),
+                                            ],
                                           ),
-                                          PopupMenuItem<String>(
-                                            value: 'Export',
-                                            child: Text('Export'),
-                                          ),
-                                          PopupMenuItem<String>(
-                                            onTap: () async{
-
-                                              bookingCancelDialog(context);
-                                              try {
-                                                // Call your booking cancel API here
-                                                cancelBooking(context); // Assuming cancelBooking is your async API function
-                                                // Booking successfully canceled
-                                              } catch (e) {
-                                                // Handle error
-                                                print('error---------${e}');
-                                              } finally {
-                                                // Hide loading indicator
-                                                Navigator.pop(context);
-                                              }
-                                            },
-                                            value: 'Cancel',
-                                            child: Text('Cancel'),
-                                          ),
-                                          PopupMenuItem<String>(
-                                            value: 'Extend',
-                                            child: Text('Extend'),
-                                          ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ],
                                 ),
                               ],
                             ),
-                            SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-// <<<<<<< HEAD
-//                                 Column(
-//                                   children: [
-//                                     Text(location,
-//                                         style: TextStyle(
-//                                             fontWeight: FontWeight.w500,
-//                                             fontSize: 16)),
-//                                     Text(parkinglotName,
-//                                         style: TextStyle(
-//                                             fontWeight: FontWeight.w400,
-//                                             fontSize: 14,
-//                                             color: dimblack)),
-//                                   ],
-//                                 )
-                                Text(parkinglotName,
-                                    softWrap: true,
-                                    maxLines: 3,
-                                    style: TextStyle(
-                                      color: booking_grey500,
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                    ))
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(location,
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w400,
-                                        color: semiblackshade,
-                                        fontSize: 14)),
-                              ],
-                            ),
-                          ],
+                          ),
                         ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: black12,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text('Name:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Colors.black54)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text('Contact:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Colors.black54)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text('Vehicle:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Colors.black54)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 0.0), // Bottom padding of 8.0
-                                  child: Text('Booking Status:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Colors.black54)),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(name,
-                                      style: TextStyle(
-                                          color: booking_grey500,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(contact,
-                                      style: TextStyle(
-                                          color: booking_grey500,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(vehicle,
-                                      style: TextStyle(
-                                          color: booking_grey500,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 0.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(bookingStatus,
-                                      style: TextStyle(
-                                          color: booking_grey500,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: black12,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        TicketSlotWidget(
-                          startDate: startDate,
-                          duration: duration,
-                          endDate: endDate,
-                          parkinglotName: parkinglotName,
-                          parkingNumber: parkingNumber,
-                        ),
-                        SizedBox(height: 15),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Container(
-                              child: Text(
-                                  'Parking slot will be assigned at parking gate',
-                                  textAlign: TextAlign.start,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 12,
-                                      color: dimblack)),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 17),
-                        CustomPaint(
-                          size: Size(MediaQuery.of(context).size.width - 40, 1),
-                          painter:
-                              DashedLinePainter(dashWidth: 7.5, dashSpace: 12),
-                        ),
-                        SizedBox(height: 15),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text("Amount Details",
-                                style: TextStyle(
-                                    color: booking_grey500,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16)),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0), // Bottom padding of 8.0
-                                  child: Text('Service Charge:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: dimblack)),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.currency_rupee_outlined,
-                                          size: Checkbox.width),
-                                      //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
-                                      Text('0.0',
-                                          style: TextStyle(
-                                              color: booking_grey500,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18)),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: black12,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: 8.0,
-                                      bottom: 4.0), // Bottom padding of 8.0
-                                  child: Text('Total:',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: dimblack)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0), // Bottom padding of 8.0
-                                  child: Text('(Including GST)',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12,
-                                          color: dimblack)),
-                                )
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.currency_rupee_outlined,
-                                          size: Checkbox.width),
-                                      Text(amount,
-                                          style: TextStyle(
-                                              color: booking_grey500,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18)),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ),
-    );
+            );
+          }
 
+
+  void cancelBooking() {
+    context.read<BookingCancelBloc>().add(PostBookingCancel(
+        widget.bookingId, widget.paymentID, widget.razorpayId));
+    refundRequested(context);
+  }
+
+  void refundRequested(BuildContext context) {
+    String charges = '0';
+    DateTime now = DateTime.now();
+    String cancelTime = DateFormat('dd-MM-yyyy h:mm a').format(now);
+    print(cancelTime);
+   context.read<RefundRequestedBloc>().add(PostRefundRequested(
+        widget.bookingId,
+        widget.razorpayId,
+        widget.amount,
+        charges,
+        cancelTime));
+    bookingCancelSuccessDialog(context);
 
   }
 
- void cancelBooking(context) async {
-    print('cancel booking: bookingId: ${bookingId} paymentiD: ${paymentID} razorpayId: ${razorpayId}');
-    context.read<BookingCancelBloc>().add(PostBookingCancel(bookingId, paymentID, razorpayId));
+  void navigateToTicketPage(String bookingid, bool isCancelled) {
+    GoRouter.of(context).go('/ticketpage');
+    print('im in navigateToTicketPage------------------');
+     context.pushNamed(RouterPath.ticketPage,queryParameters: {"bookingId": widget.bookingId,"isCancelled":isCancelled.toString()});
   }
 
-  void bookingCancelDialog(context){
+  void bookingCancelDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-                0), // Set border radius to 0 for square edges
+            borderRadius: BorderRadius.circular(0),
           ),
           child: Container(
-            padding: EdgeInsets.zero,
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(
+              color: Colors.white,
+            ),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
-              child: Row(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Column(mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
+                  Text(
+                    'Are you sure you want to cancel the booking? The amount of ${widget.amount} will be refunded.',
+                    style: TextStyle(color: booking_grey500, fontSize: 13),
+                    textAlign: TextAlign.start,
+                  ),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      Text('Booking Started',
-                        textAlign: TextAlign.center,
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: const Text(
+                        'NO',
+                        style: TextStyle(color: green_light, fontSize: 12),
                       ),
-                    ],
-                  )
-                  // Add some space between the icon and text
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        cancelBooking();
+                      },
+                      child: const Text(
+                        'YES',
+                        style: TextStyle(color: green_light, fontSize: 12),
+                      ),
+                    ),
+                  ],),// Add some space between the text and the buttons
+
+
                 ],
+              ),
+
+            ),
+
+          ),
+
+        );
+      },
+    );
+  }
+
+  void bookingCancelSuccessDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return BlocListener<RefundRequestedBloc, RefundRequestedState>(
+          listener: (context, state) {
+            if (state is RefundRequestedLoading) {
+              print('Refund requested loading...');
+            } else if (state is RefundRequestedError) {
+              print('Error occurred during refund request: ${state.error.toString()}');
+            } else if (state is RefundRequestedDone) {
+              print('Refund request successful!');
+            }
+          },
+          child: Dialog(
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(0),
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Booking cancelled successfully and refund amount will be credited within 5-10 working days',
+                      style: TextStyle(color: booking_grey500, fontSize: 13),
+                      textAlign: TextAlign.start,
+                    ),
+                    TextButton(
+                      onPressed: () {
+                          Navigator.of(context).pop();
+                          bool isCancelled = true;
+                          navigateToTicketPage(widget.bookingId,isCancelled ); // Navigate to ticket page
+
+                      },
+                      child: const Text(
+                        'OK',
+                        style: TextStyle(
+                          color: green_light,
+                          fontSize: 12,
+                        ),
+                        textAlign: TextAlign.end,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
