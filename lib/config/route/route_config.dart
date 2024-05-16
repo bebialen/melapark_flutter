@@ -139,7 +139,6 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
 
           return DummyParkingspaceScreen(
             organization: org,
-            token: tokenKey,
           );
           // return DummyParkingspaceScreen(organization: org,);
         },

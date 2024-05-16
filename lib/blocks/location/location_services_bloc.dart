@@ -22,7 +22,7 @@ class LocationServiceBloc
 
     // Register handler for RequestCurrentLocationEvent
     on<RequestCurrentLocationEvent>((event, emit) async {
-      final Position currentLocation =
+      final Position? currentLocation =
           await requestLocationPermissionUseCase.getCurrentLocation();
       emit(CurrentLocationState(currentLocation));
     });

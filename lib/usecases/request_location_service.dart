@@ -8,7 +8,8 @@ class RequestLocationPermissionUseCase {
 
     // If permission is granted, check if location services are enabled
     if (status.isGranted) {
-      bool locationServicesEnabled = await Geolocator.isLocationServiceEnabled();
+      bool locationServicesEnabled =
+          await Geolocator.isLocationServiceEnabled();
 
       // If location services are not enabled, prompt the user to enable them
       if (!locationServicesEnabled) {
@@ -24,16 +25,18 @@ class RequestLocationPermissionUseCase {
   }
 
   // Define the getCurrentLocation method
-  Future<Position> getCurrentLocation() async {
+  Future<Position?> getCurrentLocation() async {
     // Check if location permission is granted
     PermissionStatus status = await Permission.location.status;
     if (status.isGranted) {
       // Get the current position with high accuracy
-      return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      return await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
     } else {
       // If permission is not granted, return an exception or handle accordingly
-      throw PermissionDeniedException();
+      // throw PermissionDeniedException();
     }
+    return null;
   }
 }
 
