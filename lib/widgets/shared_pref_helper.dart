@@ -3,10 +3,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPreferencesHelper {
   static const String _loginTokenKey = 'login_token';
   static const String _termsAcceptedKey = 'terms_accepted';
+  static const String _location = 'location';
 
   static Future<String?> getLoginToken() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_loginTokenKey).toString();
+    return prefs.getString(_loginTokenKey);
   }
 
   static Future<void> saveLoginToken(String token) async {
@@ -27,5 +28,19 @@ class SharedPreferencesHelper {
   static Future<void> saveTermsAccepted(bool accepted) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_termsAcceptedKey, accepted);
+  }
+
+  static Future<void> saveLocation(double latitude, double longitude) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_location, "$latitude#$longitude");
+  }
+
+  static Future<List<String>?> getLocation() async {
+    final prefs = await SharedPreferences.getInstance();
+    String? location = prefs.getString(_location);
+    if (location != null) {
+      return location.split("#");
+    }
+    return null;
   }
 }

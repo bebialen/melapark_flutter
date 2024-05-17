@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
+import '../../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
+import '../../../../../blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
 import '../../../../Custom_list.dart';
 
 class VehicleNumberTextField extends StatelessWidget {
@@ -21,14 +24,11 @@ class VehicleNumberTextField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // padding: EdgeInsets.fromLTRB(0, 0, 100, 10),
       child: Column(
-        // mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Container(
             padding: EdgeInsets.fromLTRB(0, 0, 165, 10),
             child: Text('Vehicle Number'),
-
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -42,10 +42,10 @@ class VehicleNumberTextField extends StatelessWidget {
                   controller: controller1,
                   maxLength: 4,
                   decoration: InputDecoration(
+                    counterText: '',
                     filled: true,
                     fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: background_black),
@@ -57,19 +57,17 @@ class VehicleNumberTextField extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10), // Add spacing between text fields
+              const SizedBox(width: 10),
               Expanded(
                 child: TextField(
                   onChanged: (val) {
-                    context
-                        .read<RemoteSaveVehicleDetailsBloc>()
-                        .add(OnChangeVehNo2(val));
+                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
                   maxLength: 2,
                   decoration: InputDecoration(
+                    counterText: '',
                     filled: true,
-                    // errorText: errorTed,
                     fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 5),
                     enabledBorder: OutlineInputBorder(
@@ -83,7 +81,7 @@ class VehicleNumberTextField extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 10), // Add spacing between text fields
+              const SizedBox(width: 10),
               Expanded(
                 flex: 2,
                 child: TextField(
@@ -95,8 +93,8 @@ class VehicleNumberTextField extends StatelessWidget {
                   maxLength: 4,
                   decoration: InputDecoration(
                     filled: true,
-                    fillColor:booking_grey200,
-
+                    counterText: '',
+                    fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
@@ -111,6 +109,9 @@ class VehicleNumberTextField extends StatelessWidget {
               ),
             ],
           ),
+
+
+          // Text('Hello'), // Placeholder text widget
         ],
       ),
     );

@@ -7,9 +7,10 @@ import '../../models/post/savevehicledetails_response_model.dart';
 
 abstract class RemoteSaveVehicleDetailsState {
   final SaveVehicleDetailsResponse? saveVehicleDetails;
+  final LogCode? logCodes;
   final DioException? error;
 
-  const RemoteSaveVehicleDetailsState({this.saveVehicleDetails, this.error});
+  const RemoteSaveVehicleDetailsState({this.saveVehicleDetails, this.error,this.logCodes});
 }
 
 class RemoteSaveVehicleDetailsLoading extends RemoteSaveVehicleDetailsState {
@@ -17,18 +18,22 @@ class RemoteSaveVehicleDetailsLoading extends RemoteSaveVehicleDetailsState {
 }
 
 class RemoteSaveVehicleDetailsDone extends RemoteSaveVehicleDetailsState {
-  const RemoteSaveVehicleDetailsDone(
-      SaveVehicleDetailsResponse saveVehicleDetails)
-      : super(saveVehicleDetails: saveVehicleDetails);
+  const RemoteSaveVehicleDetailsDone(SaveVehicleDetailsResponse saveVehicleDetails) : super(saveVehicleDetails: saveVehicleDetails);
+
+
 }
 
 class RemoteSaveVehicleDetailsError extends RemoteSaveVehicleDetailsState {
   const RemoteSaveVehicleDetailsError(DioException error) : super(error: error);
 }
 
+
+
+
 class VehTypeChanged extends RemoteSaveVehicleDetailsState {
   const VehTypeChanged(String vehType) : super();
 }
+
 
 
 
@@ -42,4 +47,10 @@ class SaveVehicleDetailsNullError extends RemoteSaveVehicleDetailsState{
   final String errorMessage;
 
   const SaveVehicleDetailsNullError(this.errorMessage): super();
+}
+
+class SaveVehicleDetailsValidation extends RemoteSaveVehicleDetailsState{
+  final String message;
+
+  const SaveVehicleDetailsValidation(this.message): super();
 }

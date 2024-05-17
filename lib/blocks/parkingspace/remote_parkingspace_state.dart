@@ -2,14 +2,11 @@ import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
 import 'package:winpark/models/booking_model.dart';
 
-abstract class RemoteParkingspaceState extends Equatable {
+abstract class RemoteParkingspaceState {
   final BookingApiResponse? parkingspaces;
   final DioException? error;
 
   const RemoteParkingspaceState({this.parkingspaces, this.error});
-
-  @override
-  List<Object?> get props => [parkingspaces!, error];
 }
 
 class RemoteParkingspaceLoading extends RemoteParkingspaceState {

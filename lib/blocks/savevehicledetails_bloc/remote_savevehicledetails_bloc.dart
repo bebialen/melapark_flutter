@@ -6,13 +6,13 @@ import '../../usecases/savevehicledetails.dart';
 
 class RemoteSaveVehicleDetailsBloc
     extends Bloc<RemoteSaveVehicleDetailsEvent, RemoteSaveVehicleDetailsState> {
-   String? vehtype;
-   String? segment;
-   String? vehno;
-   String? vehno2;
-   String? vehno3;
-   int? isprimary;
-   int? isowner;
+  String? vehtype;
+  String? segment;
+  String? vehno;
+  String? vehno2;
+  String? vehno3;
+  int? isprimary;
+  int? isowner;
   final SaveVehicleDetailsUsecase _saveVehicleDetailsUseCase;
 
   RemoteSaveVehicleDetailsBloc(this._saveVehicleDetailsUseCase)
@@ -29,15 +29,17 @@ class RemoteSaveVehicleDetailsBloc
 
   void onChangeVehType(OnChangeVehType event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    print(event.vehtype);
     vehtype = event.vehtype;
   }
-  void onChangeSegment(OnChangeSegment event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    print(event.segment);
-    segment = event.segment;
 
+
+  void onChangeSegment(OnChangeSegment event,
+      Emitter<RemoteSaveVehicleDetailsState> emit) async {
+    segment = event.segment;
   }
-   void onChangeVehNo(
+
+
+    void onChangeVehNo(
        OnChangeVehNo event,
        Emitter<RemoteSaveVehicleDetailsState> emit,
        ) async {
@@ -80,13 +82,11 @@ class RemoteSaveVehicleDetailsBloc
 
   void onChangeisPrimary(OnChangeIsPrimary event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    print(event.isPrimary);
     isprimary = event.isPrimary;
   }
 
   void onChangeIsOwner(OnChangeisOwner event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    print(event.isOwner);
     isowner = event.isOwner;
   }
 
@@ -96,23 +96,31 @@ class RemoteSaveVehicleDetailsBloc
         vehtype, segment, '${vehno}${vehno2}${vehno3}', isprimary, isowner);
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsDone(dataState.data!));
-      print('--data state done');
+      if(state.saveVehicleDetails?.logCodes[0].logCode==1064){
+        emit(SaveVehicleDetailsValidation(state.saveVehicleDetails!.logCodes[0].logMsg.toString()));
+      }else{
+        emit(RemoteSaveVehicleDetailsDone(dataState.data!));
+        emit(SaveVehicleDetailsValidation('Vehicle Saved Sucessfully'));
+
+        print('--data state done');
+      }
+
       print(dataState);
     }
-    if (dataState.data==null||dataState.data==''){
-      emit(SaveVehicleDetailsNullError('The Fields are empty'));
-      print('--data state null');
-      print(dataState);
-    }
+    // if (dataState.data==null||dataState.data==''){
+    //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
+    //   print('--data state null');
+    //   print(dataState);
+    // }
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsLoading());
       print('--data state loading');
       print(dataState);
+
     }
     if (dataState is DataFailed) {
       print('--data state error');
       emit(RemoteSaveVehicleDetailsError(dataState.error!));
-      print(dataState);
     }
   }
 }

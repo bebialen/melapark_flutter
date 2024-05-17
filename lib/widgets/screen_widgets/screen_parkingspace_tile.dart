@@ -18,7 +18,6 @@ class ParkingspaceWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('parkingspace!////////////////// ${parkingspace!.reservation}');
     return parkingspace != null
         ? Padding(
             padding: const EdgeInsets.only(top: 15),
@@ -43,10 +42,11 @@ class ParkingspaceWidget extends StatelessWidget {
                             if (parkingspace != null) ...[
                               if (parkingspace!.displaytag.isNotEmpty &&
                                   parkingspace!.displaytag != "Public") ...[
-
                                 // This block will only be included if the condition is true
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 8.0,),
+                                  padding: const EdgeInsets.only(
+                                    top: 8.0,
+                                  ),
                                   child: Container(
                                     color: deeporange,
                                     padding: const EdgeInsets.only(
@@ -58,7 +58,8 @@ class ParkingspaceWidget extends StatelessWidget {
                                         fontSize: 14,
                                         fontWeight: FontWeight.w400,
                                         fontStyle: FontStyle.italic,
-                                        color:booking_white, // Customize text color as needed
+                                        color:
+                                            booking_white, // Customize text color as needed
                                       ),
                                     ),
                                   ),
@@ -79,16 +80,15 @@ class ParkingspaceWidget extends StatelessWidget {
                                 visible: parkingspace!.displaytag.isNotEmpty &&
                                     parkingspace!.displaytag == "Public",
                                 child: Padding(
-                                  padding: const EdgeInsets.only( left: 14.0,top: 14.0,
-                                      bottom: 4.0),
+                                  padding: const EdgeInsets.only(
+                                      left: 14.0, top: 14.0, bottom: 4.0),
                                   child: Text(
                                     parkingspace!.orgname,
                                     style: const TextStyle(
-                                      fontSize: 14,
-                                      fontFamily: 'Montserrat',
-                                      fontWeight: FontWeight.w600,
-                                      color: booking_grey500
-                                    ),
+                                        fontSize: 14,
+                                        fontFamily: 'Montserrat',
+                                        fontWeight: FontWeight.w600,
+                                        color: booking_grey500),
                                   ),
                                 ),
                               ),
@@ -102,7 +102,7 @@ class ParkingspaceWidget extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
                               GestureDetector(
-                                onTap: (){
+                                onTap: () {
                                   launchPhoneDialer(parkingspace!.phone);
                                 },
                                 child: Image(
@@ -129,10 +129,9 @@ class ParkingspaceWidget extends StatelessWidget {
                               parkingspace!.orgname,
                               style: const TextStyle(
                                   fontSize: 14,
-                                fontFamily: 'Montserrat',
-                                fontWeight: FontWeight.w600,
-                                color: booking_grey500
-                              ),
+                                  fontFamily: 'Montserrat',
+                                  fontWeight: FontWeight.w600,
+                                  color: booking_grey500),
                             ),
                           ),
                         ],
@@ -144,18 +143,21 @@ class ParkingspaceWidget extends StatelessWidget {
                           padding: const EdgeInsets.only(
                               left: 14.0,
                               bottom: 6.0), // Adjust padding between texts
-                          child: Text(parkingspace!.location,style: const TextStyle(
-                            fontFamily: 'Segoe UI',
-                            fontWeight: FontWeight.w500,
-                            fontStyle: FontStyle.normal,
-                            color: booking_grey500,
-                          ),),
+                          child: Text(
+                            parkingspace!.location,
+                            style: const TextStyle(
+                              fontFamily: 'Segoe UI',
+                              fontWeight: FontWeight.w500,
+                              fontStyle: FontStyle.normal,
+                              color: booking_grey500,
+                            ),
+                          ),
                         ),
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(
-                          left: 16, right: 16, bottom: 8),
+                      padding:
+                          const EdgeInsets.only(left: 16, right: 16, bottom: 8),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -164,16 +166,15 @@ class ParkingspaceWidget extends StatelessWidget {
                               parkingspace!.vehicletype == 'car'
                                   ? 'assets/images/vehicle.png'
                                   : parkingspace!.vehicletype == 'bike'
-                                  ? 'assets/images/icon_bike_new.png'
-                                  : 'assets/images/vehicle.png', // Default image if no match
+                                      ? 'assets/images/icon_bike_new.png'
+                                      : 'assets/images/vehicle.png', // Default image if no match
                             ),
                             height: 30,
-                            width: 30,// Adjusts the image to fill the specified width and height
-                            color: booking_greenlight, // Optional color overlay, if needed
+                            width:
+                                30, // Adjusts the image to fill the specified width and height
+                            color:
+                                booking_greenlight, // Optional color overlay, if needed
                           ),
-
-
-
                           Text(
                             parkingspace!.distanceinkm,
                             style: const TextStyle(

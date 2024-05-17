@@ -2,6 +2,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
 Future<String> printCurrentLocationName() async {
+  print('current location name get called');
   bool serviceEnabled;
   LocationPermission permission;
 
@@ -11,7 +12,6 @@ Future<String> printCurrentLocationName() async {
     // Location services are not enabled, return an empty string.
     return '';
   }
-
   // Check for location permission.
   permission = await Geolocator.checkPermission();
   if (permission == LocationPermission.denied) {
