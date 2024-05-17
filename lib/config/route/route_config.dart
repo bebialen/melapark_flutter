@@ -23,6 +23,7 @@ import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart
 
 import '../../screens/current_bookings.dart';
 import '../../screens/currentbookingpage.dart';
+import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
 
@@ -184,6 +185,17 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           builder: (context, state) => TicketPageScreen(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
               isCancelled: state.uri.queryParameters['isCancelled'] == 'true')),
+
+      GoRoute(
+          name: RouterPath.bookingExtendPage,
+          path: RouterPath.bookingExtendPage,
+          builder: (context, state) {
+          return BookingExtendPage(
+              bookingId: state.uri.queryParameters['bookingId'] ?? "",
+              parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "");
+          },
+      ),
+
     ],
   );
 }

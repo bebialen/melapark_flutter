@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
@@ -43,6 +44,9 @@ import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'blocks/payment/extend_cancel/paymentextend_cancel_bloc.dart';
+import 'blocks/payment/extend_confirm/paymentextend_confirm_bloc.dart';
+import 'blocks/payment/extend_started/paymentextend_started_bloc.dart';
 import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
@@ -124,6 +128,11 @@ Future<void> main() async {
 
       BlocProvider<BookingCancelBloc>(create: (context) => sl()),
       BlocProvider<RefundRequestedBloc>(create: (context) => sl()),
+
+      BlocProvider<ExtendbookDetailsBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendStartedBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendConfirmBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendCancelBloc>(create: (context) => sl()),
 
       // BlocProvider<PrebookDetailsBloc>(
       //     create: (context) => sl()..add(const GetPrebookDetails())),
