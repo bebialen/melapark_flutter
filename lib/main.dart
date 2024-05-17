@@ -89,8 +89,6 @@ Future<void> main() async {
 
       BlocProvider<RemoteNotificationBloc>(
           create: (context) => sl()..add(const GetNotification())),
-      BlocProvider<LocationServiceBloc>(
-          create: (context) => sl<LocationServiceBloc>()),
       BlocProvider<RemoteGetProfileDetailsBloc>(
           create: (context) => sl()..add(const getProfileDetails())),
       BlocProvider<RemotePastBookingsBloc>(

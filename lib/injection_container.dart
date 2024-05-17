@@ -168,10 +168,11 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetBookingsUseCase>(GetBookingsUseCase(sl()));
   sl.registerFactory<RemoteBookingsBloc>(() => RemoteBookingsBloc(sl()));
 
-  sl.registerSingleton<PastBookingsRepository>(PastBookingsRepositoryImpl(sl()));
+  sl.registerSingleton<PastBookingsRepository>(
+      PastBookingsRepositoryImpl(sl()));
   sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
-  sl.registerFactory<RemotePastBookingsBloc>(() => RemotePastBookingsBloc(sl()));
-
+  sl.registerFactory<RemotePastBookingsBloc>(
+      () => RemotePastBookingsBloc(sl()));
 
   sl.registerSingleton<GetPrebookDetailsUseCase>(
       GetPrebookDetailsUseCase(sl()));
@@ -183,7 +184,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => RequestLocationPermissionUseCase());
 
   // Register LocationServiceBloc in the service locator, passing RequestLocationPermissionUseCase as a dependency
-  sl.registerFactory(() => LocationServiceBloc(sl()));
+  sl.registerFactory(() => LocationServiceBloc());
 
   // sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
   // sl.registerSingleton<GetProfileDetailsRepository>(
@@ -213,13 +214,13 @@ Future<void> initializeDependencies() async {
       SaveOrgDetailsRepositoryImpl(sl()));
   sl.registerSingleton<SaveOrgDetailsUsecase>(SaveOrgDetailsUsecase(sl()));
   sl.registerFactory<RemoteSaveOrgDetailsBloc>(
-          () => RemoteSaveOrgDetailsBloc(sl()));
+      () => RemoteSaveOrgDetailsBloc(sl()));
 
   sl.registerSingleton<DeleteOrgDetailsRepository>(
       DeleteOrgDetailsRepositoryImpl(sl()));
   sl.registerSingleton<DeleteOrgDetailsUsecase>(DeleteOrgDetailsUsecase(sl()));
   sl.registerFactory<RemoteDeleteOrgDetailsBloc>(
-          () => RemoteDeleteOrgDetailsBloc(sl()));
+      () => RemoteDeleteOrgDetailsBloc(sl()));
 
   sl.registerSingleton<GetEnterpriseDetailsRepository>(
       GetEnterpriseRepositoryImpl(sl()));
@@ -268,11 +269,12 @@ Future<void> initializeDependencies() async {
 
   //delete vehicle details
   sl.registerSingleton<DeleteVehicleDetailsRepository>(
-      DeleteVehicleDetailsRepositoryImpl(sl()) as DeleteVehicleDetailsRepository);
+      DeleteVehicleDetailsRepositoryImpl(sl())
+          as DeleteVehicleDetailsRepository);
   sl.registerSingleton<DeleteVehicleDetailsUsecase>(
       DeleteVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteDeleteVehicleDetailsBloc>(
-          () => RemoteDeleteVehicleDetailsBloc(sl()));
+      () => RemoteDeleteVehicleDetailsBloc(sl()));
 
   sl.registerSingleton<BookingPaymentRepository>(
       BookingPaymentRepositoryImplementation(sl()) as BookingPaymentRepository);
@@ -299,9 +301,14 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<ExtendbookDetailsBloc>(() => ExtendbookDetailsBloc(sl()));
 
   sl.registerSingleton<BookingPaymentExtendRepository>(
-      BookingPaymentExtendRepositoryImplementation(sl()) as BookingPaymentExtendRepository);
-  sl.registerSingleton<BookingPaymentExtendUseCase>(BookingPaymentExtendUseCase(sl()));
-  sl.registerFactory<BookingExtendStartedBloc>(() => BookingExtendStartedBloc(sl()));
-  sl.registerFactory<BookingExtendConfirmBloc>(() => BookingExtendConfirmBloc(sl()));
-  sl.registerFactory<BookingExtendCancelBloc>(() => BookingExtendCancelBloc(sl()));
+      BookingPaymentExtendRepositoryImplementation(sl())
+          as BookingPaymentExtendRepository);
+  sl.registerSingleton<BookingPaymentExtendUseCase>(
+      BookingPaymentExtendUseCase(sl()));
+  sl.registerFactory<BookingExtendStartedBloc>(
+      () => BookingExtendStartedBloc(sl()));
+  sl.registerFactory<BookingExtendConfirmBloc>(
+      () => BookingExtendConfirmBloc(sl()));
+  sl.registerFactory<BookingExtendCancelBloc>(
+      () => BookingExtendCancelBloc(sl()));
 }
