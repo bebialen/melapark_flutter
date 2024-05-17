@@ -111,12 +111,17 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           path: RouterPath.editVehicle,
           name: RouterPath.editVehicle,
-          builder: (context, state) => ChangeVehicleDetailsPage()),
+          builder: (context, state) => const ChangeVehicleDetailsPage()),
 
       GoRoute(
           path: RouterPath.searchpage,
           name: RouterPath.searchpage,
-          builder: (context, state) => SearchBarApp()),
+          builder: (context, state) => const SearchBarApp()),
+
+      GoRoute(
+          path: RouterPath.searchpageb,
+          name: RouterPath.searchpageb,
+          builder: (context, state) => const SearchOrganizations()),
 
       // GoRoute(
       //     path: RouterPath.searchpageb,
@@ -130,10 +135,11 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         builder: (context, state) {
           Organization org = state.extra as Organization;
 
-
-          return DummyParkingspaceScreen(organization: org, token:tokenKey,);
+          return DummyParkingspaceScreen(
+            organization: org,
+            token: tokenKey,
+          );
           // return DummyParkingspaceScreen(organization: org,);
-
         },
       ),
 

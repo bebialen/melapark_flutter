@@ -11,6 +11,10 @@ class GetCompanyDetailsUseCase
   GetCompanyDetailsUseCase(this._getCompanyDetailsRepository);
   @override
   Future<DataState<GetCompanyDetailsApiResponse>> call({void params}) {
-    return _getCompanyDetailsRepository.getCompanyDetails();
+    return _getCompanyDetailsRepository.getCompanyDetails('');
+  }
+
+  Future<DataState<GetCompanyDetailsApiResponse>> getData(String orgId) {
+    return _getCompanyDetailsRepository.getCompanyDetails(orgId);
   }
 }

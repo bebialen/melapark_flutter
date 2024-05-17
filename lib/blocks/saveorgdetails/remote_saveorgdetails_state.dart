@@ -1,15 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:equatable/equatable.dart';
 
 import '../../models/post/saveOrgDetailsModel.dart';
 
-abstract class RemoteSaveOrgDetailsState extends Equatable {
+abstract class RemoteSaveOrgDetailsState {
   final SaveOrgDetailsApiResponse? saveOrgDetails;
   final DioException? error;
   const RemoteSaveOrgDetailsState({this.saveOrgDetails, this.error});
-
-  @override
-  List<Object> get props => [saveOrgDetails!, error!];
 }
 
 class RemoteSaveOrgDetailsLoading extends RemoteSaveOrgDetailsState {
@@ -17,8 +13,7 @@ class RemoteSaveOrgDetailsLoading extends RemoteSaveOrgDetailsState {
 }
 
 class RemoteSaveOrgDetailsDone extends RemoteSaveOrgDetailsState {
-  const RemoteSaveOrgDetailsDone(
-      SaveOrgDetailsApiResponse saveOrgDetails)
+  const RemoteSaveOrgDetailsDone(SaveOrgDetailsApiResponse saveOrgDetails)
       : super(saveOrgDetails: saveOrgDetails);
 }
 

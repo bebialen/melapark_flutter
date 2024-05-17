@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
 import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';
+
 class SearchBarApp extends StatefulWidget {
-  final GetEnterpriseDetailsResponse? getEnterpriseDetailsApiResponse;
-  const SearchBarApp({Key? key, this.getEnterpriseDetailsApiResponse}) : super(key: key);
+  const SearchBarApp({Key? key}) : super(key: key);
 
   @override
   State<SearchBarApp> createState() => _SearchBarAppState();
@@ -14,33 +18,14 @@ class SearchBarApp extends StatefulWidget {
 
 class _SearchBarAppState extends State<SearchBarApp> {
   TextEditingController _controller = TextEditingController();
-  // List<String> _filteredOptions = [];
-  //
-  // @override
-  // void initState() {
-  // super.initState();
-  // if (widget.getEnterpriseDetailsResponse != null) {
-  // _filteredOptions.addAll(widget.getEnterpriseDetailsResponse!.organizations
-  //     ?.map((org) => org.orgName ?? '') // Handle nullable strings
-  //     .toList() ?? []); // Use empty list as fallback
-  // }
-  // } void _filterOptions(String query) {
-  //   setState(() {
-  //     _filteredOptions = widget.getEnterpriseDetailsResponse?.organizations
-  //         ?.where((org) =>
-  //     org.orgName?.toLowerCase().contains(query.toLowerCase()) ?? false) // Use null-aware operator and provide a default value
-  //         .map((org) => org.orgName ?? '') // Handle nullable strings
-  //         .toList() ?? []; // Use empty list as fallback
-  //
-  //   });
-  // }
+  List<Organization>? _filteredOrganizations;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -54,13 +39,15 @@ class _SearchBarAppState extends State<SearchBarApp> {
             Material(
               child: TextFormField(
                 controller: _controller,
-                //  onChanged: _filterOptions,
+                onChanged: (_) {
+                  setState(() {}); // Trigger rebuild to update filtered list
+                },
                 decoration: InputDecoration(
                   hintText: 'Search here ',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(0),
-                    borderSide: BorderSide(color: background_black),
+                    borderSide: const BorderSide(color: background_black),
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                     vertical: 15, // Adjust the vertical padding as needed
@@ -69,27 +56,32 @@ class _SearchBarAppState extends State<SearchBarApp> {
                 ),
               ),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Expanded(
-              child: Material(
-                child: ListView.separated(
-                  itemCount: widget.getEnterpriseDetailsApiResponse?.organizations.length?? 0,
-                  //   itemCount: _filteredOptions.length,
-                  separatorBuilder: (context, index) => Divider(
-                    height: 0.5, // Specify the height of the divider
-                    //     thickness: 1, // Optionally, specify the thickness of the divider
-                  ), // Add a divider between each item
-
-                  itemBuilder: (context, index) {
-                    return Material(
-                      child: ListTile(
-                        title: Text(widget.getEnterpriseDetailsApiResponse!.organizations[index].orgname??''),
-                        //   title: Text(_filteredOptions[index]),
-                        // You can add onTap logic here
-                      ),
-                    );
-                  },
-                ),
+              child: BlocBuilder<RemoteGetEnterpriseDetailsBloc,
+                  RemoteGetEnterpriseDetailsState>(
+                builder: (_context, state) {
+                  _filteredOrganizations =
+                      _filterOrganizations(state.getEnterpriseDetailsApiResponse?.organizations ?? []);
+                  return Material(
+                    child: ListView.separated(
+                      itemCount: _filteredOrganizations?.length ?? 0,
+                      separatorBuilder: (context, index) => const Divider(
+                        height: 0.5, // Specify the height of the divider
+                      ), // Add a divider between each item
+                      itemBuilder: (__context, index) {
+                        return Material(
+                          child: ListTile(
+                            onTap: () {
+                              context.pop(_filteredOrganizations?[index]);
+                            },
+                            title: Text(_filteredOrganizations?[index].orgname ?? ''),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -97,4 +89,10 @@ class _SearchBarAppState extends State<SearchBarApp> {
       ),
     );
   }
+
+  List<Organization> _filterOrganizations(List<Organization> organizations) {
+    final String query = _controller.text.toLowerCase();
+    return organizations.where((organization) => organization.orgname?.toLowerCase().contains(query) ?? false).toList();
+  }
+
 }

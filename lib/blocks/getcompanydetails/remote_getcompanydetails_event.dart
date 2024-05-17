@@ -3,5 +3,6 @@ abstract class RemoteGetCompanyDetailsEvent {
 }
 
 class getCompanyDetails extends RemoteGetCompanyDetailsEvent {
-  const getCompanyDetails();
+  String orgid;
+  getCompanyDetails(this.orgid);
 }

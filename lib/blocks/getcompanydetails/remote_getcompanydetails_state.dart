@@ -3,14 +3,11 @@ import 'package:equatable/equatable.dart';
 
 import '../../models/getcompanydetailsmodel.dart';
 
-
-abstract class RemoteGetCompanyDetailsState extends Equatable {
+abstract class RemoteGetCompanyDetailsState {
   final GetCompanyDetailsApiResponse? getCompanyDetailsApiResponse;
   final DioException? error;
-  const RemoteGetCompanyDetailsState({this.getCompanyDetailsApiResponse, this.error});
-
-  @override
-  List<Object> get props => [getCompanyDetailsApiResponse!, error!];
+  const RemoteGetCompanyDetailsState(
+      {this.getCompanyDetailsApiResponse, this.error});
 }
 
 class RemoteGetCompanyDetailsLoading extends RemoteGetCompanyDetailsState {
