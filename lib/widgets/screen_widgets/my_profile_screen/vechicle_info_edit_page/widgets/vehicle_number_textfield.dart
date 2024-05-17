@@ -40,12 +40,12 @@ class VehicleNumberTextField extends StatelessWidget {
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
                   },
                   controller: controller1,
-
+                  maxLength: 4,
                   decoration: InputDecoration(
-
                     filled: true,
                     fillColor: booking_grey200,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: background_black),
@@ -66,7 +66,7 @@ class VehicleNumberTextField extends StatelessWidget {
                         .add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
-
+                  maxLength: 2,
                   decoration: InputDecoration(
                     filled: true,
                     // errorText: errorTed,
@@ -91,6 +91,8 @@ class VehicleNumberTextField extends StatelessWidget {
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
                   },
                   controller: controller3,
+                  keyboardType: TextInputType.number,
+                  maxLength: 4,
                   decoration: InputDecoration(
                     filled: true,
                     fillColor:booking_grey200,

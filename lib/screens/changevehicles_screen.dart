@@ -88,6 +88,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             );
           } else if (state is RemoteGetVehicleDetailsDone) {
             return Scaffold(
+                resizeToAvoidBottomInset:false,
               appBar: AppBar(
                 title: const Text('Vehicle'),
                 actions: [
