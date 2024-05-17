@@ -32,10 +32,11 @@ class ClickTextFieldOrg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enterpriseNameController =
-        TextEditingController(text: EnterpriseName);
+    TextEditingController(text: EnterpriseName ?? '');
     final organizationNameController =
-        TextEditingController(text: OrganizationName);
+    TextEditingController(text: OrganizationName ?? '');
     print(isEditable);
+    // return Form(
     return Container(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -57,16 +58,16 @@ class ClickTextFieldOrg extends StatelessWidget {
                           .add(getCompanyDetails(organization.orgid ?? ""));
                       context
                           .read<RemoteSaveOrgDetailsBloc>()
-                          .add(OnChangeOrgid(organization.orgid));
+                          .add(OnChangeOrgid(organization.orgid ?? ""));
                     }
                   }
                 },
                 enableInteractiveSelection: false,
                 readOnly: true,
                 controller:
-                    enterpriseNameController, // Use the controller here,
+                enterpriseNameController, // Use the controller here,
                 decoration: InputDecoration(
-                  hintText: EnterpriseName,
+                  hintText: EnterpriseName ?? '',
                   labelText: enterpriseName,
                   hintStyle: const TextStyle(fontSize: 14),
                   filled: true,
@@ -81,7 +82,14 @@ class ClickTextFieldOrg extends StatelessWidget {
                     borderSide: const BorderSide(color: background_black),
                   ),
                   suffixIcon: const Icon(Icons.arrow_drop_down),
+
                 ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'The organization name cannot be empty';
+                  }
+                  return null;
+                },
               ),
             ),
           ),
@@ -102,8 +110,15 @@ class ClickTextFieldOrg extends StatelessWidget {
                       if (company != null) {
                         organizationNameController.text = company.orgname ?? "";
                         if (context.mounted) {
-                         // print("############compid${company.}-${company.orgname}");
-                          context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(company.orgid));
+                          // print(
+                          //     "############compid${company.}-${company.orgname}");
+                          context
+                              .read<RemoteSaveOrgDetailsBloc>()
+                              .add(OnChangeCompid(company.orgid ?? 0));
+// =======
+//                          // print("############compid${company.}-${company.orgname}");
+//                           context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(company.orgid));
+// >>>>>>> 10ca43970f6f231f3f09559e22ccc428d3980aa4
                         }
                       }
                     }
@@ -111,9 +126,9 @@ class ClickTextFieldOrg extends StatelessWidget {
                   enableInteractiveSelection: false,
                   readOnly: true,
                   controller:
-                      organizationNameController, // Use the controller here
+                  organizationNameController, // Use the controller here
                   decoration: InputDecoration(
-                    hintText: OrganizationName,
+                    hintText: OrganizationName ?? '',
                     labelText: organizationName,
                     hintStyle: const TextStyle(fontSize: 14),
                     filled: true,
@@ -135,33 +150,57 @@ class ClickTextFieldOrg extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           _buildTextFormField(
-            hintText: OrganizationEmail,
+            hintText: OrganizationEmail ?? '',
             labelText: organizationEmail,
-            controller: TextEditingController(text: OrganizationEmail),
+            controller: TextEditingController(text: OrganizationEmail ?? ''),
             onChanged: (String text) {
               context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(text));
+            },
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'The organization email cannot be empty';
+              }
+              final emailRegex = RegExp(
+                r'^[a-zA-Z0-9.a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9]+\.[a-zA-Z]+$',
+              );
+              if (!emailRegex.hasMatch(value)) {
+                return 'Invalid email';
+              }
+              return null;
             },
           ),
           const SizedBox(height: 20),
           _buildTextFormField(
-              hintText: employeeId,
-              labelText: employeeIdLabel,
-              controller: TextEditingController(text: EmployeeId),
-              onChanged: (String text) {
-                context
-                    .read<RemoteSaveOrgDetailsBloc>()
-                    .add(OnChangeEmpid(text));
-              })
+            hintText: employeeId ?? '',
+            labelText: employeeIdLabel,
+            controller: TextEditingController(text: EmployeeId ?? ''),
+            onChanged: (String text) {
+              context
+                  .read<RemoteSaveOrgDetailsBloc>()
+                  .add(OnChangeEmpid(text));
+            },
+            validator: (value) {
+              if (value == null || value.isEmpty) {
+                return 'The employee ID cannot be empty';
+              }
+              if (!RegExp(r'^[a-zA-Z0-9]{3,5}$').hasMatch(value)) {
+                return 'Invalid employee ID';
+              }
+              return null;
+            },
+          )
         ],
       ),
     );
+    //  );
   }
 
-  Widget _buildTextFormField({
+  Widget  _buildTextFormField({
     required String hintText,
     required String labelText,
     required TextEditingController controller,
     required Function(String text) onChanged,
+    String? Function(String?)? validator, // Validator function for text input
   }) {
     return Material(
       child: Container(
@@ -170,8 +209,8 @@ class ClickTextFieldOrg extends StatelessWidget {
           onChanged: onChanged,
           controller: controller,
           decoration: InputDecoration(
-            hintText: hintText,
-            labelText: labelText,
+            hintText: hintText ?? '',
+            labelText: labelText ?? '',
             filled: true,
             fillColor: booking_white,
             labelStyle: const TextStyle(fontSize: 14),
