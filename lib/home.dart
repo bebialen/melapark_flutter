@@ -1,8 +1,9 @@
-
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:flutter_svg/svg.dart';
+import 'package:winpark/blocks/location/location_services_bloc.dart';
+import 'package:winpark/blocks/location/location_services_event.dart';
 
 import 'package:winpark/screens/current_bookings.dart';
 import 'package:winpark/screens/myprofile_screen.dart';
@@ -12,14 +13,12 @@ import 'package:winpark/screens/parkingspaces.dart';
 import 'core/constants/Ui_Colors.dart';
 import 'core/constants/text_constants.dart';
 
-
 class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
 
   @override
   _HomeState createState() => _HomeState();
 }
-
 
 class _HomeState extends State<Home> with TickerProviderStateMixin {
   // Define the TabController
@@ -30,7 +29,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     initialIndex: 0,
   );
 
-
   @override
   void initState() {
     super.initState();
@@ -39,82 +37,86 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     _currentIndex = 0;
   }
 
-
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 10),
-        switchInCurve: Curves.linear,
-        switchOutCurve: Curves.linear,
-        child: IndexedStack(
-          index: _currentIndex,
-          key: ValueKey<int>(_currentIndex),
-          children: const [
-            Parkingspaces(),
-            DailyBookings(),
-            NotificationPage(),
-            ProfilePage(),
-          ],
-        ),
-      ),
-      bottomNavigationBar: Material(
-        elevation: 8.0,
-        child: Container(
-          height: 60, // Adjust height as desired
-          color: booking_white, // Set a background color for the container
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              // Home Tab
-              Expanded(
-                child: buildTabItem(
-                  context,
-                  'assets/images/home_icon_new.png',
-                  home,
-                  0,
-                  _currentIndex,
-                ),
-              ),
-              // Booking Tab
-              Expanded(
-                child: buildTabItem(
-                  context,
-                  'assets/images/logo_offcl.png',
-                  booking,
-                  1,
-                  _currentIndex,
-                ),
-              ),
-              // Notifications Tab
-              Expanded(
-                child: buildTabItem(
-                  context,
-                  'assets/images/notification_icon_new.png',
-                  notifications,
-                  2,
-                  _currentIndex,
-                ),
-              ),
-              // Profile Tab
-              Expanded(
-                child: buildTabItem(
-                  context,
-                  'assets/images/user_icon_new.png',
-                  profile,
-                  3,
-                  _currentIndex,
-                ),
-              ),
+    return BlocProvider(
+      create: (_) => LocationServiceBloc()
+        ..add(RequestLocationPermission())
+        ..add(EnableLocationService()),
+      child: Scaffold(
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 10),
+          switchInCurve: Curves.linear,
+          switchOutCurve: Curves.linear,
+          child: IndexedStack(
+            index: _currentIndex,
+            key: ValueKey<int>(_currentIndex),
+            children: const [
+              Parkingspaces(),
+              DailyBookings(),
+              NotificationPage(),
+              ProfilePage(),
             ],
           ),
         ),
+        bottomNavigationBar: Material(
+          elevation: 8.0,
+          child: Container(
+            height: 60, // Adjust height as desired
+            color: booking_white, // Set a background color for the container
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                // Home Tab
+                Expanded(
+                  child: buildTabItem(
+                    context,
+                    'assets/images/home_icon_new.png',
+                    home,
+                    0,
+                    _currentIndex,
+                  ),
+                ),
+                // Booking Tab
+                Expanded(
+                  child: buildTabItem(
+                    context,
+                    'assets/images/logo_offcl.png',
+                    booking,
+                    1,
+                    _currentIndex,
+                  ),
+                ),
+                // Notifications Tab
+                Expanded(
+                  child: buildTabItem(
+                    context,
+                    'assets/images/notification_icon_new.png',
+                    notifications,
+                    2,
+                    _currentIndex,
+                  ),
+                ),
+                // Profile Tab
+                Expanded(
+                  child: buildTabItem(
+                    context,
+                    'assets/images/user_icon_new.png',
+                    profile,
+                    3,
+                    _currentIndex,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
-
     );
   }
-  Widget buildTabItem(BuildContext context, String iconPath, String label, int index, int currentIndex) {
+
+  Widget buildTabItem(BuildContext context, String iconPath, String label,
+      int index, int currentIndex) {
     final bool isSelected = currentIndex == index;
 
     return Column(
@@ -142,7 +144,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
               ),
               if (isSelected) // Show text only if selected
                 Padding(
-                  padding: const EdgeInsets.only(top: 4), // Adjust top padding as needed
+                  padding: const EdgeInsets.only(
+                      top: 4), // Adjust top padding as needed
                   child: Text(
                     label,
                     style: TextStyle(
@@ -158,12 +161,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     );
   }
 
-
   @override
   void dispose() {
     // Dispose of the TabController when the widget is disposed
     _tabController.dispose();
     super.dispose();
   }
-
 }
