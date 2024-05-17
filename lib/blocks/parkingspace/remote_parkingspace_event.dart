@@ -1,10 +1,9 @@
-abstract class RemoteParkingspacesEvent{
-
+abstract class RemoteParkingspacesEvent {
   const RemoteParkingspacesEvent();
 }
 
-class GetParkingspaces extends RemoteParkingspacesEvent{
+class GetParkingspaces extends RemoteParkingspacesEvent {
   final String lat;
   final String lng;
-  const GetParkingspaces(this.lng,this.lat);
+  const GetParkingspaces(this.lat, this.lng);
 }

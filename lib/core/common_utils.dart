@@ -1,6 +1,5 @@
 DateTime combineDateTime(DateTime? selectedDate, DateTime? selectedTime) {
   // Extract year, month, and day from selectedDate
-  print('######${selectedDate}####${selectedTime}');
   if (selectedDate == null || selectedTime == null) return DateTime.now();
   int year = selectedDate!.year;
   int month = selectedDate.month;

@@ -3,23 +3,27 @@ import 'package:geolocator/geolocator.dart';
 
 class RequestLocationPermissionUseCase {
   Future<bool> call() async {
-    // Request location permission
-    PermissionStatus status = await Permission.location.request();
+    // // Request location permission
+    // print("requesting permission");
+    // PermissionStatus status = await Permission.location
+    //     .onDeniedCallback(() => false)
+    //     .onGrantedCallback(() async {
+    //   bool locationServicesEnabled =
+    //       await Geolocator.isLocationServiceEnabled();
 
-    // If permission is granted, check if location services are enabled
-    if (status.isGranted) {
-      bool locationServicesEnabled =
-          await Geolocator.isLocationServiceEnabled();
+    //   // If location services are not enabled, prompt the user to enable them
+    //   if (!locationServicesEnabled) {
+    //     await Geolocator.openLocationSettings();
+    //     // Re-check location services status after opening settings
+    //     locationServicesEnabled = await Geolocator.isLocationServiceEnabled();
+    //   }
+    // }).request();
+    // print("status$status");
 
-      // If location services are not enabled, prompt the user to enable them
-      if (!locationServicesEnabled) {
-        await Geolocator.openLocationSettings();
-        // Re-check location services status after opening settings
-        locationServicesEnabled = await Geolocator.isLocationServiceEnabled();
-      }
-
-      return locationServicesEnabled;
-    }
+    // // If permission is granted, check if location services are enabled
+    // if (status.isGranted) {
+    //   print("granted$status");
+    // }
 
     return false; // Return false if permission is not granted
   }

@@ -110,7 +110,17 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LocationServiceBloc, LocationServiceState>(
+    return BlocConsumer<LocationServiceBloc, LocationServiceState>(
+      listener: (context, state) {
+        if (state is CurrentLocationState) {
+          print("in current location state");
+          print(state.currentLocation?.latitude.toString() ?? "");
+          print(state.currentLocation?.longitude.toString() ?? "");
+          context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
+              state.currentLocation?.latitude.toString() ?? "",
+              state.currentLocation?.longitude.toString() ?? ""));
+        }
+      },
       builder: (_, locationState) {
         context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
             locationState.currentLocation?.latitude.toString() ?? "",
