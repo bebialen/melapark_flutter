@@ -23,9 +23,9 @@ class ProfileWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            SizedBox(height: 20,),
+            // SizedBox(height: 20,),
             Container(
-              padding: const EdgeInsets.fromLTRB(10,0,10,0),
+              padding: const EdgeInsets.fromLTRB(10,0,10,70),
               child: Column(
 
                 children: [

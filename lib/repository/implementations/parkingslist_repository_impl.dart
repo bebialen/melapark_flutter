@@ -20,6 +20,7 @@ class GetParkingsListRepositoryImpl implements GetParkingsListRepository {
 
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
+      print('your token is ${token}');
 
       final httpResponse = await _getParkingsListApiService.getParkingsList(
           token: token, lat: lat, lng: lng, orgId: orgId);

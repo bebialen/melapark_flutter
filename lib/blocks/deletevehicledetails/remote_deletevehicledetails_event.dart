@@ -3,6 +3,5 @@ abstract class RemoteBookingsEvent {
 }
 
 class GetBookings extends RemoteBookingsEvent {
-
   const GetBookings();
 }

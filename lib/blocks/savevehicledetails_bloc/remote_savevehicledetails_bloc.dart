@@ -32,25 +32,53 @@ class RemoteSaveVehicleDetailsBloc
     vehtype = event.vehtype;
   }
 
+
   void onChangeSegment(OnChangeSegment event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
     segment = event.segment;
   }
 
-  void onChangeVehNo(
-      OnChangeVehNo event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    vehno = event.vehno;
-  }
 
-  void onChangeVehNo2(
-      OnChangeVehNo2 event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    vehno2 = event.vehno2;
-  }
+    void onChangeVehNo(
+       OnChangeVehNo event,
+       Emitter<RemoteSaveVehicleDetailsState> emit,
+       ) async {
+     if (!event.isValid()) {
+       emit(SaveVehicleDetailsNullError('Vehno is null or empty')); // Emit error state if validation fails
+       return;
+     }
+     print(event.vehno);
+     vehno = event.vehno;
+     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
+   }
 
-  void onChangeVehNo3(
-      OnChangeVehNo3 event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-    vehno3 = event.vehno3;
-  }
+   void onChangeVehNo2(
+       OnChangeVehNo2 event,
+       Emitter<RemoteSaveVehicleDetailsState> emit,
+       ) async {
+     if (!event.isValid()) {
+       emit(SaveVehicleDetailsNullError('Vehno2 is null or empty')); // Emit error state if validation fails
+       return;
+     }
+     print(event.vehno2);
+     vehno2 = event.vehno2;
+     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
+   }
+
+   void onChangeVehNo3(
+       OnChangeVehNo3 event,
+       Emitter<RemoteSaveVehicleDetailsState> emit,
+       ) async {
+     if (!event.isValid()) {
+       emit(SaveVehicleDetailsNullError('Vehno3 is null or empty')); // Emit error state if validation fails
+       return;
+     }
+     print(event.vehno3);
+     vehno3 = event.vehno3;
+     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
+   }
+
+
 
   void onChangeisPrimary(OnChangeIsPrimary event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
@@ -68,12 +96,37 @@ class RemoteSaveVehicleDetailsBloc
         vehtype, segment, '${vehno}${vehno2}${vehno3}', isprimary, isowner);
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsDone(dataState.data!));
+      if(state.saveVehicleDetails?.logCodes[0].logCode==1064){
+        emit(SaveVehicleDetailsValidation(state.saveVehicleDetails!.logCodes[0].logMsg.toString()));
+      }else{
+        emit(RemoteSaveVehicleDetailsDone(dataState.data!));
+        emit(SaveVehicleDetailsValidation('Vehicle Saved Sucessfully'));
+
+        print('--data state done');
+      }
+
+      print(dataState);
     }
+    // if (dataState.data==null||dataState.data==''){
+    //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
+    //   print('--data state null');
+    //   print(dataState);
+    // }
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsLoading());
+      print('--data state loading');
+      print(dataState);
+
     }
     if (dataState is DataFailed) {
+      print('--data state error');
       emit(RemoteSaveVehicleDetailsError(dataState.error!));
     }
   }
 }
+
+
+
+
+
+

@@ -8,6 +8,7 @@ class PhoneNumberTextField extends StatelessWidget {
   final String? prefixText; // New parameter for the phone number code
   final bool obscureText;
   final TextEditingController? controller;
+  final errorText;
 
   const PhoneNumberTextField({
     Key? key,
@@ -16,6 +17,7 @@ class PhoneNumberTextField extends StatelessWidget {
     this.prefixText, // Initialize the prefixText parameter
     this.obscureText = false,
     this.controller,
+    this.errorText
   }) : super(key: key);
 
   @override
@@ -32,6 +34,7 @@ class PhoneNumberTextField extends StatelessWidget {
 
       keyboardType: TextInputType.numberWithOptions(),
       decoration: InputDecoration(
+        errorText: errorText,
         hintText: hintText,
 
         labelText: labelText,
@@ -47,7 +50,9 @@ class PhoneNumberTextField extends StatelessWidget {
             borderSide: const BorderSide(
                 color: background_black), // Set the outline border color
           ),
+
           focusedBorder: OutlineInputBorder(
+
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(
                 color: background_black), // Set the outline border color
