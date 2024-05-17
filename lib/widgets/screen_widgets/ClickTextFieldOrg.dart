@@ -115,6 +115,10 @@ class ClickTextFieldOrg extends StatelessWidget {
                           context
                               .read<RemoteSaveOrgDetailsBloc>()
                               .add(OnChangeCompid(company.orgid ?? 0));
+// =======
+//                          // print("############compid${company.}-${company.orgname}");
+//                           context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(company.orgid));
+// >>>>>>> 10ca43970f6f231f3f09559e22ccc428d3980aa4
                         }
                       }
                     }

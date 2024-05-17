@@ -24,9 +24,8 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
         token: token,
         orgid: orgId,
       );
-      debugPrint('$httpResponse');
+
       if (httpResponse.response.statusCode == HttpStatus.ok) {
-        debugPrint('${DataSuccess(httpResponse.data)}');
         return DataSuccess(httpResponse.data);
       } else {
         return DataFailed(DioException(
@@ -36,7 +35,6 @@ class GetCompanyDetailsRepositoryImpl implements GetCompanyDetailsRepository {
             type: DioExceptionType.badResponse));
       }
     } on DioException catch (e) {
-      debugPrint('DioException: $e');
       return DataFailed(e);
     }
   }

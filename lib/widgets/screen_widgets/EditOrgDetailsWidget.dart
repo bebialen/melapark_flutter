@@ -6,21 +6,21 @@ import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../../core/constants/Ui_Colors.dart';
+import '../../models/booking_detail_model.dart';
 import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
 
-// final GlobalKey<_AdditionalWidgetState> _additionalWidgetKey = GlobalKey<_AdditionalWidgetState>();
-
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
   final GetEnterpriseDetailsResponse? getEnterpriseDetailsResponse;
-
+  final BookingDetailsApiResponse? bookingDetailsApiResponse;
   const EditOrgDetailsWidget(
       {Key? key,
-      this.getOrgDetailsApiResponse,
-      this.getEnterpriseDetailsResponse})
+        this.bookingDetailsApiResponse,
+        this.getOrgDetailsApiResponse,
+        this.getEnterpriseDetailsResponse})
       : super(key: key);
 
   @override
@@ -32,14 +32,14 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool showAdditionalWidget = false;
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
-  // @override
-  // void initState() {
-  //   super.initState();
-  //   // Fetch organization details when the widget is initialized
-  //   context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
-  //   // BlocProvider<RemoteGetOrgDetailsBloc>(
-  //   //     create: (context) => sl()..add(const getOrgDetails())),
-  // }
+
+  @override
+  void initState() {
+    super.initState();
+    // Fetch organization details when the widget is initialized
+    context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -58,20 +58,22 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: List.generate(
               (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-              (index) => GFButton(
+                  (index) => GFButton(
                 onPressed: () {
-                  context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeId(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+                  context.read<RemoteDeleteOrgDetailsBloc>().add(
+                      OnChangeId(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
                   setState(() {
-                  selectedOrgIndex = index;
+                    selectedOrgIndex = index;
                     showAdditionalWidget = true;
                     enableFields = false;
                   });
                 },
                 text: widget
-                        .getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
+                    .getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ??
+                    '',
                 shape: GFButtonShape.pills,
                 type: GFButtonType.outline,
-                color:  booking_green,
+                color: booking_green,
               ),
             ),
           ),
@@ -84,16 +86,9 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
               IconButton(
                 onPressed: () {
                   setState(() {
-                   // enterpriseNameController='';
-                   //  organizationNameController='';
-                   //  organizationEmailController='';
-                   //  employeeIdController='';
-                    // showAdditionalWidget = true;
-                    // enableFields = true; // Enable fields when + icon is pressed
-                    // isEditing = false; // When + icon is pressed, set to add mode
-                    //  dispose();
-                    // Reset fields in AdditionalWidget
-                    // _additionalWidgetKey.currentState!.resetFields();
+                    showAdditionalWidget = true;
+                    enableFields = true; // Enable fields when + icon is pressed
+                    isEditing = false; // When + icon is pressed, set to add mode
                   });
                 },
                 icon: const Icon(Icons.add),
@@ -107,7 +102,6 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         ),
         if (showAdditionalWidget)
           AdditionalWidget(
-            //   key: _additionalWidgetKey,
             getOrgDetailsApiResponse: widget.getOrgDetailsApiResponse,
             selectedOrgIndex: selectedOrgIndex,
             enableFields: enableFields, // Pass enableFields to AdditionalWidget
@@ -149,28 +143,44 @@ class _AdditionalWidgetState extends State<AdditionalWidget> {
   @override
   void initState() {
     super.initState();
-    // Initialize controllers with default values
+    _initializeControllers();
+
+    // Add a listener to the RemoteGetOrgDetailsBloc
+    context.read<RemoteGetOrgDetailsBloc>().stream.listen((state) {
+      // Reset controllers when new data is fetched
+      _resetControllers();
+    //  _initializeControllers();
+    });
+  }
+
+  void _initializeControllers() {
     _enterpriseNameController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ??
+            ?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ??
             '');
     _organizationNameController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ??
+            ?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ??
             '');
     _organizationEmailController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].email ??
+            ?.orgDetails[widget.selectedOrgIndex ?? 0].email ??
             '');
     _employeeIdController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].empid ??
+            ?.orgDetails[widget.selectedOrgIndex ?? 0].empid ??
             '');
   }
 
+  void _resetControllers() {
+    _enterpriseNameController.clear();
+    _organizationNameController.clear();
+    _organizationEmailController.clear();
+    _employeeIdController.clear();
+  }
+
   @override
-  void disposeController() {
-    // Dispose controllers when the widget is removed from the tree
+  void dispose() {
     _enterpriseNameController.dispose();
     _organizationNameController.dispose();
     _organizationEmailController.dispose();
@@ -200,8 +210,7 @@ class _AdditionalWidgetState extends State<AdditionalWidget> {
                   OrganizationName: orgDetails?.orgname ?? '',
                   OrganizationEmail: orgDetails?.email ?? '',
                   EmployeeId: orgDetails?.empid ?? '',
-                  isEditable: widget
-                      .enableFields, // Pass isEditable to ClickTextFieldOrg
+                  isEditable: widget.enableFields, // Pass isEditable to ClickTextFieldOrg
                 ),
               ],
             ),

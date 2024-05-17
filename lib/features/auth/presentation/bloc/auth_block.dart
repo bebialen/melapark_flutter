@@ -40,7 +40,6 @@ class AuthenticationBloc
     try {
       bool acceptedTerms = await SharedPreferencesHelper.getTermsAccepted();
       String? token = await SharedPreferencesHelper.getLoginToken();
-      print('token : ${token}');
 
       if (token != null && acceptedTerms) {
         emit(const AuthStateInit());
@@ -70,15 +69,12 @@ class AuthenticationBloc
       final dataState = await _authenticationUseCase.loginUser(event.phone);
 
       if (dataState is DataSuccess) {
-        print(dataState);
         // emit(AuthLoggedIn(dataState.data!));
         event.callback();
       } else if (dataState is DataFailed) {
-        print(dataState);
         // emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      print(e);
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
       //     error: 'An error occurred during app login.')));
