@@ -32,9 +32,9 @@ class ClickTextFieldOrg extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final enterpriseNameController =
-    TextEditingController(text: EnterpriseName ?? '');
+        TextEditingController(text: EnterpriseName ?? '');
     final organizationNameController =
-    TextEditingController(text: OrganizationName ?? '');
+        TextEditingController(text: OrganizationName ?? '');
     print(isEditable);
     // return Form(
     return Container(
@@ -65,7 +65,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                 enableInteractiveSelection: false,
                 readOnly: true,
                 controller:
-                enterpriseNameController, // Use the controller here,
+                    enterpriseNameController, // Use the controller here,
                 decoration: InputDecoration(
                   hintText: EnterpriseName ?? '',
                   labelText: enterpriseName,
@@ -82,7 +82,6 @@ class ClickTextFieldOrg extends StatelessWidget {
                     borderSide: const BorderSide(color: background_black),
                   ),
                   suffixIcon: const Icon(Icons.arrow_drop_down),
-
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
@@ -126,7 +125,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                   enableInteractiveSelection: false,
                   readOnly: true,
                   controller:
-                  organizationNameController, // Use the controller here
+                      organizationNameController, // Use the controller here
                   decoration: InputDecoration(
                     hintText: OrganizationName ?? '',
                     labelText: organizationName,
@@ -175,9 +174,7 @@ class ClickTextFieldOrg extends StatelessWidget {
             labelText: employeeIdLabel,
             controller: TextEditingController(text: EmployeeId ?? ''),
             onChanged: (String text) {
-              context
-                  .read<RemoteSaveOrgDetailsBloc>()
-                  .add(OnChangeEmpid(text));
+              context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(text));
             },
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -195,7 +192,7 @@ class ClickTextFieldOrg extends StatelessWidget {
     //  );
   }
 
-  Widget  _buildTextFormField({
+  Widget _buildTextFormField({
     required String hintText,
     required String labelText,
     required TextEditingController controller,

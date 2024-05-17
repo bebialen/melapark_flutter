@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart'
+    as RemoteSaveOrgDetailsBloc;
 import 'package:winpark/models/getorgdetailsmodel.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_event.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart'
+    as RemoteSaveOrgDetailEvent;
 import '../../core/constants/Ui_Colors.dart';
 import '../../models/booking_detail_model.dart';
 import '../../models/getenterprisedetailsmodel.dart';
@@ -18,9 +22,9 @@ class EditOrgDetailsWidget extends StatefulWidget {
   final BookingDetailsApiResponse? bookingDetailsApiResponse;
   const EditOrgDetailsWidget(
       {Key? key,
-        this.bookingDetailsApiResponse,
-        this.getOrgDetailsApiResponse,
-        this.getEnterpriseDetailsResponse})
+      this.bookingDetailsApiResponse,
+      this.getOrgDetailsApiResponse,
+      this.getEnterpriseDetailsResponse})
       : super(key: key);
 
   @override
@@ -58,18 +62,19 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: List.generate(
               (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-                  (index) => GFButton(
+              (index) => GFButton(
                 onPressed: () {
-                  context.read<RemoteDeleteOrgDetailsBloc>().add(
-                      OnChangeId(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+                  context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeId(
+                      widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+
                   setState(() {
                     selectedOrgIndex = index;
                     showAdditionalWidget = true;
                     enableFields = false;
                   });
                 },
-                text: widget
-                    .getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ??
+                text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname
+                        ?.split(' ')[0] ??
                     '',
                 shape: GFButtonShape.pills,
                 type: GFButtonType.outline,
@@ -88,7 +93,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                   setState(() {
                     showAdditionalWidget = true;
                     enableFields = true; // Enable fields when + icon is pressed
-                    isEditing = false; // When + icon is pressed, set to add mode
+                    isEditing =
+                        false; // When + icon is pressed, set to add mode
                   });
                 },
                 icon: const Icon(Icons.add),
@@ -149,26 +155,26 @@ class _AdditionalWidgetState extends State<AdditionalWidget> {
     context.read<RemoteGetOrgDetailsBloc>().stream.listen((state) {
       // Reset controllers when new data is fetched
       _resetControllers();
-    //  _initializeControllers();
+      //  _initializeControllers();
     });
   }
 
   void _initializeControllers() {
     _enterpriseNameController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-            ?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ??
+                ?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ??
             '');
     _organizationNameController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-            ?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ??
+                ?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ??
             '');
     _organizationEmailController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-            ?.orgDetails[widget.selectedOrgIndex ?? 0].email ??
+                ?.orgDetails[widget.selectedOrgIndex ?? 0].email ??
             '');
     _employeeIdController = TextEditingController(
         text: widget.getOrgDetailsApiResponse
-            ?.orgDetails[widget.selectedOrgIndex ?? 0].empid ??
+                ?.orgDetails[widget.selectedOrgIndex ?? 0].empid ??
             '');
   }
 
@@ -210,7 +216,8 @@ class _AdditionalWidgetState extends State<AdditionalWidget> {
                   OrganizationName: orgDetails?.orgname ?? '',
                   OrganizationEmail: orgDetails?.email ?? '',
                   EmployeeId: orgDetails?.empid ?? '',
-                  isEditable: widget.enableFields, // Pass isEditable to ClickTextFieldOrg
+                  isEditable: widget
+                      .enableFields, // Pass isEditable to ClickTextFieldOrg
                 ),
               ],
             ),

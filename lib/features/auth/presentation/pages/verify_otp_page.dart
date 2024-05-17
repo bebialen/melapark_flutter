@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -19,6 +20,7 @@ class VerifyOtpPage extends StatefulWidget {
 
 class _VerifyOtpPageState extends State<VerifyOtpPage> {
   final TextEditingController _otpController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String otp = '';
 
   @override
@@ -37,15 +39,20 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
         ),
       ),
       body: BlocListener<AuthenticationBloc, AuthenticationState>(
-        listener: (context, state) {
+        listener: (_context, state) {
+          print(state);
           if (state is AuthStateInit) {
             const CircularProgressIndicator();
-          } else {
-            if (fromRoute == RouterPath.login) {
-              context.go(RouterPath.home);
-            } else {
-              context.go(RouterPath.login);
-            }
+          } else if (state is AuthOtpVerified) {
+            context.go(RouterPath.home);
+          } else if (state is AuthOtpVerificationFailed) {
+            print('show snack');
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Incorrect otp!'),
+                duration: Duration(seconds: 1),
+              ),
+            );
           }
         },
         child: Padding(
@@ -77,31 +84,46 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: TextFormField(
-                      controller: _otpController,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.normal,
-                        color: background_black,
-                      ),
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText:enterOtp,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10.0),
+                    child: Form(
+                      key: _formKey,
+                      child: TextFormField(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(4),
+                        ],
+                        validator: (value) {
+                          if (value == null ||
+                              value.isEmpty ||
+                              value.length != 4) {
+                            return 'Please enter OTP correctly';
+                          }
+                          return null;
+                        },
+                        controller: _otpController,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.normal,
+                          color: background_black,
                         ),
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: enterOtp,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                        ),
+                        onTap: () {
+                          setState(() {
+                            //_isFocused = true;
+                          });
+                        },
+                        onChanged: (value) {
+                          setState(() {
+                            otp = value; // Storing the entered phone number
+                            //_isFocused = value.isNotEmpty;
+                          });
+                        },
                       ),
-                      onTap: () {
-                        setState(() {
-                          //_isFocused = true;
-                        });
-                      },
-                      onChanged: (value) {
-                        setState(() {
-                          otp = value; // Storing the entered phone number
-                          //_isFocused = value.isNotEmpty;
-                        });
-                      },
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -110,9 +132,11 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     color: booking_green,
                     text: verify,
                     onPressed: () {
-                      context.read<AuthenticationBloc>().add(
-                            OtpVerifyEvent(widget.extraData?['phone']!, otp),
-                          );
+                      if (_formKey.currentState!.validate()) {
+                        context.read<AuthenticationBloc>().add(
+                              OtpVerifyEvent(widget.extraData?['phone']!, otp),
+                            );
+                      }
                     },
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: 50,
@@ -129,10 +153,10 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color:dimblack),
+                              color: dimblack),
                         ),
                         Text(
-                          resend,//change if functionality changes
+                          resend, //change if functionality changes
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,

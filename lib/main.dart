@@ -1,9 +1,12 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
+import 'package:winpark/blocks/connectivity/connectivity_state.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
@@ -27,6 +30,7 @@ import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/screens/screen_wrapper.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
@@ -73,8 +77,8 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(MultiBlocProvider(
     providers: [
-      BlocProvider(
-        create: (context) => AuthenticationBloc(sl.get()),
+      BlocProvider<ConnectivityBloc>(
+        create: (context) => ConnectivityBloc(Connectivity()),
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
@@ -158,12 +162,22 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      buildWhen: (previousState, state) {
+        if (state is AuthOtpVerificationFailed) {
+          return false;
+        }
+        return true;
+      },
       builder: (_, state) {
+        final router = generateRouteConfig(state);
         return MaterialApp.router(
+          routerConfig: router,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.theme(),
           title: "Win Park",
-          routerConfig: generateRouteConfig(state),
+          builder: (context, child) {
+            return ScreenWrapper(child: child!);
+          },
         );
       },
     );
