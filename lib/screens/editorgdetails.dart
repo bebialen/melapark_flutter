@@ -26,23 +26,23 @@ class EditOrgDetailsPage extends StatefulWidget {
 }
 
 class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
-
   @override
   Widget build(BuildContext context) {
-    RemoteSaveOrgDetailsBloc saveOrgDetailsBloc = BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
+    RemoteSaveOrgDetailsBloc saveOrgDetailsBloc =
+        BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
 
     return MultiBlocProvider(
-    providers: [
-      BlocProvider<RemoteGetOrgDetailsBloc>(
-        create: (context) => sl<RemoteGetOrgDetailsBloc>()..add(const getOrgDetails()),
-      ),
-      BlocProvider<RemoteBookingsBloc>(
-        create: (context) => sl<RemoteBookingsBloc>()..add(const GetBookings()),
-      ),
-    ],
-
-
-    child: Scaffold(
+      providers: [
+        BlocProvider<RemoteGetOrgDetailsBloc>(
+          create: (context) =>
+              sl<RemoteGetOrgDetailsBloc>()..add(const getOrgDetails()),
+        ),
+        BlocProvider<RemoteBookingsBloc>(
+          create: (context) =>
+              sl<RemoteBookingsBloc>()..add(const GetBookings()),
+        ),
+      ],
+      child: Scaffold(
         body: MultiBlocListener(
           listeners: [
             BlocListener<RemoteSaveOrgDetailsBloc, RemoteSaveOrgDetailsState>(
@@ -67,17 +67,18 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 //   );
                 // }
 
-            if (state is RemoteSaveOrgDetailsError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Failed to save organization details'),
-              duration: Duration(seconds: 2),
-            ),
-          );
-        }
+                if (state is RemoteSaveOrgDetailsError) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Failed to save organization details'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                }
               },
             ),
-            BlocListener<RemoteDeleteOrgDetailsBloc, RemoteDeleteOrgDetailsState>(
+            BlocListener<RemoteDeleteOrgDetailsBloc,
+                RemoteDeleteOrgDetailsState>(
               listener: (context, state) {
                 // if (state is RemoteDeleteOrgDetailsDone) {
                 //   ScaffoldMessenger.of(context).showSnackBar(
@@ -90,7 +91,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 //     Navigator.pop(context);
                 //   });
                 // } else
-                  if (state is RemoteDeleteOrgDetailsError) {
+                if (state is RemoteDeleteOrgDetailsError) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content: Text('Failed to delete organization details'),
@@ -124,41 +125,54 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       IconButton(
                         onPressed: () {
                           print('delete icon pressed');
-                          context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
+                          context
+                              .read<RemoteDeleteOrgDetailsBloc>()
+                              .add(DeleteOrgDetailsEvent());
                         },
                         icon: const Icon(Icons.delete),
                       ),
                       TextButton(
                         onPressed: () {
                           // Validate that all required fields are not null and not empty (after trimming)
-                          if (saveOrgDetailsBloc.email != null && saveOrgDetailsBloc.email!.trim().isNotEmpty &&
-                             // saveOrgDetailsBloc.empid != null && saveOrgDetailsBloc.empid!.trim().isNotEmpty &&
-                              saveOrgDetailsBloc.orgid != null && saveOrgDetailsBloc.orgid!.trim().isNotEmpty &&
-                              saveOrgDetailsBloc.compid != null && saveOrgDetailsBloc.compid!='') {
-
+                          if (saveOrgDetailsBloc.email != null &&
+                              saveOrgDetailsBloc.email!.trim().isNotEmpty &&
+                              // saveOrgDetailsBloc.empid != null && saveOrgDetailsBloc.empid!.trim().isNotEmpty &&
+                              saveOrgDetailsBloc.orgid != null &&
+                              saveOrgDetailsBloc.orgid!.trim().isNotEmpty &&
+                              saveOrgDetailsBloc.compid != null &&
+                              saveOrgDetailsBloc.compid != '') {
                             // Check if empid is null, if so, pass an empty string
                             String empidToSave = saveOrgDetailsBloc.empid ?? '';
 
                             // Fetch existing compid values from the API response
-                            final existingCompIds = state.getOrgDetailsApiResponse?.orgDetails.map((org) => org.compid).toList() ?? [];
+                            final existingCompIds = state
+                                    .getOrgDetailsApiResponse?.orgDetails
+                                    .map((org) => org.compid)
+                                    .toList() ??
+                                [];
 
                             // Check if saveOrgDetailsBloc.compid already exists in the list of existing compid values
-                            if (existingCompIds.contains(saveOrgDetailsBloc.compid)) {
+                            if (existingCompIds
+                                .contains(saveOrgDetailsBloc.compid)) {
                               // compid already exists, show SnackBar and do not save
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('Organization details already exists!'),
+                                  content: Text(
+                                      'Organization details already exists!'),
                                   duration: Duration(seconds: 1),
                                 ),
                               );
                             } else {
                               // compid is unique, proceed with save and show success SnackBar
-                              context.read<RemoteSaveOrgDetailsBloc>().add(saveOrgDetails());
+                              context
+                                  .read<RemoteSaveOrgDetailsBloc>()
+                                  .add(saveOrgDetails());
 
                               // Show success SnackBar
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
-                                  content: Text('Organization details saved successfully.'),
+                                  content: Text(
+                                      'Organization details saved successfully.'),
                                   duration: Duration(seconds: 1),
                                 ),
                               );
@@ -170,10 +184,12 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                             }
                           } else {
                             // Print error message indicating that saving is not possible due to missing or invalid fields
-                            print("CANNOT SAVE: One or more fields are invalid or empty");
+                            print(
+                                "CANNOT SAVE: One or more fields are invalid or empty");
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Unsuccessful! One or more fields are invalid or empty'),
+                                content: Text(
+                                    'Unsuccessful! One or more fields are invalid or empty'),
                                 duration: Duration(seconds: 1),
                               ),
                             );
@@ -184,7 +200,6 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           style: TextStyle(color: green),
                         ),
                       ),
-
                     ],
                   ),
                   body: _buildBody(),

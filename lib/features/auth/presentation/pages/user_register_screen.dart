@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -23,6 +24,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final TextEditingController _phonecontroller = TextEditingController();
   final TextEditingController _emailcontroller = TextEditingController();
   final TextEditingController _fullnamecontroller = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isFocused = false;
   String phoneNumber = '', email = '', fullName = '';
 
@@ -79,199 +81,228 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                 height: MediaQuery.of(context).size.height *
                                     0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
-                                child: SingleChildScrollView(
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const SizedBox(height: 30.0),
-                                      const Text(
-                                        hello,
-                                        style: TextStyle(
-                                          color: booking_grey,
-                                          fontSize: 20.0,
-                                          fontWeight: FontWeight.w300,
-                                        ),
-                                      ),
-                                      const Text(
-                                        reg,
-                                        style: TextStyle(
-                                          color: dimblack,
-                                          fontSize: 30.0,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 15.0),
-                                      TextFormField(
-                                        controller: _phonecontroller,
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.normal,
-                                          color: background_black,
-                                        ),
-                                        keyboardType: TextInputType.phone,
-                                        textAlign: TextAlign.start,
-                                        textAlignVertical:
-                                            TextAlignVertical.center,
-                                        decoration: InputDecoration(
-                                          //labelText: 'Phone Number',
-                                          label: !_isFocused
-                                              ? Row(
-                                                  children: [
-                                                    SizedBox(
-                                                      width: 24,
-                                                      height: 24,
-                                                      child: Image.asset(
-                                                          AssetsConstants
-                                                              .indian_flag),
-                                                    ),
-                                                    const SizedBox(
-                                                      width: 10,
-                                                    ),
-                                                    const Text(
-                                                      "+91",
-                                                      style: TextStyle(
-                                                        fontSize: 15,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color: background_black,
-                                                      ),
-                                                    )
-                                                  ],
-                                                )
-                                              : const Text(phonenumber),
-                                          prefix: Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 10),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                SizedBox(
-                                                  width: 24,
-                                                  height: 24,
-                                                  child: Image.asset(
-                                                      AssetsConstants
-                                                          .indian_flag),
-                                                ),
-                                                const SizedBox(width: 10),
-                                                const Text(
-                                                  "+91",
-                                                  style: TextStyle(
-                                                    fontSize: 15,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: background_black,
-                                                  ),
-                                                )
-                                              ],
-                                            ),
+                                child: Form(
+                                  key: _formKey,
+                                  child: SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        const SizedBox(height: 30.0),
+                                        const Text(
+                                          hello,
+                                          style: TextStyle(
+                                            color: booking_grey,
+                                            fontSize: 20.0,
+                                            fontWeight: FontWeight.w300,
                                           ),
-                                          prefixStyle: const TextStyle(
+                                        ),
+                                        const Text(
+                                          reg,
+                                          style: TextStyle(
+                                            color: dimblack,
+                                            fontSize: 30.0,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 15.0),
+                                        TextFormField(
+                                          validator: (value) {
+                                            if (value == null ||
+                                                value.isEmpty) {
+                                              return 'Please enter your phone number';
+                                            } else if (value.length != 10) {
+                                              return 'Phone number must be 10 digits';
+                                            }
+                                            return null;
+                                          },
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter
+                                                .digitsOnly,
+                                            LengthLimitingTextInputFormatter(
+                                                10),
+                                          ],
+                                          controller: _phonecontroller,
+                                          style: const TextStyle(
                                             fontSize: 15,
-                                            fontWeight: FontWeight.w500,
+                                            fontWeight: FontWeight.normal,
                                             color: background_black,
                                           ),
-                                          border: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10.0),
+                                          keyboardType: TextInputType.phone,
+                                          textAlign: TextAlign.start,
+                                          textAlignVertical:
+                                              TextAlignVertical.center,
+                                          decoration: InputDecoration(
+                                            //labelText: 'Phone Number',
+                                            label: !_isFocused
+                                                ? Row(
+                                                    children: [
+                                                      SizedBox(
+                                                        width: 24,
+                                                        height: 24,
+                                                        child: Image.asset(
+                                                            AssetsConstants
+                                                                .indian_flag),
+                                                      ),
+                                                      const SizedBox(
+                                                        width: 10,
+                                                      ),
+                                                      const Text(
+                                                        "+91",
+                                                        style: TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color:
+                                                              background_black,
+                                                        ),
+                                                      )
+                                                    ],
+                                                  )
+                                                : const Text(phonenumber),
+                                            prefix: Padding(
+                                              padding: const EdgeInsets.only(
+                                                  right: 10),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  SizedBox(
+                                                    width: 24,
+                                                    height: 24,
+                                                    child: Image.asset(
+                                                        AssetsConstants
+                                                            .indian_flag),
+                                                  ),
+                                                  const SizedBox(width: 10),
+                                                  const Text(
+                                                    "+91",
+                                                    style: TextStyle(
+                                                      fontSize: 15,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: background_black,
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
+                                            prefixStyle: const TextStyle(
+                                              fontSize: 15,
+                                              fontWeight: FontWeight.w500,
+                                              color: background_black,
+                                            ),
+                                            border: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                            ),
                                           ),
+                                          onTap: () {
+                                            setState(() {
+                                              _isFocused = true;
+                                            });
+                                          },
+                                          onChanged: (value) {
+                                            setState(() {
+                                              phoneNumber = value;
+                                              _isFocused = value.isNotEmpty;
+                                            });
+                                          },
                                         ),
-                                        onTap: () {
-                                          setState(() {
-                                            _isFocused = true;
-                                          });
-                                        },
-                                        onChanged: (value) {
-                                          setState(() {
-                                            phoneNumber = value;
-                                            _isFocused = value.isNotEmpty;
-                                          });
-                                        },
-                                      ),
-                                      const SizedBox(height: 15.0),
-                                      TextFormField(
-                                        controller: _emailcontroller,
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.normal,
-                                          color: background_black,
-                                        ),
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        decoration: InputDecoration(
-                                          labelText: emails,
-                                          border: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10.0),
+                                        const SizedBox(height: 15.0),
+                                        TextFormField(
+                                          controller: _emailcontroller,
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.normal,
+                                            color: background_black,
                                           ),
-                                        ),
-                                        onTap: () {
-                                          setState(() {
-                                            _isFocused = true;
-                                          });
-                                        },
-                                        onChanged: (value) {
-                                          setState(() {
-                                            email =
-                                                value; // Storing the entered phone number
-                                            _isFocused = value.isNotEmpty;
-                                          });
-                                        },
-                                      ),
-                                      const SizedBox(height: 15.0),
-                                      TextFormField(
-                                        controller: _fullnamecontroller,
-                                        style: const TextStyle(
-                                          fontSize: 15,
-                                          fontWeight: FontWeight.normal,
-                                          color: background_black,
-                                        ),
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        decoration: InputDecoration(
-                                          labelText: fullNames,
-                                          border: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(10.0),
+                                          keyboardType:
+                                              TextInputType.emailAddress,
+                                          decoration: InputDecoration(
+                                            labelText: emails,
+                                            border: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                            ),
                                           ),
+                                          onTap: () {
+                                            setState(() {
+                                              _isFocused = true;
+                                            });
+                                          },
+                                          onChanged: (value) {
+                                            setState(() {
+                                              email =
+                                                  value; // Storing the entered phone number
+                                              _isFocused = value.isNotEmpty;
+                                            });
+                                          },
                                         ),
-                                        onTap: () {
-                                          setState(() {
-                                            _isFocused = true;
-                                          });
-                                        },
-                                        onChanged: (value) {
-                                          setState(() {
-                                            email =
-                                                value; // Storing the entered phone number
-                                            _isFocused = value.isNotEmpty;
-                                          });
-                                        },
-                                      ),
-                                      const SizedBox(height: 30.0),
-                                      CustomButton(
-                                        shape: ButtonShape.rounded,
-                                        color: booking_green500,
-                                        text: reg,
-                                        onPressed: () {
-                                          context.read<RegistrationBloc>().add(
-                                                UserRegisterEvent(phoneNumber,
-                                                    fullName, email, () {
-                                                  context.pushNamed(
-                                                      RouterPath.verifyOtp,
-                                                      extra: {
-                                                        "from": RouterPath
-                                                            .userRegister,
-                                                        "phone": phoneNumber
-                                                      });
-                                                }),
-                                              );
-                                        },
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.9,
-                                        height: 50,
-                                        textColor: booking_white,
-                                      ),
-                                    ],
+                                        const SizedBox(height: 15.0),
+                                        TextFormField(
+                                          controller: _fullnamecontroller,
+                                          style: const TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.normal,
+                                            color: background_black,
+                                          ),
+                                          keyboardType:
+                                              TextInputType.emailAddress,
+                                          decoration: InputDecoration(
+                                            labelText: fullNames,
+                                            border: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10.0),
+                                            ),
+                                          ),
+                                          onTap: () {
+                                            setState(() {
+                                              _isFocused = true;
+                                            });
+                                          },
+                                          onChanged: (value) {
+                                            setState(() {
+                                              email =
+                                                  value; // Storing the entered phone number
+                                              _isFocused = value.isNotEmpty;
+                                            });
+                                          },
+                                        ),
+                                        const SizedBox(height: 30.0),
+                                        CustomButton(
+                                          shape: ButtonShape.rounded,
+                                          color: booking_green500,
+                                          text: reg,
+                                          onPressed: () {
+                                            if (_formKey.currentState!
+                                                .validate()) {
+                                              context
+                                                  .read<RegistrationBloc>()
+                                                  .add(
+                                                    UserRegisterEvent(
+                                                        phoneNumber,
+                                                        fullName,
+                                                        email, () {
+                                                      context.pushNamed(
+                                                          RouterPath.verifyOtp,
+                                                          extra: {
+                                                            "from": RouterPath
+                                                                .userRegister,
+                                                            "phone": phoneNumber
+                                                          });
+                                                    }),
+                                                  );
+                                            }
+                                          },
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.9,
+                                          height: 50,
+                                          textColor: booking_white,
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),

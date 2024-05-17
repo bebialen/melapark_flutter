@@ -104,8 +104,6 @@ class AuthenticationBloc
   void onVerifyOtp(
       OtpVerifyEvent event, Emitter<AuthenticationState> emit) async {
     try {
-      // emit(const AuthStateInit());
-
       final dataState =
           await _authenticationUseCase.verifyOtp(event.phone, event.otp);
 
@@ -114,11 +112,14 @@ class AuthenticationBloc
           emit(AuthOtpVerified(dataState.data!));
           SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
           print(dataState.data!);
+        } else {
+          emit(AuthOtpVerificationFailed());
         }
       } else if (dataState is DataFailed) {
-        // emit(AuthError(dataState.error!));
+        emit(AuthOtpVerificationFailed());
       }
     } catch (e) {
+      emit(AuthOtpVerificationFailed());
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
       //     error: 'An error occurred during app verifying otp.')));
