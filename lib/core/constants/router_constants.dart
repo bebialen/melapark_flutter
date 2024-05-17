@@ -20,4 +20,5 @@ class RouterPath {
   static const searchpageb='/searchpageb';
   static const ticketPage = '/ticketpage';
   static const DailyBookings = '/DailyBookings';
+  static const bookingExtendPage = '/booking-ExtendPage';
 }

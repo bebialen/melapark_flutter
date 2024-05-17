@@ -12,6 +12,7 @@ import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:dio/dio.dart';
 
+import '../models/extend_book_details.dart';
 import '../models/getcompanydetailsmodel.dart';
 import '../models/getenterprisedetailsmodel.dart';
 import '../models/getorgdetailsmodel.dart';
@@ -19,6 +20,9 @@ import '../models/mybooking_detail_model.dart';
 import '../models/pastbooking_model.dart';
 
 import '../models/getparkingslist_model.dart';
+import '../models/post/BookingExtendCancel.dart';
+import '../models/post/BookingExtendConfirm.dart';
+import '../models/post/BookingExtendStarted.dart';
 import '../models/post/BookingStartedModel.dart';
 import '../models/post/DeleteOrgDetailsmodel.dart';
 import '../models/post/RefundRequestedModel.dart';
@@ -178,6 +182,29 @@ abstract class BookingsService {
     @Field("razorpayid") String? razorpayid,
   });
 
+  @POST('/api/usr_extendstarted')
+  Future<HttpResponse<BookingExtendStartedApiResponse>> bookingExtendStarted({
+    @Field("token") String? token,
+    @Field('bookingid') String? bookingid,
+    @Field('duration') String? duration,
+    @Field('amount') String? amount,
+  });
+  @POST('/api/usr_extendconfirm')
+  Future<HttpResponse<BookingExtendConfirmApiResponse>> bookingExtendConfirm(
+      {@Field("token") String? token,
+        @Field("bookingid") String? bookingid,
+        @Field("razorpayid") String? razorpayid,
+        @Field("paymentid") String? paymentid,
+        @Field('duration') String? duration});
+
+  @POST('/api/usr_extendcancel')
+  Future<HttpResponse<BookingExtendCancelApiResponse>> bookingExtendCancel({
+    @Field("token") String? token,
+    @Field("bookingid") String? bookingid,
+    @Field("paymentid") String? paymentid,
+    @Field("duration") String? duration,
+  });
+
   @POST('/api/usr_refundrequested')
   Future<HttpResponse<RefundRequestedApiResponse>> refundRequested({
     @Field("token") String? token,
@@ -211,4 +238,12 @@ abstract class BookingsService {
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
       {@Query("token") String? token, @Query("bookingid") String? bookingid});
+
+  @GET('/api/usr_getextendbookdetails')
+  Future<HttpResponse<ExtendBookDetailsApiResponse>> extendBookings(
+      {@Query("token") String? token, @Query("bookingid") String? bookingid});
+
 }
+
+
+

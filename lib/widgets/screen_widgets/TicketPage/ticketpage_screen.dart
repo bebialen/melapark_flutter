@@ -15,7 +15,11 @@ class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
 
-  const TicketPageScreen({Key? key, required this.bookingId,required this.isCancelled}) : super(key: key);
+  const TicketPageScreen({
+    Key? key,
+    required this.bookingId,
+    required this.isCancelled,
+  }) : super(key: key);
 
   @override
   _TicketPageScreenState createState() => _TicketPageScreenState();
@@ -32,8 +36,6 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isCancelled = widget.isCancelled;
-    print('isCancelled--------------${isCancelled}');
     return BlocProvider<MyBookingDetailBloc>(
       create: (context) => _bookingDetailBloc,
       child: Scaffold(
@@ -47,7 +49,6 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
           listener: (context, state) {
             if (state is MyBookingDetailDone) {
-              // You can add any additional actions here when state is done
             }
           },
           builder: (context, state) {
@@ -55,26 +56,17 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (state is MyBookingDetailDone) {
-              final bookingDetail = state.getMyBookingDetailApiResponse?.myBookingDetails[0];
-              print('bookingDetail -----------:${state.getMyBookingDetailApiResponse?.myBookingDetails[0]}');
-              print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
-              print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
-              return TicketLayoutWidget(
-                isCancelled:isCancelled,
-                razorpayId: bookingDetail?.payId?.toString() ?? '',
-                bookingId: widget.bookingId ?? '',
-                paymentID: bookingDetail?.paymentId?.toString() ?? '',
-                name: bookingDetail?.fullName ?? '',
-                contact: bookingDetail?.contact ?? '',
-                vehicle: bookingDetail?.vehicleNo ?? '',
-                location: bookingDetail?.locationName ?? '',
-                parkinglotName: bookingDetail?.parkingLotName ?? '',
-                bookingStatus: bookingDetail?.bookingStatus ?? '',
-                amount: bookingDetail?.amount?.toString() ?? '',
-                startDate: bookingDetail?.startDate?.toString() ?? '',
-                duration: bookingDetail?.duration?.toString() ?? '',
-                endDate: bookingDetail?.endDate?.toString() ?? '',
-                parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
+              return FutureBuilder<Widget>(
+                future: showTicketWidget(context, state),
+                builder: (BuildContext context, AsyncSnapshot<Widget> snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Center(child: CircularProgressIndicator());
+                  } else if (snapshot.hasError) {
+                    return const Center(child: Icon(Icons.error));
+                  } else {
+                    return snapshot.data!;
+                  }
+                },
               );
             }
             if (state is MyBookingDetailError) {
@@ -83,10 +75,39 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             return Container(); // Fallback empty container for other states
           },
         ),
-        bottomNavigationBar: Visibility(
-            visible: !isCancelled,
-            child: CustomBottomTicketPage()),
+        bottomNavigationBar: Visibility(visible: !widget.isCancelled, child: CustomBottomTicketPage()),
       ),
     );
   }
+
+  Future<Widget> showTicketWidget(BuildContext context, MyBookingDetailState state) async {
+    final bookingDetail = state.getMyBookingDetailApiResponse!.myBookingDetails.isNotEmpty
+        ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
+        : null;
+
+    print('bookingDetail -----------:${bookingDetail}');
+    print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
+    print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
+
+    // Await here if you have any asynchronous operations
+
+    return TicketLayoutWidget(
+      isCancelled: widget.isCancelled,
+      razorpayId: bookingDetail?.payId?.toString() ?? '',
+      bookingId: widget.bookingId ?? '',
+      paymentID: bookingDetail?.paymentId?.toString() ?? '',
+      name: bookingDetail?.fullName ?? '',
+      contact: bookingDetail?.contact ?? '',
+      vehicle: bookingDetail?.vehicleNo ?? '',
+      location: bookingDetail?.locationName ?? '',
+      parkinglotName: bookingDetail?.parkingLotName ?? '',
+      bookingStatus: bookingDetail?.bookingStatus ?? '',
+      amount: bookingDetail?.amount?.toString() ?? '',
+      startDate: bookingDetail?.startDate?.toString() ?? '',
+      duration: bookingDetail?.duration?.toString() ?? '',
+      endDate: bookingDetail?.endDate?.toString() ?? '',
+      parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
+    );
+  }
 }
+
