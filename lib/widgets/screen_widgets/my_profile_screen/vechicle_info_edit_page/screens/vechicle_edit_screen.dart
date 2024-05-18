@@ -38,72 +38,74 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
   @override
   Widget build(BuildContext context) {
 
-    return Column(
-      children: [
-        SizedBox(height: 5),
-        Center(child: Text("Select a vehicle to Edit")),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: List.generate(
-              widget.vehicleDetailsApiResponse!.vehicles.length,
-                  (index) {
-                final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
-                return Padding(
-                  padding: const EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
-                  child: Column(
-                    children: [
-                      SizedBox(height: 5),
-                      GFButton(
-                        onPressed: () {
-                          context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
-                          context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-
-                          setState(() {
-                            showBottomWidget = true;
-                            if (selectedVehicleIndex == index) {
-                              showBottomWidget = !showBottomWidget;
-                              selectedVehicleIndex = index;
-                            } else {
-                              initialControllerText1 = vehicle.vehicleNo?.substring(0, 4);
-                              initialControllerText2 = vehicle.vehicleNo?.substring(4, 5);
-                              initialControllerText3 = vehicle.vehicleNo?.substring(5);
-
-                              selectedVehicleIndex = index;
-                            }
-                          });
-                        },
-                        text: vehicle.vehicleNo ?? '',
-                        shape: GFButtonShape.pills,
-                        type: GFButtonType.solid,
-                        color: selectedVehicleIndex == index ? green : booking_grey, // Change color based on selection
-                      ),
-                    ],
-                  ),
-                );
-              },
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          SizedBox(height: 5),
+          Center(child: Text("Select a vehicle to Edit")),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: List.generate(
+                widget.vehicleDetailsApiResponse!.vehicles.length,
+                    (index) {
+                  final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                    child: Column(
+                      children: [
+                        SizedBox(height: 5),
+                        GFButton(
+                          onPressed: () {
+                            context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
+                            context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+      
+                            setState(() {
+                              showBottomWidget = true;
+                              if (selectedVehicleIndex == index) {
+                                showBottomWidget = !showBottomWidget;
+                                selectedVehicleIndex = index;
+                              } else {
+                                initialControllerText1 = vehicle.vehicleNo?.substring(0, 4);
+                                initialControllerText2 = vehicle.vehicleNo?.substring(4, 5);
+                                initialControllerText3 = vehicle.vehicleNo?.substring(5);
+      
+                                selectedVehicleIndex = index;
+                              }
+                            });
+                          },
+                          text: vehicle.vehicleNo ?? '',
+                          shape: GFButtonShape.pills,
+                          type: GFButtonType.solid,
+                          color: selectedVehicleIndex == index ? green : booking_grey, // Change color based on selection
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
           ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {
-                setState(() {
-                  initialControllerText1 = '';
-                  initialControllerText2 = '';
-                  initialControllerText3 = '';
-                  showBottomWidget = true;
-                });
-              },
-              icon: const Icon(Icons.add),
-            ),
-            const Text('Click here to add new vehicle')
-          ],
-        ),
-        if (showBottomWidget) buildBottomWidget(),
-      ],
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    initialControllerText1 = '';
+                    initialControllerText2 = '';
+                    initialControllerText3 = '';
+                    showBottomWidget = true;
+                  });
+                },
+                icon: const Icon(Icons.add),
+              ),
+              const Text('Click here to add new vehicle')
+            ],
+          ),
+          if (showBottomWidget) buildBottomWidget(),
+        ],
+      ),
     );
   }
 

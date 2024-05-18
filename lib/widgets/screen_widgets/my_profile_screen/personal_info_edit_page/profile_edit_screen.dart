@@ -155,12 +155,12 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 errorText: emailError,
               ),
               SizedBox(height: 10),
-              // PhoneNumberTextField(
-              //   controller: phoneController,
-              //   labelText: phone,
-              //   prefixText: '+91',
-              //   errorText: phoneError,
-              // ),
+              PhoneNumberTextField(
+                controller: phoneController,
+                labelText: phone,
+                prefixText: '+91',
+                errorText: phoneError,
+              ),
               SizedBox(height: 10),
             ],
           ),
