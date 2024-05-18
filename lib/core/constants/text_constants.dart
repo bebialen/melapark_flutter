@@ -96,14 +96,23 @@ const nul= "null";
 
 //BookingPageScreen
 const selectVehicle= "Select Vehicle to Park";
+const bookedVehicle="Booked Vehicle for park";
+const bookingStarted = "Booking Started";
+const bookingLoading="Booking Loading";
+const bookingDuplicate="Cant extend a booking when there are multiple bookings";
+const parkingFull="Sorry Booking is full,cant extend";
+const noVehicle="Please add vehicle inorder to continue booking";
 const bookingDenied= "Booking is not allowed for the selected time period";
 const iAgree= "I agree to the ";//pending
+const bookingAlreadyExist="You have a booking already for the same vehicle for the selected period, please check your current bookings.";
 
 //BookLater DateTime Widget
 const selectDate= "Select date";
+const bookingDate="Booking date";
 
 //Booknow Timeduration Widget
 const selectDuration= "Select Duration";
+const bookingDuration="Booking Duration";
 const startTime= "Start time";
 const duration= "Duration";
 const endTime= "End time";// pending

@@ -177,7 +177,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.ticketPage,
           builder: (context, state) => TicketPageScreen(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
-              isCancelled: state.uri.queryParameters['isCancelled'] == 'true')),
+              isCancelled: state.uri.queryParameters['isCancelled'] == 'true',
+              isExtend: state.uri.queryParameters['isExtend'] == 'false')),
 
       GoRoute(
         name: RouterPath.bookingExtendPage,

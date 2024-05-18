@@ -1,10 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
+import '../../../core/constants/text_constants.dart';
+import '../../../core/constants/text_constants.dart';
+import '../../../core/constants/text_constants.dart';
 import '../../../core/constants/text_constants.dart';
 import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
@@ -12,12 +16,13 @@ import 'date_widget.dart';
 class DateTimeWidget extends StatefulWidget {
   DateTimeWidget(
       {Key? key,
-      required this.onChanged,
-      required this.selectedTime,
-      required this.onDateChanged,
-      required this.unitDataList,
-      required this.onUnitPriceSelected,
-      required this.status})
+        required this.isExtend,
+        required this.onChanged,
+        required this.selectedTime,
+        required this.onDateChanged,
+        required this.unitDataList,
+        required this.onUnitPriceSelected,
+        required this.status})
       : super(key: key);
 
   final Function(DateTime?) onChanged;
@@ -25,7 +30,7 @@ class DateTimeWidget extends StatefulWidget {
   final DateTime? selectedTime;
   final List<UnitData> unitDataList;
   final Function(String) onUnitPriceSelected;
-
+  final bool isExtend;
   final String status;
   bool showDateWidget = false;
 
@@ -38,6 +43,8 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   int selectedIndex = 0;
   late DateTime selectedDate;
   String? selectedUnitPrice;
+
+
 
   @override
   void initState() {
@@ -61,7 +68,8 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
     DateTime today = DateTime.now();
     DateTime tomorrow = today.add(const Duration(days: 1));
     DateTime dayAfterTomorrow = tomorrow.add(const Duration(days: 1));
-    List<DateTime> dateList = [today, tomorrow];
+    List<DateTime> dateList = widget.isExtend ? [today] : [today, tomorrow];
+    final String selectedDateText = widget.isExtend ? bookingDate : selectDate;
 
     DateFormat dateFormat =
         DateFormat('dd-MM-yyyy h:mm a'); // Choose your preferred date format
@@ -69,17 +77,31 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
     // dateList.map((date) => dateFormat.format(date)).toList();
 
     // Build and return your widget
+
     return Container(
       color: background_offwhite,
       child: Visibility(
         visible: widget.status == 'booklater',
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.only(left: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(selectDate),
+            Visibility(
+              visible: !widget.isExtend,
+              child: const Padding(
+                padding: EdgeInsets.only(left: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(selectDate),
+                ),
+              ),
+            ),
+            Visibility(
+              visible: widget.isExtend,
+              child: const Padding(
+                padding: EdgeInsets.only(left: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(bookingDate),
+                ),
               ),
             ),
             // Horizontal list of dates

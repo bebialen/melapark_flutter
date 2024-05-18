@@ -56,9 +56,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     with SingleTickerProviderStateMixin {
   bool isBookNowClicked = false;
   bool _isChecked = false;
-  int index = 0;
-  int selectedIndex = 0
-  ;
+  int index = 1;
+  int selectedIndex = 1;
+  bool isExtend=true;
   Vehicle? _selectedVehicle;
   DateTime? _selectedTime =  getNearestFutureMultipleOfFifteen(DateTime.now());
   DateTime? _selectedDate = DateTime.now();
@@ -67,7 +67,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   String? _unitType;
   PaymentType? paymentType;
   int? paymentid;
- // String? bookingid;
   final Razorpay _razorpay = Razorpay();
   late AnimationController _controller;
 
@@ -92,7 +91,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
-  //  final bookingid= widget.bookingId;
     print('on booking method');
     print('on booking method:  bookingId: ${widget.bookingId} -----duration -${duration}${durationType} ----amount: ${amount}');
 
@@ -198,19 +196,19 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         Icons.refresh;
                       }
                       if (state is BookingExtendStartedDone) {
-                        bookingExtendStartedDialog();
+                        bookingExtendStartedDialog(bookingStarted);
                         await Future.delayed(Duration(seconds: 1));
                         Navigator.pop(context);
-                        if (state.bookingExtendStartedApiResponse
-                            ?.BookingExtendStartedData !=
-                            null) {
-                          int? paymentId = state.bookingExtendStartedApiResponse
-                              ?.BookingExtendStartedData?.paymentid;
-                         // String? bookingId =bookingid;
+                        if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
+                          int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
                           paymentid = paymentId;
-                        //  bookingid = bookingId;
                           handleStartedPayment(paymentid ?? 0);
-                        } else {
+                        } if(state.bookingExtendStartedApiResponse?.logCode.toString() == 5062){
+                          bookingExtendStartedDialog(bookingDuplicate);
+                        }if(state.bookingExtendStartedApiResponse?.logCode.toString() == 5063) {
+                          bookingExtendStartedDialog(parkingFull);
+                        }
+                        else {
                           //overBookingdialogBox();
                         }
                       }
@@ -240,7 +238,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         padding: EdgeInsets.only(left: 20),
                         child: Align(
                           alignment: Alignment.centerLeft,
-                          child: Text(selectVehicle),
+                          child: Text(bookedVehicle),
                         ),
                       ),
                       const SizedBox(
@@ -456,7 +454,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                           builder: (context, state) {
                             return TextButton(
                               onPressed: () {
-                                // onBooking(context);
                                 Navigator.of(context, rootNavigator: true)
                                     .pop();
                                 print('bookingid before confirm pay ${widget.bookingId}');
@@ -482,42 +479,29 @@ class _BookingExtendPageState extends State<BookingExtendPage>
 
                             if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
                               int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
-                             //String? bookingId = widget.bookingId;
                               paymentid = paymentId;
-                             // bookingid = bookingId;
                               context.pop({"paymentId": paymentid, "bookingId": widget.bookingId
                               });
                             }
-
-
-
                             if (state is BookingExtendStartedDone) {
-                              bookingExtendStartedDialog();
+                              bookingExtendStartedDialog(bookingStarted);
                               await Future.delayed(Duration(seconds: 1));
                               Navigator.pop(context);
-                              if (state.bookingExtendStartedApiResponse
-                                  ?.BookingExtendStartedData !=
-                                  null) {
-                                int? paymentId = state.bookingExtendStartedApiResponse
-                                    ?.BookingExtendStartedData?.paymentid;
+                              if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
+                                int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
                                 paymentid = paymentId;
                                 handleStartedPayment(paymentid ?? 0);
                               } else {
                                // overBookingdialogBox();
                               }
                             }
-
-
-
                             else if (state is BookingExtendStartedError) {
                               print('API Error: ${state.error}');
                             } else if (state is BookingExtendStartedLoading) {
-                              bookingExtendStartedDialog();
+                              bookingExtendStartedDialog(bookingLoading);
                             } else {
                               //overBookingdialogBox();
                             }
-
-
                           },
                         ),
                       ],
@@ -627,6 +611,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         });
       },
       selectedTime: combineDateTime(_selectedDate, _selectedTime),
+      isExtend: true,
     );
 
   }
@@ -680,7 +665,7 @@ print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------pa
     _razorpay.open(options);
   }
 
-  void bookingExtendStartedDialog() {
+  void bookingExtendStartedDialog(String BookingMessage) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -723,7 +708,7 @@ print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------pa
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        'Booking Started',
+                        BookingMessage,
                         textAlign: TextAlign.center,
                       ),
                     ],

@@ -39,6 +39,7 @@ class TicketLayoutWidget extends StatefulWidget {
   final String parkingNumber;
   final String razorpayId;
   final bool isCancelled;
+  final bool isExtend;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -56,6 +57,7 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.bookingId,
     required this.razorpayId,
     required this.isCancelled,
+    required this.isExtend,
   });
 
   @override
@@ -65,6 +67,8 @@ class TicketLayoutWidget extends StatefulWidget {
 class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   @override
   Widget build(BuildContext context) {
+    String calculatedDuration=calculateHourDifference(widget.startDate, widget.endDate);
+    print('calculatedDuration --------${calculatedDuration}');
             return SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.all(10),
@@ -350,8 +354,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 ),
                                 SizedBox(height: 20),
                                 TicketSlotWidget(
+                                  isExtend:widget.isExtend,
                                   startDate: widget.startDate,
-                                  duration: widget.duration,
+                                  duration: widget.isExtend ? calculatedDuration:widget.duration,
                                   endDate: widget.endDate,
                                   parkinglotName: widget.parkinglotName,
                                   parkingNumber: widget.parkingNumber,
@@ -625,6 +630,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+
         return BlocListener<RefundRequestedBloc, RefundRequestedState>(
           listener: (context, state) {
             if (state is RefundRequestedLoading) {
@@ -680,4 +686,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       },
     );
   }
+}
+String calculateHourDifference(String startDate, String endDate) {
+  DateFormat format = DateFormat("MMM dd, hh:mm a");
+  DateTime startDateTime = format.parse(startDate);
+  DateTime endDateTime = format.parse(endDate);
+  Duration difference = endDateTime.difference(startDateTime);
+  return difference.inHours.toString();
 }

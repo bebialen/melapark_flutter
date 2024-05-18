@@ -14,11 +14,13 @@ import 'customBottom_TicketPageBar.dart';
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
+  final bool isExtend;
 
   const TicketPageScreen({
     Key? key,
     required this.bookingId,
     required this.isCancelled,
+    required this.isExtend,
   }) : super(key: key);
 
   @override
@@ -93,6 +95,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
 
     return TicketLayoutWidget(
       isCancelled: widget.isCancelled,
+      isExtend: widget.isExtend ?? false,
       razorpayId: bookingDetail?.payId?.toString() ?? '',
       bookingId: widget.bookingId ?? '',
       paymentID: bookingDetail?.paymentId?.toString() ?? '',
