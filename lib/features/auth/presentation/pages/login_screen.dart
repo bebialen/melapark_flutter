@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
+import 'package:winpark/blocks/connectivity/connectivity_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
@@ -20,6 +23,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focus = FocusNode();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isFocused = false;
   String phoneNumber = '';
 
@@ -43,20 +47,49 @@ class _LoginScreenState extends State<LoginScreen> {
     _isFocused = _focus.hasFocus;
   }
 
+  void _showNoInternetDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('No Internet Connection'),
+        content: const Text('Please check your internet connection.'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocListener<AuthenticationBloc, AuthenticationState>(
-        listener: (context, state) {
-          if (state is AuthStateInit) {
-            const CircularProgressIndicator(
-              color: background_black,
-            );
-          } else {
-            context.pushNamed(RouterPath.verifyOtp,
-                extra: {"from": RouterPath.login, "phone": _controller.text});
-          }
-        },
+      body: MultiBlocListener(
+        listeners: [
+          BlocListener<AuthenticationBloc, AuthenticationState>(
+              listener: (context, state) {
+            if (state is AuthStateInit) {
+              const CircularProgressIndicator(
+                color: background_black,
+              );
+            } else {
+              context.pushNamed(RouterPath.verifyOtp,
+                  extra: {"from": RouterPath.login, "phone": _controller.text});
+            }
+          }),
+          BlocListener<ConnectivityBloc, ConnectivityState>(
+            listener: (context, state) {
+              print(state);
+              if (state is ConnectivityFailure) {
+                _showNoInternetDialog(context);
+              }
+            },
+          ),
+        ],
         child: Container(
           decoration: const BoxDecoration(
             image: DecorationImage(
@@ -112,87 +145,107 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    TextFormField(
-                      focusNode: _focus,
-                      controller: _controller,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.normal,
-                        color: background_black,
-                      ),
-                      keyboardType: TextInputType.phone,
-                      textAlign: TextAlign.start,
-                      textAlignVertical: TextAlignVertical.center,
-                      decoration: InputDecoration(
-                        //labelText: 'Phone Number',
-                        floatingLabelBehavior: FloatingLabelBehavior.always,
-
-                        label: const Text(phonenumber),
-                        prefixIcon: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(
-                                width: 24,
-                                height: 24,
-                                child: Image.asset(AssetsConstants.indian_flag),
-                              ),
-                              const SizedBox(width: 10),
-                              const Text(
-                                "+91",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w500,
-                                  color: background_black,
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        prefixStyle: const TextStyle(
+                    Form(
+                      key: _formKey,
+                      child: TextFormField(
+                        focusNode: _focus,
+                        controller: _controller,
+                        style: const TextStyle(
                           fontSize: 15,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: FontWeight.normal,
                           color: background_black,
                         ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                          borderSide:
-                              const BorderSide(color: booking_grey, width: 2.0),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                          borderSide: const BorderSide(
-                              color: booking_green, width: 2.0),
-                        ),
+                        keyboardType: TextInputType.phone,
+                        textAlign: TextAlign.start,
+                        textAlignVertical: TextAlignVertical.center,
+                        decoration: InputDecoration(
+                          //labelText: 'Phone Number',
+                          floatingLabelBehavior: FloatingLabelBehavior.always,
 
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(20.0),
-                          borderSide:
-                              const BorderSide(color: booking_grey, width: 2.0),
+                          label: const Text(phonenumber),
+                          prefixIcon: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  width: 24,
+                                  height: 24,
+                                  child:
+                                      Image.asset(AssetsConstants.indian_flag),
+                                ),
+                                const SizedBox(width: 10),
+                                const Text(
+                                  "+91",
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w500,
+                                    color: background_black,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                          prefixStyle: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            color: background_black,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(20.0),
+                            borderSide: const BorderSide(
+                                color: booking_grey, width: 2.0),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(20.0),
+                            borderSide: const BorderSide(
+                                color: booking_green, width: 2.0),
+                          ),
+
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(20.0),
+                            borderSide: const BorderSide(
+                                color: booking_grey, width: 2.0),
+                          ),
                         ),
+                        onTap: () {},
+                        onChanged: (value) {
+                          setState(() {
+                            phoneNumber = value;
+                          });
+                        },
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(10),
+                        ],
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your phone number';
+                          } else if (value.length != 10) {
+                            return 'Phone number must be 10 digits';
+                          }
+                          return null;
+                        },
                       ),
-                      onTap: () {},
-                      onChanged: (value) {
-                        setState(() {
-                          phoneNumber = value;
-                        });
-                      },
                     ),
                     const SizedBox(height: 16.0),
                     CustomButton(
+                      // disabled: _controller.text.length != 10,
                       shape: ButtonShape.rounded,
                       color: booking_green,
                       text: logn,
                       onPressed: () {
-                        context.read<AuthenticationBloc>().add(
-                              LoginEvent(phoneNumber, () {
-                                context.pushNamed(RouterPath.verifyOtp, extra: {
-                                  "from": RouterPath.login,
-                                  "phone": _controller.text
-                                });
-                              }),
-                            );
+                        if (_formKey.currentState!.validate()) {
+                          context.read<AuthenticationBloc>().add(
+                                LoginEvent(phoneNumber, () {
+                                  context.pushNamed(RouterPath.verifyOtp,
+                                      extra: {
+                                        "from": RouterPath.login,
+                                        "phone": _controller.text
+                                      });
+                                }),
+                              );
+                        }
                       },
                       height: 44,
                       textColor: booking_white,

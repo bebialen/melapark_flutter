@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/login_screen.dart';
-import 'package:winpark/features/auth/presentation/pages/splash_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/terms_conditions_accept_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/terms_conditions_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/user_register_screen.dart';
@@ -17,12 +14,11 @@ import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
-import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 
 import '../../screens/current_bookings.dart';
-import '../../screens/currentbookingpage.dart';
+import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
 
@@ -31,8 +27,6 @@ bool isFirstTimeOpen = true;
 
 final GlobalKey<NavigatorState> _rootNavigatorKey =
     GlobalKey<NavigatorState>(debugLabel: 'root');
-final GlobalKey<NavigatorState> _shellNavigatorKey =
-    GlobalKey<NavigatorState>(debugLabel: 'shell');
 
 GoRouter generateRouteConfig(AuthenticationState authState) {
   if (authState is FirstTimeAppLogin) {
@@ -184,6 +178,17 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           builder: (context, state) => TicketPageScreen(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
               isCancelled: state.uri.queryParameters['isCancelled'] == 'true')),
+
+      GoRoute(
+        name: RouterPath.bookingExtendPage,
+        path: RouterPath.bookingExtendPage,
+        builder: (context, state) {
+          return BookingExtendPage(
+              bookingId: state.uri.queryParameters['bookingId'] ?? "",
+              parkingSpaceName:
+                  state.uri.queryParameters['parkingSpaceName'] ?? "");
+        },
+      ),
     ],
   );
 }

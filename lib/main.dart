@@ -1,9 +1,13 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
+import 'package:winpark/blocks/connectivity/connectivity_state.dart';
+import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
@@ -26,6 +30,7 @@ import 'package:winpark/config/route/route_config.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/notification/remote_notification_event.dart';
 import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/screens/screen_wrapper.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
@@ -43,6 +48,9 @@ import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'blocks/location/location_services_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_event.dart';
+import 'blocks/payment/extend_cancel/paymentextend_cancel_bloc.dart';
+import 'blocks/payment/extend_confirm/paymentextend_confirm_bloc.dart';
+import 'blocks/payment/extend_started/paymentextend_started_bloc.dart';
 import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
@@ -69,8 +77,8 @@ Future<void> main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
   runApp(MultiBlocProvider(
     providers: [
-      BlocProvider(
-        create: (context) => AuthenticationBloc(sl.get()),
+      BlocProvider<ConnectivityBloc>(
+        create: (context) => ConnectivityBloc(Connectivity()),
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
@@ -85,8 +93,6 @@ Future<void> main() async {
 
       BlocProvider<RemoteNotificationBloc>(
           create: (context) => sl()..add(const GetNotification())),
-      BlocProvider<LocationServiceBloc>(
-          create: (context) => sl<LocationServiceBloc>()),
       BlocProvider<RemoteGetProfileDetailsBloc>(
           create: (context) => sl()..add(const getProfileDetails())),
       BlocProvider<RemotePastBookingsBloc>(
@@ -125,6 +131,11 @@ Future<void> main() async {
       BlocProvider<BookingCancelBloc>(create: (context) => sl()),
       BlocProvider<RefundRequestedBloc>(create: (context) => sl()),
 
+      BlocProvider<ExtendbookDetailsBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendStartedBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendConfirmBloc>(create: (context) => sl()),
+      BlocProvider<BookingExtendCancelBloc>(create: (context) => sl()),
+
       // BlocProvider<PrebookDetailsBloc>(
       //     create: (context) => sl()..add(const GetPrebookDetails())),
       // BlocProvider<PrebookTimingBloc>(
@@ -151,12 +162,22 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthenticationBloc, AuthenticationState>(
+      buildWhen: (previousState, state) {
+        if (state is AuthOtpVerificationFailed) {
+          return false;
+        }
+        return true;
+      },
       builder: (_, state) {
+        final router = generateRouteConfig(state);
         return MaterialApp.router(
+          routerConfig: router,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.theme(),
           title: "Win Park",
-          routerConfig: generateRouteConfig(state),
+          builder: (context, child) {
+            return ScreenWrapper(child: child!);
+          },
         );
       },
     );

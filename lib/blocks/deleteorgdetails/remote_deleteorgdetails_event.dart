@@ -1,10 +1,11 @@
 abstract class RemoteDeleteOrgDetailsEvent {
-  const RemoteDeleteOrgDetailsEvent();
 }
 
-class DeleteOrgDetails extends RemoteDeleteOrgDetailsEvent {
-  String? token;
+class DeleteOrgDetailsEvent extends RemoteDeleteOrgDetailsEvent {
+  DeleteOrgDetailsEvent(
+      );
+}
+class OnChangeId extends RemoteDeleteOrgDetailsEvent {
   int? id;
-
-   DeleteOrgDetails(this.token,this.id);
+  OnChangeId(this.id);
 }

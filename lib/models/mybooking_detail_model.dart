@@ -113,3 +113,22 @@ class MyBookingDetailApiResponse {
         : [];
   }
 }
+class MyBookingDetails {
+  final bool status;
+  final List<MyBookingDetailModel> myBookingDetails;
+
+  MyBookingDetails({
+    required this.status,
+    required this.myBookingDetails,
+  });
+
+  factory MyBookingDetails.fromJson(Map<String, dynamic> json) {
+    return MyBookingDetails(
+      status: json['Status'] ?? false,
+      myBookingDetails: (json['Response'] as List<dynamic>?)
+          ?.map((bookingJson) => MyBookingDetailModel.fromJson(bookingJson))
+          .toList() ??
+          [],
+    );
+  }
+}

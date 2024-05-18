@@ -6,12 +6,14 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_event.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import '../../../blocks/refundRequested/refundRequested_bloc.dart';
 import '../../../core/constants/router_constants.dart';
@@ -151,6 +153,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                       if (value == 'Cancel') {
                                                         // Trigger the booking cancel dialog
                                                         bookingCancelDialog(context);
+                                                      }
+                                                      if(value =='Extend'){
+                                                        navigateToBookingExtend(widget.bookingId,true);
                                                       }
                                                       // Handle other actions if needed
                                                     },
@@ -548,6 +553,12 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     GoRouter.of(context).go('/ticketpage');
     print('im in navigateToTicketPage------------------');
      context.pushNamed(RouterPath.ticketPage,queryParameters: {"bookingId": widget.bookingId,"isCancelled":isCancelled.toString()});
+  }
+
+  void navigateToBookingExtend(String bookingid, bool isExtend) {
+    //GoRouter.of(context).go('/booking-ExtendPage');
+    print('im in navigateToBookingExtend------------------');
+    context.pushNamed(RouterPath.bookingExtendPage,queryParameters: {"bookingId": widget.bookingId,"parkingSpaceName":widget.parkinglotName});
   }
 
   void bookingCancelDialog(BuildContext context) {

@@ -18,26 +18,7 @@ class SearchBarApp extends StatefulWidget {
 
 class _SearchBarAppState extends State<SearchBarApp> {
   TextEditingController _controller = TextEditingController();
-  // List<String> _filteredOptions = [];
-  //
-  // @override
-  // void initState() {
-  // super.initState();
-  // if (widget.getEnterpriseDetailsResponse != null) {
-  // _filteredOptions.addAll(widget.getEnterpriseDetailsResponse!.organizations
-  //     ?.map((org) => org.orgName ?? '') // Handle nullable strings
-  //     .toList() ?? []); // Use empty list as fallback
-  // }
-  // } void _filterOptions(String query) {
-  //   setState(() {
-  //     _filteredOptions = widget.getEnterpriseDetailsResponse?.organizations
-  //         ?.where((org) =>
-  //     org.orgName?.toLowerCase().contains(query.toLowerCase()) ?? false) // Use null-aware operator and provide a default value
-  //         .map((org) => org.orgName ?? '') // Handle nullable strings
-  //         .toList() ?? []; // Use empty list as fallback
-  //
-  //   });
-  // }
+  List<Organization>? _filteredOrganizations;
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +39,9 @@ class _SearchBarAppState extends State<SearchBarApp> {
             Material(
               child: TextFormField(
                 controller: _controller,
-                //  onChanged: _filterOptions,
+                onChanged: (_) {
+                  setState(() {}); // Trigger rebuild to update filtered list
+                },
                 decoration: InputDecoration(
                   hintText: 'Search here ',
                   prefixIcon: const Icon(Icons.search),
@@ -78,29 +61,21 @@ class _SearchBarAppState extends State<SearchBarApp> {
               child: BlocBuilder<RemoteGetEnterpriseDetailsBloc,
                   RemoteGetEnterpriseDetailsState>(
                 builder: (_context, state) {
+                  _filteredOrganizations =
+                      _filterOrganizations(state.getEnterpriseDetailsApiResponse?.organizations ?? []);
                   return Material(
                     child: ListView.separated(
-                      itemCount: state.getEnterpriseDetailsApiResponse
-                              ?.organizations.length ??
-                          0,
-                      //   itemCount: _filteredOptions.length,
+                      itemCount: _filteredOrganizations?.length ?? 0,
                       separatorBuilder: (context, index) => const Divider(
                         height: 0.5, // Specify the height of the divider
-                        //     thickness: 1, // Optionally, specify the thickness of the divider
                       ), // Add a divider between each item
-
                       itemBuilder: (__context, index) {
                         return Material(
                           child: ListTile(
                             onTap: () {
-                              context.pop(state.getEnterpriseDetailsApiResponse
-                                  ?.organizations[index]);
+                              context.pop(_filteredOrganizations?[index]);
                             },
-                            title: Text(state.getEnterpriseDetailsApiResponse
-                                    ?.organizations[index].orgname ??
-                                ''),
-                            //   title: Text(_filteredOptions[index]),
-                            // You can add onTap logic here
+                            title: Text(_filteredOrganizations?[index].orgname ?? ''),
                           ),
                         );
                       },
@@ -114,4 +89,10 @@ class _SearchBarAppState extends State<SearchBarApp> {
       ),
     );
   }
+
+  List<Organization> _filterOrganizations(List<Organization> organizations) {
+    final String query = _controller.text.toLowerCase();
+    return organizations.where((organization) => organization.orgname?.toLowerCase().contains(query) ?? false).toList();
+  }
+
 }

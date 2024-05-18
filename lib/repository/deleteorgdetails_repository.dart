@@ -6,7 +6,7 @@ import '../models/post/DeleteOrgDetailsmodel.dart';
 
 abstract class DeleteOrgDetailsRepository{
   Future<DataState <DeleteOrgDetailsResponse>>deleteOrgDetails(
-      String?token,int?id
+      int?id
 
       );
 }

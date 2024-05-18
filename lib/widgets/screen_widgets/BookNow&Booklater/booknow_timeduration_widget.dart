@@ -120,7 +120,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
       color: background_offwhite,
       child: Column(
         children: [
-          DateTimeWidget(
+          DateTimeWidget (
               status: widget.status,
               onChanged: widget.onTimeChanged,
               selectedTime: widget.selectedTime,

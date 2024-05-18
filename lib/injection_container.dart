@@ -12,8 +12,12 @@ import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dar
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/repository/Booking_payment_repository.dart';
+import 'package:winpark/repository/booking_extend_repository.dart';
+import 'package:winpark/repository/booking_payment_extend_repository.dart';
 import 'package:winpark/repository/deleteVehicleDetails_repository.dart';
 import 'package:winpark/repository/deleteorgdetails_repository.dart';
+import 'package:winpark/repository/implementations/booking_extend_repository_impl.dart';
+import 'package:winpark/repository/implementations/booking_payment_extend_repository_impl.dart';
 import 'package:winpark/repository/implementations/booking_payment_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/bookings_repository_impl.dart';
@@ -31,10 +35,12 @@ import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
 import 'package:winpark/repository/mybookingdetail_repository.dart';
 import 'package:winpark/repository/saveorgdetails_repository.dart';
+import 'package:winpark/usecases/bookingpayment_extend_usecase.dart';
 
 import 'package:winpark/usecases/bookingpayment_usecase.dart';
 import 'package:winpark/usecases/deleteorgdetails.dart';
 import 'package:winpark/usecases/deletevehicledetails.dart';
+import 'package:winpark/usecases/get_bookingextenddetails_usecase.dart';
 import 'package:winpark/usecases/get_bookings.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -84,6 +90,7 @@ import 'package:winpark/usecases/saveorgdetails.dart';
 import 'package:winpark/usecases/savevehicledetails.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
 import 'blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
+import 'blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import 'blocks/getmybookingdetail/mybookingdetail_bloc.dart';
 import 'blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
@@ -98,6 +105,9 @@ import 'blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'blocks/pastbooking/remote_pastbooking_event.dart';
+import 'blocks/payment/extend_cancel/paymentextend_cancel_bloc.dart';
+import 'blocks/payment/extend_confirm/paymentextend_confirm_bloc.dart';
+import 'blocks/payment/extend_started/paymentextend_started_bloc.dart';
 import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
@@ -158,10 +168,11 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetBookingsUseCase>(GetBookingsUseCase(sl()));
   sl.registerFactory<RemoteBookingsBloc>(() => RemoteBookingsBloc(sl()));
 
-  sl.registerSingleton<PastBookingsRepository>(PastBookingsRepositoryImpl(sl()));
+  sl.registerSingleton<PastBookingsRepository>(
+      PastBookingsRepositoryImpl(sl()));
   sl.registerSingleton<GetPastBookingsUseCase>(GetPastBookingsUseCase(sl()));
-  sl.registerFactory<RemotePastBookingsBloc>(() => RemotePastBookingsBloc(sl()));
-
+  sl.registerFactory<RemotePastBookingsBloc>(
+      () => RemotePastBookingsBloc(sl()));
 
   sl.registerSingleton<GetPrebookDetailsUseCase>(
       GetPrebookDetailsUseCase(sl()));
@@ -173,7 +184,7 @@ Future<void> initializeDependencies() async {
   sl.registerLazySingleton(() => RequestLocationPermissionUseCase());
 
   // Register LocationServiceBloc in the service locator, passing RequestLocationPermissionUseCase as a dependency
-  sl.registerFactory(() => LocationServiceBloc(sl()));
+  sl.registerFactory(() => LocationServiceBloc());
 
   // sl.registerSingleton<GetProfileDetailsApiService>(GetProfileDetailsApiService(sl()));
   // sl.registerSingleton<GetProfileDetailsRepository>(
@@ -203,13 +214,13 @@ Future<void> initializeDependencies() async {
       SaveOrgDetailsRepositoryImpl(sl()));
   sl.registerSingleton<SaveOrgDetailsUsecase>(SaveOrgDetailsUsecase(sl()));
   sl.registerFactory<RemoteSaveOrgDetailsBloc>(
-          () => RemoteSaveOrgDetailsBloc(sl()));
+      () => RemoteSaveOrgDetailsBloc(sl()));
 
   sl.registerSingleton<DeleteOrgDetailsRepository>(
       DeleteOrgDetailsRepositoryImpl(sl()));
   sl.registerSingleton<DeleteOrgDetailsUsecase>(DeleteOrgDetailsUsecase(sl()));
   sl.registerFactory<RemoteDeleteOrgDetailsBloc>(
-          () => RemoteDeleteOrgDetailsBloc(sl()));
+      () => RemoteDeleteOrgDetailsBloc(sl()));
 
   sl.registerSingleton<GetEnterpriseDetailsRepository>(
       GetEnterpriseRepositoryImpl(sl()));
@@ -258,11 +269,12 @@ Future<void> initializeDependencies() async {
 
   //delete vehicle details
   sl.registerSingleton<DeleteVehicleDetailsRepository>(
-      DeleteVehicleDetailsRepositoryImpl(sl()) as DeleteVehicleDetailsRepository);
+      DeleteVehicleDetailsRepositoryImpl(sl())
+          as DeleteVehicleDetailsRepository);
   sl.registerSingleton<DeleteVehicleDetailsUsecase>(
       DeleteVehicleDetailsUsecase(sl()));
   sl.registerFactory<RemoteDeleteVehicleDetailsBloc>(
-          () => RemoteDeleteVehicleDetailsBloc(sl()));
+      () => RemoteDeleteVehicleDetailsBloc(sl()));
 
   sl.registerSingleton<BookingPaymentRepository>(
       BookingPaymentRepositoryImplementation(sl()) as BookingPaymentRepository);
@@ -281,4 +293,22 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetMyBookingDetailUseCase>(
       GetMyBookingDetailUseCase(sl()));
   sl.registerFactory<MyBookingDetailBloc>(() => MyBookingDetailBloc(sl()));
+
+  sl.registerSingleton<BookingExtendRepository>(
+      BookingExtendRepositoryImpl(sl()));
+  sl.registerSingleton<GetExtendbookDetailsUseCase>(
+      GetExtendbookDetailsUseCase(sl()));
+  sl.registerFactory<ExtendbookDetailsBloc>(() => ExtendbookDetailsBloc(sl()));
+
+  sl.registerSingleton<BookingPaymentExtendRepository>(
+      BookingPaymentExtendRepositoryImplementation(sl())
+          as BookingPaymentExtendRepository);
+  sl.registerSingleton<BookingPaymentExtendUseCase>(
+      BookingPaymentExtendUseCase(sl()));
+  sl.registerFactory<BookingExtendStartedBloc>(
+      () => BookingExtendStartedBloc(sl()));
+  sl.registerFactory<BookingExtendConfirmBloc>(
+      () => BookingExtendConfirmBloc(sl()));
+  sl.registerFactory<BookingExtendCancelBloc>(
+      () => BookingExtendCancelBloc(sl()));
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/router_constants.dart';
@@ -18,6 +19,7 @@ class VerifyPhoneOtpPage extends StatefulWidget {
 
 class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
   final TextEditingController _otpController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String otp = '';
 
   @override
@@ -76,31 +78,46 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                 children: [
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: TextFormField(
-                      controller: _otpController,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.normal,
-                        color: Colors.black,
-                      ),
-                      keyboardType: TextInputType.number,
-                      decoration: InputDecoration(
-                        labelText:enterOtp,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10.0),
+                    child: Form(
+                      key: _formKey,
+                      child: TextFormField(
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                          LengthLimitingTextInputFormatter(4),
+                        ],
+                        validator: (value) {
+                          if (value == null ||
+                              value.isEmpty ||
+                              value.length != 4) {
+                            return 'Please enter OTP correctly';
+                          }
+                          return null;
+                        },
+                        controller: _otpController,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.normal,
+                          color: Colors.black,
                         ),
+                        keyboardType: TextInputType.number,
+                        decoration: InputDecoration(
+                          labelText: enterOtp,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                          ),
+                        ),
+                        onTap: () {
+                          setState(() {
+                            //_isFocused = true;
+                          });
+                        },
+                        onChanged: (value) {
+                          setState(() {
+                            otp = value; // Storing the entered phone number
+                            //_isFocused = value.isNotEmpty;
+                          });
+                        },
                       ),
-                      onTap: () {
-                        setState(() {
-                          //_isFocused = true;
-                        });
-                      },
-                      onChanged: (value) {
-                        setState(() {
-                          otp = value; // Storing the entered phone number
-                          //_isFocused = value.isNotEmpty;
-                        });
-                      },
                     ),
                   ),
                   const SizedBox(height: 20),
@@ -109,9 +126,11 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                     color: const Color(0xff3E7C0F),
                     text: verify,
                     onPressed: () {
-                      context.read<AuthenticationBloc>().add(
-                        OtpVerifyEvent(widget.extraData?['phone']!, otp),
-                      );
+                      if (_formKey.currentState!.validate()) {
+                        context.read<AuthenticationBloc>().add(
+                              OtpVerifyEvent(widget.extraData?['phone']!, otp),
+                            );
+                      }
                     },
                     width: MediaQuery.of(context).size.width * 0.9,
                     height: 50,
@@ -131,7 +150,7 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                               color: Colors.black54),
                         ),
                         Text(
-                          resend,//change if functionality changes
+                          resend, //change if functionality changes
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,

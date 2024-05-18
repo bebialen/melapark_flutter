@@ -28,6 +28,7 @@ class RemoteSaveOrgDetailsBloc
 
   void onChangeOrgid(
       OnChangeOrgid event, Emitter<RemoteSaveOrgDetailsState> emit) async {
+
     orgid = event.orgid;
   }
 

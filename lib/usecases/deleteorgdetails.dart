@@ -10,7 +10,7 @@ class DeleteOrgDetailsUsecase  {
   DeleteOrgDetailsUsecase( this._deleteOrgDetailsRepository);
 
   @override
-  Future<DataState<DeleteOrgDetailsResponse>> deleteOrgDetails(String?token,int?id) {
-    return _deleteOrgDetailsRepository.deleteOrgDetails( token,id);
+  Future<DataState<DeleteOrgDetailsResponse>> deleteOrgDetails(int?id) {
+    return _deleteOrgDetailsRepository.deleteOrgDetails(id);
   }
 }

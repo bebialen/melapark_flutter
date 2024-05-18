@@ -4,13 +4,13 @@ import 'package:winpark/models/booking_detail_model.dart';
 
 import '../../models/post/DeleteOrgDetailsmodel.dart';
 
-abstract class RemoteDeleteOrgDetailsState extends Equatable {
+abstract class RemoteDeleteOrgDetailsState {
   final DeleteOrgDetailsResponse? deleteOrgDetailsResponse;
   final DioException? error;
-  const RemoteDeleteOrgDetailsState({this.deleteOrgDetailsResponse, this.error});
 
-  @override
-  List<Object> get props => [deleteOrgDetailsResponse!, error!];
+  const RemoteDeleteOrgDetailsState(
+      {this.deleteOrgDetailsResponse, this.error});
+
 }
 
 class RemoteDeleteOrgDetailsLoading extends RemoteDeleteOrgDetailsState {
@@ -25,3 +25,11 @@ class RemoteDeleteOrgDetailsDone extends RemoteDeleteOrgDetailsState {
 class RemoteDeleteOrgDetailsError extends RemoteDeleteOrgDetailsState {
   const RemoteDeleteOrgDetailsError(DioException error) : super(error: error);
 }
+  class IdChanged extends RemoteDeleteOrgDetailsState {
+  const IdChanged(String id) : super();
+  }
+
+  class SubmittingDelete extends RemoteDeleteOrgDetailsState {
+  const SubmittingDelete() : super();
+
+  }

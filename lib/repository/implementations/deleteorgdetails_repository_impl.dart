@@ -8,6 +8,7 @@ import '../../core/resources/data_state.dart';
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/get_vehicledetails_model.dart';
 import '../../models/post/DeleteOrgDetailsmodel.dart';
+import '../../widgets/shared_pref_helper.dart';
 import '../deleteorgdetails_repository.dart';
 import '../save_vehicleDetails_repository.dart';
 
@@ -16,8 +17,9 @@ class DeleteOrgDetailsRepositoryImpl implements DeleteOrgDetailsRepository {
 
   DeleteOrgDetailsRepositoryImpl(this._DeleteOrgDetailsApiService);
   @override
-  Future<DataState<DeleteOrgDetailsResponse>> deleteOrgDetails(String?token, int?id) async {
+  Future<DataState<DeleteOrgDetailsResponse>> deleteOrgDetails(int?id) async {
     try {
+      final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _DeleteOrgDetailsApiService.deleteOrgDetails(token: token,id:id );
       if (httpResponse.response.statusCode ==HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
