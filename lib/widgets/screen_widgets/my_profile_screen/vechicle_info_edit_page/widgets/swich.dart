@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 
 import '../../../../../core/constants/Ui_Colors.dart';
 
 class SwitchExample extends StatefulWidget {
   final bool defaultValue;
+  final Function(bool) onChanged;
 
-  const SwitchExample({Key? key, required this.defaultValue}) : super(key: key);
-
+  const SwitchExample(
+      {Key? key, required this.defaultValue, required this.onChanged})
+      : super(key: key);
   @override
   State<SwitchExample> createState() => _SwitchExampleState();
 }
@@ -28,11 +27,9 @@ class _SwitchExampleState extends State<SwitchExample> {
   Widget build(BuildContext context) {
     return Switch(
       value: _switchValue,
-      activeColor: red,
+      activeColor: green,
       onChanged: (bool value) {
-        context
-            .read<RemoteSaveVehicleDetailsBloc>()
-            .add(OnChangeIsPrimary(value ? 1 : 0));
+        widget.onChanged(value); // Pass the new value to the callback
         setState(() {
           // Update the switch value when it's toggled
           _switchValue = value;

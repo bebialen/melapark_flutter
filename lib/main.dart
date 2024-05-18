@@ -7,6 +7,7 @@ import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
@@ -65,6 +66,9 @@ Future<void> main() async {
     providers: [
       BlocProvider<ConnectivityBloc>(
         create: (context) => ConnectivityBloc(Connectivity()),
+      ),
+      BlocProvider<MapSwitchBloc>(
+        create: (context) => MapSwitchBloc(false),
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
@@ -163,6 +167,7 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.theme(),
           darkTheme: AppTheme.darkTheme(),
+          themeMode: ThemeMode.light,
           title: "Win Park",
           builder: (context, child) {
             return ScreenWrapper(child: child!);

@@ -8,3 +8,4 @@ const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
 
 const razorpayapikey = "rzp_test_HjUBydZaoMIRE0";
 const razorpaysecretkey = "gFF794US6lRafmSn0vMAJTBL";
+const mapApiKey = "AIzaSyAEi-xF-mqvqoSG4eJrx840U5qodS6Ntm4";
