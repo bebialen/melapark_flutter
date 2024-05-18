@@ -28,75 +28,84 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
   @override
   Widget build(BuildContext context) {
     const bodyStyle = TextStyle(fontSize: 19.0);
-    const pageDecoration = PageDecoration(
-      titleTextStyle: TextStyle(fontSize: 28.0, fontWeight: FontWeight.w700),
+    var pageDecoration = PageDecoration(
+      titleTextStyle:
+          const TextStyle(fontSize: 28.0, fontWeight: FontWeight.w700),
       bodyTextStyle: bodyStyle,
-      bodyPadding: EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 16.0),
-      pageColor: booking_white,
+      bodyPadding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 16.0),
+      pageColor: Theme.of(context).scaffoldBackgroundColor,
       imagePadding: EdgeInsets.zero,
     );
 
-    return IntroductionScreen(
-      key: introKey,
-      globalBackgroundColor:booking_white,
-      allowImplicitScrolling: false,
-      autoScrollDuration: 500000,
-      infiniteAutoScroll: false,
-      freeze: true,
-      pages: [
-        PageViewModel(
-          title: easyParking,
-          image: _buildImage(AssetsConstants.parking),
-          decoration: pageDecoration,
-          bodyWidget: const Text(
-            parkVehicle,
-            style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
+    return Scaffold(
+      body: IntroductionScreen(
+        key: introKey,
+        globalBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        allowImplicitScrolling: false,
+        autoScrollDuration: 500000,
+        infiniteAutoScroll: false,
+        freeze: true,
+        pages: [
+          PageViewModel(
+            title: easyParking,
+            image: _buildImage(AssetsConstants.parking),
+            decoration: pageDecoration,
+            bodyWidget: const Text(
+              parkVehicle,
+              style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: booking_grey),
+            ),
           ),
-        ),
-        PageViewModel(
-          title: vat,
-          image: _buildImage(AssetsConstants.services),
-          decoration: pageDecoration,
-          bodyWidget: const Text(
-            para1,
-            style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
+          PageViewModel(
+            title: vat,
+            image: _buildImage(AssetsConstants.services),
+            decoration: pageDecoration,
+            bodyWidget: const Text(
+              para1,
+              style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: booking_grey),
+            ),
           ),
-        ),
-        PageViewModel(
-          title:easyPayment,
-          image: _buildImage(AssetsConstants.payment),
-          decoration: pageDecoration,
-          bodyWidget: const Text(
-            para2,
-            style: TextStyle(
-                fontSize: 12, fontWeight: FontWeight.w500, color: booking_grey),
+          PageViewModel(
+            title: easyPayment,
+            image: _buildImage(AssetsConstants.payment),
+            decoration: pageDecoration,
+            bodyWidget: const Text(
+              para2,
+              style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: booking_grey),
+            ),
           ),
-        ),
-      ],
-      onDone: () => _onIntroEnd(),
-      onSkip: () => _onIntroEnd(),
-      showSkipButton: true,
-      skipOrBackFlex: 0,
-      nextFlex: 0,
-      showBackButton: false,
-      //rtl: true, // Display as right-to-left
-      back: const Icon(Icons.arrow_back),
-      skip: const Text(skip, style: TextStyle(fontWeight: FontWeight.w600)),
-      next: const Text(next, style: TextStyle(fontWeight: FontWeight.w600)),
-      done: const Text(done, style: TextStyle(fontWeight: FontWeight.w600)),
-      curve: Curves.fastLinearToSlowEaseIn,
-      controlsMargin: const EdgeInsets.all(16),
-      controlsPadding: kIsWeb
-          ? const EdgeInsets.all(12.0)
-          : const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 4.0),
-      dotsDecorator: const DotsDecorator(
-        size: Size(10.0, 10.0),
-        color: green,
-        activeSize: Size(22.0, 10.0),
-        activeShape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(25.0)),
+        ],
+        onDone: () => _onIntroEnd(),
+        onSkip: () => _onIntroEnd(),
+        showSkipButton: true,
+        skipOrBackFlex: 0,
+        nextFlex: 0,
+        showBackButton: false,
+        //rtl: true, // Display as right-to-left
+        back: const Icon(Icons.arrow_back),
+        skip: const Text(skip, style: TextStyle(fontWeight: FontWeight.w600)),
+        next: const Text(next, style: TextStyle(fontWeight: FontWeight.w600)),
+        done: const Text(done, style: TextStyle(fontWeight: FontWeight.w600)),
+        curve: Curves.fastLinearToSlowEaseIn,
+        controlsMargin: const EdgeInsets.all(16),
+        controlsPadding: kIsWeb
+            ? const EdgeInsets.all(12.0)
+            : const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 4.0),
+        dotsDecorator: const DotsDecorator(
+          size: Size(10.0, 10.0),
+          color: green,
+          activeSize: Size(22.0, 10.0),
+          activeShape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(25.0)),
+          ),
         ),
       ),
     );

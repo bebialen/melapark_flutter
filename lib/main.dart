@@ -162,6 +162,7 @@ class _MyAppState extends State<MyApp> {
           routerConfig: router,
           debugShowCheckedModeBanner: false,
           theme: AppTheme.theme(),
+          darkTheme: AppTheme.darkTheme(),
           title: "Win Park",
           builder: (context, child) {
             return ScreenWrapper(child: child!);
