@@ -22,6 +22,7 @@ class SaveOrgDetailsRepositoryImpl implements SaveOrgDetailsRepository {
           email: email,
           empid: empid,
           compid: compid,
+          edit: edit,
           id: id);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);

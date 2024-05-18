@@ -97,7 +97,7 @@ class ClickTextFieldOrg extends StatelessWidget {
           Material(
             //color: Colors.red,
             child: IgnorePointer(
-              ignoring: !isEditable,
+            //  ignoring: !isEditable,
               child: Container(
                 padding: const EdgeInsets.fromLTRB(
                     20, 0, 20, 0), // Disable interaction if not editable
@@ -154,6 +154,8 @@ class ClickTextFieldOrg extends StatelessWidget {
             controller: TextEditingController(text: OrganizationEmail ?? ''),
             onChanged: (String text) {
               context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(text));
+              context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEdit(1));
+
             },
             validator: (value) {
               if (value == null || value.isEmpty) {
@@ -175,6 +177,8 @@ class ClickTextFieldOrg extends StatelessWidget {
             controller: TextEditingController(text: EmployeeId ?? ''),
             onChanged: (String text) {
               context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(text));
+              context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEdit(1));
+
             },
             validator: (value) {
               if (value == null || value.isEmpty) {
