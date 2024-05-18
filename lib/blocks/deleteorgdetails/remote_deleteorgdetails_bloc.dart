@@ -12,10 +12,10 @@ class RemoteDeleteOrgDetailsBloc
   final DeleteOrgDetailsUsecase _deleteOrgDetailsUseCase;
   RemoteDeleteOrgDetailsBloc(this._deleteOrgDetailsUseCase)
       : super(const RemoteDeleteOrgDetailsLoading()) {
-    on<OnChangeId>(onChangeId);
+    on<OnChangeIds>(onChangeIds);
     on<DeleteOrgDetailsEvent>(onDeleteOrgDetails);
   }
-  void onChangeId(OnChangeId event,
+  void onChangeIds(OnChangeIds event,
       Emitter<RemoteDeleteOrgDetailsState> emit) async {
     print(event.id);
     id=event.id;

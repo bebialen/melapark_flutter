@@ -5,7 +5,7 @@ class DeleteOrgDetailsEvent extends RemoteDeleteOrgDetailsEvent {
   DeleteOrgDetailsEvent(
       );
 }
-class OnChangeId extends RemoteDeleteOrgDetailsEvent {
+class OnChangeIds extends RemoteDeleteOrgDetailsEvent {
   int? id;
-  OnChangeId(this.id);
+  OnChangeIds(this.id);
 }
