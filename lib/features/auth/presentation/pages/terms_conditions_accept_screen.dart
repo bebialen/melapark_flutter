@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -7,6 +6,7 @@ import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TermsConditonAcceptScreen extends StatefulWidget {
   const TermsConditonAcceptScreen({super.key});
@@ -50,9 +50,9 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         });
                       },
                     ),
-                    const Text(
-                      readAndAgree,
-                      style: TextStyle(
+                    Text(
+                      AppLocalizations.of(context)!.readAndAgree,
+                      style: const TextStyle(
                           color: dimblack,
                           fontSize: 11,
                           fontWeight: FontWeight.w500),
@@ -111,8 +111,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w300,
-                        color:
-                            _isChecked ? booking_white :booking_grey500,
+                        color: _isChecked ? booking_white : booking_grey500,
                       ),
                     ),
                   ),
