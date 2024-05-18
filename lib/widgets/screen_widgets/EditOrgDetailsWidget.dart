@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart'
-    as RemoteSaveOrgDetailsBloc;
+
 import 'package:winpark/models/getorgdetailsmodel.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_event.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart'
-    as RemoteSaveOrgDetailEvent;
+
+import '../../blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
+import '../../blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import '../../core/constants/Ui_Colors.dart';
 import '../../models/booking_detail_model.dart';
 import '../../models/getenterprisedetailsmodel.dart';
@@ -42,6 +42,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
     super.initState();
     // Fetch organization details when the widget is initialized
     context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEdit(1));
   }
 
   @override
@@ -64,11 +65,14 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
               (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
               (index) => GFButton(
                 onPressed: () {
-                  context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeId(
-                      widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+                  context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeIds(
+                      widget.getOrgDetailsApiResponse?.orgDetails[index].id)
+                  );
+                  context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEdit(1));
 
                   setState(() {
                     selectedOrgIndex = index;
+
                     showAdditionalWidget = true;
                     enableFields = false;
                   });

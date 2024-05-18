@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/location/location_services_bloc.dart';
+import 'package:winpark/blocks/location/location_services_event.dart';
+import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
@@ -13,6 +17,7 @@ import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
+import 'package:winpark/screens/google_map_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
@@ -95,9 +100,24 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
         path: RouterPath.home,
         name: RouterPath.home,
-        builder: (context, state) => const DefaultTabController(
-          length: 4, // The number of tabs
-          child: Home(),
+        builder: (context, state) => BlocBuilder<MapSwitchBloc, bool>(
+          builder: (context, showmap) {
+            return BlocProvider(
+                create: (_) => LocationServiceBloc()
+                  ..add(RequestLocationPermission())
+                  ..add(EnableLocationService()),
+                child: showmap
+                    ? const MapScreen()
+                    : const DefaultTabController(length: 4, child: Home()));
+            // if (showmap) {
+            //   return MapScreen();
+            // } else {
+            //   return const DefaultTabController(
+            //     length: 4, // The number of tabs
+            //     child: Home(),
+            //   );
+            // }
+          },
         ),
       ),
       GoRoute(

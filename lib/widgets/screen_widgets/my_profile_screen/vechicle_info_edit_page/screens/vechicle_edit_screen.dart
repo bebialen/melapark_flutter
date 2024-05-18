@@ -19,13 +19,16 @@ import '../widgets/vehicle_number_textfield.dart';
 
 class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
-  ChangeVehicleDetailsWidget({Key? key, this.vehicleDetailsApiResponse}) : super(key: key);
+  ChangeVehicleDetailsWidget({Key? key, this.vehicleDetailsApiResponse})
+      : super(key: key);
 
   @override
-  _ChangeVehicleDetailsWidgetState createState() => _ChangeVehicleDetailsWidgetState();
+  _ChangeVehicleDetailsWidgetState createState() =>
+      _ChangeVehicleDetailsWidgetState();
 }
 
-class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget> {
+class _ChangeVehicleDetailsWidgetState
+    extends State<ChangeVehicleDetailsWidget> {
   int selectedVehicleIndex = -1; // Initialize with -1 to indicate no selection
   bool showBottomWidget = false;
   String? selectedVehicleType;
@@ -37,7 +40,6 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
       children: [
         SizedBox(height: 5),
@@ -47,17 +49,24 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           child: Row(
             children: List.generate(
               widget.vehicleDetailsApiResponse!.vehicles.length,
-                  (index) {
-                final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+              (index) {
+                final vehicle =
+                    widget.vehicleDetailsApiResponse!.vehicles[index];
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8.0, left: 2), // Adjust the right padding as needed
+                  padding: const EdgeInsets.only(
+                      right: 8.0,
+                      left: 2), // Adjust the right padding as needed
                   child: Column(
                     children: [
                       SizedBox(height: 5),
                       GFButton(
                         onPressed: () {
-                          context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
-                          context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
+                          context
+                              .read<RemoteDeleteVehicleDetailsBloc>()
+                              .add(OnChangeId(vehicle.id));
+                          context
+                              .read<RemoteGetVehicleDetailsBloc>()
+                              .add(getVehicleDetails());
 
                           setState(() {
                             showBottomWidget = true;
@@ -65,9 +74,12 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                               showBottomWidget = !showBottomWidget;
                               selectedVehicleIndex = index;
                             } else {
-                              initialControllerText1 = vehicle.vehicleNo?.substring(0, 4);
-                              initialControllerText2 = vehicle.vehicleNo?.substring(4, 5);
-                              initialControllerText3 = vehicle.vehicleNo?.substring(5);
+                              initialControllerText1 =
+                                  vehicle.vehicleNo?.substring(0, 4);
+                              initialControllerText2 =
+                                  vehicle.vehicleNo?.substring(4, 5);
+                              initialControllerText3 =
+                                  vehicle.vehicleNo?.substring(5);
 
                               selectedVehicleIndex = index;
                             }
@@ -76,7 +88,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                         text: vehicle.vehicleNo ?? '',
                         shape: GFButtonShape.pills,
                         type: GFButtonType.solid,
-                        color: selectedVehicleIndex == index ? green : booking_grey, // Change color based on selection
+                        color: selectedVehicleIndex == index
+                            ? green
+                            : booking_grey, // Change color based on selection
                       ),
                     ],
                   ),
@@ -109,11 +123,20 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
   Widget buildBottomWidget() {
     var vehicleType = ['Select a vehicle Type', 'Car'];
-    var vehicleSegment = ['Select Vehicle Segment', 'Hatchback', 'SUV', 'undefined', 'Sedan'];
+    var vehicleSegment = [
+      'Select Vehicle Segment',
+      'Hatchback',
+      'SUV',
+      'undefined',
+      'Sedan'
+    ];
 
-    TextEditingController controller1 = TextEditingController(text: initialControllerText1);
-    TextEditingController controller2 = TextEditingController(text: initialControllerText2);
-    TextEditingController controller3 = TextEditingController(text: initialControllerText3);
+    TextEditingController controller1 =
+        TextEditingController(text: initialControllerText1);
+    TextEditingController controller2 =
+        TextEditingController(text: initialControllerText2);
+    TextEditingController controller3 =
+        TextEditingController(text: initialControllerText3);
 
     return Column(
       children: [
@@ -126,7 +149,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               labelText: 'Vehicle Type',
               hintText: 'Select',
               onChanged: (newValue) {
-                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(newValue));
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeVehType(newValue));
                 setState(() {
                   selectedVehicleType = newValue;
                 });
@@ -138,7 +163,9 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               labelText: 'Segment',
               hintText: 'Select',
               onChanged: (newValue) {
-                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(newValue));
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeSegment(newValue));
                 setState(() {
                   selectedVehicleSegment = newValue;
                 });
@@ -155,14 +182,19 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                     controller3: controller3,
                   ),
                 ),
-                BlocBuilder<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
+                BlocBuilder<RemoteSaveVehicleDetailsBloc,
+                    RemoteSaveVehicleDetailsState>(
                   builder: (context, state) {
                     if (state is SaveVehicleDetailsValidation) {
-                      context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-                      context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+                      context
+                          .read<RemoteGetVehicleDetailsBloc>()
+                          .add(const getVehicleDetails());
+                      context
+                          .read<RemoteSaveVehicleDetailsBloc>()
+                          .add(SaveVehicleDetailsEvent());
                       return Text(state.message);
                     } else {
-                      return SizedBox.shrink();
+                      return const SizedBox.shrink();
                     }
                   },
                 ),
@@ -176,7 +208,13 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           children: [
             const Text('Set As Default'),
             const SizedBox(width: 185),
-            SwitchExample(defaultValue: switchValue),
+            SwitchExample(
+                defaultValue: switchValue,
+                onChanged: (value) {
+                  context
+                      .read<RemoteSaveVehicleDetailsBloc>()
+                      .add(OnChangeIsPrimary(value ? 1 : 0));
+                }),
           ],
         ),
         const SizedBox(height: 10),
@@ -188,15 +226,20 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             ToggleSwitch(
               minWidth: 90.0,
               cornerRadius: 20.0,
-              activeBgColors: [[green], [green]],
+              activeBgColors: const [
+                [green],
+                [green]
+              ],
               activeFgColor: booking_white,
               inactiveBgColor: booking_grey,
               inactiveFgColor: booking_white,
               totalSwitches: 2,
-              labels: ['Yes', 'No'],
+              labels: const ['Yes', 'No'],
               radiusStyle: true,
               onToggle: (index) {
-                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisOwner(index == 0 ? 1 : 0));
+                context
+                    .read<RemoteSaveVehicleDetailsBloc>()
+                    .add(OnChangeisOwner(index == 0 ? 1 : 0));
               },
             ),
             const SizedBox(height: 10),

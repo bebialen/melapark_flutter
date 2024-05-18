@@ -80,17 +80,17 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
             BlocListener<RemoteDeleteOrgDetailsBloc,
                 RemoteDeleteOrgDetailsState>(
               listener: (context, state) {
-                // if (state is RemoteDeleteOrgDetailsDone) {
-                //   ScaffoldMessenger.of(context).showSnackBar(
-                //     const SnackBar(
-                //       content: Text('Organization details deleted successfully'),
-                //       duration: Duration(seconds: 2),
-                //     ),
-                //   );
-                //   Future.delayed(const Duration(seconds: 2), () {
-                //     Navigator.pop(context);
-                //   });
-                // } else
+                if (state is RemoteDeleteOrgDetailsDone) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Organization details deleted successfully'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
+                  Future.delayed(const Duration(seconds: 2), () {
+                    Navigator.pop(context);
+                  });
+                } else
                 if (state is RemoteDeleteOrgDetailsError) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
@@ -125,6 +125,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       IconButton(
                         onPressed: () {
                           print('delete icon pressed');
+
                           context
                               .read<RemoteDeleteOrgDetailsBloc>()
                               .add(DeleteOrgDetailsEvent());
@@ -134,62 +135,95 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       TextButton(
                         onPressed: () {
                           // Validate that all required fields are not null and not empty (after trimming)
+                        //   if (saveOrgDetailsBloc.email != null &&
+                        //       saveOrgDetailsBloc.email!.trim().isNotEmpty &&
+                        //       // saveOrgDetailsBloc.empid != null && saveOrgDetailsBloc.empid!.trim().isNotEmpty &&
+                        //       saveOrgDetailsBloc.orgid != null &&
+                        //       saveOrgDetailsBloc.orgid!.trim().isNotEmpty &&
+                        //       saveOrgDetailsBloc.compid != null &&
+                        //       saveOrgDetailsBloc.compid != '') {
+                        //     // Check if empid is null, if so, pass an empty string
+                        //     String empidToSave = saveOrgDetailsBloc.empid ?? '';
+                        //
+                        //     // Fetch existing compid values from the API response
+                        //     final existingCompIds = state
+                        //             .getOrgDetailsApiResponse?.orgDetails
+                        //             .map((org) => org.compid)
+                        //             .toList() ??
+                        //         [];
+                        //
+                        //     // Check if saveOrgDetailsBloc.compid already exists in the list of existing compid values
+                        //     if (existingCompIds
+                        //         .contains(saveOrgDetailsBloc.compid)) {
+                        //       // compid already exists, show SnackBar and do not save
+                        //       ScaffoldMessenger.of(context).showSnackBar(
+                        //         const SnackBar(
+                        //           content: Text(
+                        //               'Organization details already exists!'),
+                        //           duration: Duration(seconds: 1),
+                        //         ),
+                        //       );
+                        //     } else {
+                        //       // compid is unique, proceed with save and show success SnackBar
+                        //       context
+                        //           .read<RemoteSaveOrgDetailsBloc>()
+                        //           .add(saveOrgDetails());
+                        //
+                        //       // Show success SnackBar
+                        //       ScaffoldMessenger.of(context).showSnackBar(
+                        //         const SnackBar(
+                        //           content: Text(
+                        //               'Organization details saved successfully.'),
+                        //           duration: Duration(seconds: 1),
+                        //         ),
+                        //       );
+                        //
+                        //       // Delay navigation to allow the SnackBar to be shown
+                        //       Future.delayed(const Duration(seconds: 1), () {
+                        //         Navigator.pop(context);
+                        //       });
+                        //     }
+                        //   } else {
+                        //     // Print error message indicating that saving is not possible due to missing or invalid fields
+                        //     print(
+                        //         "CANNOT SAVE: One or more fields are invalid or empty");
+                        //     ScaffoldMessenger.of(context).showSnackBar(
+                        //       const SnackBar(
+                        //         content: Text(
+                        //             'Unsuccessful! One or more fields are invalid or empty'),
+                        //         duration: Duration(seconds: 1),
+                        //       ),
+                        //     );
+                        //   }
+                        // },
                           if (saveOrgDetailsBloc.email != null &&
                               saveOrgDetailsBloc.email!.trim().isNotEmpty &&
-                              // saveOrgDetailsBloc.empid != null && saveOrgDetailsBloc.empid!.trim().isNotEmpty &&
                               saveOrgDetailsBloc.orgid != null &&
                               saveOrgDetailsBloc.orgid!.trim().isNotEmpty &&
                               saveOrgDetailsBloc.compid != null &&
-                              saveOrgDetailsBloc.compid != '') {
-                            // Check if empid is null, if so, pass an empty string
-                            String empidToSave = saveOrgDetailsBloc.empid ?? '';
+                              saveOrgDetailsBloc.compid!='') {
 
-                            // Fetch existing compid values from the API response
-                            final existingCompIds = state
-                                    .getOrgDetailsApiResponse?.orgDetails
-                                    .map((org) => org.compid)
-                                    .toList() ??
-                                [];
+                            // Proceed with save and show success SnackBar
+                            context.read<RemoteSaveOrgDetailsBloc>().add(saveOrgDetails());
 
-                            // Check if saveOrgDetailsBloc.compid already exists in the list of existing compid values
-                            if (existingCompIds
-                                .contains(saveOrgDetailsBloc.compid)) {
-                              // compid already exists, show SnackBar and do not save
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                      'Organization details already exists!'),
-                                  duration: Duration(seconds: 1),
-                                ),
-                              );
-                            } else {
-                              // compid is unique, proceed with save and show success SnackBar
-                              context
-                                  .read<RemoteSaveOrgDetailsBloc>()
-                                  .add(saveOrgDetails());
-
-                              // Show success SnackBar
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                      'Organization details saved successfully.'),
-                                  duration: Duration(seconds: 1),
-                                ),
-                              );
-
-                              // Delay navigation to allow the SnackBar to be shown
-                              Future.delayed(const Duration(seconds: 1), () {
-                                Navigator.pop(context);
-                              });
-                            }
-                          } else {
-                            // Print error message indicating that saving is not possible due to missing or invalid fields
-                            print(
-                                "CANNOT SAVE: One or more fields are invalid or empty");
+                            // Show success SnackBar
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text(
-                                    'Unsuccessful! One or more fields are invalid or empty'),
+                                content: Text('Organization details saved successfully.'),
+                                duration: Duration(seconds: 1),
+                              ),
+                            );
+
+                            // Delay navigation to allow the SnackBar to be shown
+                            Future.delayed(const Duration(seconds: 1), () {
+                              Navigator.pop(context);
+                            });
+                          } else {
+                            // Print error message indicating that saving is not possible due to missing or invalid fields
+                            print("CANNOT SAVE: One or more fields are invalid or empty");
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Unsuccessful! One or more fields are invalid or empty'),
                                 duration: Duration(seconds: 1),
                               ),
                             );
