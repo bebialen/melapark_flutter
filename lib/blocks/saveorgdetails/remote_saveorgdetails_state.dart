@@ -24,3 +24,7 @@ class RemoteSaveOrgDetailsError extends RemoteSaveOrgDetailsState {
 class RemoteSaveOrgExist extends RemoteSaveOrgDetailsState {
   const RemoteSaveOrgExist();
 }
+
+class RemoteSaveOrgEmailexist extends RemoteSaveOrgDetailsState {
+  const RemoteSaveOrgEmailexist();
+}

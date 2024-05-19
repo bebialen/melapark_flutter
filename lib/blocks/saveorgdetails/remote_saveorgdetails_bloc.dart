@@ -74,6 +74,8 @@ class RemoteSaveOrgDetailsBloc
     if (dataState is DataSuccess) {
       if (dataState.data?.response[0][0]['_logcode'] == 1073) {
         emit(const RemoteSaveOrgExist());
+      } else if (dataState.data?.response[0][0]['_logcode'] == 1074) {
+        emit(const RemoteSaveOrgEmailexist());
       } else {
         emit(RemoteSaveOrgDetailsDone(dataState.data!));
       }

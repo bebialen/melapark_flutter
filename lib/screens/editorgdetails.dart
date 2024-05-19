@@ -76,6 +76,13 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       duration: Duration(seconds: 2),
                     ),
                   );
+                } else if (state is RemoteSaveOrgEmailexist) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Organization email already existst'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
                 }
               },
             ),
