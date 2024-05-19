@@ -67,11 +67,16 @@ class RemoteSaveOrgDetailsBloc
 
   void onSaveOrgDetails(
       saveOrgDetails event, Emitter<RemoteSaveOrgDetailsState> emit) async {
+    emit(const RemoteSaveOrgDetailsLoading());
     final dataState = await _saveOrgDetailsUseCase.saveOrgDetails(
         orgid, email, empid, compid, edit, id);
 
     if (dataState is DataSuccess) {
-      emit(RemoteSaveOrgDetailsDone(dataState.data!));
+      if (dataState.data?.response[0][0]['_logcode'] == 1073) {
+        emit(const RemoteSaveOrgExist());
+      } else {
+        emit(RemoteSaveOrgDetailsDone(dataState.data!));
+      }
     }
     if (dataState is DataFailed) {
       emit(RemoteSaveOrgDetailsError(dataState.error!));

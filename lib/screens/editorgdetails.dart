@@ -69,6 +69,13 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       .read<RemoteGetProfileDetailsBloc>()
                       .add(const getProfileDetails());
                   context.pop();
+                } else if (state is RemoteSaveOrgExist) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Organization already exist'),
+                      duration: Duration(seconds: 2),
+                    ),
+                  );
                 }
               },
             ),

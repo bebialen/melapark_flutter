@@ -52,9 +52,13 @@ class ClickTextFieldOrg extends StatelessWidget {
                       Organization? organization = await context
                           .pushNamed<Organization>(RouterPath.searchpage);
                       if (organization != null && context.mounted) {
-                        print("####ORGID${organization.orgname}");
                         enterpriseNameController.text =
                             organization.orgname ?? "";
+                        organizationNameController.text = "";
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeCompid(null));
+
                         context
                             .read<RemoteGetCompanyDetailsBloc>()
                             .add(getCompanyDetails(organization.orgid ?? ""));

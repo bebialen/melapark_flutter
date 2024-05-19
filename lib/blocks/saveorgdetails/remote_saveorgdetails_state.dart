@@ -20,3 +20,7 @@ class RemoteSaveOrgDetailsDone extends RemoteSaveOrgDetailsState {
 class RemoteSaveOrgDetailsError extends RemoteSaveOrgDetailsState {
   const RemoteSaveOrgDetailsError(DioException error) : super(error: error);
 }
+
+class RemoteSaveOrgExist extends RemoteSaveOrgDetailsState {
+  const RemoteSaveOrgExist();
+}
