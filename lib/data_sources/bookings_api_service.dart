@@ -5,6 +5,8 @@ import 'package:winpark/models/get_vehicledetails_model.dart';
 import 'package:winpark/models/notification_model.dart';
 import 'package:winpark/models/post/BookingCancelModel.dart';
 import 'package:winpark/models/post/BookingConfirmModel.dart';
+import 'package:winpark/models/post/sendOtp_model.dart';
+import 'package:winpark/models/post/updatePhoneNumber_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/models/pre_book_timing.dart';
 
@@ -110,11 +112,30 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_saveprofile')
-// <<<<<<< HEAD
+
   Future<dynamic> editProfileDetails(
     @Body() Map<String, dynamic> body,
   );
-//save vehicle details
+
+ //update phone number
+
+  @POST('/api/usr_sendotp')
+  Future<HttpResponse<SendOtpResponse>>sendOtp(
+      {
+        @Field("token") String? token,
+        @Field("phone") String? phone,
+
+      });
+  @POST('/api/usr_updatephone')
+  Future<HttpResponse<UpdatePhoneNumberResponse>>updatePhoneNumber(
+      {
+        @Field("token") String? token,
+        @Field("phone") String? phoneNumber,
+        @Field("otp") String? otp,
+
+      });
+
+  //save vehicle details
 
   @POST('/api/usr_savevehdetails')
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
@@ -122,12 +143,15 @@ abstract class BookingsService {
     @Field("vehtype") String? vehtype,
     @Field("segment") String? segment,
     @Field("vehno") String? vehno,
-    // @Field("vehmake") String? vehmake,
-    // @Field("vehmodel") String? vehmodel,
-    //  @Field("vehcolor") String? vehcolor,
     @Field("isprimary") int? isprimary,
     @Field("isowner") int? isowner,
+    @Field("edit") int? edit,
+    @Field("id") int? id,
+
     // @Field("isverified") String? isverified
+    // @Field("vehmake") String? vehmake,
+    // @Field("vehmodel") String? vehmodel,r
+    //  @Field("vehcolor") String? vehcolor,
   });
 
   @POST('/api/usr_deletevehdetails')

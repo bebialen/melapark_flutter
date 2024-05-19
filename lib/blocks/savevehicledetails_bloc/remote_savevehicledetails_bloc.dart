@@ -13,6 +13,8 @@ class RemoteSaveVehicleDetailsBloc
   String? vehno3;
   int? isprimary;
   int? isowner;
+  int? isedit;
+  int? isId;
   final SaveVehicleDetailsUsecase _saveVehicleDetailsUseCase;
 
   RemoteSaveVehicleDetailsBloc(this._saveVehicleDetailsUseCase)
@@ -25,6 +27,8 @@ class RemoteSaveVehicleDetailsBloc
     on<OnChangeVehNo3>(onChangeVehNo3);
     on<OnChangeIsPrimary>(onChangeisPrimary);
     on<OnChangeisOwner>(onChangeIsOwner);
+    on<OnChangeisEdit>(onChangeIsEdit);
+    on<OnChangeisId>(onChangeIsId);
   }
 
   void onChangeVehType(OnChangeVehType event,
@@ -89,11 +93,20 @@ class RemoteSaveVehicleDetailsBloc
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
     isowner = event.isOwner;
   }
+  void onChangeIsEdit(OnChangeisEdit event,
+      Emitter<RemoteSaveVehicleDetailsState> emit) async {
+    isedit = event.isEdit;
+  }
+  void onChangeIsId(OnChangeisId event,
+      Emitter<RemoteSaveVehicleDetailsState> emit) async {
+    isId = event.id;
+  }
+
 
   void onSaveVehicleDetails(SaveVehicleDetailsEvent event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
     final dataState = await _saveVehicleDetailsUseCase.saveVehicleDetails(
-        vehtype, segment, '${vehno}${vehno2}${vehno3}', isprimary, isowner);
+        vehtype, segment, '${vehno}${vehno2}${vehno3}', isprimary, isowner,isedit,isId);
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsDone(dataState.data!));
       if(state.saveVehicleDetails?.logCodes[0].logCode==1064){

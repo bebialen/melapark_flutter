@@ -20,6 +20,8 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
 import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
+import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
@@ -104,6 +106,8 @@ Future<void> main() async {
           create: (context) => sl()..add(const GetEnterpriseDetails())),
       BlocProvider<RemoteSaveOrgDetailsBloc>(create: (context) => sl()),
       BlocProvider<RemoteDeleteOrgDetailsBloc>(create: (context) => sl()),
+      BlocProvider<RemoteSendOtpBloc>(create: (context) => sl()),
+      BlocProvider<RemoteUpdatePhoneNumberBloc>(create: (context) => sl()),
 
       BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(

@@ -1,0 +1,250 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
+import 'package:winpark/blocks/sendOtp_bloc/sendOtp_event.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
+import '../../../../../core/constants/Ui_Colors.dart';
+import '../../../../../core/constants/asset_constants.dart';
+import '../../../../../core/constants/text_constants.dart';
+import '../../../../custom_button.dart';
+
+
+class UpdatePhoneNumberScreen extends StatefulWidget {
+  const UpdatePhoneNumberScreen({super.key});
+
+  @override
+  State<UpdatePhoneNumberScreen> createState() => _UpdatePhoneNumberScreenState();
+}
+
+class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
+  final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _otpController = TextEditingController();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _otpFormKey = GlobalKey<FormState>();
+  bool _isOtpVisible = false;
+
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _otpController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20,70,20,20),
+          color: booking_white,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Form(
+                key: _formKey,
+                child: TextFormField(
+                  controller: _phoneController,
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.normal,
+                    color: background_black,
+                  ),
+                  keyboardType: TextInputType.phone,
+                  textAlign: TextAlign.start,
+                  textAlignVertical: TextAlignVertical.center,
+                  decoration: InputDecoration(
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
+                    label: const Text(phonenumber),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: Image.asset(AssetsConstants.indian_flag),
+                          ),
+                          const SizedBox(width: 10),
+                          const Text(
+                            "+91",
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: background_black,
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    prefixStyle: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: background_black,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                      borderSide: const BorderSide(color: booking_grey, width: 2.0),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                      borderSide: const BorderSide(color: booking_green, width: 2.0),
+                    ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20.0),
+                      borderSide: const BorderSide(color: booking_grey, width: 2.0),
+                    ),
+                  ),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    LengthLimitingTextInputFormatter(10),
+                  ],
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Please enter your phone number';
+                    } else if (value.length != 10) {
+                      return 'Phone number must be 10 digits';
+                    }
+                    return null;
+                  },
+                ),
+              ),
+              const SizedBox(height: 16.0),
+              CustomButton(
+                shape: ButtonShape.rounded,
+                color: booking_green,
+                text: send_otp,
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    String phoneNumber = _phoneController.text;
+                    context.read<RemoteSendOtpBloc>().add(OnChangePhone(phoneNumber));
+                    context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
+                    setState(() {
+                      _isOtpVisible = true;
+                    });
+                    print('PhoneNumber sent: $phoneNumber');
+                  }
+                },
+                height: 44,
+                textColor: booking_white,
+              ),
+              const SizedBox(height: 16.0),
+              if (_isOtpVisible) buildContent(),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildContent() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 70, bottom: 20),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            children: [
+              const Text(
+                Enter_otp,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w500,
+                  color: dimblack,
+                ),
+              ),
+              const SizedBox(height: 10),
+            ],
+          ),
+          Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Form(
+                  key: _otpFormKey,
+                  child: TextFormField(
+                    controller: _otpController,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.digitsOnly,
+                      LengthLimitingTextInputFormatter(4),
+                    ],
+                    validator: (value) {
+                      if (value == null || value.isEmpty || value.length != 4) {
+                        return 'Please enter OTP correctly';
+                      }
+                      return null;
+                    },
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.normal,
+                      color: background_black,
+                    ),
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: enterOtp,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        // Handle OTP value change if necessary
+                      });
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              CustomButton(
+                shape: ButtonShape.semiRounded,
+                color: booking_green,
+                text: verify,
+                onPressed: () {
+                  if (_otpFormKey.currentState!.validate()) {
+                    String otp = _otpController.text;
+                    String phoneNumber = _phoneController.text;
+                    context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangePhoneNumber(phoneNumber));
+                    context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangeOtp(otp));
+                    context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
+                    // Handle OTP verification
+                  }
+                },
+                width: MediaQuery.of(context).size.width * 0.9,
+                height: 50,
+                textColor: booking_white,
+              ),
+              const SizedBox(height: 20),
+              const Padding(
+                padding: EdgeInsets.only(left: 15, right: 15),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    // Text(
+                    //   noOtp,
+                    //   style: TextStyle(
+                    //     fontSize: 12,
+                    //     fontWeight: FontWeight.w500,
+                    //     color: dimblack,
+                    //   ),
+                    // ),
+                    // Text(
+                    //   resend,
+                    //   style: TextStyle(
+                    //     fontSize: 12,
+                    //     fontWeight: FontWeight.w500,
+                    //     color: dimblack,
+                    //   ),
+                    // ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

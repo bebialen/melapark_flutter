@@ -154,6 +154,8 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                       print(_saveVehicleDetailsBloc.isprimary);
                       print(_saveVehicleDetailsBloc.segment);
                       print(_saveVehicleDetailsBloc.vehtype);
+                      print(_saveVehicleDetailsBloc.isedit);
+                      print(_saveVehicleDetailsBloc.isId);
 
                       if (_saveVehicleDetailsBloc.vehno!=null && _saveVehicleDetailsBloc.vehno!=''&&
                       _saveVehicleDetailsBloc.vehno2!=null&&_saveVehicleDetailsBloc.vehno2!=''

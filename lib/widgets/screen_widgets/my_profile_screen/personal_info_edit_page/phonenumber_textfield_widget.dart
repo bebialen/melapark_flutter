@@ -24,8 +24,7 @@ class PhoneNumberTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       onTap: (){
-        print('hello');
-        // context.go('/non-auth/verify-otp');
+        GoRouter.of(context).go('/updatephone');
       },
       readOnly: true,
       controller: controller,

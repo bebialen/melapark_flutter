@@ -182,3 +182,11 @@ const personalInfo= "Personal Info";
 const vehicleInfo= "Vehicle Info";
 
 
+
+
+
+//update phone number page
+
+const send_otp = "Send OTP";
+const Enter_otp = "Enter OTP";
+

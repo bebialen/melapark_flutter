@@ -21,8 +21,7 @@ class RemoteDeleteOrgDetailsBloc
     id=event.id;
 
   }
-
-  void onDeleteOrgDetails(
+void onDeleteOrgDetails(
       DeleteOrgDetailsEvent event, Emitter<RemoteDeleteOrgDetailsState> emit) async {
     final dataState = await _deleteOrgDetailsUseCase.deleteOrgDetails(id);
     if (dataState is DataSuccess) {

@@ -53,3 +53,13 @@ class OnChangeisOwner extends RemoteSaveVehicleDetailsEvent {
   int? isOwner;
   OnChangeisOwner(this.isOwner);
 }
+
+class OnChangeisEdit extends RemoteSaveVehicleDetailsEvent {
+  int? isEdit;
+  OnChangeisEdit(this.isEdit);
+}
+
+class OnChangeisId extends RemoteSaveVehicleDetailsEvent {
+  int? id;
+  OnChangeisId(this.id);
+}

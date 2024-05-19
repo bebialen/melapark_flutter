@@ -59,7 +59,11 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                           onPressed: () {
                             context.read<RemoteDeleteVehicleDetailsBloc>().add(OnChangeId(vehicle.id));
                             context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-      
+
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisEdit(1));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisId(vehicle.id));
+
+
                             setState(() {
                               showBottomWidget = true;
                               if (selectedVehicleIndex == index) {
@@ -96,6 +100,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                     initialControllerText2 = '';
                     initialControllerText3 = '';
                     showBottomWidget = true;
+                    switchValue = true;
                   });
                 },
                 icon: const Icon(Icons.add),
@@ -112,6 +117,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
   Widget buildBottomWidget() {
     var vehicleType = ['Select a vehicle Type', 'Car'];
     var vehicleSegment = ['Select Vehicle Segment', 'Hatchback', 'SUV', 'undefined', 'Sedan'];
+    var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
 
     TextEditingController controller1 = TextEditingController(text: initialControllerText1);
     TextEditingController controller2 = TextEditingController(text: initialControllerText2);
@@ -162,7 +168,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                     if (state is SaveVehicleDetailsValidation) {
                       context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
                       context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                      return Text(state.message);
+                      return Center(child: Text(state.message));
                     } else {
                       return SizedBox.shrink();
                     }
@@ -178,7 +184,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           children: [
             const Text('Set As Default'),
             const SizedBox(width: 185),
-            SwitchExample(defaultValue: switchValue),
+            SwitchExample(defaultValue: vehicles?.isPrimary == 1 ? true : false),
           ],
         ),
         const SizedBox(height: 10),
@@ -194,6 +200,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               activeFgColor: booking_white,
               inactiveBgColor: booking_grey,
               inactiveFgColor: booking_white,
+              initialLabelIndex: vehicles?.isPrimary ==1 ? 1 : 0,
               totalSwitches: 2,
               labels: ['Yes', 'No'],
               radiusStyle: true,

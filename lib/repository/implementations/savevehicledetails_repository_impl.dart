@@ -22,6 +22,8 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
     String? vehno,
     int? isprimary,
     int? isowner,
+      int? edit,
+      int?id
   ) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
@@ -33,6 +35,8 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
         vehno: vehno,
         isprimary: isprimary,
         isowner: isowner,
+        edit:edit,
+        id:id
       );
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);
