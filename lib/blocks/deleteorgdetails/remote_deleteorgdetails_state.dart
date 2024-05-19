@@ -1,6 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:equatable/equatable.dart';
-import 'package:winpark/models/booking_detail_model.dart';
 
 import '../../models/post/DeleteOrgDetailsmodel.dart';
 
@@ -10,7 +8,6 @@ abstract class RemoteDeleteOrgDetailsState {
 
   const RemoteDeleteOrgDetailsState(
       {this.deleteOrgDetailsResponse, this.error});
-
 }
 
 class RemoteDeleteOrgDetailsLoading extends RemoteDeleteOrgDetailsState {
@@ -25,11 +22,15 @@ class RemoteDeleteOrgDetailsDone extends RemoteDeleteOrgDetailsState {
 class RemoteDeleteOrgDetailsError extends RemoteDeleteOrgDetailsState {
   const RemoteDeleteOrgDetailsError(DioException error) : super(error: error);
 }
-  class IdChanged extends RemoteDeleteOrgDetailsState {
+
+class RemoteDeleteOrgBookingExist extends RemoteDeleteOrgDetailsState {
+  const RemoteDeleteOrgBookingExist();
+}
+
+class IdChanged extends RemoteDeleteOrgDetailsState {
   const IdChanged(String id) : super();
-  }
+}
 
-  class SubmittingDelete extends RemoteDeleteOrgDetailsState {
+class SubmittingDelete extends RemoteDeleteOrgDetailsState {
   const SubmittingDelete() : super();
-
-  }
+}

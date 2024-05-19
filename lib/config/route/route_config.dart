@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
@@ -13,6 +15,7 @@ import 'package:winpark/features/auth/presentation/pages/terms_conditions_screen
 import 'package:winpark/features/auth/presentation/pages/user_register_screen.dart';
 import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
+import 'package:winpark/injection_container.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/editorgdetails.dart';
@@ -185,7 +188,12 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           name: RouterPath.orgDetails,
           path: RouterPath.orgDetails,
-          builder: (context, state) => const EditOrgDetailsPage()),
+          builder: (context, state) => MultiBlocProvider(providers: [
+                BlocProvider<RemoteSaveOrgDetailsBloc>(
+                    create: (context) => sl()),
+                BlocProvider<RemoteDeleteOrgDetailsBloc>(
+                    create: (context) => sl()),
+              ], child: const EditOrgDetailsPage())),
 
       GoRoute(
           name: RouterPath.DailyBookings,

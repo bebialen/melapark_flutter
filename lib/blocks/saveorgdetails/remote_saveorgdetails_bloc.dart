@@ -8,6 +8,8 @@ class RemoteSaveOrgDetailsBloc
     extends Bloc<RemoteSaveOrgDetailsEvent, RemoteSaveOrgDetailsState> {
   String? orgid;
   String? email;
+  String? orgName;
+  String? compName;
   String? empid;
   int? compid;
   int? edit;
@@ -19,17 +21,22 @@ class RemoteSaveOrgDetailsBloc
     on<saveOrgDetails>(onSaveOrgDetails);
 
     on<OnChangeOrgid>(onChangeOrgid);
+    on<OnChangeOrgName>(onChangeOrgName);
     on<OnChangeEmail>(onChangeEmail);
     on<OnChangeEmpid>(onChangeEmpid);
+    on<OnChangeCompName>(onChangeCompName);
     on<OnChangeCompid>(onChangeCompid);
-    on<OnChangeEdit>(onChangeEdit);
     on<OnChangeId>(onChangeId);
   }
 
   void onChangeOrgid(
       OnChangeOrgid event, Emitter<RemoteSaveOrgDetailsState> emit) async {
-
     orgid = event.orgid;
+  }
+
+  void onChangeOrgName(
+      OnChangeOrgName event, Emitter<RemoteSaveOrgDetailsState> emit) async {
+    orgName = event.orgName;
   }
 
   void onChangeEmail(
@@ -47,26 +54,27 @@ class RemoteSaveOrgDetailsBloc
     compid = event.compid;
   }
 
-  void onChangeEdit(
-      OnChangeEdit event, Emitter<RemoteSaveOrgDetailsState> emit) async {
-    edit = event.edit;
+  void onChangeCompName(
+      OnChangeCompName event, Emitter<RemoteSaveOrgDetailsState> emit) async {
+    compName = event.compName;
   }
 
   void onChangeId(
       OnChangeId event, Emitter<RemoteSaveOrgDetailsState> emit) async {
     id = event.id;
+    edit = event.id != null ? 1 : 0;
   }
 
   void onSaveOrgDetails(
       saveOrgDetails event, Emitter<RemoteSaveOrgDetailsState> emit) async {
     final dataState = await _saveOrgDetailsUseCase.saveOrgDetails(
         orgid, email, empid, compid, edit, id);
+
     if (dataState is DataSuccess) {
       emit(RemoteSaveOrgDetailsDone(dataState.data!));
     }
     if (dataState is DataFailed) {
       emit(RemoteSaveOrgDetailsError(dataState.error!));
-      print(dataState);
     }
   }
 }
