@@ -92,8 +92,6 @@ Future<void> main() async {
       BlocProvider<RemoteGetCompanyDetailsBloc>(create: (context) => sl()),
       BlocProvider<RemoteGetEnterpriseDetailsBloc>(
           create: (context) => sl()..add(const GetEnterpriseDetails())),
-      BlocProvider<RemoteSaveOrgDetailsBloc>(create: (context) => sl()),
-      BlocProvider<RemoteDeleteOrgDetailsBloc>(create: (context) => sl()),
 
       BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(

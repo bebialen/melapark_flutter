@@ -4,13 +4,10 @@ import 'package:winpark/models/GetProfileDetails.dart';
 
 import '../../models/getorgdetailsmodel.dart';
 
-abstract class RemoteGetOrgDetailsState extends Equatable {
+abstract class RemoteGetOrgDetailsState {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
   final DioException? error;
   const RemoteGetOrgDetailsState({this.getOrgDetailsApiResponse, this.error});
-
-  @override
-  List<Object> get props => [getOrgDetailsApiResponse!, error!];
 }
 
 class RemoteGetOrgDetailsLoading extends RemoteGetOrgDetailsState {
@@ -18,8 +15,7 @@ class RemoteGetOrgDetailsLoading extends RemoteGetOrgDetailsState {
 }
 
 class RemoteGetOrgDetailsDone extends RemoteGetOrgDetailsState {
-  const RemoteGetOrgDetailsDone(
-      GetOrgDetailsApiResponse getOrgDetails)
+  const RemoteGetOrgDetailsDone(GetOrgDetailsApiResponse getOrgDetails)
       : super(getOrgDetailsApiResponse: getOrgDetails);
 }
 

@@ -51,10 +51,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           child: IndexedStack(
             index: _currentIndex,
             key: ValueKey<int>(_currentIndex),
-            children: const [
-              Parkingspaces(),
-              DailyBookings(),
-              NotificationPage(),
+            children: [
+              const Parkingspaces(),
+              const DailyBookings(),
+              const NotificationPage(),
               ProfilePage(),
             ],
           ),
