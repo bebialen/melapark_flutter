@@ -19,8 +19,10 @@ class SaveVehicleDetailsUsecase {
     String? vehno,
     int? isprimary,
     int? isowner,
+    int? edit,
+    int? id,
   ) {
     return _saveVehicleDetailsEntityRepository.saveVehicleDetails(
-        vehtype, segment, vehno, isprimary, isowner);
+        vehtype, segment, vehno, isprimary, isowner, edit, id);
   }
 }

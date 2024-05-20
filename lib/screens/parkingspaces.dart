@@ -60,7 +60,6 @@ class Parkingspaces extends StatelessWidget {
           ),
           BlocListener<ConnectivityBloc, ConnectivityState>(
             listener: (context, state) {
-              print(state);
               if (state is ConnectivityFailure) {
                 _showNoInternetDialog(context);
               }

@@ -127,16 +127,16 @@ abstract class BookingsService {
     //  @Field("vehcolor") String? vehcolor,
     @Field("isprimary") int? isprimary,
     @Field("isowner") int? isowner,
+    @Field('edit') int? edit,
+    @Field('id') int? id,
     // @Field("isverified") String? isverified
   });
 
   @POST('/api/usr_deletevehdetails')
-  Future<HttpResponse<DeleteVehicleDetailsResponse>>deleteVehicleDetails(
-      {
-        @Field("token") String? token,
-        @Field("id") int? id,
-
-      });
+  Future<HttpResponse<DeleteVehicleDetailsResponse>> deleteVehicleDetails({
+    @Field("token") String? token,
+    @Field("id") int? id,
+  });
 
   // "token": tokenKey,
   // "vehtype": "Car",
@@ -192,10 +192,10 @@ abstract class BookingsService {
   @POST('/api/usr_extendconfirm')
   Future<HttpResponse<BookingExtendConfirmApiResponse>> bookingExtendConfirm(
       {@Field("token") String? token,
-        @Field("bookingid") String? bookingid,
-        @Field("razorpayid") String? razorpayid,
-        @Field("paymentid") String? paymentid,
-        @Field('duration') String? duration});
+      @Field("bookingid") String? bookingid,
+      @Field("razorpayid") String? razorpayid,
+      @Field("paymentid") String? paymentid,
+      @Field('duration') String? duration});
 
   @POST('/api/usr_extendcancel')
   Future<HttpResponse<BookingExtendCancelApiResponse>> bookingExtendCancel({
@@ -215,8 +215,6 @@ abstract class BookingsService {
     @Field("canceltime") String? canceltime,
   });
 
-
-
   @POST('/api/usr_saveorgdetails')
   Future<HttpResponse<SaveOrgDetailsApiResponse>> saveOrgDetails({
     @Field("token") String? token,
@@ -234,7 +232,6 @@ abstract class BookingsService {
     @Field('id') int? id,
   });
 
-
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
       {@Query("token") String? token, @Query("bookingid") String? bookingid});
@@ -242,8 +239,4 @@ abstract class BookingsService {
   @GET('/api/usr_getextendbookdetails')
   Future<HttpResponse<ExtendBookDetailsApiResponse>> extendBookings(
       {@Query("token") String? token, @Query("bookingid") String? bookingid});
-
 }
-
-
-

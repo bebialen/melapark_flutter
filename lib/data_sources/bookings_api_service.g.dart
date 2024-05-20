@@ -448,6 +448,8 @@ class _BookingsService implements BookingsService {
     String? vehno,
     int? isprimary,
     int? isowner,
+    int? edit,
+    int? id,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -460,6 +462,8 @@ class _BookingsService implements BookingsService {
       'vehno': vehno,
       'isprimary': isprimary,
       'isowner': isowner,
+      'edit': edit,
+      'id': id,
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(
