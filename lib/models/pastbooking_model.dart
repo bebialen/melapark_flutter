@@ -30,18 +30,18 @@ class BookingsModel {
 
   factory BookingsModel.fromJson(Map<String, dynamic> json) {
     return BookingsModel(
-      paymentId: json['paymentid'],
-      bookingId: json['bookingid'],
-      fullname: json['fullname'],
-      contact: json['contact'],
-      parkingNumber: json['parkingnumber'],
-      parkingLotName: json['parking_lot_name'],
-      orgName: json['org_name'],
-      locationName: json['locationname'],
-      duration: json['duration'],
-      amount: json['amount'],
-      startDate: json['startdate'],
-      endDate: json['enddate'],
+      paymentId: json['paymentid'] ?? "",
+      bookingId: json['bookingid'] ?? "",
+      fullname: json['fullname'] ?? "",
+      contact: json['contact'] ?? "",
+      parkingNumber: json['parkingnumber'] ?? "",
+      parkingLotName: json['parking_lot_name'] ?? "",
+      orgName: json['org_name'] ?? "",
+      locationName: json['locationname'] ?? "",
+      duration: json['duration'] ?? '',
+      amount: json['amount'] ?? "",
+      startDate: json['startdate'] ?? "",
+      endDate: json['enddate'] ?? "",
     );
   }
 

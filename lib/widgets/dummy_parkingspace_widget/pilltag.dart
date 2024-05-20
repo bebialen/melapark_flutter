@@ -14,17 +14,22 @@ class PillTag extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         // Add onTap functionality if needed
+
       },
-      child: Container(
-        height: 30, // Adjust height as needed
-        width: 70, // Adjust width as needed
-        decoration: BoxDecoration(
-          color: green,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: green),
-        ),
-        child: Center(
-          child: Text(text, style: TextStyle(color:booking_white),),
+      child: Visibility(
+        visible: text.isNotEmpty,
+        child: Container(
+          decoration: BoxDecoration(
+            color: green,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: green),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(4.0),
+            child: Center(
+              child: Text(text, style: TextStyle(color:booking_white),),
+            ),
+          ),
         ),
       ),
     );

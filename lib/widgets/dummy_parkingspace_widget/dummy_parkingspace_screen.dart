@@ -120,15 +120,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 if (parkingSpace.availability != 0) {
                                   context.pushNamed(RouterPath.bookingPage,
                                       extra: widget.organization,
-                                      queryParameters: {
-                                        "parkingSpaceId": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[selectedIndex]
-                                            .parkingSpaceId,
-                                        "parkingSpaceName": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[selectedIndex]
-                                            .parkingSpaceName
+                                      queryParameters: {"parkingSpaceId": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceId,
+                                        "parkingSpaceName": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceName,
+                                        "vehicleType":state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].vehicleType
                                       });
                                 } else {
                                   showBottomDialog(context);

@@ -32,6 +32,7 @@ class TicketLayoutWidget extends StatefulWidget {
   final String bookingStatus;
   final String amount;
   final String bookingId;
+  final String extendedAmount;
 
   final String startDate;
   final String endDate;
@@ -39,6 +40,8 @@ class TicketLayoutWidget extends StatefulWidget {
   final String parkingNumber;
   final String razorpayId;
   final bool isCancelled;
+  final bool isExtend;
+  final int isActive;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -56,6 +59,9 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.bookingId,
     required this.razorpayId,
     required this.isCancelled,
+    required this.isExtend,
+    required this.extendedAmount,
+    required this.isActive,
   });
 
   @override
@@ -65,7 +71,11 @@ class TicketLayoutWidget extends StatefulWidget {
 class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   @override
   Widget build(BuildContext context) {
-            return SingleChildScrollView(
+    String calculatedDuration=calculateHourDifference(widget.startDate, widget.endDate);
+    print('calculatedDuration --------${calculatedDuration}');
+    print('startDate --------${widget.startDate}');
+
+    return SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.all(10),
                 child: Center(
@@ -128,7 +138,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           child: Column(
                                             children: [
                                               Visibility(
-                                                visible: !widget.isCancelled, // Show GestureDetector only if isCancelled is true
+                                                visible: widget.isActive ==1, // Show GestureDetector only if isCancelled is true
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     // Define the behavior for the tap event
@@ -152,7 +162,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                       // Handle the selected value here
                                                       if (value == 'Cancel') {
                                                         // Trigger the booking cancel dialog
-                                                        bookingCancelDialog(context);
+                                                          bookingCancelDialog(context);
                                                       }
                                                       if(value =='Extend'){
                                                         navigateToBookingExtend(widget.bookingId,true);
@@ -168,10 +178,12 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         value: 'Support',
                                                         child: Text('Support'),
                                                       ),
-                                                      PopupMenuItem<String>(
-                                                        value: 'Cancel',
-                                                        child: Text('Cancel'),
-                                                      ),
+                                                      if(CancelTimeCalculation(widget.startDate) ==0)
+                                                        PopupMenuItem<String>(
+                                                          value: 'Cancel',
+                                                          child: Text('Cancel'),
+                                                        ),
+
                                                       PopupMenuItem<String>(
                                                         value: 'Extend',
                                                         child: Text('Extend'),
@@ -350,8 +362,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 ),
                                 SizedBox(height: 20),
                                 TicketSlotWidget(
+                                  isExtend:widget.isExtend,
                                   startDate: widget.startDate,
-                                  duration: widget.duration,
+                                  duration: widget.isExtend ? calculatedDuration:widget.duration,
                                   endDate: widget.endDate,
                                   parkinglotName: widget.parkinglotName,
                                   parkingNumber: widget.parkingNumber,
@@ -455,6 +468,59 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                   ],
                                 ),
                                 SizedBox(height: 10),
+                                Visibility(
+                                  visible: widget.isExtend,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                top: 8.0,
+                                                bottom:
+                                                4.0), // Bottom padding of 8.0
+                                            child: Text('Extended charge:',
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 14,
+                                                    color: dimblack)),
+                                          ),
+                                        ],
+                                      ),
+                                      Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                bottom: 8.0,
+                                                left: 10.0,
+                                                right: 0.0,
+                                                top:
+                                                0.0), // Bottom and left padding
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                    Icons.currency_rupee_outlined,
+                                                    size: Checkbox.width),
+                                                Text(widget.extendedAmount,
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                        FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -502,12 +568,24 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               Icon(
                                                   Icons.currency_rupee_outlined,
                                                   size: Checkbox.width),
-                                              Text(widget.amount,
-                                                  style: TextStyle(
-                                                      color: booking_grey500,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 18)),
+                                              Visibility(
+                                                visible: widget.isExtend,
+                                                child: Text(widget.amount+widget.extendedAmount,
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ),
+                                              Visibility(
+                                                visible: !widget.isExtend,
+                                                child: Text(widget.amount,
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                        FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -550,13 +628,13 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   }
 
   void navigateToTicketPage(String bookingid, bool isCancelled) {
-    GoRouter.of(context).go('/ticketpage');
+    //GoRouter.of(context).go('/ticketpage');
     print('im in navigateToTicketPage------------------');
      context.pushNamed(RouterPath.ticketPage,queryParameters: {"bookingId": widget.bookingId,"isCancelled":isCancelled.toString()});
   }
 
   void navigateToBookingExtend(String bookingid, bool isExtend) {
-    //GoRouter.of(context).go('/booking-ExtendPage');
+   // GoRouter.of(context).go('/booking-ExtendPage');
     print('im in navigateToBookingExtend------------------');
     context.pushNamed(RouterPath.bookingExtendPage,queryParameters: {"bookingId": widget.bookingId,"parkingSpaceName":widget.parkinglotName});
   }
@@ -575,7 +653,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
               color: Colors.white,
             ),
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.symmetric(vertical: 10.0,horizontal: 10.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
@@ -583,7 +661,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                   Text(
                     'Are you sure you want to cancel the booking? The amount of ${widget.amount} will be refunded.',
                     style: TextStyle(color: booking_grey500, fontSize: 13),
-                    textAlign: TextAlign.start,
+                    textAlign: TextAlign.center,
                   ),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -611,7 +689,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
                 ],
               ),
-
             ),
 
           ),
@@ -625,6 +702,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+
         return BlocListener<RefundRequestedBloc, RefundRequestedState>(
           listener: (context, state) {
             if (state is RefundRequestedLoading) {
@@ -679,5 +757,31 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         );
       },
     );
+  }
+}
+String calculateHourDifference(String startDate, String endDate) {
+  if(!startDate.isEmpty || !endDate.isEmpty ){
+    DateFormat format = DateFormat("MMM dd, hh:mm a");
+    DateTime startDateTime = format.parse(startDate);
+    DateTime endDateTime = format.parse(endDate);
+    Duration difference = endDateTime.difference(startDateTime);
+    return difference.inHours.toString();
+  }
+return "";
+}
+
+int CancelTimeCalculation(String startDate) {
+  print('startdate--------${startDate}');
+  DateFormat format = DateFormat("MMM dd, hh:mm a");
+  DateTime startDateTime = format.parse(startDate);
+  print('startDate time ${format.format(startDateTime)}'); // Print formatted startDate
+  DateTime TimeNow = DateTime.now();
+  print('Time now ${format.format(TimeNow)}'); // Print formatted TimeNow
+  if (startDateTime.isBefore(TimeNow) || !startDateTime.isAtSameMomentAs(TimeNow)) {
+    print('return o');
+    return 0;
+  }else{
+    print('return 1');
+    return 1;
   }
 }

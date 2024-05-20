@@ -17,6 +17,7 @@ class ExtendbookDetailsBloc
   void onGetExtendbookDetails(
       GetExtendbookDetails event, Emitter<ExtendBookDetailsState> emit) async {
     final dataState = await _getExtendbookDetailsUseCase.extendBookings(event.bookingid);
+    print('datastate in GetExtendbookDetails : ${dataState.data?.response.toString()}');
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(ExtendBookDetailsDone(dataState.data!));
     }
