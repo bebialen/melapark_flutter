@@ -14,10 +14,9 @@ import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 
-GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-
 class ProfilePage extends StatelessWidget {
-  const ProfilePage({Key? key}) : super(key: key);
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  ProfilePage({Key? key}) : super(key: key);
 
   Future<void> _launchPhoneDialer(String phoneNumber) async {
     final Uri phoneUri = Uri(

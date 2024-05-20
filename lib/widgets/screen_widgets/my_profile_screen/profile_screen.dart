@@ -15,7 +15,7 @@ class ProfileWidget extends StatelessWidget {
     if (profileDetailsApiResponse == null ||
         !profileDetailsApiResponse!.status) {
       // Return a loading or error state widget here if necessary
-      return Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator());
     }
 
     return Container(
@@ -25,36 +25,41 @@ class ProfileWidget extends StatelessWidget {
           children: [
             // SizedBox(height: 20,),
             Container(
-              padding: const EdgeInsets.fromLTRB(10,0,10,70),
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 70),
               child: Column(
-
                 children: [
                   PersonalInfoCard(
                     // profileName: '',
                     // email: '',
                     // profileImage: '',
-                    profileName: profileDetailsApiResponse!.userProfiles[0].fullName ?? "",
-                    email: profileDetailsApiResponse?.userProfiles[0].email ?? "",
-                    phone: profileDetailsApiResponse?.userProfiles[0].phone ?? "",
-                    profileImage: profileDetailsApiResponse?.userProfiles[0].imageUrl ?? "",
+                    profileName:
+                        profileDetailsApiResponse!.userProfiles[0].fullName ??
+                            "",
+                    email:
+                        profileDetailsApiResponse?.userProfiles[0].email ?? "",
+                    phone:
+                        profileDetailsApiResponse?.userProfiles[0].phone ?? "",
+                    profileImage:
+                        profileDetailsApiResponse?.userProfiles[0].imageUrl ??
+                            "",
                   ),
-
-
-                  SizedBox(height: 10,),
+                  const SizedBox(
+                    height: 10,
+                  ),
                   VehicleInfoCard(
                     // vehicles: [],
-                    vehicles: profileDetailsApiResponse?.vehicles??[],
+                    vehicles: profileDetailsApiResponse?.vehicles ?? [],
                     // vehicleNumbers: profileDetailsApiResponse!.vehicles
                     //     .map((vehicle) => vehicle.vehicleNo ?? "")
                     //     .toList(),
-
                   ),
-                  SizedBox(height: 10,),
+                  const SizedBox(
+                    height: 10,
+                  ),
                   OrgInfoCard(
-                    organizations: profileDetailsApiResponse?.organizations ?? [],
-
+                    organizations:
+                        profileDetailsApiResponse?.organizations ?? [],
                   ),
-
                 ],
               ),
             ),
@@ -62,6 +67,5 @@ class ProfileWidget extends StatelessWidget {
         ),
       ),
     );
-
   }
 }
