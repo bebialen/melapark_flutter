@@ -47,7 +47,7 @@ class TicketSlotWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(
                         bottom: 4.0,left: 4.0), // Padding around each text
                     child: Text(
-                      startDate,
+                      startDate.toString(),
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,

@@ -127,8 +127,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         .firstWhere((element) => element.isPrimary == 1);
     print('primary vehicle is ${primaryVehicle.vehicleType}');
 
-    Typedef? typeDef = extendBookDetailsApiResponse?.getTariff?.details.typeDefs.first;
-
+    Typedef? typeDef = extendBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType);
+    print('typeDef is ${typeDef}');
     if (typeDef != null) {
       setState(() {
         selectedUnitPrice = typeDef.unitForInitialDuration.price;
@@ -162,9 +162,11 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         body: BlocConsumer<ExtendbookDetailsBloc, ExtendBookDetailsState>(
             listener: (_, state) {
               if (state is ExtendBookDetailsDone) {
-                print('im in bloc consumer listener done');
-                print('im in bloc consumer listener done vehicle details ${state.extendBookDetailsApiResponse?.vehicleDetails.toString()}');
-                setInitialState(state.extendBookDetailsApiResponse);
+                if (state.extendBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
+                  setInitialState(state.extendBookDetailsApiResponse);
+                }
+              }else{
+                const Center(child: SizedBox());
               }
             }, builder: (_, state) {
           if (state is ExtendBookDetailsLoading) {
@@ -189,27 +191,24 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                   BlocListener<BookingExtendStartedBloc, BookingExtendStartedState>(
                     listener: (context, state) async {
                       if (state is BookingExtendStartedError) {
-                        print(
-                            'in BookingStartedError --------------${state.bookingExtendStartedApiResponse?.BookingExtendStartedData}');
+                        print('in BookingStartedError --------------${state.bookingExtendStartedApiResponse?.BookingExtendStartedData}');
                       }
                       if (state is BookingExtendStartedLoading) {
                         Icons.refresh;
                       }
                       if (state is BookingExtendStartedDone) {
                         bookingExtendStartedDialog(bookingStarted);
-                        await Future.delayed(Duration(seconds: 1));
+                        await Future.delayed(Duration(milliseconds: 200));
                         Navigator.pop(context);
                         if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
                           int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
                           paymentid = paymentId;
                           handleStartedPayment(paymentid ?? 0);
-                        } if(state.bookingExtendStartedApiResponse?.logCode.toString() == 5062){
-                          bookingExtendStartedDialog(bookingDuplicate);
-                        }if(state.bookingExtendStartedApiResponse?.logCode.toString() == 5063) {
-                          bookingExtendStartedDialog(parkingFull);
-                        }
-                        else {
-                          //overBookingdialogBox();
+                        } else if(state.bookingExtendStartedApiResponse?.logCode == 5062){
+                          overBookingdialogBox(context,bookingDuplicate);
+                          print('bookingstarted for extend logcode:  ${state.bookingExtendStartedApiResponse?.logCode.toString()}');
+                        } else if(state.bookingExtendStartedApiResponse?.logCode == 5063){
+                          overBookingdialogBox(context,parkingFull);
                         }
                       }
                     },
@@ -485,7 +484,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             }
                             if (state is BookingExtendStartedDone) {
                               bookingExtendStartedDialog(bookingStarted);
-                              await Future.delayed(Duration(seconds: 1));
+                              await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
                                 int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
@@ -791,3 +790,64 @@ print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------pa
 }
 
 
+void overBookingdialogBox(BuildContext context, String message) {
+  showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(
+              0), // Set border radius to 0 for square edges
+        ),
+        child: Container(
+          decoration: BoxDecoration(color: Colors.white),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(
+                    top: 20.0, left: 20, right: 20, bottom: 5),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        message,
+                        textAlign: TextAlign.start,
+                        style: TextStyle(
+                            color: booking_grey500,
+                            fontFamily: 'Segoe UI',
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500),
+                        maxLines: 3, // Set the maximum number of lines
+                        softWrap: true, // Allow text to wrap
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  // Add space between text and button
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop(); // Close the dialog
+                    },
+                    child: Text(
+                      'OK',
+                      textAlign: TextAlign.end,
+                      style: TextStyle(color: booking_green),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}

@@ -181,8 +181,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           return BookingPage(
               organization: org,
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
-              parkingSpaceName:
-                  state.uri.queryParameters['parkingSpaceName'] ?? "");
+              parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "",
+              vehicleType: state.uri.queryParameters['vehicleType'] ?? "");
         },
       ),
       GoRoute(

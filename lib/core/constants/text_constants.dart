@@ -105,7 +105,7 @@ const noVehicle="Please add vehicle inorder to continue booking";
 const bookingDenied= "Booking is not allowed for the selected time period";
 const iAgree= "I agree to the ";//pending
 const bookingAlreadyExist="You have a booking already for the same vehicle for the selected period, please check your current bookings.";
-
+const noOrg="Please add your organisation details in order to continue booking";
 //BookLater DateTime Widget
 const selectDate= "Select date";
 const bookingDate="Booking date";

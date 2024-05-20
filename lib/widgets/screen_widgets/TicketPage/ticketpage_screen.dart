@@ -94,6 +94,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
     // Await here if you have any asynchronous operations
 
     return TicketLayoutWidget(
+      isActive: bookingDetail!.isActive ?? 0,
       isCancelled: widget.isCancelled,
       isExtend: widget.isExtend ?? false,
       razorpayId: bookingDetail?.payId?.toString() ?? '',
@@ -110,6 +111,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       duration: bookingDetail?.duration?.toString() ?? '',
       endDate: bookingDetail?.endDate?.toString() ?? '',
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
+      extendedAmount: bookingDetail?.extendAmount?.toString() ?? '',
     );
   }
 }

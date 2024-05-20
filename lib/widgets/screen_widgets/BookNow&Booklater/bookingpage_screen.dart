@@ -4,6 +4,9 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
+import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_state.dart';
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
@@ -16,6 +19,8 @@ import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../blocks/getcompanydetails/remote_getcompanydetails_event.dart';
+import '../../../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
@@ -41,12 +46,14 @@ class BookingPage extends StatefulWidget {
   final Organization organization;
   final String parkingSpaceId;
   final String parkingSpaceName;
+  final String vehicleType;
 
   BookingPage(
       {Key? key,
       required this.organization,
       required this.parkingSpaceId,
-      required this.parkingSpaceName})
+      required this.parkingSpaceName,
+      required this.vehicleType})
       : super(key: key) {}
 
   @override
@@ -129,20 +136,16 @@ class _BookingPageState extends State<BookingPage>
   }
 
   setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
-      Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails
-          .firstWhere((element) => element.isPrimary == 1);
+    Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails.firstWhere((element) => element.isPrimary == 1);
+    Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType);
 
-      Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
-          .typeDefByVehType(primaryVehicle.vehicleType);
-
-      if (typeDef != null) {
-        setState(() {
-          selectedUnitPrice = typeDef.unitForInitialDuration.price;
-          _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-          _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
-        });
-      }
-
+    if (typeDef != null) {
+      setState(() {
+        selectedUnitPrice = typeDef.unitForInitialDuration.price;
+        _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+        _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
+      });
+    }
   }
 
   void AfterBookingStarted(
@@ -167,14 +170,13 @@ class _BookingPageState extends State<BookingPage>
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {
-            if(state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
+            if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
               setInitialState(state.preBookDetailsApiResponse);
-            }else{
+            } else {
               context.pushNamed(RouterPath.editVehicle);
               WidgetsBinding.instance?.addPostFrameCallback((_) {
                 overBookingdialogBox(context, noVehicle);
               });
-
             }
           }
         }, builder: (_, state) {
@@ -206,20 +208,23 @@ class _BookingPageState extends State<BookingPage>
                         }
                         if (state is BookingStartedDone) {
                           bookingDialog(bookingStarted);
-                          await Future.delayed(Duration(seconds: 1));
+                          await Future.delayed(Duration(milliseconds: 200));
                           Navigator.pop(context);
                           if (state.bookingStartedApiResponse
                                   ?.bookingStartedData !=
                               null) {
                             int? paymentId = state.bookingStartedApiResponse
                                 ?.bookingStartedData?.paymentid;
-                            String? bookingId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.bookingid;
+                            String? bookingId = state
+                                .bookingStartedApiResponse
+                                ?.bookingStartedData
+                                ?.bookingid;
                             paymentid = paymentId;
                             bookingid = bookingId;
                             handleStartedPayment(paymentid ?? 0, bookingid);
                           } else {
-                            overBookingdialogBox(context,bookingAlreadyExist);
+                            overBookingdialogBox(
+                                context, bookingAlreadyExist);
                           }
                         }
                       },
@@ -276,10 +281,13 @@ class _BookingPageState extends State<BookingPage>
                               children: state
                                   .preBookDetailsApiResponse!.vehicleDetails
                                   .map((vehicleDetail) {
-                                bool isSelected =
-                                    _selectedVehicle?.id == vehicleDetail.id;
+                                bool isSelected = _selectedVehicle?.id ==
+                                    vehicleDetail.id;
                                 return InkWell(
                                   onTap: () {
+                                    if(widget.vehicleType!=_selectedVehicle){
+                                      print('selected vehicle is not applicable');
+                                    }
                                     setState(() {
                                       _selectedVehicle = vehicleDetail;
                                     });
@@ -294,7 +302,8 @@ class _BookingPageState extends State<BookingPage>
                                         color: isSelected
                                             ? booking_green
                                             : background_offwhite,
-                                        borderRadius: BorderRadius.circular(20),
+                                        borderRadius:
+                                            BorderRadius.circular(20),
                                         border: Border.all(
                                             color: isSelected
                                                 ? booking_green
@@ -321,17 +330,19 @@ class _BookingPageState extends State<BookingPage>
                         // Add the conditionally rendered Text widget here
                         Padding(
                           padding: EdgeInsets.zero,
-                          child: buildConditionalWidget(selectedIndex, state),
+                          child:
+                              buildConditionalWidget(selectedIndex, state),
                         ),
 
-                        combineDateTime(_selectedDate, _selectedTime)!.isBefore(
-                                getNearestFutureMultipleOfFifteen(
+                        combineDateTime(_selectedDate, _selectedTime)!
+                                .isBefore(getNearestFutureMultipleOfFifteen(
                                     DateTime.now()))
                             ? const Text(bookingDenied)
                             : Padding(
                                 padding: const EdgeInsets.only(left: 7.5),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.start,
                                   children: [
                                     Checkbox(
                                       value: _isChecked,
@@ -499,7 +510,7 @@ class _BookingPageState extends State<BookingPage>
                           listener: (context, state) async {
                             if (state is BookingStartedDone) {
                               bookingDialog(bookingStarted);
-                              await Future.delayed(Duration(seconds: 1));
+                              await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingStartedApiResponse
                                       ?.bookingStartedData !=
@@ -514,7 +525,8 @@ class _BookingPageState extends State<BookingPage>
                                 bookingid = bookingId;
                                 handleStartedPayment(paymentid ?? 0, bookingid);
                               } else {
-                                overBookingdialogBox(context,bookingAlreadyExist);
+                                overBookingdialogBox(
+                                    context, bookingAlreadyExist);
                               }
                             }
                             /*
@@ -749,7 +761,7 @@ class _BookingPageState extends State<BookingPage>
     );
   }
 
-  void overBookingdialogBox(BuildContext context,String message) {
+  void overBookingdialogBox(BuildContext context, String message) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
