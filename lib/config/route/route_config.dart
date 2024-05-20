@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
+import 'package:winpark/blocks/changevehicledetails/remote_changevehicledetails_event.dart';
 import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
+import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/features/auth/presentation/pages/app_intro_screen.dart';
@@ -127,10 +131,19 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.editProfile,
           name: RouterPath.editProfile,
           builder: (context, state) => const ChangeProfileScreen()),
+
       GoRoute(
           path: RouterPath.editVehicle,
           name: RouterPath.editVehicle,
-          builder: (context, state) => const ChangeVehicleDetailsPage()),
+          builder: (context, state) => MultiBlocProvider(providers: [
+                BlocProvider<RemoteSaveVehicleDetailsBloc>(
+                    create: (context) => sl()),
+                BlocProvider<RemoteDeleteVehicleDetailsBloc>(
+                    create: (context) => sl()),
+                BlocProvider<RemoteChangeVehicleDetailsBloc>(
+                    create: (context) =>
+                        sl()..add(const changeVehicleDetails())),
+              ], child: const ChangeVehicleDetailsPage())),
 
       GoRoute(
           path: RouterPath.searchpage,

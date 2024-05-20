@@ -35,9 +35,17 @@ class VehicleNumberTextField extends StatelessWidget {
             children: [
               Expanded(
                 flex: 2,
-                child: TextField(
+                child: TextFormField(
                   onChanged: (val) {
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo(val));
+                  },
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Please enter a valid number";
+                    }
+                    return null;
                   },
                   controller: controller1,
                   maxLength: 4,
@@ -54,14 +62,26 @@ class VehicleNumberTextField extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: booking_green),
                     ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: booking_green),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: TextField(
+                child: TextFormField(
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Please enter a valid number";
+                    }
+                    return null;
+                  },
                   onChanged: (val) {
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
                   maxLength: 2,
@@ -78,15 +98,27 @@ class VehicleNumberTextField extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: green),
                     ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: green),
+                    ),
                   ),
                 ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 flex: 2,
-                child: TextField(
+                child: TextFormField(
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return "Please enter a valid number";
+                    }
+                    return null;
+                  },
                   onChanged: (val) {
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
+                    context
+                        .read<RemoteSaveVehicleDetailsBloc>()
+                        .add(OnChangeVehNo3(val));
                   },
                   controller: controller3,
                   keyboardType: TextInputType.number,
@@ -104,12 +136,15 @@ class VehicleNumberTextField extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                       borderSide: const BorderSide(color: green_light),
                     ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      borderSide: const BorderSide(color: green_light),
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-
 
           // Text('Hello'), // Placeholder text widget
         ],

@@ -90,6 +90,9 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 RemoteDeleteOrgDetailsState>(
               listener: (context, state) {
                 if (state is RemoteDeleteOrgDetailsDone) {
+                  context
+                      .read<RemoteGetProfileDetailsBloc>()
+                      .add(const getProfileDetails());
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
                       content:
