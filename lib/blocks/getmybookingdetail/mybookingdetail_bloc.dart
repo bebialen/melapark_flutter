@@ -19,6 +19,7 @@ class MyBookingDetailBloc
       GetMyBookingDetail event, Emitter<MyBookingDetailState> emit) async {
     final dataState = await _getMyBookingDetailUseCase.call(
         params: MyBookingDetailParams(bookingId: event.bookingId));
+    print('datastate in getmybookingdetail : ${dataState.data?.response.toString()}');
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(MyBookingDetailDone(dataState.data!));
     }

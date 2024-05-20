@@ -58,6 +58,7 @@ class CurrentBookingList extends StatelessWidget {
           return const Center(child: Icon(Icons.refresh));
         }
         if (state is RemoteBookingsDone) {
+
           return BookingListWidget(
               bookingDetailsApiResponse: state
                   .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget

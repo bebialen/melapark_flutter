@@ -92,9 +92,11 @@ class MyBookinglist extends StatelessWidget {
                   return const Center(child: Icon(Icons.refresh));
                 }
                 if (state is RemotePastBookingsDone) {
-                  return PastBookingListWidget(
-                      pastbookingDetailsApiResponse: state
-                          .pastbookingDetailsApiResponse!); // Pass the bookings data to ListWidget
+                  if(state.pastbookingDetailsApiResponse!.bookings.isEmpty){
+                    return SizedBox();
+                  }else{
+                    return PastBookingListWidget(pastbookingDetailsApiResponse: state.pastbookingDetailsApiResponse!);
+                  }
                 }
                 return const SizedBox();
               },

@@ -181,8 +181,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           return BookingPage(
               organization: org,
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
-              parkingSpaceName:
-                  state.uri.queryParameters['parkingSpaceName'] ?? "");
+              parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "",
+              vehicleType: state.uri.queryParameters['vehicleType'] ?? "");
         },
       ),
       GoRoute(
@@ -205,7 +205,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.ticketPage,
           builder: (context, state) => TicketPageScreen(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
-              isCancelled: state.uri.queryParameters['isCancelled'] == 'true')),
+              isCancelled: state.uri.queryParameters['isCancelled'] == 'true',
+              isExtend: state.uri.queryParameters['isExtend'] == 'false')),
 
       GoRoute(
         name: RouterPath.bookingExtendPage,
