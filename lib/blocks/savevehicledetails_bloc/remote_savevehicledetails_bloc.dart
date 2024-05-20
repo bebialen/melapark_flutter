@@ -47,10 +47,7 @@ class RemoteSaveVehicleDetailsBloc
        OnChangeVehNo event,
        Emitter<RemoteSaveVehicleDetailsState> emit,
        ) async {
-     if (!event.isValid()) {
-       emit(SaveVehicleDetailsNullError('Vehno is null or empty')); // Emit error state if validation fails
-       return;
-     }
+
      print(event.vehno);
      vehno = event.vehno;
      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
@@ -60,10 +57,7 @@ class RemoteSaveVehicleDetailsBloc
        OnChangeVehNo2 event,
        Emitter<RemoteSaveVehicleDetailsState> emit,
        ) async {
-     if (!event.isValid()) {
-       emit(SaveVehicleDetailsNullError('Vehno2 is null or empty')); // Emit error state if validation fails
-       return;
-     }
+
      print(event.vehno2);
      vehno2 = event.vehno2;
      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
@@ -73,10 +67,7 @@ class RemoteSaveVehicleDetailsBloc
        OnChangeVehNo3 event,
        Emitter<RemoteSaveVehicleDetailsState> emit,
        ) async {
-     if (!event.isValid()) {
-       emit(SaveVehicleDetailsNullError('Vehno3 is null or empty')); // Emit error state if validation fails
-       return;
-     }
+
      print(event.vehno3);
      vehno3 = event.vehno3;
      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit

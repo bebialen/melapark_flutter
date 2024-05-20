@@ -31,6 +31,8 @@ dependencies:
 
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   ticket_widget: ^0.0.1
   url_launcher: ^6.2.6
   # or the latest version
@@ -41,7 +43,7 @@ dependencies:
   flutter_bloc: ^8.1.5
   equatable: ^2.0.5
   get_it: ^7.6.7
-  intl: ^0.19.0
+  intl: 0.18.1
   floor: ^1.4.2
   retrofit: ^4.1.0
   flutter_hooks: ^0.20.5
@@ -61,7 +63,7 @@ dependencies:
   carousel_slider: ^4.2.1
   http: ^0.13.6
   json_annotation: ^4.9.0
-  google_maps_flutter: ^2.2.8
+  google_maps_flutter: ^2.6.1
   map_launcher: ^3.3.0
   maps_launcher: ^2.2.1
 
@@ -123,6 +125,8 @@ flutter:
   #   - images/a_dot_ham.jpeg
   assets:
     - assets/images/
+  
+  generate: true
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

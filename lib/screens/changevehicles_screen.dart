@@ -46,17 +46,15 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
         ),
         BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
           listener: (context, state) {
-            if (state is SaveVehicleDetailsValidation) {
+            if (state is RemoteSaveVehicleDetailsDone) {
               context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text(state.message),
+                  content: Text("vehicle Details Saved Successfully"),
                   duration: Duration(seconds: 2), // Adjust duration as needed
                 ),
               );
-              print(state.message);
             }else{
-
 
             }
             // if (state is RemoteSaveVehicleDetailsDone) {
@@ -156,31 +154,31 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                       print(_saveVehicleDetailsBloc.vehtype);
                       print(_saveVehicleDetailsBloc.isedit);
                       print(_saveVehicleDetailsBloc.isId);
-
-                      if (_saveVehicleDetailsBloc.vehno!=null && _saveVehicleDetailsBloc.vehno!=''&&
-                      _saveVehicleDetailsBloc.vehno2!=null&&_saveVehicleDetailsBloc.vehno2!=''
-                          &&_saveVehicleDetailsBloc.vehno3!=null&&_saveVehicleDetailsBloc.vehno3!=''){
-                        context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-
-                      }if(_saveVehicleDetailsBloc.segment==null){
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Select a segment'),
-                            duration: Duration(seconds: 2), // Adjust duration as needed
-                          ),
-                        );
-                      }else{
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text('Fields cannot be empty'),
-                            duration: Duration(seconds: 2), // Adjust duration as needed
-                          ),
-                        );
-                      }
+                      //
+                      // if (_saveVehicleDetailsBloc.vehno!=null && _saveVehicleDetailsBloc.vehno!=''&&
+                      // _saveVehicleDetailsBloc.vehno2!=null&&_saveVehicleDetailsBloc.vehno2!=''
+                      //     &&_saveVehicleDetailsBloc.vehno3!=null&&_saveVehicleDetailsBloc.vehno3!=''){
+                      //   context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
+                      //
+                      // }if(_saveVehicleDetailsBloc.segment==null){
+                      //   ScaffoldMessenger.of(context).showSnackBar(
+                      //     SnackBar(
+                      //       content: Text('Select a segment'),
+                      //       duration: Duration(seconds: 2), // Adjust duration as needed
+                      //     ),
+                      //   );
+                      // }else{
+                      //   ScaffoldMessenger.of(context).showSnackBar(
+                      //     SnackBar(
+                      //       content: Text('Fields cannot be empty'),
+                      //       duration: Duration(seconds: 2), // Adjust duration as needed
+                      //     ),
+                      //   );
+                      // }
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
 
                       // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
                       // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-
                     },
                     child: const Text(
                       'Save',

@@ -56,8 +56,6 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
             labelText: widget.labelText,
             hintStyle: TextStyle(fontSize: 14),
             filled: true,
-
-
             fillColor: booking_white,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             enabledBorder: OutlineInputBorder(

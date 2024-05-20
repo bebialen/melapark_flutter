@@ -37,7 +37,6 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
   @override
   Widget build(BuildContext context) {
-
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -63,7 +62,6 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisEdit(1));
                             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisId(vehicle.id));
 
-
                             setState(() {
                               showBottomWidget = true;
                               if (selectedVehicleIndex == index) {
@@ -73,7 +71,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                                 initialControllerText1 = vehicle.vehicleNo?.substring(0, 4);
                                 initialControllerText2 = vehicle.vehicleNo?.substring(4, 5);
                                 initialControllerText3 = vehicle.vehicleNo?.substring(5);
-      
+
                                 selectedVehicleIndex = index;
                               }
                             });
@@ -100,6 +98,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                     initialControllerText2 = '';
                     initialControllerText3 = '';
                     showBottomWidget = true;
+                    selectedVehicleIndex = -1; // Reset index to indicate adding new vehicle
                     switchValue = true;
                   });
                 },
@@ -116,8 +115,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
   Widget buildBottomWidget() {
     var vehicleType = ['Select a vehicle Type', 'Car'];
-    var vehicleSegment = ['Select Vehicle Segment', 'Hatchback', 'SUV', 'undefined', 'Sedan'];
-    var vehicles = widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex];
+    var vehicleSegment = ['Select Vehicle Segment', 'Hatchback', 'SUV', 'Sedan'];
 
     TextEditingController controller1 = TextEditingController(text: initialControllerText1);
     TextEditingController controller2 = TextEditingController(text: initialControllerText2);
@@ -170,7 +168,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                       context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
                       return Center(child: Text(state.message));
                     } else {
-                      return SizedBox.shrink();
+                      return const SizedBox.shrink();
                     }
                   },
                 ),
@@ -184,7 +182,12 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           children: [
             const Text('Set As Default'),
             const SizedBox(width: 185),
-            SwitchExample(defaultValue: vehicles?.isPrimary == 1 ? true : false),
+            SwitchExample(
+              defaultValue: selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex].isPrimary == 1 ? true : false,
+              onChanged: (value) {
+                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
+              },
+            ),
           ],
         ),
         const SizedBox(height: 10),
@@ -196,13 +199,13 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             ToggleSwitch(
               minWidth: 90.0,
               cornerRadius: 20.0,
-              activeBgColors: [[green], [green]],
+              activeBgColors: const [[green], [green]],
               activeFgColor: booking_white,
               inactiveBgColor: booking_grey,
               inactiveFgColor: booking_white,
-              initialLabelIndex: vehicles?.isPrimary ==1 ? 1 : 0,
+              initialLabelIndex: selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse?.vehicles[selectedVehicleIndex].isPrimary == 1 ? 1 : 0,
               totalSwitches: 2,
-              labels: ['Yes', 'No'],
+              labels: const ['Yes', 'No'],
               radiusStyle: true,
               onToggle: (index) {
                 context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisOwner(index == 0 ? 1 : 0));

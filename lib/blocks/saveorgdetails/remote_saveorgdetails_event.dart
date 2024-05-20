@@ -11,6 +11,11 @@ class OnChangeOrgid extends RemoteSaveOrgDetailsEvent {
   OnChangeOrgid(this.orgid);
 }
 
+class OnChangeOrgName extends RemoteSaveOrgDetailsEvent {
+  String? orgName;
+  OnChangeOrgName(this.orgName);
+}
+
 class OnChangeEmail extends RemoteSaveOrgDetailsEvent {
   String? email;
   OnChangeEmail(this.email);
@@ -26,9 +31,9 @@ class OnChangeCompid extends RemoteSaveOrgDetailsEvent {
   OnChangeCompid(this.compid);
 }
 
-class OnChangeEdit extends RemoteSaveOrgDetailsEvent {
-  int? edit;
-  OnChangeEdit(this.edit);
+class OnChangeCompName extends RemoteSaveOrgDetailsEvent {
+  String? compName;
+  OnChangeCompName(this.compName);
 }
 
 class OnChangeId extends RemoteSaveOrgDetailsEvent {

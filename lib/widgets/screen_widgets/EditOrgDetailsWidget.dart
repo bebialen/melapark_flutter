@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart'
-    as RemoteSaveOrgDetailsBloc;
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
+import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_state.dart';
+
 import 'package:winpark/models/getorgdetailsmodel.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_event.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart'
-    as RemoteSaveOrgDetailEvent;
+
 import '../../core/constants/Ui_Colors.dart';
 import '../../models/booking_detail_model.dart';
 import '../../models/getenterprisedetailsmodel.dart';
@@ -20,11 +21,13 @@ class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
   final GetEnterpriseDetailsResponse? getEnterpriseDetailsResponse;
   final BookingDetailsApiResponse? bookingDetailsApiResponse;
+  final GlobalKey<FormState> formKey;
   const EditOrgDetailsWidget(
       {Key? key,
       this.bookingDetailsApiResponse,
       this.getOrgDetailsApiResponse,
-      this.getEnterpriseDetailsResponse})
+      this.getEnterpriseDetailsResponse,
+      required this.formKey})
       : super(key: key);
 
   @override
@@ -46,184 +49,126 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const SizedBox(height: 10),
-        const Text(
-          selectOrg, // Add your text here
-          style: TextStyle(
-            fontSize: 12,
-          ),
-        ),
-        const SizedBox(height: 10),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: List.generate(
-              (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-              (index) => GFButton(
-                onPressed: () {
-                  context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeId(
-                      widget.getOrgDetailsApiResponse?.orgDetails[index].id));
-
-                  setState(() {
-                    selectedOrgIndex = index;
-                    showAdditionalWidget = true;
-                    enableFields = false;
-                  });
-                },
-                text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname
-                        ?.split(' ')[0] ??
-                    '',
-                shape: GFButtonShape.pills,
-                type: GFButtonType.outline,
-                color: booking_green,
+    RemoteSaveOrgDetailsBloc saveOrgDetailsBloc =
+        BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
+    return BlocBuilder<RemoteSaveOrgDetailsBloc, RemoteSaveOrgDetailsState>(
+      builder: (context, saveOrgDetailState) {
+        print(saveOrgDetailsBloc.id);
+        return Column(
+          children: [
+            const SizedBox(height: 10),
+            const Text(
+              selectOrg, // Add your text here
+              style: TextStyle(
+                fontSize: 12,
               ),
             ),
-          ),
-        ),
-        Container(
-          // padding:  const EdgeInsets.fromLTRB(15, 50, 15, 40),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                onPressed: () {
-                  setState(() {
-                    showAdditionalWidget = true;
-                    enableFields = true; // Enable fields when + icon is pressed
-                    isEditing =
-                        false; // When + icon is pressed, set to add mode
-                  });
-                },
-                icon: const Icon(Icons.add),
-              ),
-              const Text((clickAddOrg),
-                  style: TextStyle(
-                    color: green,
-                  ))
-            ],
-          ),
-        ),
-        if (showAdditionalWidget)
-          AdditionalWidget(
-            getOrgDetailsApiResponse: widget.getOrgDetailsApiResponse,
-            selectedOrgIndex: selectedOrgIndex,
-            enableFields: enableFields, // Pass enableFields to AdditionalWidget
-          )
-        else
-          const ClickTextFieldOrg(
-            EnterpriseName: '',
-            OrganizationName: '',
-            OrganizationEmail: '',
-            EmployeeId: '',
-          ),
-      ],
-    );
-  }
-}
+            const SizedBox(height: 10),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: List.generate(
+                  (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
+                  (index) => GFButton(
+                      onPressed: () {
+                        GetOrgDetailsModel org =
+                            widget.getOrgDetailsApiResponse!.orgDetails[index];
+                        //set all save block data
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeOrgid(org.orgid));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeOrgName(org.orgname ?? ""));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeCompid(org.compid ?? 0));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeCompName(org.entpname));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeEmail(org.email));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeEmpid(org.empid));
 
-class AdditionalWidget extends StatefulWidget {
-  final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
-  final int? selectedOrgIndex;
-  final bool enableFields;
+                        context.read<RemoteDeleteOrgDetailsBloc>().add(
+                            OnChangeIds(widget.getOrgDetailsApiResponse
+                                ?.orgDetails[index].id));
+                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(
+                            widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                .id));
 
-  const AdditionalWidget({
-    Key? key,
-    this.getOrgDetailsApiResponse,
-    this.selectedOrgIndex,
-    required this.enableFields,
-  }) : super(key: key);
-
-  @override
-  _AdditionalWidgetState createState() => _AdditionalWidgetState();
-}
-
-class _AdditionalWidgetState extends State<AdditionalWidget> {
-  late TextEditingController _enterpriseNameController;
-  late TextEditingController _organizationNameController;
-  late TextEditingController _organizationEmailController;
-  late TextEditingController _employeeIdController;
-
-  @override
-  void initState() {
-    super.initState();
-    _initializeControllers();
-
-    // Add a listener to the RemoteGetOrgDetailsBloc
-    context.read<RemoteGetOrgDetailsBloc>().stream.listen((state) {
-      // Reset controllers when new data is fetched
-      _resetControllers();
-      //  _initializeControllers();
-    });
-  }
-
-  void _initializeControllers() {
-    _enterpriseNameController = TextEditingController(
-        text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].entpname ??
-            '');
-    _organizationNameController = TextEditingController(
-        text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].orgname ??
-            '');
-    _organizationEmailController = TextEditingController(
-        text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].email ??
-            '');
-    _employeeIdController = TextEditingController(
-        text: widget.getOrgDetailsApiResponse
-                ?.orgDetails[widget.selectedOrgIndex ?? 0].empid ??
-            '');
-  }
-
-  void _resetControllers() {
-    _enterpriseNameController.clear();
-    _organizationNameController.clear();
-    _organizationEmailController.clear();
-    _employeeIdController.clear();
-  }
-
-  @override
-  void dispose() {
-    _enterpriseNameController.dispose();
-    _organizationNameController.dispose();
-    _organizationEmailController.dispose();
-    _employeeIdController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (widget.getOrgDetailsApiResponse == null ||
-        widget.selectedOrgIndex == null) {
-      return Container(); // Return an empty container if API response or selected index is null
-    }
-    final orgDetails = widget
-        .getOrgDetailsApiResponse?.orgDetails[widget.selectedOrgIndex ?? 0];
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-          child: SizedBox(
-            height: 400,
-            child: ListView(
-              children: [
-                ClickTextFieldOrg(
-                  EnterpriseName: orgDetails?.entpname ?? '',
-                  OrganizationName: orgDetails?.orgname ?? '',
-                  OrganizationEmail: orgDetails?.email ?? '',
-                  EmployeeId: orgDetails?.empid ?? '',
-                  isEditable: widget
-                      .enableFields, // Pass isEditable to ClickTextFieldOrg
+                        setState(() {
+                          selectedOrgIndex = index;
+                          showAdditionalWidget = true;
+                          enableFields = false;
+                        });
+                      },
+                      text: widget.getOrgDetailsApiResponse?.orgDetails[index]
+                              .orgname
+                              ?.split(' ')[0] ??
+                          '',
+                      shape: GFButtonShape.pills,
+                      type: saveOrgDetailsBloc.id ==
+                              widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                  .id
+                          ? GFButtonType.solid
+                          : GFButtonType.outline,
+                      color: booking_green),
                 ),
-              ],
+              ),
             ),
-          ),
-        ),
-      ],
+            Container(
+              // padding:  const EdgeInsets.fromLTRB(15, 50, 15, 40),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      clearBlockData(context);
+                      setState(() {
+                        showAdditionalWidget = true;
+                        enableFields =
+                            true; // Enable fields when + icon is pressed
+                        isEditing =
+                            false; // When + icon is pressed, set to add mode
+                      });
+                    },
+                    icon: const Icon(Icons.add),
+                  ),
+                  const Text((clickAddOrg),
+                      style: TextStyle(
+                        color: green,
+                      ))
+                ],
+              ),
+            ),
+            if (showAdditionalWidget)
+              ClickTextFieldOrg(
+                EnterpriseName: saveOrgDetailsBloc.compName ?? "",
+                OrganizationName: saveOrgDetailsBloc.orgName ?? "",
+                OrganizationEmail: saveOrgDetailsBloc.email ?? "",
+                EmployeeId: saveOrgDetailsBloc.empid ?? "",
+                formKey: widget.formKey,
+                isEditable: saveOrgDetailsBloc.id == null,
+              ),
+          ],
+        );
+      },
     );
+  }
+
+  void clearBlockData(BuildContext context) {
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgid(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgName(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompName(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(null));
+    context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeIds(null));
+    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(null));
   }
 }

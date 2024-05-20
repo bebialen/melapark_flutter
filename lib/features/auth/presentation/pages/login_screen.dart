@@ -141,7 +141,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               Container(
                 padding: const EdgeInsets.all(20.0),
-                color: booking_white,
+                color: Theme.of(context).scaffoldBackgroundColor,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -150,10 +150,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: TextFormField(
                         focusNode: _focus,
                         controller: _controller,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.normal,
-                          color: background_black,
+                          color: Theme.of(context).textTheme.bodySmall!.color,
                         ),
                         keyboardType: TextInputType.phone,
                         textAlign: TextAlign.start,
