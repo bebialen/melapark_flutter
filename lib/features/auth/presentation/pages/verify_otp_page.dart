@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,6 +25,33 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
   final TextEditingController _otpController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String otp = '';
+  int _remainingTime = 60;
+  late Timer _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (_remainingTime > 0) {
+        setState(() {
+          _remainingTime--;
+        });
+      } else {
+        _timer.cancel();
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    _otpController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,11 +76,10 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
           } else if (state is AuthOtpVerified) {
             context.go(RouterPath.home);
           } else if (state is AuthOtpVerificationFailed) {
-            print('show snack');
             ScaffoldMessenger.of(context).showSnackBar(
-               SnackBar(
+              SnackBar(
                 content: Text(AppLocalizations.of(context)!.inOtp),
-                duration: Duration(seconds: 1),
+                duration: const Duration(seconds: 3),
               ),
             );
           }
@@ -63,9 +91,9 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
             children: [
               Column(
                 children: [
-                   Text(
+                  Text(
                     AppLocalizations.of(context)!.verificationCode,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
                         color: dimblack),
@@ -144,25 +172,46 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     textColor: booking_white,
                   ),
                   const SizedBox(height: 20),
-                   Padding(
-                    padding: EdgeInsets.only(left: 15, right: 15),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 15, right: 15),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
                           AppLocalizations.of(context)!.noOtp,
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: dimblack),
                         ),
-                        Text(
-                          AppLocalizations.of(context)!.resend, //change if functionality changes
-                          style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: dimblack),
-                        ),
+                        _remainingTime > 0
+                            ? Text(
+                                '${AppLocalizations.of(context)!.resend} $_remainingTime',
+                                style: const TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: dimblack),
+                              )
+                            : GestureDetector(
+                                onTap: () {
+                                  // Add your resend OTP logic here
+                                  context.read<AuthenticationBloc>().add(
+                                        LoginEvent(widget.extraData?['phone'],
+                                            () {}, () {}),
+                                      );
+                                  setState(() {
+                                    _remainingTime = 60;
+                                    _startTimer();
+                                  });
+                                },
+                                child: Text(
+                                  AppLocalizations.of(context)!.resendOtp,
+                                  style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: booking_green),
+                                ),
+                              ),
                       ],
                     ),
                   ),

@@ -25,6 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focus = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool _isButtonDisabled = false;
   bool _isFocused = false;
   String phoneNumber = '';
 
@@ -52,14 +53,14 @@ class _LoginScreenState extends State<LoginScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title:Text(AppLocalizations.of(context)!.noCon),
+        title: Text(AppLocalizations.of(context)!.noCon),
         content: Text(AppLocalizations.of(context)!.conCheck),
         actions: <Widget>[
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child:  Text(AppLocalizations.of(context)!.ok),
+            child: Text(AppLocalizations.of(context)!.ok),
           ),
         ],
       ),
@@ -84,7 +85,6 @@ class _LoginScreenState extends State<LoginScreen> {
           }),
           BlocListener<ConnectivityBloc, ConnectivityState>(
             listener: (context, state) {
-              print(state);
               if (state is ConnectivityFailure) {
                 _showNoInternetDialog(context);
               }
@@ -113,14 +113,14 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: 100, color: green_light),
                       ],
                     ),
-                     Padding(
-                      padding: EdgeInsets.only(left: 10),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             AppLocalizations.of(context)!.contin,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: booking_white,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w300,
@@ -128,7 +128,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           Text(
                             AppLocalizations.of(context)!.login,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: booking_white,
                               fontSize: 30.0,
                               fontWeight: FontWeight.bold,
@@ -163,7 +163,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           //labelText: 'Phone Number',
                           floatingLabelBehavior: FloatingLabelBehavior.always,
 
-                          label:  Text(AppLocalizations.of(context)!.phonenumber),
+                          label:
+                              Text(AppLocalizations.of(context)!.phonenumber),
                           prefixIcon: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: Row(
@@ -234,9 +235,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       // disabled: _controller.text.length != 10,
                       shape: ButtonShape.rounded,
                       color: booking_green,
+                      disabled: _isButtonDisabled,
                       text: AppLocalizations.of(context)!.logn,
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
+                          setState(() {
+                            _isButtonDisabled = true;
+                          });
                           context.read<AuthenticationBloc>().add(
                                 LoginEvent(phoneNumber, () {
                                   context.pushNamed(RouterPath.verifyOtp,
@@ -244,6 +249,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                         "from": RouterPath.login,
                                         "phone": _controller.text
                                       });
+                                  setState(() {
+                                    _isButtonDisabled = false;
+                                  });
+                                }, () {
+                                  setState(() {
+                                    _isButtonDisabled = false;
+                                  });
                                 }),
                               );
                         }
@@ -252,7 +264,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       textColor: booking_white,
                     ),
                     const SizedBox(height: 16.0),
-                     Text(AppLocalizations.of(context)!.or),
+                    Text(AppLocalizations.of(context)!.or),
                     const SizedBox(height: 16.0),
                     CustomButton(
                       shape: ButtonShape.rounded,
@@ -268,18 +280,18 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: () {
                         context.pushNamed(RouterPath.userRegister);
                       },
-                      child:  Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             AppLocalizations.of(context)!.dontHaveAccount,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: booking_grey,
                             ),
                           ),
                           Text(
                             AppLocalizations.of(context)!.register,
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: booking_green,
                             ),
                           )
