@@ -21,6 +21,7 @@ import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
 import '../injection_container.dart';
 import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BlockDataBuilder extends StatefulWidget {
   const BlockDataBuilder({Key? key}) : super(key: key);

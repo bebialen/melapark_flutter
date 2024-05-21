@@ -12,6 +12,7 @@ import '../../../core/constants/text_constants.dart';
 import '../../../core/constants/text_constants.dart';
 import 'booknow_timeduration_widget.dart';
 import 'date_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DateTimeWidget extends StatefulWidget {
   DateTimeWidget(
@@ -69,7 +70,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
     DateTime tomorrow = today.add(const Duration(days: 1));
     DateTime dayAfterTomorrow = tomorrow.add(const Duration(days: 1));
     List<DateTime> dateList = widget.isExtend ? [today] : [today, tomorrow];
-    final String selectedDateText = widget.isExtend ? bookingDate : selectDate;
+    final String selectedDateText = widget.isExtend ? AppLocalizations.of(context)!.bookingDate : AppLocalizations.of(context)!.selectDate;
 
     DateFormat dateFormat =
         DateFormat('dd-MM-yyyy h:mm a'); // Choose your preferred date format
@@ -86,21 +87,21 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
           children: [
             Visibility(
               visible: !widget.isExtend,
-              child: const Padding(
+              child:  Padding(
                 padding: EdgeInsets.only(left: 20),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(selectDate),
+                  child: Text(AppLocalizations.of(context)!.selectDate),
                 ),
               ),
             ),
             Visibility(
               visible: widget.isExtend,
-              child: const Padding(
+              child:  Padding(
                 padding: EdgeInsets.only(left: 20),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text(bookingDate),
+                  child: Text(AppLocalizations.of(context)!.bookingDate),
                 ),
               ),
             ),

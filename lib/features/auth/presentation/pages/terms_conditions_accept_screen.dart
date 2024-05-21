@@ -4,6 +4,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -61,8 +62,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       onTap: () {
                         context.pushNamed(RouterPath.termsNConditions);
                       },
-                      child: const Text(
-                        tnc,
+                      child:  Text(
+                        AppLocalizations.of(context)!.tnc,
                         style: TextStyle(
                           color: booking_green,
                           fontWeight: FontWeight.bold,
@@ -107,7 +108,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       ),
                     ),
                     child: Text(
-                      next,
+                      AppLocalizations.of(context)!.next,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w300,

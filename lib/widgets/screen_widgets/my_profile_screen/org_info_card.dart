@@ -5,6 +5,7 @@ import 'package:winpark/core/constants/router_constants.dart';
 import '../../../core/constants/text_constants.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/pill_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OrgInfoCard extends StatelessWidget {
   final List<Organization> organizations;
@@ -24,9 +25,9 @@ class OrgInfoCard extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: const Row(
+              child:  Row(
                 children: <Widget>[
-                  Text(orgInfo),
+                  Text(AppLocalizations.of(context)!.orgInfo),
                 ],
               ),
             ),

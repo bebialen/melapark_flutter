@@ -10,6 +10,7 @@ import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_event.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_state.dart';
 import 'package:winpark/widgets/custom_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -89,16 +90,16 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           MainAxisAlignment.center,
                                       children: [
                                         const SizedBox(height: 30.0),
-                                        const Text(
-                                          hello,
+                                         Text(
+                                          AppLocalizations.of(context)!.hello,
                                           style: TextStyle(
                                             color: booking_grey,
                                             fontSize: 20.0,
                                             fontWeight: FontWeight.w300,
                                           ),
                                         ),
-                                        const Text(
-                                          reg,
+                                         Text(
+                                          AppLocalizations.of(context)!.reg,
                                           style: TextStyle(
                                             color: dimblack,
                                             fontSize: 30.0,
@@ -110,9 +111,9 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           validator: (value) {
                                             if (value == null ||
                                                 value.isEmpty) {
-                                              return 'Please enter your phone number';
+                                              return AppLocalizations.of(context)!.entPn;
                                             } else if (value.length != 10) {
-                                              return 'Phone number must be 10 digits';
+                                              return AppLocalizations.of(context)!.pnCheck;
                                             }
                                             return null;
                                           },
@@ -159,7 +160,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                       )
                                                     ],
                                                   )
-                                                : const Text(phonenumber),
+                                                :  Text(AppLocalizations.of(context)!.phonenumber),
                                             prefix: Padding(
                                               padding: const EdgeInsets.only(
                                                   right: 10),
@@ -219,7 +220,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           keyboardType:
                                               TextInputType.emailAddress,
                                           decoration: InputDecoration(
-                                            labelText: emails,
+                                            labelText: AppLocalizations.of(context)!.emails,
                                             border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(10.0),
@@ -249,7 +250,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           keyboardType:
                                               TextInputType.emailAddress,
                                           decoration: InputDecoration(
-                                            labelText: fullNames,
+                                            labelText: AppLocalizations.of(context)!.fullNames,
                                             border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(10.0),
@@ -272,7 +273,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         CustomButton(
                                           shape: ButtonShape.rounded,
                                           color: booking_green500,
-                                          text: reg,
+                                          text: AppLocalizations.of(context)!.reg,
                                           onPressed: () {
                                             if (_formKey.currentState!
                                                 .validate()) {

@@ -35,6 +35,7 @@ import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 enum PaymentType {
   UPI,
@@ -175,7 +176,7 @@ class _BookingPageState extends State<BookingPage>
             } else {
               context.pushNamed(RouterPath.editVehicle);
               WidgetsBinding.instance?.addPostFrameCallback((_) {
-                overBookingdialogBox(context, noVehicle);
+                overBookingdialogBox(context, AppLocalizations.of(context)!.noVehicle);
               });
             }
           }
@@ -207,7 +208,7 @@ class _BookingPageState extends State<BookingPage>
                           Icons.refresh;
                         }
                         if (state is BookingStartedDone) {
-                          bookingDialog(bookingStarted);
+                          bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                           await Future.delayed(Duration(milliseconds: 200));
                           Navigator.pop(context);
                           if (state.bookingStartedApiResponse
@@ -224,7 +225,7 @@ class _BookingPageState extends State<BookingPage>
                             handleStartedPayment(paymentid ?? 0, bookingid);
                           } else {
                             overBookingdialogBox(
-                                context, bookingAlreadyExist);
+                                context, AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -262,11 +263,11 @@ class _BookingPageState extends State<BookingPage>
                         const SizedBox(
                           height: 5,
                         ),
-                        const Padding(
+                         Padding(
                           padding: EdgeInsets.only(left: 20),
                           child: Align(
                             alignment: Alignment.centerLeft,
-                            child: Text(selectVehicle),
+                            child: Text(AppLocalizations.of(context)!.selectVehicle),
                           ),
                         ),
                         const SizedBox(
@@ -337,7 +338,7 @@ class _BookingPageState extends State<BookingPage>
                         combineDateTime(_selectedDate, _selectedTime)!
                                 .isBefore(getNearestFutureMultipleOfFifteen(
                                     DateTime.now()))
-                            ? const Text(bookingDenied)
+                            ?  Text(AppLocalizations.of(context)!.bookingDenied)
                             : Padding(
                                 padding: const EdgeInsets.only(left: 7.5),
                                 child: Row(
@@ -353,8 +354,8 @@ class _BookingPageState extends State<BookingPage>
                                         });
                                       },
                                     ),
-                                    const Text(
-                                      iAgree,
+                                     Text(
+                                      AppLocalizations.of(context)!.iAgree,
                                       style: TextStyle(
                                           color: dimblack,
                                           fontSize: 11,
@@ -365,8 +366,8 @@ class _BookingPageState extends State<BookingPage>
                                         context.pushNamed(
                                             RouterPath.termsNConditions);
                                       },
-                                      child: const Text(
-                                        tnc,
+                                      child:  Text(
+                                        AppLocalizations.of(context)!.tnc,
                                         style: TextStyle(
                                           color: booking_green,
                                           fontWeight: FontWeight.bold,
@@ -509,7 +510,7 @@ class _BookingPageState extends State<BookingPage>
                           },
                           listener: (context, state) async {
                             if (state is BookingStartedDone) {
-                              bookingDialog(bookingStarted);
+                              bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                               await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingStartedApiResponse
@@ -526,7 +527,7 @@ class _BookingPageState extends State<BookingPage>
                                 handleStartedPayment(paymentid ?? 0, bookingid);
                               } else {
                                 overBookingdialogBox(
-                                    context, bookingAlreadyExist);
+                                    context, AppLocalizations.of(context)!.bookingAlreadyExist);
                               }
                             }
                             /*

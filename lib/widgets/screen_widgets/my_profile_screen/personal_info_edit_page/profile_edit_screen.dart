@@ -15,6 +15,7 @@ import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../../../../core/constants/notificationconstants.dart';
 import '../../../../models/GetProfileDetails.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile userProfile;
@@ -52,8 +53,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   void validateAndSave() async {
     context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
     setState(() {
-      nameError = nameController.text.isEmpty ? 'Name cannot be empty' : null;
-      emailError = emailController.text.isEmpty ? 'Email cannot be empty' : null;
+      nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.
+      nameVal : null;
+      emailError = emailController.text.isEmpty ?AppLocalizations.of(context)!.
+      emailVal : null;
       // phoneError = phoneController.text.isEmpty ? 'Phone number cannot be empty' : null;
     });
 
@@ -83,7 +86,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // Show a snackbar to indicate successful saving
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(profileSuccess),
+          content: Text(AppLocalizations.of(context)!.profileSuccess),
           duration: Duration(seconds: 2),
         ),
       );
@@ -93,7 +96,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // Show a snackbar to indicate an error occurred
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$profileFailed $error'),
+          content: Text('${AppLocalizations.of(context)!.profileFailed} $error'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -105,7 +108,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: booking_white,
-        title: Text(changeProfile),
+        title: Text(AppLocalizations.of(context)!.changeProfile),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
@@ -120,7 +123,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
             },
             child: Text(
-              save,
+              AppLocalizations.of(context)!.save,
               style: TextStyle(color: background_black),
             ),
           ),
@@ -143,15 +146,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,
-                hintText: name,
-                labelText: name,
+                hintText: AppLocalizations.of(context)!.name,
+                labelText: AppLocalizations.of(context)!.name,
                 errorText: nameError,
               ),
               SizedBox(height: 10),
               CircularTextField(
                 controller: emailController,
-                hintText: email,
-                labelText: email,
+                hintText: AppLocalizations.of(context)!.email,
+                labelText: AppLocalizations.of(context)!.email,
                 errorText: emailError,
               ),
               SizedBox(height: 10),

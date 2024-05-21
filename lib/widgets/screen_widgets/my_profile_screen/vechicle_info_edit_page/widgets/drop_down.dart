@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RoundedDropdownField extends StatefulWidget {
   final List<String> items;
@@ -47,7 +48,8 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
           },
           validator: widget.validator,
           decoration: InputDecoration(
-            hintText: widget.hintText ?? 'Select',
+            hintText: widget.hintText ??AppLocalizations.of(context)!.
+            select,
             labelText: widget.labelText,
             hintStyle: TextStyle(fontSize: 14),
             filled: true,

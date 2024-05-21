@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../core/constants/text_constants.dart';
 
@@ -11,7 +12,7 @@ class AboutPage extends StatelessWidget {
       debugShowCheckedModeBanner: false, // Set to false to hide the debug banner
       home: Scaffold(
         appBar: AppBar(
-          title: Text(about),
+          title: Text(AppLocalizations.of(context)!.about),
           leading: IconButton(
             icon: Icon(Icons.arrow_back),
             onPressed: () {
@@ -43,7 +44,7 @@ class AboutPage extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 4,
-                      child: Text(aboutParaA,
+                      child: Text(AppLocalizations.of(context)!.aboutParaA,
                         style: TextStyle(
                           fontSize: 14.0,
                           color:background_black,
@@ -78,7 +79,7 @@ class AboutPage extends StatelessWidget {
                       Expanded(
                         flex: 3,
                         child: Text(
-                          aboutParaB,
+                          AppLocalizations.of(context)!.aboutParaB,
                           style: TextStyle(
                             fontSize: 14.0,
                             color: background_black,

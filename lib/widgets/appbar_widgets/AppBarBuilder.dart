@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class AppBarBuilder {
   static AppBar buildAppBar(BuildContext context,
@@ -36,8 +37,9 @@ class AppBarBuilder {
                           builder: (context, isMapVisible) {
                         return Row(
                           children: [
-                            const Text(
-                              "Map",
+                             Text(
+                              AppLocalizations.of(context)!.
+                              map,
                               style: TextStyle(color: Colors.white),
                             ),
                             SwitchExample(

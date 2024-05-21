@@ -2,9 +2,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/Ui_Colors.dart';
-import '../../core/constants/text_constants.dart';
 import '../../models/pastbooking_model.dart';
 import 'emptywidget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const space_md = SizedBox(height: 15);
 
@@ -19,7 +19,7 @@ class PastBookingListWidget extends StatelessWidget {
     if (pastbookingDetailsApiResponse?.bookings.isEmpty ?? true) {
       // If bookingDetails is empty, show the EmptyWidget
       return EmptyWidget(
-        title: Nobookings,
+        title: AppLocalizations.of(context)!.nobookings,
         image: Image.asset('assets/images/nobookingimg.png',), // Provide actual path
       );
     } else {
@@ -102,11 +102,11 @@ class PastBookingListWidget extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Positioned(
+                   Positioned(
                       top: 25,
                       right: 30,
                       child: Text(
-                        slotNo,
+                        AppLocalizations.of(context)!.slotNo,
                       )),
                 ],
               ),

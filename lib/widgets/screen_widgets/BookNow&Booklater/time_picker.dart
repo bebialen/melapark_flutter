@@ -1,6 +1,7 @@
 // ignore_for_file: library_private_types_in_public_api
 
 import 'dart:ui';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -57,11 +58,11 @@ class _TimeSelectorState extends State<TimeSelector> {
     }
     return Column(
       children: [
-        const Padding(
+         Padding(
           padding: EdgeInsets.only(left: 20),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: Text(selectStartTime),
+            child: Text(AppLocalizations.of(context)!.selectStartTime),
           ),
         ),
         //  Text(widget.currentTime.toString()),
