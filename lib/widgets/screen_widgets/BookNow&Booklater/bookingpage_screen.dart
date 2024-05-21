@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
@@ -98,15 +99,16 @@ class _BookingPageState extends State<BookingPage>
     final vehid = _selectedVehicle?.id ?? '';
     final bookdate = DateFormat('dd-MM-yyyy').format(_selectedDate!);
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
-    final duration = _selectedUnitEnd;
+    final durations = _selectedUnitEnd;
     final durationType = _unitType;
 
+    print('bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
     context.read<BookingStartedBloc>().add(PostBookingStarted(
         widget.parkingSpaceId,
         vehid.toString(),
         bookdate,
         booktime,
-        duration! + durationType!,
+        durations! + durationType!,
         amount));
   }
 
@@ -137,6 +139,7 @@ class _BookingPageState extends State<BookingPage>
 
   setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
     Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails.firstWhere((element) => element.isPrimary == 1);
+    print('typeDef----${preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType)}');
     Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType);
 
     if (typeDef != null) {
@@ -145,6 +148,18 @@ class _BookingPageState extends State<BookingPage>
         _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
         _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
       });
+    }
+    // if (typeDef != null && typeDef == widget.vehicleType.replaceAll('"', '')) {
+    //   setState(() {
+    //     print('im here');
+    //     selectedUnitPrice = typeDef.unitForInitialDuration.price;
+    //     _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+    //     _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
+    //   });
+    // }
+
+    else {
+      overBookingdialogBox(context,vehicleNotApplicable);
     }
   }
 
@@ -170,14 +185,23 @@ class _BookingPageState extends State<BookingPage>
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {
+
             if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
               setInitialState(state.preBookDetailsApiResponse);
-            } else {
-              context.pushNamed(RouterPath.editVehicle);
-              WidgetsBinding.instance?.addPostFrameCallback((_) {
-                overBookingdialogBox(context, noVehicle);
-              });
             }
+            // else if(state.preBookDetailsApiResponse?.vehicleDetails != widget.vehicleType.replaceAll('"', '')){
+            //   context.pushNamed(RouterPath.profilePage);
+            //   WidgetsBinding.instance?.addPostFrameCallback((_) {
+            //     overBookingdialogBox(context, changeVehicleType);
+            //   });
+            // }
+            // else {
+            //   context.pushNamed(RouterPath.editVehicle);
+            //   WidgetsBinding.instance?.addPostFrameCallback((_) {
+            //     overBookingdialogBox(context, noVehicle);
+            //   });
+            // }
+
           }
         }, builder: (_, state) {
           if (state is PrebookDetailsLoading) {
@@ -188,11 +212,16 @@ class _BookingPageState extends State<BookingPage>
           }
           if (state is PrebookDetailsDone) {
             if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
-              _selectedVehicle ??= state
-                  .preBookDetailsApiResponse!.vehicleDetails
-                  .firstWhere((vehicle) => vehicle == 1,
-                      orElse: () => state
-                          .preBookDetailsApiResponse!.vehicleDetails.first);
+              _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere((vehicle) => vehicle == 1,
+                      orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first);
+              // _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
+              //       (vehicle) => vehicle.id == 1 && vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
+              //   orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
+              //         (vehicle) => vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
+              //     orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first,
+              //   ),
+              // );
+
 
               return SingleChildScrollView(
                 child: MultiBlocListener(
@@ -278,18 +307,17 @@ class _BookingPageState extends State<BookingPage>
                             height: 50,
                             child: ListView(
                               scrollDirection: Axis.horizontal,
-                              children: state
-                                  .preBookDetailsApiResponse!.vehicleDetails
-                                  .map((vehicleDetail) {
-                                bool isSelected = _selectedVehicle?.id ==
-                                    vehicleDetail.id;
+                              children: state.preBookDetailsApiResponse!.vehicleDetails.map((vehicleDetail) {
+                                bool isSelected = _selectedVehicle?.id == vehicleDetail.id;
                                 return InkWell(
                                   onTap: () {
-                                    if(widget.vehicleType!=_selectedVehicle){
-                                      print('selected vehicle is not applicable');
-                                    }
+
                                     setState(() {
-                                      _selectedVehicle = vehicleDetail;
+                                      if (vehicleDetail.vehicleType == widget.vehicleType.replaceAll('"', '')) {
+                                        _selectedVehicle = vehicleDetail;
+                                      }else{
+                                        overBookingdialogBox(context,vehicleNotApplicable);
+                                      }
                                     });
                                   },
                                   child: Center(
@@ -513,10 +541,8 @@ class _BookingPageState extends State<BookingPage>
                               await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingStartedApiResponse
-                                      ?.bookingStartedData !=
-                                  null) {
-                                int? paymentId = state.bookingStartedApiResponse
-                                    ?.bookingStartedData?.paymentid;
+                                      ?.bookingStartedData != null) {
+                                int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
                                 String? bookingId = state
                                     .bookingStartedApiResponse
                                     ?.bookingStartedData
@@ -529,16 +555,6 @@ class _BookingPageState extends State<BookingPage>
                                     context, bookingAlreadyExist);
                               }
                             }
-                            /*
-                            else if (state is BookingStartedError) {
-                              print('API Error: ${state.error}');
-                            } else if (state is BookingStartedLoading) {
-                              bookingStartedDialog();
-                            } else {
-                              overBookingdialogBox();
-                            }
-
-                             */
                           },
                         ),
                       ],

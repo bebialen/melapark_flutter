@@ -95,6 +95,9 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
 
     return TicketLayoutWidget(
       isActive: bookingDetail!.isActive ?? 0,
+      cancel:bookingDetail.cancel ?? 0,
+      cancelFee:bookingDetail.cancelFee ?? 0,
+      cancelTime:bookingDetail.cancelTime ?? 0,
       isCancelled: widget.isCancelled,
       isExtend: widget.isExtend ?? false,
       razorpayId: bookingDetail?.payId?.toString() ?? '',

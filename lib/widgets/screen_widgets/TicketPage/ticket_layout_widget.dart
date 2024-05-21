@@ -42,6 +42,11 @@ class TicketLayoutWidget extends StatefulWidget {
   final bool isCancelled;
   final bool isExtend;
   final int isActive;
+  final int cancel;
+  final int cancelTime;
+  final int cancelFee;
+
+
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -62,19 +67,96 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.isExtend,
     required this.extendedAmount,
     required this.isActive,
+    required this.cancel,
+    required this.cancelFee,
+    required this.cancelTime,
   });
 
   @override
   _TicketLayoutWidgetState createState() => _TicketLayoutWidgetState();
 }
-
 class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
+  late String paymentID;
+  late String name;
+  late String contact;
+  late String vehicle;
+  late String location;
+  late String parkinglotName;
+  late String bookingStatus;
+  late String amount;
+  late String bookingId;
+  late String extendedAmount;
+  late String startDate;
+  late String endDate;
+  late String duration;
+  late String parkingNumber;
+  late String razorpayId;
+  late bool isCancelled;
+  late bool isExtend;
+  late int isActive;
+  late int cancel;
+  late int cancelTime;
+  late int cancelFee;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeProperties();
+  }
+
+  void _initializeProperties() {
+    paymentID = widget.paymentID;
+    name = widget.name;
+    contact = widget.contact;
+    vehicle = widget.vehicle;
+    location = widget.location;
+    parkinglotName = widget.parkinglotName;
+    bookingStatus = widget.bookingStatus;
+    amount = widget.amount;
+    bookingId = widget.bookingId;
+    extendedAmount = widget.extendedAmount;
+    startDate = widget.startDate;
+    endDate = widget.endDate;
+    duration = widget.duration;
+    parkingNumber = widget.parkingNumber;
+    razorpayId = widget.razorpayId;
+    isCancelled = widget.isCancelled;
+    isExtend = widget.isExtend;
+    isActive = widget.isActive;
+    cancel = widget.cancel;
+    cancelTime = widget.cancelTime;
+    cancelFee = widget.cancelFee;
+  }
+  @override
+  void didUpdateWidget(TicketLayoutWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.paymentID != widget.paymentID ||
+        oldWidget.name != widget.name ||
+        oldWidget.contact != widget.contact ||
+        oldWidget.vehicle != widget.vehicle ||
+        oldWidget.location != widget.location ||
+        oldWidget.parkinglotName != widget.parkinglotName ||
+        oldWidget.bookingStatus != widget.bookingStatus ||
+        oldWidget.amount != widget.amount ||
+        oldWidget.bookingId != widget.bookingId ||
+        oldWidget.extendedAmount != widget.extendedAmount ||
+        oldWidget.startDate != widget.startDate ||
+        oldWidget.endDate != widget.endDate ||
+        oldWidget.duration != widget.duration ||
+        oldWidget.parkingNumber != widget.parkingNumber ||
+        oldWidget.razorpayId != widget.razorpayId ||
+        oldWidget.isCancelled != widget.isCancelled ||
+        oldWidget.isExtend != widget.isExtend ||
+        oldWidget.isActive != widget.isActive ||
+        oldWidget.cancel != widget.cancel ||
+        oldWidget.cancelTime != widget.cancelTime ||
+        oldWidget.cancelFee != widget.cancelFee) {
+      _initializeProperties();
+      setState(() {});
+    }
+  }
   @override
   Widget build(BuildContext context) {
-    String calculatedDuration=calculateHourDifference(widget.startDate, widget.endDate);
-    print('calculatedDuration --------${calculatedDuration}');
-    print('startDate --------${widget.startDate}');
-
     return SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.all(10),
@@ -138,7 +220,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           child: Column(
                                             children: [
                                               Visibility(
-                                                visible: widget.isActive ==1, // Show GestureDetector only if isCancelled is true
+                                                visible: widget.cancel==1, // Show GestureDetector only if isCancelled is true
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     // Define the behavior for the tap event
@@ -178,7 +260,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         value: 'Support',
                                                         child: Text('Support'),
                                                       ),
-                                                      if(CancelTimeCalculation(widget.startDate) ==0)
+                                                      if(CancelTimeCalculation(widget.startDate,widget.cancelTime) ==0)
                                                         PopupMenuItem<String>(
                                                           value: 'Cancel',
                                                           child: Text('Cancel'),
@@ -364,7 +446,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 TicketSlotWidget(
                                   isExtend:widget.isExtend,
                                   startDate: widget.startDate,
-                                  duration: widget.isExtend ? calculatedDuration:widget.duration,
+                                  duration:widget.duration,
                                   endDate: widget.endDate,
                                   parkinglotName: widget.parkinglotName,
                                   parkingNumber: widget.parkingNumber,
@@ -759,29 +841,34 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     );
   }
 }
-String calculateHourDifference(String startDate, String endDate) {
-  if(!startDate.isEmpty || !endDate.isEmpty ){
-    DateFormat format = DateFormat("MMM dd, hh:mm a");
-    DateTime startDateTime = format.parse(startDate);
-    DateTime endDateTime = format.parse(endDate);
-    Duration difference = endDateTime.difference(startDateTime);
-    return difference.inHours.toString();
+
+
+int CancelTimeCalculation(String startDate,int cancelTime) {
+  DateTime startDateTime = parseDateWithoutYear(startDate);
+  print('startDate time: ${startDateTime}');
+  Duration cancelDuration = Duration(hours: cancelTime);
+  DateTime cancelDateTime = startDateTime.subtract(cancelDuration);
+  Duration difference = startDateTime.difference(cancelDateTime);
+  print('difference ${difference.inHours > cancelTime}');
+  print('difference ${difference.inHours} canceltime ${cancelTime}');
+  if (difference.inHours > cancelTime) {
+    print('in 0');
+    return 0;
+  } else {
+    print('in 1');
+    return 1;
   }
-return "";
 }
 
-int CancelTimeCalculation(String startDate) {
-  print('startdate--------${startDate}');
-  DateFormat format = DateFormat("MMM dd, hh:mm a");
-  DateTime startDateTime = format.parse(startDate);
-  print('startDate time ${format.format(startDateTime)}'); // Print formatted startDate
-  DateTime TimeNow = DateTime.now();
-  print('Time now ${format.format(TimeNow)}'); // Print formatted TimeNow
-  if (startDateTime.isBefore(TimeNow) || !startDateTime.isAtSameMomentAs(TimeNow)) {
-    print('return o');
-    return 0;
-  }else{
-    print('return 1');
-    return 1;
+DateTime parseDateWithoutYear(String dateString) {
+  int currentYear = DateTime.now().year;
+  String dateWithYear = "$dateString $currentYear";
+  DateFormat format = DateFormat("MMM dd, hh:mm a yyyy");
+  try {
+    DateTime dateTime = format.parse(dateWithYear);
+    return dateTime;
+  } catch (e) {
+    print('Error parsing date: $e');
+    return DateTime(currentYear);
   }
 }
