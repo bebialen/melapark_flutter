@@ -7,6 +7,7 @@ import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datet
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimeAndDurationWidget extends StatefulWidget {
   TimeAndDurationWidget({
@@ -145,7 +146,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     padding: const EdgeInsets.only(left: 20),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(selectDuration),
+                      child:  Text(AppLocalizations.of(context)!.selectDuration),
                     ),
                   ),
                 ),
@@ -155,7 +156,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     padding: const EdgeInsets.only(left: 20),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: const Text(bookingDuration),
+                      child:  Text(AppLocalizations.of(context)!.bookingDuration),
                     ),
                   ),
                 ),
@@ -171,7 +172,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text(startTime),
+                               Text(AppLocalizations.of(context)!.startTime),
                               const SizedBox(height: 2),
                               Text(
                                 formattedTime,
@@ -197,9 +198,9 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Padding(
+                             Padding(
                               padding: EdgeInsets.only(top: 5, bottom: 5),
-                              child: const Text(duration),
+                              child:  Text(AppLocalizations.of(context)!.duration),
                             ),
                             DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
@@ -248,7 +249,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text(endTime),
+                               Text(AppLocalizations.of(context)!.endTime),
                               const SizedBox(height: 2),
                               Text(
                                 DateFormat('h:mm a').format(_futureTime ?? DateTime.now()),

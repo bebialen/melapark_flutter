@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PillTag extends StatelessWidget {
   final String text;

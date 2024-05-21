@@ -16,6 +16,7 @@ import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
@@ -57,8 +58,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         return Column(
           children: [
             const SizedBox(height: 10),
-            const Text(
-              selectOrg, // Add your text here
+             Text(
+              AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
               ),
@@ -139,7 +140,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                     },
                     icon: const Icon(Icons.add),
                   ),
-                  const Text((clickAddOrg),
+                   Text((AppLocalizations.of(context)!.clickAddOrg),
                       style: TextStyle(
                         color: green,
                       ))

@@ -27,8 +27,8 @@ const logIn= "Log In";
 const reqOtp="Request otp screen";
 const goHome= "Go back to the Home screen";
 
-//Terms And Condition Accept Page
-const readAndAgree= "I have read and agree to the ";
+//Terms And Condition Accept Page //
+const readAndAgree= "I have read and agree to the "; //pending
 const tnc= "terms and conditions";
 
 //User Register Screen
@@ -40,7 +40,7 @@ const fullNames= "Full Name (Optional)";
 
 //Verify Otp Page
 const verificationCode= "Verification Code";
-const verificationCodeSent= "Enter verification code sent to +91 ";
+const verificationCodeSent= "Enter verification code sent to +91 ";// pending
 const enterOtp= "Enter OTP";
 const verify= "Verify";
 const noOtp= "Didn't receive OTP?";
@@ -75,21 +75,21 @@ const logout= "Logout";
 const exitQn= "Are you sure you want to logout?";
 const no= "NO";
 const yes= "YES";
-const launchFailed="Could not launch";
+const launchFailed="Could not launch"; //pending
 const appLink="Check out my new Android app: https://play.google.com/store/apps/details?id=com.example.myapp and My IOS app:https://www.apple.com/store/apps/details?id=com.example.myapp";
 const subjects="Invite to My App";
 
 //NotificationPage
 const notifications= "Notifications";
 
-//ParkingSpaces
+//ParkingSpaces //
 const parkingspaces= "Parkingspaces";
 const noGps= "No GPS";
 
-//DummyParkingSpacesScreen
-const bookNowButton= "Booknow";
-const timing= "Timing";
-const destination= "your Destination is  here";
+//DummyParkingSpacesScreen //
+const bookNowButton= "Booknow";//
+const timing= "Timing 24/7";
+const destination= "y/our Destination is  here";
 const available= "Available";
 const notAvailable= "Not Available";
 const nul= "null";
@@ -104,8 +104,9 @@ const parkingFull="Sorry Booking is full,cant extend";
 const noVehicle="Please add vehicle inorder to continue booking";
 const bookingDenied= "Booking is not allowed for the selected time period";
 const iAgree= "I agree to the ";//pending
-const bookingAlreadyExist="You have a booking already for the same vehicle for the selected period, please check your current bookings.";
-const noOrg="Please add your organisation details in order to continue booking";
+const noOrg="Please add your organisation details in order to continue booking";//
+const plVehSeg= "Please select vehicle segment";
+
 //BookLater DateTime Widget
 const selectDate= "Select date";
 const bookingDate="Booking date";
@@ -114,7 +115,7 @@ const bookingDate="Booking date";
 const selectDuration= "Select Duration";
 const bookingDuration="Booking Duration";
 const startTime= "Start time";
-const duration= "Duration";
+const duration= "Duration";//
 const endTime= "End time";// pending
 
 //BottomAppBarWidget
@@ -145,9 +146,9 @@ const Nobookings= "No Bookings !!!";
 const slotNo= "Slot No";
 
 //ScreenParkngSpacetile
-const failedLaunch="Could not launch the phone dialer for:";
+const failedLaunch="Could not launch the phone dialer for:"; //pending
 //SearchButtonOrg
-const searchHere= "Search here";
+const searchHere= "Search here";//
 
 //Notification
 const noNotification= "'No Notifications !!!'";
@@ -165,11 +166,11 @@ const profileChangeFailed= "Failed to pick image:";
 const profileSuccess= "Profile details saved successfully";
 const profileFailed= "Failed to save profile details:";
 const name= "Name";
-const phone= "Phone";
+const phone= "Phone";//
 
-//VehicleEditScreen
+//VehicleEditScreen//
 const addVehicle= "Click here to add new vehicle";
-const vehicleNumber= "Vehicle Number";
+const vehicleNumber= "Vehicle Number";//
 const smallNo= "No";
 const smallYes= "Yes";
 
@@ -184,10 +185,116 @@ const past= "Past";
 //OrgInfoCard
 const orgInfo= "Organisation Info";
 
-//ProfileInfoCard
+//ProfileInfoCard //
 const personalInfo= "Personal Info";
 
 //VehicleInfoCard
 const vehicleInfo= "Vehicle Info";
+
+//----------------------------------------------------------------------------------------------------------------------------------------//
+//Login Screen
+const noCon= "No Internet Connection";
+const conCheck= "Please check your internet connection.";
+const ok= "OK";
+const entPn= "Please enter your phone number";
+const pnCheck= "Phone number must be 10 digits";
+const entOtp= "Please enter OTP correctly";
+
+const valNum= "Please enter a valid number";
+//VerifyOtpPage
+const inOtp= "Incorrect otp!";
+//ChangeVehiclesScreen
+const vehDel= "Vehicle details Deleted successfully";
+const veh= "Vehicle";
+const selSeg= "Select a segment";
+const emptyField= "Fields cannot be empty";//
+const vehSave="vehicle details saved sucessfully";
+//Editorgdetatils
+const saveFail= "Failed to save organization details";
+const saveOrg= "Organization details saved successfully.";
+const orgExist= "Organization already exist";
+const orgEmailExist= "Organization email already exists";
+const orgDel= "Organization details deleted successfully";
+const orgDelFail= "Failed to delete organization details";
+const actOrg= "Active booking is available for this organization";
+//GoogelMapScreen
+const cusData= "custom_data";
+const atm= "atm";
+const chargingStation= "charging_station";
+const gasStation= "gas_station";
+const placeFail= "Failed to load places";
+const list= "List";
+const largeAtm= "ATM";
+const evCharge= "EV Charging";
+const fuelStation= "Fuel Station";
+//AppBarBuilder
+const map= "Map";
+
+//DummyParkingspace
+const full= "Full";
+const noParkAv= "Parking not available.";
+//BookingExtendScreen
+const accTnC= "Please accept the terms and conditions to proceed.";
+const close= "ClOSE";
+const upi= "UPI";
+const optPay= "Netbanking/Credit/Debit";
+const razorpay= "Razorpay";
+const free= "Free";
+const bookStart= "Booking Started";
+//Bookingpagescreen
+const bookExist= "You have a booking already for the same vehicle for the selected period, please check your current bookings.";
+//Vehicleeditscreen
+const vehSel= "Select a vehicle to Edit";
+const vehSelType= "Select a vehicle Type";
+const car= "Car";
+const vehSeg= "Select Vehicle Segment";
+const hatchBack= "Hatchback";
+const suv= "SUV";
+const unDef= "undefined";
+const sed= "Sedan";
+const vehType= "Vehicle Type";
+const select= "Select";
+const seg= "Segment";
+const setDef= "Set As Default";
+const own= "Are You the Owner?";
+//VehicleNumberTextfield
+const vehNum= "Vehicle Number";
+//ProfileInfoCard
+const perInfo= "Personal Info";
+//CustomButtonTicketPageBar
+const clickOpen= "Click to open";
+const boomBarrier= "Boom Barrier";
+//TicketLayoutWidget
+const pay= "Payment ID:";
+const share= "Share";
+const support= "Support";
+const cancel= "Cancel";
+const extend= "Extend";
+const extendCharge= "Extend Charge";
+const nameField= "Name:";
+const contact= "Contact:";
+const vehField= "Vehicle:";
+const bookStat= "Booking Status:";
+const parkassign= "Parking slot will be assigned at parking gate";
+const amtDet= "Amount Details";
+const serCharge= "Service Charge:";
+const tot= "Total:";
+const incGst= "(Including GST)";
+const confirmam= "Are you sure you want to cancel the booking? The amount of ";//
+const  confirmEnd = " will be refunded.";
+const bookCancel= "Booking cancelled successfully and refund amount will be credited within 5-10 working days";
+//TicketSlotWidget
+const dur= "Duration:";
+const hrs= "hrs";
+//TicketPageScreen
+const bookDet= "Booking Details";
+//ClickTextOrgField
+const emptyEntp= "The enterprise name cannot be empty";
+const orgEmpty= "The organization name cannot be empty";
+const orgEmailEmpty= "The organization email cannot be empty";
+const invalidEmail= "Invalid email";
+const nameVal= "Name cannot be empty";
+const emailVal="Email cannot be empty";
+const addVeh='Click here to add new vehicle';
 
 

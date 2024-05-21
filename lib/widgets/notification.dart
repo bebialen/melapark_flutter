@@ -6,6 +6,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/notification_model.dart';
 import 'package:winpark/widgets/screen_widgets/emptywidget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class NotificationWidget extends StatelessWidget {
@@ -18,7 +19,7 @@ class NotificationWidget extends StatelessWidget {
     if (notificationApiResponse?.notifications.isEmpty ?? true) {
       // If bookingDetails is empty, show the EmptyWidget
       return EmptyWidget(
-        title: noNotification,
+        title: AppLocalizations.of(context)!.noNotification,
         image: Image.asset(
           'assets/images/no_notification.png',
           height: 80,

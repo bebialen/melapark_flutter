@@ -7,6 +7,7 @@ import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/notification/remote_notification_bloc.dart';
 import '../blocks/notification/remote_notification_state.dart';
 import '../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class NotificationPage extends StatelessWidget {
   const NotificationPage({Key? key}) : super(key: key);
@@ -19,10 +20,10 @@ class NotificationPage extends StatelessWidget {
           Expanded(
               flex: 1,
               child: ScreenBuilderWidget(
-                pageTitle: const Row(
+                pageTitle:  Row(
                   children: [
                     Text(
-                      notifications,
+                      AppLocalizations.of(context)!.notifications,
                       style: TextStyle(color: booking_white,fontSize: 15,),
                     ),
                   ],

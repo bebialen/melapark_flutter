@@ -4,6 +4,8 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 
 import '../../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../../../../../blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
@@ -28,7 +30,8 @@ class VehicleNumberTextField extends StatelessWidget {
         children: [
           Container(
             padding: EdgeInsets.fromLTRB(0, 0, 165, 10),
-            child: Text('Vehicle Number'),
+            child: Text(AppLocalizations.of(context)!.
+            vehNum),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -43,7 +46,8 @@ class VehicleNumberTextField extends StatelessWidget {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Please enter a valid number";
+                      return AppLocalizations.of(context)!.
+                      valNum;
                     }
                     return null;
                   },
@@ -74,7 +78,8 @@ class VehicleNumberTextField extends StatelessWidget {
                 child: TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Please enter a valid number";
+                      return AppLocalizations.of(context)!.
+                    valNum;
                     }
                     return null;
                   },
@@ -111,7 +116,8 @@ class VehicleNumberTextField extends StatelessWidget {
                 child: TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return "Please enter a valid number";
+                      return AppLocalizations.of(context)!.
+                    valNum;
                     }
                     return null;
                   },

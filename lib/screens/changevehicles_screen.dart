@@ -8,6 +8,7 @@ import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
@@ -15,6 +16,7 @@ import '../blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import '../blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
 import '../core/constants/Ui_Colors.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ChangeVehicleDetailsPage extends StatefulWidget {
   const ChangeVehicleDetailsPage({Key? key}) : super(key: key);
@@ -45,8 +47,8 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   .read<RemoteGetProfileDetailsBloc>()
                   .add(const getProfileDetails());
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Vehicle details Deleted successfully'),
+                 SnackBar(
+                  content: Text(AppLocalizations.of(context)!.vehDel),
                   duration: Duration(seconds: 2), // Adjust duration as needed
                 ),
               );
@@ -76,8 +78,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 .add(const getVehicleDetails());
             context.pop();
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('vehicle details saved sucessfully'),
+               SnackBar(
+                content: Text(AppLocalizations.of(context)!.
+                vehSave),
                 duration: Duration(seconds: 2), // Adjust duration as needed
               ),
             );
@@ -105,7 +108,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               resizeToAvoidBottomInset:
                   false, //to avoid overflow while using keyboard
               appBar: AppBar(
-                title: const Text('Vehicle'),
+                title:  Text(AppLocalizations.of(context)!.veh),
                 actions: [
                   IconButton(
                     onPressed: () {
@@ -125,8 +128,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                             .add(SaveVehicleDetailsEvent());
                       }
                     },
-                    child: const Text(
-                      'Save',
+                    child:  Text(
+                      AppLocalizations.of(context)!.
+                      save,
                       style: TextStyle(color: green),
                     ),
                   )
@@ -141,8 +145,8 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               body: _buildBody(),
             );
           } else {
-            return const SizedBox(
-              child: Text('No profile details available'),
+            return  SizedBox(
+              child: Text(AppLocalizations.of(context)!.noProfile),
             );
           }
         },
@@ -168,8 +172,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 vehicleDetailsApiResponse: state.getVehicleDetails,
                 formKey: _formKey);
           } else {
-            return const SizedBox(
-              child: Text('No profile details available'),
+            return  SizedBox(
+              child: Text(AppLocalizations.of(context)!.
+              noProfile),
             );
           }
         },

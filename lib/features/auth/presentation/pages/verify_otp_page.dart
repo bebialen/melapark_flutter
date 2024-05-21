@@ -6,6 +6,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -48,8 +49,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
           } else if (state is AuthOtpVerificationFailed) {
             print('show snack');
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Incorrect otp!'),
+               SnackBar(
+                content: Text(AppLocalizations.of(context)!.inOtp),
                 duration: Duration(seconds: 1),
               ),
             );
@@ -62,8 +63,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
             children: [
               Column(
                 children: [
-                  const Text(
-                    verificationCode,
+                   Text(
+                    AppLocalizations.of(context)!.verificationCode,
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
@@ -71,7 +72,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   ),
                   const SizedBox(height: 0),
                   Text(
-                    "$verificationCodeSent ${widget.extraData?['phone']}",
+                    '${AppLocalizations.of(context)!.verificationCodeSent}$phoneNumber',
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
@@ -95,7 +96,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           if (value == null ||
                               value.isEmpty ||
                               value.length != 4) {
-                            return 'Please enter OTP correctly';
+                            return AppLocalizations.of(context)!.entOtp;
                           }
                           return null;
                         },
@@ -107,7 +108,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                         ),
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
-                          labelText: enterOtp,
+                          labelText: AppLocalizations.of(context)!.enterOtp,
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10.0),
                           ),
@@ -130,7 +131,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   CustomButton(
                     shape: ButtonShape.semiRounded,
                     color: booking_green,
-                    text: verify,
+                    text: AppLocalizations.of(context)!.verify,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         context.read<AuthenticationBloc>().add(
@@ -143,20 +144,20 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     textColor: booking_white,
                   ),
                   const SizedBox(height: 20),
-                  const Padding(
+                   Padding(
                     padding: EdgeInsets.only(left: 15, right: 15),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          noOtp,
+                          AppLocalizations.of(context)!.noOtp,
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: dimblack),
                         ),
                         Text(
-                          resend, //change if functionality changes
+                          AppLocalizations.of(context)!.resend, //change if functionality changes
                           style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
