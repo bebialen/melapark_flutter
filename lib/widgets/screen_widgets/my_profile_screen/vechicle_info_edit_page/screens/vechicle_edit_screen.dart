@@ -145,7 +145,7 @@ class _ChangeVehicleDetailsWidgetState
               icon: const Icon(Icons.add),
             ),
              Text(AppLocalizations.of(context)!.
-             addVehicle)
+             addVehicle)///
           ],
         ),
         if (showBottomWidget) buildBottomWidget(saveVehDetailsBloc),
@@ -154,20 +154,29 @@ class _ChangeVehicleDetailsWidgetState
   }
 
   Widget buildBottomWidget(RemoteSaveVehicleDetailsBloc saveVehDetailsBloc) {
+     // var vehicleType = [AppLocalizations.of(context)!.
+     // vehSelType,AppLocalizations.of(context)!.
+     // car];//
+    // var vehicleSegment = [
+    //   AppLocalizations.of(context)!.
+    //   vehSeg,
+    //   AppLocalizations.of(context)!.
+    //   hatchBack,
+    //   AppLocalizations.of(context)!.
+    //   suv,
+    //   AppLocalizations.of(context)!.
+    //   sed
+    // ];//
     var vehicleType = [AppLocalizations.of(context)!.
-    vehSelType,AppLocalizations.of(context)!.
-    car];
+     vehSelType, 'Car'];
     var vehicleSegment = [
-      AppLocalizations.of(context)!.
-      vehSeg,
-      AppLocalizations.of(context)!.
-      hatchBack,
-      AppLocalizations.of(context)!.
-      suv,
-      AppLocalizations.of(context)!.
-      sed
+    AppLocalizations.of(context)!.
+       vehSeg,
+      'Hatchback',
+      'SUV',
+      'Sedan'
     ];
-
+//
     TextEditingController controller1 =
         TextEditingController(text: initialControllerText1);
     TextEditingController controller2 =
@@ -187,9 +196,9 @@ class _ChangeVehicleDetailsWidgetState
                   items: vehicleType,
                   value: saveVehDetailsBloc.vehtype ?? vehicleType[0],
                   labelText:AppLocalizations.of(context)!.
-                  vehType,
+                  vehType,//
                   hintText:AppLocalizations.of(context)!.
-                  select,
+                  select,//
                   onChanged: (newValue) {
                     context
                         .read<RemoteSaveVehicleDetailsBloc>()
@@ -198,9 +207,9 @@ class _ChangeVehicleDetailsWidgetState
                   validator: (value) {
                     if (value == null ||
                         value.isEmpty ||
-                        value == vehSelType) {
+                        value == AppLocalizations.of(context)!.vehSelType) {
                       return AppLocalizations.of(context)!.
-                      vehType;
+                      vehType;//
                     }
                     return null;
                   }),
@@ -216,7 +225,7 @@ class _ChangeVehicleDetailsWidgetState
                       value.isEmpty ||
                       value == AppLocalizations.of(context)!.
                       vehSeg) {
-                    return AppLocalizations.of(context)!.plVehSeg;
+                    return AppLocalizations.of(context)!.plVehSeg;//
                   }
                   return null;
                 },
@@ -262,7 +271,7 @@ class _ChangeVehicleDetailsWidgetState
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
                Text(AppLocalizations.of(context)!.
-              setDef),
+              setDef),//
               const SizedBox(width: 185),
               SwitchExample(
                   defaultValue:
@@ -280,7 +289,7 @@ class _ChangeVehicleDetailsWidgetState
             children: [
               const SizedBox(height: 10),
                Text(AppLocalizations.of(context)!.
-              own),
+              own),//
               const SizedBox(height: 10),
               ToggleSwitch(
                 initialLabelIndex: saveVehDetailsBloc.isowner,
@@ -296,7 +305,7 @@ class _ChangeVehicleDetailsWidgetState
                 totalSwitches: 2,
                 labels:  [AppLocalizations.of(context)!.
                 smallNo, AppLocalizations.of(context)!.
-                smallYes],
+                smallYes],//
                 radiusStyle: true,
                 onToggle: (index) {
                   context
