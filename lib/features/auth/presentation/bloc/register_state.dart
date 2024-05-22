@@ -30,3 +30,7 @@ class AuthRegistered extends RegistrationState {
 
   const AuthRegistered(this.state);
 }
+
+class AuthRegisterAlreadyExist extends RegistrationState {
+  const AuthRegisterAlreadyExist();
+}

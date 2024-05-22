@@ -16,15 +16,19 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
   void onRegister(
       UserRegisterEvent event, Emitter<RegistrationState> emit) async {
     try {
-      // emit(RegistrationStateInit());
+      emit(const RegistrationStateInit());
       final dataState = await _authenticationUseCase.registerUser(
           event.phone, event.name, event.email);
 
       if (dataState is DataSuccess) {
-        // emit(AuthRegistered(dataState.data!));
-        event.callback();
+        if (dataState.data?.response[0][0]['_logcode'] == 1001) {
+          emit(const AuthRegisterAlreadyExist());
+        } else {
+          emit(AuthRegistered(dataState.data!));
+          event.callback();
+        }
       } else if (dataState is DataFailed) {
-        // emit(RegistrationError(dataState.error!));
+        emit(RegistrationError(dataState.error!));
       }
     } catch (e) {
       emit(RegistrationError(DioException(

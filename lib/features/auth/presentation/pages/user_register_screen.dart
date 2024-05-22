@@ -29,6 +29,58 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   bool _isFocused = false;
   String phoneNumber = '', email = '', fullName = '';
 
+  void showPhoneExistDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 20,
+          ),
+          surfaceTintColor: booking_white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(0),
+          ),
+          content: Text(
+            AppLocalizations.of(context)!.registerUserExist,
+            style: const TextStyle(
+              fontSize: 15,
+              fontFamily: 'Montserrat-Regular',
+            ),
+          ),
+          actions: <Widget>[
+            Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                },
+                child: Text(
+                  AppLocalizations.of(context)!.no,
+                  style: const TextStyle(
+                    color: booking_green,
+                    fontFamily: 'Montserrat',
+                  ),
+                ),
+              ),
+              //     SizedBox(width: 8), // Add some space between buttons
+              TextButton(
+                onPressed: () {
+                  context.goNamed(RouterPath.login);
+                },
+                child: Text(AppLocalizations.of(context)!.yes,
+                    style: const TextStyle(
+                      color: booking_green,
+                      fontFamily: 'Montserrat',
+                    )),
+              ),
+            ])
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,6 +91,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           } else if (state is AuthRegistered) {
             context.pushNamed(RouterPath.verifyOtp,
                 extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
+          } else if (state is AuthRegisterAlreadyExist) {
+            showPhoneExistDialog(context);
           }
         },
         child: Stack(
@@ -90,17 +144,17 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           MainAxisAlignment.center,
                                       children: [
                                         const SizedBox(height: 30.0),
-                                         Text(
+                                        Text(
                                           AppLocalizations.of(context)!.hello,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: booking_grey,
                                             fontSize: 20.0,
                                             fontWeight: FontWeight.w300,
                                           ),
                                         ),
-                                         Text(
+                                        Text(
                                           AppLocalizations.of(context)!.reg,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: dimblack,
                                             fontSize: 30.0,
                                             fontWeight: FontWeight.bold,
@@ -111,9 +165,13 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           validator: (value) {
                                             if (value == null ||
                                                 value.isEmpty) {
-                                              return AppLocalizations.of(context)!.entPn;
+                                              return AppLocalizations.of(
+                                                      context)!
+                                                  .entPn;
                                             } else if (value.length != 10) {
-                                              return AppLocalizations.of(context)!.pnCheck;
+                                              return AppLocalizations.of(
+                                                      context)!
+                                                  .pnCheck;
                                             }
                                             return null;
                                           },
@@ -160,7 +218,9 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                       )
                                                     ],
                                                   )
-                                                :  Text(AppLocalizations.of(context)!.phonenumber),
+                                                : Text(AppLocalizations.of(
+                                                        context)!
+                                                    .phonenumber),
                                             prefix: Padding(
                                               padding: const EdgeInsets.only(
                                                   right: 10),
@@ -220,7 +280,9 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           keyboardType:
                                               TextInputType.emailAddress,
                                           decoration: InputDecoration(
-                                            labelText: AppLocalizations.of(context)!.emails,
+                                            labelText:
+                                                AppLocalizations.of(context)!
+                                                    .emails,
                                             border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(10.0),
@@ -250,7 +312,9 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           keyboardType:
                                               TextInputType.emailAddress,
                                           decoration: InputDecoration(
-                                            labelText: AppLocalizations.of(context)!.fullNames,
+                                            labelText:
+                                                AppLocalizations.of(context)!
+                                                    .fullNames,
                                             border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(10.0),
@@ -273,7 +337,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         CustomButton(
                                           shape: ButtonShape.rounded,
                                           color: booking_green500,
-                                          text: AppLocalizations.of(context)!.reg,
+                                          text:
+                                              AppLocalizations.of(context)!.reg,
                                           onPressed: () {
                                             if (_formKey.currentState!
                                                 .validate()) {
@@ -283,15 +348,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                     UserRegisterEvent(
                                                         phoneNumber,
                                                         fullName,
-                                                        email, () {
-                                                      context.pushNamed(
-                                                          RouterPath.verifyOtp,
-                                                          extra: {
-                                                            "from": RouterPath
-                                                                .userRegister,
-                                                            "phone": phoneNumber
-                                                          });
-                                                    }),
+                                                        email,
+                                                        () {}),
                                                   );
                                             }
                                           },
