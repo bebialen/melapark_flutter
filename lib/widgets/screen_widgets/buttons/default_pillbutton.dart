@@ -20,7 +20,7 @@ class DefaultPillButton extends StatelessWidget {
       ),
       child: Text(
         defaultpill,
-        style: TextStyle(color: booking_white),
+        style: TextStyle(color: Theme.of(context).shadowColor),
       ),
     );
     onTap: () {

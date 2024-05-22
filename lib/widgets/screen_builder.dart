@@ -40,8 +40,8 @@ class ScreenBuilderWidget extends StatelessWidget {
         Positioned.fill(
           top: appBarHeight - 16,
           child: Container(
-            decoration: const BoxDecoration(
-              color: booking_white,
+            decoration: BoxDecoration(
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.all(Radius.circular(16)),
             ),
             child: child, // Use the passed child widget here

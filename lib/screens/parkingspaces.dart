@@ -23,6 +23,7 @@ class Parkingspaces extends StatelessWidget {
               pageTitle: _buildLocationTitle(context),
               showMap: true,
               child: const BlockDataBuilder(),
+
             ))
       ]),
     );

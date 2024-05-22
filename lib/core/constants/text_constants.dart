@@ -56,6 +56,8 @@ const bookLater= "Book Later";
 //ChangeVehiclesScreen
 const changeProfile= "Change Profile";
 const noProfile= "No profile Details available";
+//updatePhoneNumber screen
+const phoneHeading = 'phone';
 
 //Current bookings
 const currentBooking= "Current bookings";
@@ -188,5 +190,5 @@ const vehicleInfo= "Vehicle Info";
 //update phone number page
 
 const send_otp = "Send OTP";
-const Enter_otp = "Enter OTP";
+const Enter_otp = "Enter the verification code send to";
 

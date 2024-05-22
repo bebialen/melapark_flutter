@@ -10,6 +10,7 @@ class RouterPath {
   static const verifyOtp = 'verifyOtp';
 
   static const home = '/home';
+  static const profileScreen = '/profileScreen';
   static const editProfile = '/editprofile';
   static const updatePhone = '/updatephone';
 

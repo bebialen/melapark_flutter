@@ -56,6 +56,8 @@ import '../blocks/pastbooking/remote_pastbooking_event.dart';
 import '../blocks/pastbooking/remote_pastbookings_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import 'core/constants/Ui_Colors.dart';
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDependencies();
@@ -157,6 +159,7 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    final appTheme = AppTheme();
     return BlocBuilder<AuthenticationBloc, AuthenticationState>(
       buildWhen: (previousState, state) {
         if (state is AuthOtpVerificationFailed) {
@@ -171,9 +174,69 @@ class _MyAppState extends State<MyApp> {
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.theme(),
-          darkTheme: AppTheme.darkTheme(),
-          themeMode: ThemeMode.light,
+          theme: appTheme.theme(),
+          darkTheme: appTheme.darkTheme(),
+          // themeMode: ThemeMode.dark,
+        //   theme: ThemeData.light().copyWith(
+        //       extensions: <ThemeExtension<dynamic>>[
+        //   const CustomThemeExtension(
+        //       bookingGreen: Color(0xFF2E5C0B),
+        //   bookingGreen500: Color(0xFF2E5C0B),
+        //   bookingWhite: Color(0xFFBBBBBB),
+        //   bookingOffgrey: Color(0xffb2b2b2),
+        //   bookingGrey500: Color(0xff333333),
+        //   bookingGrey200: Color(0xFFCCCCCC),
+        //   backgroundOffwhite: Color(0xffbfbfbf),
+        //   backgroundLightGrey: Color(0xFFB4B4B4),
+        //   greenLight: Color(0xFF4C9A00),
+        //   greenDark: Color(0xFF2E6801),
+        //   bookingGreenlight: Color(0xFF6C7D57),
+        //   tabGreen: Color(0xFF3C5F26),
+        //   bookingGrey: Color(0xFF505050),
+        //   dimblack: Color(0x6A000000),
+        //   black12: Color(0x0F000000),
+        //   deeporange: Color(0xFFCC461B),
+        //   backgroundBlack: Color(0xFF111111),
+        //   green: Color(0xFF3C8E3B),
+        //   semiblackshade: Color(0x50000000),
+        //   cyanacc: Color(0xFF14CCCC),
+        //   red: Color(0xFFCC0000),
+        //   lightGreen: Color(0xFF70C070),
+        //   avt: Color(0xFF2D6B01),
+        //   pill: Color(0xFF2E5C0B),
+        //   lighticon: Color(0xFFAFC1A0),
+        // ),],),
+        //   darkTheme: ThemeData.dark().copyWith(
+        //     extensions: <ThemeExtension<dynamic>>[
+        //       const CustomThemeExtension(
+        //         bookingGreen: Color(0xFF2E5C0B),
+        //         bookingGreen500: Color(0xFF2E5C0B),
+        //         bookingWhite: Color(0xFFBBBBBB),
+        //         bookingOffgrey: Color(0xffb2b2b2),
+        //         bookingGrey500: Color(0xff333333),
+        //         bookingGrey200: Color(0xFFCCCCCC),
+        //         backgroundOffwhite: Color(0xffbfbfbf),
+        //         backgroundLightGrey: Color(0xFFB4B4B4),
+        //         greenLight: Color(0xFF4C9A00),
+        //         greenDark: Color(0xFF2E6801),
+        //         bookingGreenlight: Color(0xFF6C7D57),
+        //         tabGreen: Color(0xFF3C5F26),
+        //         bookingGrey: Color(0xFF505050),
+        //         dimblack: Color(0x6A000000),
+        //         black12: Color(0x0F000000),
+        //         deeporange: Color(0xFFCC461B),
+        //         backgroundBlack: Color(0xFF111111),
+        //         green: Color(0xFF3C8E3B),
+        //         semiblackshade: Color(0x50000000),
+        //         cyanacc: Color(0xFF14CCCC),
+        //         red: Color(0xFFCC0000),
+        //         lightGreen: Color(0xFF70C070),
+        //         avt: Color(0xFF2D6B01),
+        //         pill: Color(0xFF2E5C0B),
+        //         lighticon: Color(0xFFAFC1A0),
+        //       )
+        //     ]
+        //   ),
           title: "Win Park",
           builder: (context, child) {
             return ScreenWrapper(child: child!);

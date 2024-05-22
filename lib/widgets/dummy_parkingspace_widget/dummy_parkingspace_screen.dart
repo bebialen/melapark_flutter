@@ -14,6 +14,7 @@ import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/core/constants/darkTheme_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/models/getparkingslist_model.dart'
     as ParkingsListResponse;
@@ -82,8 +83,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               //     ],
               final vasList = valueServices.split(',');
               return Container(
-                decoration: const BoxDecoration(
-                  color: booking_white,
+                decoration:  BoxDecoration(
+                  color: Theme.of(context).bottomAppBarTheme.color,
                   borderRadius: BorderRadius.only(
                     topRight: Radius.circular(25),
                     topLeft: Radius.circular(25),
@@ -101,9 +102,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(width: 8),
-                          const Text(
+                          Text(
                             'About',
                             style: TextStyle(
+                              color: Theme.of(context).primaryColorDark,
                                 fontWeight: FontWeight.bold, fontSize: 15),
                           ),
                           const SizedBox(width: 145),
@@ -186,13 +188,15 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                       ),
                       const SizedBox(height: 25),
                       Card(
-                        color: booking_white,
-                        shadowColor: background_black,
+                        color: Theme.of(context).cardTheme.color,
+                        shadowColor: Theme.of(context).cardTheme.color,
                         child: Container(
                           padding: const EdgeInsets.fromLTRB(0, 10, 0, 40),
                           child: Column(
+
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
+
                               const Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
@@ -263,7 +267,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 return SliverAppBar(
                   automaticallyImplyLeading: false,
                   pinned: true,
-                  backgroundColor: green,
+                  backgroundColor: Theme.of(context).primaryColorDark,
                   expandedHeight: 200,
                   leading: Positioned(
                     child: Stack(
@@ -274,9 +278,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           child: Container(
                             width: 5,
                             height: 5,
-                            decoration: const BoxDecoration(
+                            decoration:  BoxDecoration(
                               shape: BoxShape.circle,
-                              color: booking_green,
+                              color: Theme.of(context).primaryColorDark,
                             ),
                           ),
                         ),
@@ -285,9 +289,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             onPressed: () {
                               GoRouter.of(context).go('/home');
                             },
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.arrow_back,
-                              color: booking_white,
+                              color: Theme.of(context).cardTheme.color,
                             ),
                             highlightColor: cyanacc,
                           ),
@@ -384,7 +388,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     (context, index) {
                       final parkingSpace = parkingSpaces[index];
                       return Card(
-                        color: booking_white,
+                        color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
                             vertical: 10, horizontal: 10),
                         elevation: 10,
@@ -404,7 +408,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             ),
                           ),
                           child: ListTile(
-                            tileColor: booking_white,
+                            tileColor: Theme.of(context).cardTheme.color,
                             title: Container(
                               child: Row(
                                 children: [
@@ -422,7 +426,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                     children: [
                                       Text(
                                         parkingSpace.parkingSpaceName ?? "",
-                                        style: const TextStyle(
+                                        style: TextStyle(
+                                          color: Theme.of(context).primaryColor,
                                           fontWeight: FontWeight.bold,
                                           fontSize: 12,
                                         ),
@@ -436,17 +441,17 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               children: [
                                 const SizedBox(width: 5),
                                 Image.asset('assets/images/icon_bike_new.png',
-                                    height: 20, width: 20),
+                                    height: 20, width: 20,color:Theme.of(context).primaryColorDark,),
                                 const SizedBox(width: 5),
                                 Image.asset('assets/images/rickshaw_icon.png',
                                     height: 20,
                                     width: 20,
-                                    color: booking_green),
+                                    color: Theme.of(context).primaryColorDark),
                                 const SizedBox(width: 5),
                                 Image.asset('assets/images/car.png',
                                     height: 25,
                                     width: 25,
-                                    color: booking_green),
+                                    color: Theme.of(context).primaryColorDark),
                               ],
                             ),
                             trailing: Column(
@@ -463,7 +468,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                           : red),
                                 ),
                                 const SizedBox(height: 14),
-                                Text(parkingSpace.distanceInKm),
+                                Text(parkingSpace.distanceInKm, style: TextStyle(
+                                  color: Theme.of(context).cardColor
+                                ),),
                               ],
                             ),
                             onTap: () {

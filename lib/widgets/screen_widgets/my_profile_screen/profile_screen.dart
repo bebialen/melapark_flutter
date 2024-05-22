@@ -25,10 +25,12 @@ class ProfileWidget extends StatelessWidget {
           children: [
             // SizedBox(height: 20,),
             Container(
-              padding: const EdgeInsets.fromLTRB(10, 0, 10, 70),
+              color: Theme.of(context).scaffoldBackgroundColor,
+              padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
               child: Column(
                 children: [
                   PersonalInfoCard(
+
                     // profileName: '',
                     // email: '',
                     // profileImage: '',

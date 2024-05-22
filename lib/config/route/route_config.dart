@@ -24,10 +24,13 @@ import 'package:winpark/screens/google_map_screen.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
 
 import '../../screens/current_bookings.dart';
+import '../../screens/myprofile_screen.dart';
 import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/Update_phonenumber_page/Update_phonenumber_screen.dart';
+import '../../widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
 
@@ -127,7 +130,18 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           path: RouterPath.editProfile,
           name: RouterPath.editProfile,
-          builder: (context, state) => const ChangeProfileScreen()),
+          //so we need user profile model as an argument
+          // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
+          builder: (context, state) => ProfileEditWidget()),
+
+      GoRoute(
+          path: RouterPath.profileScreen,
+          name: RouterPath.profileScreen,
+          //so we need user profile model as an argument
+          // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
+          builder: (context, state) => ProfilePage()),
+
+
       GoRoute(
           path: RouterPath.updatePhone,
           name: RouterPath.updatePhone,
