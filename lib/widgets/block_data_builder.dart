@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart';
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
@@ -16,6 +18,8 @@ import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/permissions/location_permission/printCurrentLocation.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
@@ -79,32 +83,51 @@ class ParkingSpaceList extends StatelessWidget {
   final String latitude;
   final String longitude;
 
-  const ParkingSpaceList(
-      {Key? key,
-      this.organizations,
-      required this.latitude,
-      required this.longitude})
+  const ParkingSpaceList({Key? key,
+    this.organizations,
+    required this.latitude,
+    required this.longitude})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      padding: EdgeInsets.zero,
-      itemCount: organizations?.length ?? 0,
-      itemBuilder: (context, index) {
-        final organization = organizations?[index];
+    context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
+    return BlocBuilder<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
+      builder: (context, orgState) {
+        return ListView.builder(
+          padding: EdgeInsets.zero,
+          itemCount: organizations?.length ?? 0,
+          itemBuilder: (context, index) {
+            final organization = organizations?[index];
 
-        return InkWell(
-          onTap: () {
-            navigateToInsideParkingSpaceScreen(
-                context, index, organization, latitude, longitude);
+            return InkWell(
+              onTap: () {
+                if (orgState is RemoteGetOrgDetailsDone) {
+                  if (orgState is RemoteGetOrgDetailsDone &&
+                      orgState.getOrgDetailsApiResponse != null &&
+                      orgState.getOrgDetailsApiResponse!.orgDetails != null &&
+                      orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty &&
+                      orgState.getOrgDetailsApiResponse!.orgDetails.first.id != null) {
+                    navigateToInsideParkingSpaceScreen(
+                      context,
+                      index,
+                      organization,
+                      latitude,
+                      longitude,
+                    );
+                  } else {
+                    context.pushNamed(RouterPath.orgDetails);
+                  }
+                }
+              },
+              child: Padding(
+                padding: const EdgeInsets.only(left: 15, right: 15),
+                child: ParkingspaceWidget(
+                  parkingspace: organization,
+                ),
+              ),
+            );
           },
-          child: Padding(
-            padding: const EdgeInsets.only(left: 15, right: 15),
-            child: ParkingspaceWidget(
-              parkingspace: organization,
-            ),
-          ),
         );
       },
     );

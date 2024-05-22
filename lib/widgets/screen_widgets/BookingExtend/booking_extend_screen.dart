@@ -63,7 +63,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   int selectedIndex = 1;
   bool isExtend=true;
   Vehicle? _selectedVehicle;
-  DateTime? _selectedTime =  getNearestFutureMultipleOfFifteen(DateTime.now());
+  DateTime? _selectedTime =  DateTime.now();
   DateTime? _selectedDate = DateTime.now();
   String? selectedUnitPrice;
   String? _selectedUnitEnd;
@@ -139,6 +139,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         _unitType = extendBookDetailsApiResponse.getTariff?.tariffunit;
         _selectedTime = extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
         _selectedDate = extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
+        print('_selectedTime------${_selectedTime}');
       });
 
 
@@ -201,7 +202,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       }
                       if (state is BookingExtendStartedDone) {
                         bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingStarted);
-                        await Future.delayed(Duration(milliseconds: 200));
+                        await Future.delayed(Duration(milliseconds: 10));
                         Navigator.pop(context);
                         if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
                           int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
@@ -303,8 +304,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         child: buildConditionalWidget(selectedIndex, state),
                       ),
 
-                      combineDateTime(_selectedDate, _selectedTime)!.isBefore(
-                          getNearestFutureMultipleOfFifteen(DateTime.now()))
+                    combineDateTime(_selectedDate, _selectedTime)!.isBefore(DateTime.now())
                           ?  Text(AppLocalizations.of(context)!.bookingDenied)
                           : Padding(
                         padding: const EdgeInsets.only(left: 7.5),
@@ -355,7 +355,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         }),
         bottomNavigationBar: Visibility(
           visible: !combineDateTime(_selectedDate, _selectedTime)!
-              .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
+              .isBefore(DateTime.now()),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
             selectedDate: _selectedDate,
@@ -490,7 +490,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             }
                             if (state is BookingExtendStartedDone) {
                               bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingStarted);
-                              await Future.delayed(Duration(milliseconds: 200));
+                              await Future.delayed(Duration(milliseconds: 10));
                               Navigator.pop(context);
                               if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
                                 int? paymentId = state.bookingExtendStartedApiResponse?.BookingExtendStartedData?.paymentid;
@@ -596,7 +596,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     return TimeAndDurationWidget(
       status: index == 0 ? 'booknow' : 'booklater',
       showDurationView: combineDateTime(_selectedDate, _selectedTime)!
-          .isAfter(getNearestFutureMultipleOfFifteen(DateTime.now())) ||
+          .isAfter(DateTime.now()) ||
           combineDateTime(_selectedDate, _selectedTime)!.isAtSameMomentAs(
               getNearestFutureMultipleOfFifteen(DateTime.now())),
       onDurationChanged: onDurationChanged,
@@ -731,71 +731,6 @@ print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------pa
       },
     );
   }
-/*
-  void overExtendBookingdialogBox() {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-                0), // Set border radius to 0 for square edges
-          ),
-          child: Container(
-            decoration: BoxDecoration(color: Colors.white),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                      top: 20.0, left: 20, right: 20, bottom: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          'You have a booking already for the same vehicle for the selected period, please check your current bookings.',
-                          textAlign: TextAlign.start,
-                          style: TextStyle(
-                              color: booking_grey500,
-                              fontFamily: 'Segoe UI',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500),
-                          maxLines: 3, // Set the maximum number of lines
-                          softWrap: true, // Allow text to wrap
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    // Add space between text and button
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(); // Close the dialog
-                      },
-                      child: Text(
-                        'OK',
-                        textAlign: TextAlign.end,
-                        style: TextStyle(color: booking_green),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-
- */
-
 
 }
 

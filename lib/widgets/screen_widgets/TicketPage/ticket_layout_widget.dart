@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_event.dart';
@@ -17,6 +18,7 @@ import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import '../../../blocks/refundRequested/refundRequested_bloc.dart';
+import '../../../core/common_utils.dart';
 import '../../../core/constants/router_constants.dart';
 import '../../../injection_container.dart';
 import 'customClipper.dart';
@@ -44,6 +46,12 @@ class TicketLayoutWidget extends StatefulWidget {
   final bool isCancelled;
   final bool isExtend;
   final int isActive;
+  final int cancel;
+  final int cancelTime;
+  final int cancelFee;
+  final int isExtended;
+
+
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -64,18 +72,144 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.isExtend,
     required this.extendedAmount,
     required this.isActive,
+    required this.cancel,
+    required this.cancelFee,
+    required this.cancelTime,
+    required this.isExtended,
   });
 
   @override
   _TicketLayoutWidgetState createState() => _TicketLayoutWidgetState();
 }
-
 class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
+  late String paymentID;
+  late String name;
+  late String contact;
+  late String vehicle;
+  late String location;
+  late String parkinglotName;
+  late String bookingStatus;
+  late String amount;
+  late String bookingId;
+  late String extendedAmount;
+  late String startDate;
+  late String endDate;
+  late String duration;
+  late String parkingNumber;
+  late String razorpayId;
+  late bool isCancelled;
+  late bool isExtend;
+  late int isExtended;
+  late int isActive;
+  late int cancel;
+  late int cancelTime;
+  late int cancelFee;
+  int cancelFlag = 0;
+  bool cancelFlagBool=true;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeProperties();
+    _calculateCancelFlag();
+    _calculateCancelFlagMenu();
+
+  }
+  Future<void> _calculateCancelFlag() async {
+    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+    setState(() {
+      cancelFlag = _performCalculation(); // Replace with your calculation logic
+    });
+  }
+
+  Future<void> _calculateCancelFlagMenu() async {
+    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+    setState(() {
+      cancelFlagBool = _performTimeCalculation();
+      print('cancelflagbool----${cancelFlagBool}');// Replace with your calculation logic
+    });
+  }
+
+  bool _performTimeCalculation() {
+
+    if(combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAfter(DateTime.now()) || combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now())){
+      return true;
+    }
+    return false;
+  }
+
+  int _performCalculation() {
+
+    if(widget.cancel !=0 && widget.cancelTime != 0) {
+      cancelFlag = 1;
+    }
+    return cancelFlag;
+  }
+  DateTime stringToDateTime(String dateString) {
+    int currentYear = DateTime.now().year;
+    dateString = "$dateString, $currentYear";
+    DateFormat format = DateFormat("MMMM d, hh:mm a, y");
+    DateTime dateTime = format.parse(dateString);
+    return dateTime;
+  }
+
+
+  void _initializeProperties() {
+    paymentID = widget.paymentID;
+    name = widget.name;
+    contact = widget.contact;
+    vehicle = widget.vehicle;
+    location = widget.location;
+    parkinglotName = widget.parkinglotName;
+    bookingStatus = widget.bookingStatus;
+    amount = widget.amount;
+    bookingId = widget.bookingId;
+    extendedAmount = widget.extendedAmount;
+    startDate = widget.startDate;
+    endDate = widget.endDate;
+    duration = widget.duration;
+    parkingNumber = widget.parkingNumber;
+    razorpayId = widget.razorpayId;
+    isCancelled = widget.isCancelled;
+    isExtend = widget.isExtend;
+    isExtended=widget.isExtended;
+    isActive = widget.isActive;
+    cancel = widget.cancel;
+    cancelTime = widget.cancelTime;
+    cancelFee = widget.cancelFee;
+  }
+  @override
+  void didUpdateWidget(TicketLayoutWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.paymentID != widget.paymentID ||
+        oldWidget.name != widget.name ||
+        oldWidget.contact != widget.contact ||
+        oldWidget.vehicle != widget.vehicle ||
+        oldWidget.location != widget.location ||
+        oldWidget.parkinglotName != widget.parkinglotName ||
+        oldWidget.bookingStatus != widget.bookingStatus ||
+        oldWidget.amount != widget.amount ||
+        oldWidget.bookingId != widget.bookingId ||
+        oldWidget.extendedAmount != widget.extendedAmount ||
+        oldWidget.startDate != widget.startDate ||
+        oldWidget.endDate != widget.endDate ||
+        oldWidget.duration != widget.duration ||
+        oldWidget.parkingNumber != widget.parkingNumber ||
+        oldWidget.razorpayId != widget.razorpayId ||
+        oldWidget.isCancelled != widget.isCancelled ||
+        oldWidget.isExtend != widget.isExtend ||
+        oldWidget.isActive != widget.isActive ||
+        oldWidget.cancel != widget.cancel ||
+        oldWidget.cancelTime != widget.cancelTime ||
+        oldWidget.cancelFee != widget.cancelFee ||
+        oldWidget.isExtended != widget.isExtended) {
+      _initializeProperties();
+      setState(() {
+              });
+    }
+  }
   @override
   Widget build(BuildContext context) {
-    String calculatedDuration=calculateHourDifference(widget.startDate, widget.endDate);
-    print('calculatedDuration --------${calculatedDuration}');
-    print('startDate --------${widget.startDate}');
 
     return SingleChildScrollView(
               child: Container(
@@ -108,8 +242,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                       children: [
                                         Row(
                                           children: [
-                                            Text(AppLocalizations.of(context)!.
-                                            pay,
+                                            Text(AppLocalizations.of(context)!.pay,
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14,
@@ -138,10 +271,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               create: (context) => sl<RefundRequestedBloc>(),
                                             ),
                                           ],
+
                                           child: Column(
                                             children: [
                                               Visibility(
-                                                visible: widget.isActive ==1, // Show GestureDetector only if isCancelled is true
+                                                visible: widget.isActive==1, // Show GestureDetector only if isCancelled is true
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     // Define the behavior for the tap event
@@ -163,8 +297,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     ),
                                                     onSelected: (String value) {
                                                       // Handle the selected value here
-                                                      if (value == AppLocalizations.of(context)!.
-                                                      cancel) {
+                                                      if (value == AppLocalizations.of(context)!.cancel) {
                                                         // Trigger the booking cancel dialog
                                                           bookingCancelDialog(context);
                                                       }
@@ -187,7 +320,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         child: Text(AppLocalizations.of(context)!.
                                                         support),
                                                       ),
-                                                      if(CancelTimeCalculation(widget.startDate) ==0)
+                                                      if(cancelFlagBool == true)
                                                         PopupMenuItem<String>(
                                                           value: AppLocalizations.of(context)!.
                                                           cancel,
@@ -381,7 +514,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 TicketSlotWidget(
                                   isExtend:widget.isExtend,
                                   startDate: widget.startDate,
-                                  duration: widget.isExtend ? calculatedDuration:widget.duration,
+                                  duration:widget.duration,
                                   endDate: widget.endDate,
                                   parkinglotName: widget.parkinglotName,
                                   parkingNumber: widget.parkingNumber,
@@ -489,7 +622,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 ),
                                 SizedBox(height: 10),
                                 Visibility(
-                                  visible: widget.isExtend,
+                                  visible: widget.isExtended == 1,
                                   child: Row(
                                     mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
@@ -528,11 +661,10 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 Icon(
                                                     Icons.currency_rupee_outlined,
                                                     size: Checkbox.width),
-                                                Text(widget.extendedAmount,
+                                                Text((widget.extendedAmount.isNotEmpty ? widget.extendedAmount : "0.0"),
                                                     style: TextStyle(
                                                         color: booking_grey500,
-                                                        fontWeight:
-                                                        FontWeight.w500,
+                                                        fontWeight: FontWeight.w500,
                                                         fontSize: 18)),
                                               ],
                                             ),
@@ -592,7 +724,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   Icons.currency_rupee_outlined,
                                                   size: Checkbox.width),
                                               Visibility(
-                                                visible: widget.isExtend,
+                                                visible: widget.isExtended == 1,
                                                 child: Text(widget.amount+widget.extendedAmount,
                                                     style: TextStyle(
                                                         color: booking_grey500,
@@ -601,7 +733,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         fontSize: 18)),
                                               ),
                                               Visibility(
-                                                visible: !widget.isExtend,
+                                                visible: widget.isExtended !=1,
                                                 child: Text(widget.amount,
                                                     style: TextStyle(
                                                         color: booking_grey500,
@@ -682,9 +814,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '${AppLocalizations.of(context)!.
-              confirmam} ${widget.amount}${AppLocalizations.of(context)!.
-              confirmEnd}',
+                    '${AppLocalizations.of(context)!.confirmam} ${widget.amount}${AppLocalizations.of(context)!.confirmEnd}',
                     style: TextStyle(color: booking_grey500, fontSize: 13),
                     textAlign: TextAlign.center,
                   ),
@@ -756,8 +886,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      AppLocalizations.of(context)!.
-                      bookCancel,
+                      AppLocalizations.of(context)!.bookCancel,
                       style: TextStyle(color: booking_grey500, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -788,29 +917,4 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     );
   }
 }
-String calculateHourDifference(String startDate, String endDate) {
-  if(!startDate.isEmpty || !endDate.isEmpty ){
-    DateFormat format = DateFormat("MMM dd, hh:mm a");
-    DateTime startDateTime = format.parse(startDate);
-    DateTime endDateTime = format.parse(endDate);
-    Duration difference = endDateTime.difference(startDateTime);
-    return difference.inHours.toString();
-  }
-return "";
-}
 
-int CancelTimeCalculation(String startDate) {
-  print('startdate--------${startDate}');
-  DateFormat format = DateFormat("MMM dd, hh:mm a");
-  DateTime startDateTime = format.parse(startDate);
-  print('startDate time ${format.format(startDateTime)}'); // Print formatted startDate
-  DateTime TimeNow = DateTime.now();
-  print('Time now ${format.format(TimeNow)}'); // Print formatted TimeNow
-  if (startDateTime.isBefore(TimeNow) || !startDateTime.isAtSameMomentAs(TimeNow)) {
-    print('return o');
-    return 0;
-  }else{
-    print('return 1');
-    return 1;
-  }
-}
