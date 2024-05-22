@@ -98,13 +98,15 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             fontWeight: FontWeight.w300,
                                           ),
                                         ),
-                                         Text(
+                                        Text(
                                           AppLocalizations.of(context)!.reg,
                                           style: TextStyle(
                                             color: dimblack,
-                                            fontSize: 30.0,
+                                            fontSize: 28.0,
                                             fontWeight: FontWeight.bold,
                                           ),
+                                          overflow: TextOverflow.ellipsis, // Handle overflow
+                                          maxLines: 1, // Ensure the text stays on one line
                                         ),
                                         const SizedBox(height: 15.0),
                                         TextFormField(

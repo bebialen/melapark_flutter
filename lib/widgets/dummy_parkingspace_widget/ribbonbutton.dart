@@ -16,17 +16,21 @@ class RibbonButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        padding: EdgeInsets.fromLTRB(10, 0, 50, 0),
         height: 22,
-        child: Center(
-          child: Text(text ,style: TextStyle(color: booking_white),),
-        ),
         decoration: BoxDecoration(
           color: booking_green,
           borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
           border: Border.all(color:booking_green ),
         ),
-        width: 145,
+        child: Center(
+          child: Text(text ,style: TextStyle(color: booking_white),
+            // overflow: TextOverflow.ellipsis, // Handle overflow
+            // maxLines: 1, // Ensure the text stays on one line
+          ),
+        ),
       ),
     );
   }
 }
+
