@@ -72,9 +72,11 @@ class AuthenticationBloc
         // emit(AuthLoggedIn(dataState.data!));
         event.callback();
       } else if (dataState is DataFailed) {
+        event.errorCallback();
         // emit(AuthError(dataState.error!));
       }
     } catch (e) {
+      event.errorCallback();
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
       //     error: 'An error occurred during app login.')));

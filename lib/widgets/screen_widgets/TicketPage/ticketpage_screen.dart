@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
 
 import '../../../blocks/getmybookingdetail/mybookingdetail_bloc.dart';
@@ -10,6 +11,7 @@ import '../../../core/constants/Ui_Colors.dart';
 import '../../../injection_container.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'customBottom_TicketPageBar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
@@ -43,7 +45,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       child: Scaffold(
         backgroundColor: background_lightGrey,
         appBar: CustomAppBar(
-          title: 'Booking Details',
+          title: AppLocalizations.of(context)!.bookDet,
           backgroundColor: background_lightGrey,
           arrowColor: booking_white,
           titleColor: booking_white,

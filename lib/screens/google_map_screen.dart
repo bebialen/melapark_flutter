@@ -11,9 +11,11 @@ import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_event.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
 import 'package:winpark/core/constants/constants.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({Key? key}) : super(key: key);
@@ -41,19 +43,24 @@ class _MapScreenState extends State<MapScreen> {
     String placeType;
     switch (index) {
       case 0:
-        placeType = "custom_data";
+        placeType =AppLocalizations.of(context)!.
+        cusData;
         break;
       case 1:
-        placeType = "atm";
+        placeType = AppLocalizations.of(context)!.
+        atm;
         break;
       case 2:
-        placeType = "charging_station";
+        placeType = AppLocalizations.of(context)!.
+        chargingStation;
         break;
       case 3:
-        placeType = "gas_station";
+        placeType = AppLocalizations.of(context)!.
+        gasStation;
         break;
       default:
-        placeType = "custom_data";
+        placeType =AppLocalizations.of(context)!.
+        cusData;
     }
 
     getPlacesFromAPI(placeType, latitude, longitude);
@@ -86,7 +93,7 @@ class _MapScreenState extends State<MapScreen> {
       });
     } else {
       // If the server returns an error response, throw an exception
-      throw Exception('Failed to load places');
+      throw Exception(placeFail);
     }
   }
 
@@ -151,7 +158,7 @@ class _MapScreenState extends State<MapScreen> {
                             right: 4,
                             child: Row(
                               children: [
-                                const Text('List'),
+                                const Text(list),
                                 SwitchExample(
                                   defaultValue: isMapVisible,
                                   onChanged: (value) {
@@ -173,22 +180,26 @@ class _MapScreenState extends State<MapScreen> {
               builder: (context, parkingSpaceState) {
                 if (parkingSpaceState is RemoteParkingspaceDone) {
                   return BottomNavigationBar(
-                    items: const <BottomNavigationBarItem>[
+                    items:  <BottomNavigationBarItem>[
                       BottomNavigationBarItem(
                         icon: Icon(Icons.data_usage),
-                        label: 'Custom Data',
+                        label: AppLocalizations.of(context)!.
+                        cusData,
                       ),
                       BottomNavigationBarItem(
                         icon: Icon(Icons.local_atm),
-                        label: 'ATM',
+                        label:AppLocalizations.of(context)!.
+                        atm,
                       ),
                       BottomNavigationBarItem(
                         icon: Icon(Icons.electric_car),
-                        label: 'EV Charging',
+                        label: AppLocalizations.of(context)!.
+                        evCharge,
                       ),
                       BottomNavigationBarItem(
                         icon: Icon(Icons.local_gas_station),
-                        label: 'Fuel Station',
+                        label: AppLocalizations.of(context)!.
+                        fuelStation,
                       ),
                     ],
                     currentIndex: _selectedIndex,

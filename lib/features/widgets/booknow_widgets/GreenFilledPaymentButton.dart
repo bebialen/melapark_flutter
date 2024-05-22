@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class ConfirmPayButton extends StatelessWidget {
@@ -26,7 +27,7 @@ class ConfirmPayButton extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    confirmPay,
+                    AppLocalizations.of(context)!.confirmPay,
                     style: TextStyle(
                       color: booking_white,
                       fontFamily: 'Montserrat',

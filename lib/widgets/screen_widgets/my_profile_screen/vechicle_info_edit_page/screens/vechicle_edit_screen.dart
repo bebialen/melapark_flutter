@@ -10,12 +10,14 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import '../../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../../../../../blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
 import '../../../../../models/get_vehicledetails_model.dart';
 import '../widgets/drop_down.dart';
 import '../widgets/vehicle_number_textfield.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
@@ -44,7 +46,8 @@ class _ChangeVehicleDetailsWidgetState
     return Column(
       children: [
         const SizedBox(height: 5),
-        const Center(child: Text("Select a vehicle to Edit")),
+         Center(child: Text(AppLocalizations.of(context)!.
+         vehSel)),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -141,7 +144,8 @@ class _ChangeVehicleDetailsWidgetState
               },
               icon: const Icon(Icons.add),
             ),
-            const Text('Click here to add new vehicle')
+             Text(AppLocalizations.of(context)!.
+             addVehicle)///
           ],
         ),
         if (showBottomWidget) buildBottomWidget(saveVehDetailsBloc),
@@ -150,14 +154,29 @@ class _ChangeVehicleDetailsWidgetState
   }
 
   Widget buildBottomWidget(RemoteSaveVehicleDetailsBloc saveVehDetailsBloc) {
-    var vehicleType = ['Select a vehicle Type', 'Car'];
+     // var vehicleType = [AppLocalizations.of(context)!.
+     // vehSelType,AppLocalizations.of(context)!.
+     // car];//
+    // var vehicleSegment = [
+    //   AppLocalizations.of(context)!.
+    //   vehSeg,
+    //   AppLocalizations.of(context)!.
+    //   hatchBack,
+    //   AppLocalizations.of(context)!.
+    //   suv,
+    //   AppLocalizations.of(context)!.
+    //   sed
+    // ];//
+    var vehicleType = [AppLocalizations.of(context)!.
+     vehSelType, 'Car'];
     var vehicleSegment = [
-      'Select Vehicle Segment',
+    AppLocalizations.of(context)!.
+       vehSeg,
       'Hatchback',
       'SUV',
       'Sedan'
     ];
-
+//
     TextEditingController controller1 =
         TextEditingController(text: initialControllerText1);
     TextEditingController controller2 =
@@ -176,8 +195,10 @@ class _ChangeVehicleDetailsWidgetState
               RoundedDropdownField(
                   items: vehicleType,
                   value: saveVehDetailsBloc.vehtype ?? vehicleType[0],
-                  labelText: 'Vehicle Type',
-                  hintText: 'Select',
+                  labelText:AppLocalizations.of(context)!.
+                  vehType,//
+                  hintText:AppLocalizations.of(context)!.
+                  select,//
                   onChanged: (newValue) {
                     context
                         .read<RemoteSaveVehicleDetailsBloc>()
@@ -186,21 +207,25 @@ class _ChangeVehicleDetailsWidgetState
                   validator: (value) {
                     if (value == null ||
                         value.isEmpty ||
-                        value == "Select a vehicle Type") {
-                      return "Please select vehicle type";
+                        value == AppLocalizations.of(context)!.vehSelType) {
+                      return AppLocalizations.of(context)!.
+                      vehType;//
                     }
                     return null;
                   }),
               RoundedDropdownField(
                 items: vehicleSegment,
                 value: saveVehDetailsBloc.segment ?? vehicleSegment[0],
-                labelText: 'Segment',
-                hintText: 'Select',
+                labelText: AppLocalizations.of(context)!.
+                seg,
+                hintText: AppLocalizations.of(context)!.
+                select,
                 validator: (value) {
                   if (value == null ||
                       value.isEmpty ||
-                      value == "Select Vehicle Segment") {
-                    return "Please select vehicle segment";
+                      value == AppLocalizations.of(context)!.
+                      vehSeg) {
+                    return AppLocalizations.of(context)!.plVehSeg;//
                   }
                   return null;
                 },
@@ -245,7 +270,8 @@ class _ChangeVehicleDetailsWidgetState
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('Set As Default'),
+               Text(AppLocalizations.of(context)!.
+              setDef),//
               const SizedBox(width: 185),
               SwitchExample(
                   defaultValue:
@@ -262,7 +288,8 @@ class _ChangeVehicleDetailsWidgetState
           Column(
             children: [
               const SizedBox(height: 10),
-              const Text('Are You the Owner?'),
+               Text(AppLocalizations.of(context)!.
+              own),//
               const SizedBox(height: 10),
               ToggleSwitch(
                 initialLabelIndex: saveVehDetailsBloc.isowner,
@@ -276,7 +303,9 @@ class _ChangeVehicleDetailsWidgetState
                 inactiveBgColor: booking_grey,
                 inactiveFgColor: booking_white,
                 totalSwitches: 2,
-                labels: const ['No', 'Yes'],
+                labels:  [AppLocalizations.of(context)!.
+                smallNo, AppLocalizations.of(context)!.
+                smallYes],//
                 radiusStyle: true,
                 onToggle: (index) {
                   context

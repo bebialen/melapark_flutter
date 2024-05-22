@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/notification.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DateWidget extends StatefulWidget {
   DateWidget({Key? key, required this.date, required this.isSelected})

@@ -17,11 +17,13 @@ import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/getparkingslist_model.dart'
     as ParkingsListResponse;
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/ribbonbutton.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_state.dart';
@@ -79,8 +81,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               return const Center(child: Icon(Icons.refresh));
             }
             if (state is RemoteGetParkingsListDone) {
-              final valueServices =
-                  state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].vas;
+              final valueServices = state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex].vas;
               final parking =
               state.getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
               final vasList = valueServices.split(',');
@@ -108,8 +109,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const SizedBox(width: 8),
-                          const Text(
-                            'About',
+                           Text(
+                             AppLocalizations.of(context)!.
+                             about,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
@@ -119,7 +121,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           Visibility(
                             visible: widget.organization?.reservation != 0,
                             child: RibbonButton(
-                              text: 'Book now',
+                              text: AppLocalizations.of(context)!.
+                              bookNow,
                               onTap: () {
                                 final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
                                 final parkingSpace = parkingSpaces[selectedIndex];
@@ -159,12 +162,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              const Row(
+                               Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 children: [
                                   SizedBox(width: 5),
                                   Text(
-                                    'Value added services',
+                                    AppLocalizations.of(context)!.vat,
                                     overflow: TextOverflow.clip,
                                     style: TextStyle(fontWeight: FontWeight.bold),
                                   ),
@@ -200,7 +203,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 ),
               );
             }
-            return const SizedBox(child: Text('No profile Details available'));
+            return  SizedBox(child: Text(AppLocalizations.of(context)!.
+            noProfile));
           },
         ),
 
@@ -272,7 +276,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                     parkingSpaces[selectedIndex].longitude ??
                                         0.0;
                                 MapsLauncher.launchCoordinates(
-                                    lat, lng, 'Your Destination is here');
+                                    lat, lng, AppLocalizations.of(context)!.
+                                destination);
                               },
                               iconSize: 15,
                               icon: const Icon(Icons.location_on),
@@ -298,8 +303,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             size: 15,
                           ),
                           const SizedBox(width: 3),
-                          const Text(
-                            'Timing 24/7',
+                           Text(AppLocalizations.of(context)!.
+                          timing,
                             style: TextStyle(
                               color: booking_white,
                               fontSize: 10,
@@ -323,8 +328,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   ),
                 );
               }
-              return const SliverToBoxAdapter(
-                  child: Text('No profile Details available'));
+              return  SliverToBoxAdapter(
+                  child: Text(AppLocalizations.of(context)!.
+                  noProfile));
             },
           ),
           BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
@@ -379,7 +385,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       double lng =
                                           parkingSpace.longitude ?? 0.0;
                                       MapsLauncher.launchCoordinates(
-                                          lat, lng, 'Your Destination is here');
+                                          lat, lng,AppLocalizations.of(context)!.
+                                      destination);
                                     },
                                     icon: const Icon(Icons.location_on),
                                   ),
@@ -431,8 +438,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 const SizedBox(height: 10),
                                 Text(
                                   parkingSpace.availability != 0
-                                      ? 'Available'
-                                      : 'Full',
+                                      ? AppLocalizations.of(context)!.
+                                  available
+                                      : AppLocalizations.of(context)!.
+                                  full,
                                   style: TextStyle(
                                       fontStyle: FontStyle.italic,
                                       color: parkingSpace.availability != 0
@@ -457,8 +466,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   ),
                 );
               }
-              return const SliverToBoxAdapter(
-                child: Text('No profile Details available'),
+              return  SliverToBoxAdapter(
+                child: Text(AppLocalizations.of(context)!.
+                noProfile),
               );
             },
           )
@@ -489,12 +499,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(left: 10),
                       child: Text(
-                        'Parking not available.',
-                        style: TextStyle(
+                        AppLocalizations.of(context)!.
+                        noParkAv,                        style: TextStyle(
                             color: booking_white,
                             fontSize: 14,
                             fontFamily: 'Segoe UI'),
@@ -506,8 +516,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text(
-                      'CLOSE',
+                    child:  Text(
+                      AppLocalizations.of(context)!.
+                      close,
                       style: TextStyle(
                           color: green_light,
                           fontSize: 14,

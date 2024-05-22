@@ -8,6 +8,7 @@ import 'package:winpark/models/booking_detail_model.dart';
 import 'package:winpark/widgets/screen_widgets/emptywidget.dart';
 
 import '../core/constants/router_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 const space_md = SizedBox(height: 15);
 
@@ -23,7 +24,7 @@ class BookingListWidget extends StatelessWidget {
     if (bookingDetailsApiResponse?.bookingDetails.isEmpty ?? true) {
       // If bookingDetails is empty, show the EmptyWidget
       return EmptyWidget(
-        title: Nobookings,
+        title: AppLocalizations.of(context)!.nobookings,
         image: Image.asset(
           'assets/images/nobookingimg.png',), // Provide actual path
       );
@@ -84,11 +85,11 @@ class BookingListWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Positioned(
+                     Positioned(
                         top: 25,
                         right: 130,
                         child: Text(
-                          slotNo,
+                          AppLocalizations.of(context)!.slotNo,
                         )),
                     Positioned(
                       bottom: 7,

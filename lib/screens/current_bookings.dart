@@ -8,6 +8,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/widgets/custom_list.dart';
 import 'package:winpark/widgets/screen_builder.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../core/constants/text_constants.dart';
 
@@ -18,7 +19,7 @@ class DailyBookings extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<RemoteBookingsBloc>(
       create: (context) => sl()..add(const GetBookings()),
-      child: const Scaffold(
+      child:  Scaffold(
         body: Column(
             // decoration:
             //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
@@ -29,7 +30,7 @@ class DailyBookings extends StatelessWidget {
                     pageTitle: Row(
                       children: [
                         Text(
-                          currentBooking,
+                          AppLocalizations.of(context)!.currentBooking,
                           style: TextStyle(color: booking_white),
                         ),
                       ],

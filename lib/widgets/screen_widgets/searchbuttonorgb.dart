@@ -1,3 +1,5 @@
+import 'package:winpark/core/constants/text_constants.dart';
+
 import '../../blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import '../../models/GetProfileDetails.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +13,7 @@ import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';
 class SearchOrganizations extends StatefulWidget {
@@ -45,7 +48,8 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
                 controller: _controller,
                 onChanged: _filterOptions,
                 decoration: InputDecoration(
-                  hintText: 'Search here',
+                  hintText: AppLocalizations.of(context)!.
+                  searchHere,
                   prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(0),

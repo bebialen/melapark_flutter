@@ -1,27 +1,28 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
 import '../../../widgets/screen_widgets/buttons/default_pillbutton.dart';
 
 
-List<Widget> booking = <Widget>[
-  Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
-    child: const Text(
-      bookNow,
-      style: TextStyle(fontSize: 15),
-    ),
-  ),
-  Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
-    child: const Text(
-      bookLater,
-      style: TextStyle(fontSize: 15),
-    ),
-  ),
-];
+// List<Widget> booking = <Widget>[
+//   Padding(
+//     padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+//     child:  Text(
+//       AppLocalizations.of(context)!.bookNow,
+//       style: TextStyle(fontSize: 15),
+//     ),
+//   ),
+//   Padding(
+//     padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+//     child:  Text(
+//       AppLocalizations.of(context)!.bookLater,
+//       style: TextStyle(fontSize: 15),
+//     ),
+//   ),
+// ];
 
 class ToggleButtonsSample extends StatefulWidget {
   final void Function(int)? onIndexChanged;
@@ -67,7 +68,22 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                       selectedColor: booking_white,
                       fillColor: booking_green,
                       isSelected: _selectedBooking,
-                      children: booking,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+                          child:  Text(
+                            AppLocalizations.of(context)!.bookNow,
+                            style: TextStyle(fontSize: 15),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 5),
+                          child:  Text(
+                            AppLocalizations.of(context)!.bookLater,
+                            style: TextStyle(fontSize: 15),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),

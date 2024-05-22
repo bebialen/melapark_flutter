@@ -5,6 +5,7 @@ import 'package:introduction_screen/introduction_screen.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -47,11 +48,11 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         freeze: true,
         pages: [
           PageViewModel(
-            title: easyParking,
+            title: AppLocalizations.of(context)!.easyParking,
             image: _buildImage(AssetsConstants.parking),
             decoration: pageDecoration,
-            bodyWidget: const Text(
-              parkVehicle,
+            bodyWidget:  Text(
+              AppLocalizations.of(context)!.parkVehicle,
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -59,11 +60,11 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
             ),
           ),
           PageViewModel(
-            title: vat,
+            title: AppLocalizations.of(context)!.vat,
             image: _buildImage(AssetsConstants.services),
             decoration: pageDecoration,
-            bodyWidget: const Text(
-              para1,
+            bodyWidget:  Text(
+              AppLocalizations.of(context)!.para1,
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -71,11 +72,11 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
             ),
           ),
           PageViewModel(
-            title: easyPayment,
+            title: AppLocalizations.of(context)!.easyPayment,
             image: _buildImage(AssetsConstants.payment),
             decoration: pageDecoration,
-            bodyWidget: const Text(
-              para2,
+            bodyWidget:  Text(
+              AppLocalizations.of(context)!.para2,
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w500,
@@ -91,9 +92,9 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         showBackButton: false,
         //rtl: true, // Display as right-to-left
         back: const Icon(Icons.arrow_back),
-        skip: const Text(skip, style: TextStyle(fontWeight: FontWeight.w600)),
-        next: const Text(next, style: TextStyle(fontWeight: FontWeight.w600)),
-        done: const Text(done, style: TextStyle(fontWeight: FontWeight.w600)),
+        skip:  Text(AppLocalizations.of(context)!.skip, style: TextStyle(fontWeight: FontWeight.w600)),
+        next:  Text(AppLocalizations.of(context)!.next, style: TextStyle(fontWeight: FontWeight.w600)),
+        done:  Text(AppLocalizations.of(context)!.done, style: TextStyle(fontWeight: FontWeight.w600)),
         curve: Curves.fastLinearToSlowEaseIn,
         controlsMargin: const EdgeInsets.all(16),
         controlsPadding: kIsWeb

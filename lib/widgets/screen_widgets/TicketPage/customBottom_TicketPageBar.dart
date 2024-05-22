@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 
 class CustomBottomTicketPage extends StatelessWidget {
   @override
@@ -18,7 +20,8 @@ class CustomBottomTicketPage extends StatelessWidget {
             padding:
                 const EdgeInsets.only(left: 16.0), // Adjust padding as needed
             child: Text(
-              'Click to open',
+              AppLocalizations.of(context)!.
+              clickOpen,
               style: TextStyle(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
@@ -41,7 +44,8 @@ class CustomBottomTicketPage extends StatelessWidget {
             padding:
                 const EdgeInsets.only(right: 16.0), // Adjust padding as needed
             child: Text(
-              'Boom Barrier',
+              AppLocalizations.of(context)!.
+              boomBarrier,
               style: TextStyle(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,

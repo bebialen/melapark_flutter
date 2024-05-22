@@ -10,6 +10,7 @@ import 'package:winpark/models/getenterprisedetailsmodel.dart';
 import '../../core/constants/Ui_Colors.dart';
 import '../../core/constants/router_constants.dart';
 import 'package:winpark/widgets/screen_widgets/searchbuttonorg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../core/constants/text_constants.dart';
 
@@ -74,7 +75,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                       enterpriseNameController, // Use the controller here,
                   decoration: InputDecoration(
                     hintText: EnterpriseName ?? '',
-                    labelText: enterpriseName,
+                    labelText: AppLocalizations.of(context)!.enterpriseName,
                     hintStyle: const TextStyle(fontSize: 14),
                     filled: true,
                     fillColor: booking_white,
@@ -95,7 +96,8 @@ class ClickTextFieldOrg extends StatelessWidget {
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'The enterprise name cannot be empty';
+                      return AppLocalizations.of(context)!.
+                      emptyEntp;
                     }
                     return null;
                   },
@@ -124,7 +126,8 @@ class ClickTextFieldOrg extends StatelessWidget {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return 'The organization name cannot be empty';
+                      return AppLocalizations.of(context)!.
+                      orgEmpty;
                     }
                     return null;
                   },
@@ -134,7 +137,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                       organizationNameController, // Use the controller here
                   decoration: InputDecoration(
                     hintText: OrganizationName ?? '',
-                    labelText: organizationName,
+                    labelText: AppLocalizations.of(context)!.organizationName,
                     hintStyle: const TextStyle(fontSize: 14),
                     filled: true,
                     fillColor: booking_white,
@@ -159,7 +162,7 @@ class ClickTextFieldOrg extends StatelessWidget {
             const SizedBox(height: 20),
             _buildTextFormField(
               hintText: OrganizationEmail ?? '',
-              labelText: organizationEmail,
+              labelText: AppLocalizations.of(context)!.organizationEmail,
               controller: TextEditingController(text: OrganizationEmail ?? ''),
               onChanged: (String text) {
                 context
@@ -168,21 +171,23 @@ class ClickTextFieldOrg extends StatelessWidget {
               },
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'The organization email cannot be empty';
+                  return AppLocalizations.of(context)!.
+                  orgEmailEmpty;
                 }
                 final emailRegex = RegExp(
                   r'^[a-zA-Z0-9.a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9]+\.[a-zA-Z]+$',
                 );
                 if (!emailRegex.hasMatch(value)) {
-                  return 'Invalid email';
+                  return AppLocalizations.of(context)!.
+                  invalidEmail;
                 }
                 return null;
               },
             ),
             const SizedBox(height: 20),
             _buildTextFormField(
-              hintText: employeeId ?? '',
-              labelText: employeeIdLabel,
+              hintText: AppLocalizations.of(context)!.employeeId ?? '',
+              labelText: AppLocalizations.of(context)!.employeeIdLabel,
               controller: TextEditingController(text: EmployeeId ?? ''),
               onChanged: (String text) {
                 context

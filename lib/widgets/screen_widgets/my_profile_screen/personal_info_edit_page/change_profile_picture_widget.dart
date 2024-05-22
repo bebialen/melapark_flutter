@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -38,7 +39,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
             onPressed: () {
               pickImage();
             },
-            child: Text(profileChange),
+            child: Text(AppLocalizations.of(context)!.profileChange),
           ),
         ],
       ),
@@ -60,7 +61,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       // Notify the parent widget of the new image
       widget.onImageChanged(imageFile);
     } catch (e) {
-      print('$profileChangeFailed $e');
+      print('${AppLocalizations.of(context)!.profileChangeFailed}$e');
     }
   }
 }

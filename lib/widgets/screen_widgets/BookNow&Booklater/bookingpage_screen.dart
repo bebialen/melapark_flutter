@@ -36,6 +36,7 @@ import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 enum PaymentType {
   UPI,
@@ -137,29 +138,31 @@ class _BookingPageState extends State<BookingPage>
     super.dispose();
   }
 
-  setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
-    Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails.firstWhere((element) => element.isPrimary == 1);
-    print('typeDef----${preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType)}');
-    Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType);
+  // setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
+  //   Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails.firstWhere((element) => element.isPrimary == 1);
+  //   Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(primaryVehicle.vehicleType);
+  //   if (typeDef != null ) {
+  //     setState(() {
+  //       selectedUnitPrice = typeDef.unitForInitialDuration.price;
+  //       _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+  //       _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
+  //     });
+  //   }
+  // }
 
-    if (typeDef != null) {
-      setState(() {
-        selectedUnitPrice = typeDef.unitForInitialDuration.price;
-        _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-        _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
-      });
-    }
-    // if (typeDef != null && typeDef == widget.vehicleType.replaceAll('"', '')) {
-    //   setState(() {
-    //     print('im here');
-    //     selectedUnitPrice = typeDef.unitForInitialDuration.price;
-    //     _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-    //     _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
-    //   });
-    // }
+  setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse, String? selectedVehicleType) {
 
-    else {
-      overBookingdialogBox(context,vehicleNotApplicable);
+    Vehicle? selectedVehicle = preBookDetailsApiResponse?.vehicleDetails.firstWhereOrNull((vehicle) => vehicle.vehicleType == selectedVehicleType);
+    if (selectedVehicle != null) {
+      Vehicle primaryVehicle = selectedVehicle;
+      Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details.typeDefByVehType(selectedVehicleType!);
+      if (typeDef != null) {
+        setState(() {
+          selectedUnitPrice = typeDef.unitForInitialDuration.price;
+          _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+          _unitType = preBookDetailsApiResponse?.getTariff?.tariffunit;
+        });
+      }
     }
   }
 
@@ -185,23 +188,38 @@ class _BookingPageState extends State<BookingPage>
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {
+            final List<Vehicle>? vehicleDetails = state
+                .preBookDetailsApiResponse?.vehicleDetails;
+            String? selectedVehicleType; // Declare a variable to store the selected vehicle type
+            bool conditionSatisfied = false;
 
-            if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
-              setInitialState(state.preBookDetailsApiResponse);
+            if (vehicleDetails != null) {
+              while (!conditionSatisfied) {
+                for (var vehicleDetail in vehicleDetails) {
+                  String? vehicleType = vehicleDetail.vehicleType;
+                  print('widget.vehicleType-----${widget.vehicleType.replaceAll('"', '')}');
+                  print('vehicleType.contains-----${vehicleType.contains(
+                      widget.vehicleType.replaceAll('"', ''))}');
+                  if (vehicleType.contains(
+                      widget.vehicleType.replaceAll('"', ''))) {
+                    selectedVehicleType =
+                        vehicleType; // Store the selected vehicle type
+                    conditionSatisfied = true;
+                    break;
+                  }
+                }
+                if (!conditionSatisfied) {
+                  context.pushNamed(RouterPath.editVehicle);
+                  WidgetsBinding.instance?.addPostFrameCallback((_) {
+                    overBookingdialogBox(context, noVehicle);
+                  });
+                  break;
+                }
+              }
+              if (conditionSatisfied && selectedVehicleType != null) {
+                setInitialState(state.preBookDetailsApiResponse, selectedVehicleType);
+              }
             }
-            // else if(state.preBookDetailsApiResponse?.vehicleDetails != widget.vehicleType.replaceAll('"', '')){
-            //   context.pushNamed(RouterPath.profilePage);
-            //   WidgetsBinding.instance?.addPostFrameCallback((_) {
-            //     overBookingdialogBox(context, changeVehicleType);
-            //   });
-            // }
-            // else {
-            //   context.pushNamed(RouterPath.editVehicle);
-            //   WidgetsBinding.instance?.addPostFrameCallback((_) {
-            //     overBookingdialogBox(context, noVehicle);
-            //   });
-            // }
-
           }
         }, builder: (_, state) {
           if (state is PrebookDetailsLoading) {
@@ -212,15 +230,15 @@ class _BookingPageState extends State<BookingPage>
           }
           if (state is PrebookDetailsDone) {
             if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
-              _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere((vehicle) => vehicle == 1,
-                      orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first);
-              // _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
-              //       (vehicle) => vehicle.id == 1 && vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
-              //   orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
-              //         (vehicle) => vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
-              //     orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first,
-              //   ),
-              // );
+              // _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere((vehicle) => vehicle == 1,
+              //         orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first);
+              _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
+                    (vehicle) => vehicle.id == 1 && vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
+                orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.firstWhere(
+                      (vehicle) => vehicle.vehicleType == widget.vehicleType.replaceAll('"', ''),
+                  orElse: () => state.preBookDetailsApiResponse!.vehicleDetails.first,
+                ),
+              );
 
 
               return SingleChildScrollView(
@@ -229,14 +247,13 @@ class _BookingPageState extends State<BookingPage>
                     BlocListener<BookingStartedBloc, BookingStartedState>(
                       listener: (context, state) async {
                         if (state is BookingStartedError) {
-                          print(
-                              'in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
+                          print('in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
                         }
                         if (state is BookingStartedLoading) {
                           Icons.refresh;
                         }
                         if (state is BookingStartedDone) {
-                          bookingDialog(bookingStarted);
+                          bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                           await Future.delayed(Duration(milliseconds: 200));
                           Navigator.pop(context);
                           if (state.bookingStartedApiResponse
@@ -253,7 +270,7 @@ class _BookingPageState extends State<BookingPage>
                             handleStartedPayment(paymentid ?? 0, bookingid);
                           } else {
                             overBookingdialogBox(
-                                context, bookingAlreadyExist);
+                                context, AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -291,11 +308,11 @@ class _BookingPageState extends State<BookingPage>
                         const SizedBox(
                           height: 5,
                         ),
-                        const Padding(
+                         Padding(
                           padding: EdgeInsets.only(left: 20),
                           child: Align(
                             alignment: Alignment.centerLeft,
-                            child: Text(selectVehicle),
+                            child: Text(AppLocalizations.of(context)!.selectVehicle),
                           ),
                         ),
                         const SizedBox(
@@ -365,7 +382,7 @@ class _BookingPageState extends State<BookingPage>
                         combineDateTime(_selectedDate, _selectedTime)!
                                 .isBefore(getNearestFutureMultipleOfFifteen(
                                     DateTime.now()))
-                            ? const Text(bookingDenied)
+                            ?  Text(AppLocalizations.of(context)!.bookingDenied)
                             : Padding(
                                 padding: const EdgeInsets.only(left: 7.5),
                                 child: Row(
@@ -381,8 +398,8 @@ class _BookingPageState extends State<BookingPage>
                                         });
                                       },
                                     ),
-                                    const Text(
-                                      iAgree,
+                                     Text(
+                                      AppLocalizations.of(context)!.iAgree,
                                       style: TextStyle(
                                           color: dimblack,
                                           fontSize: 11,
@@ -393,8 +410,8 @@ class _BookingPageState extends State<BookingPage>
                                         context.pushNamed(
                                             RouterPath.termsNConditions);
                                       },
-                                      child: const Text(
-                                        tnc,
+                                      child:  Text(
+                                        AppLocalizations.of(context)!.tnc,
                                         style: TextStyle(
                                           color: booking_green,
                                           fontWeight: FontWeight.bold,
@@ -537,7 +554,7 @@ class _BookingPageState extends State<BookingPage>
                           },
                           listener: (context, state) async {
                             if (state is BookingStartedDone) {
-                              bookingDialog(bookingStarted);
+                              bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                               await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingStartedApiResponse
@@ -552,7 +569,7 @@ class _BookingPageState extends State<BookingPage>
                                 handleStartedPayment(paymentid ?? 0, bookingid);
                               } else {
                                 overBookingdialogBox(
-                                    context, bookingAlreadyExist);
+                                    context, AppLocalizations.of(context)!.bookingAlreadyExist);
                               }
                             }
                           },

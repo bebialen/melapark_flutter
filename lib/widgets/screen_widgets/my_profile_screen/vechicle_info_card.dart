@@ -8,6 +8,7 @@ import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/default_pillbutton.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../core/constants/text_constants.dart';
 
@@ -29,9 +30,9 @@ class VehicleInfoCard extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child: const Row(
+              child:  Row(
                 children: <Widget>[
-                  Text(vehicleInfo),
+                  Text(AppLocalizations.of(context)!.vehicleInfo),
                 ],
               ),
             ),

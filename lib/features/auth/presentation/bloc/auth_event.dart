@@ -9,8 +9,9 @@ class CheckAuth extends AuthenticationEvent {}
 class LoginEvent extends AuthenticationEvent {
   final String phone;
   final Function callback;
+  final Function errorCallback;
 
-  LoginEvent(this.phone, this.callback);
+  LoginEvent(this.phone, this.callback, this.errorCallback);
 }
 
 class LogoutEvent extends AuthenticationEvent {}

@@ -32,6 +32,9 @@ import '../BookNow&Booklater/booknow_timeduration_widget.dart';
 import '../BookNow&Booklater/bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+
 enum PaymentType {
   UPI,
   Razorpay,
@@ -197,7 +200,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         Icons.refresh;
                       }
                       if (state is BookingExtendStartedDone) {
-                        bookingExtendStartedDialog(bookingStarted);
+                        bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingStarted);
                         await Future.delayed(Duration(milliseconds: 200));
                         Navigator.pop(context);
                         if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
@@ -205,10 +208,10 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                           paymentid = paymentId;
                           handleStartedPayment(paymentid ?? 0);
                         } else if(state.bookingExtendStartedApiResponse?.logCode == 5062){
-                          overBookingdialogBox(context,bookingDuplicate);
+                          overBookingdialogBox(context,AppLocalizations.of(context)!.bookingDuplicate);
                           print('bookingstarted for extend logcode:  ${state.bookingExtendStartedApiResponse?.logCode.toString()}');
                         } else if(state.bookingExtendStartedApiResponse?.logCode == 5063){
-                          overBookingdialogBox(context,parkingFull);
+                          overBookingdialogBox(context,AppLocalizations.of(context)!.parkingFull);
                         }
                       }
                     },
@@ -233,11 +236,11 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       const SizedBox(
                         height: 5,
                       ),
-                      const Padding(
+                       Padding(
                         padding: EdgeInsets.only(left: 20),
                         child: Align(
                           alignment: Alignment.centerLeft,
-                          child: Text(bookedVehicle),
+                          child: Text(AppLocalizations.of(context)!.bookedVehicle),
                         ),
                       ),
                       const SizedBox(
@@ -302,7 +305,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
 
                       combineDateTime(_selectedDate, _selectedTime)!.isBefore(
                           getNearestFutureMultipleOfFifteen(DateTime.now()))
-                          ? const Text(bookingDenied)
+                          ?  Text(AppLocalizations.of(context)!.bookingDenied)
                           : Padding(
                         padding: const EdgeInsets.only(left: 7.5),
                         child: Row(
@@ -317,8 +320,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 });
                               },
                             ),
-                            const Text(
-                              iAgree,
+                             Text(
+                              AppLocalizations.of(context)!.iAgree,
                               style: TextStyle(
                                   color: dimblack,
                                   fontSize: 11,
@@ -329,8 +332,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 context.pushNamed(
                                     RouterPath.termsNConditions);
                               },
-                              child: const Text(
-                                tnc,
+                              child:  Text(
+                                AppLocalizations.of(context)!.tnc,
                                 style: TextStyle(
                                   color: booking_green,
                                   fontWeight: FontWeight.bold,
@@ -397,9 +400,10 @@ class _BookingExtendPageState extends State<BookingExtendPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
-                      'Please accept the terms and conditions to proceed.',
+                      AppLocalizations.of(context)!.
+                      accTnC,
                       style: TextStyle(color: booking_white, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -408,8 +412,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text(
-                      'CLOSE',
+                    child:  Text(
+                      AppLocalizations.of(context)!.
+                      close,
                       style: TextStyle(color: green_light, fontSize: 12),
                     ),
                   ),
@@ -459,8 +464,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 paymentType = PaymentType.UPI;
                                 confirmPay(context);
                               },
-                              child: const Text(
-                                'UPI',
+                              child:  Text(
+                                AppLocalizations.of(context)!.
+                                upi,
                                 style: TextStyle(
                                   color: booking_green,
                                   fontSize: 16,
@@ -483,7 +489,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                               });
                             }
                             if (state is BookingExtendStartedDone) {
-                              bookingExtendStartedDialog(bookingStarted);
+                              bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingStarted);
                               await Future.delayed(Duration(milliseconds: 200));
                               Navigator.pop(context);
                               if (state.bookingExtendStartedApiResponse?.BookingExtendStartedData != null) {
@@ -497,7 +503,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             else if (state is BookingExtendStartedError) {
                               print('API Error: ${state.error}');
                             } else if (state is BookingExtendStartedLoading) {
-                              bookingExtendStartedDialog(bookingLoading);
+                              bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingLoading);
                             } else {
                               //overBookingdialogBox();
                             }
@@ -538,8 +544,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             paymentType = PaymentType.Razorpay;
                             confirmPay(context);
                           },
-                          child: const Text(
-                            'Netbanking/Credit/Dedit',
+                          child:  Text(
+                            AppLocalizations.of(context)!.
+                            optPay,
                             style: TextStyle(
                               color: booking_green,
                               fontSize: 16,
@@ -640,16 +647,19 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         case null:
           return "";
         case PaymentType.UPI:
-          return "UPI";
+          return AppLocalizations.of(context)!.
+          upi;
         case PaymentType.Razorpay:
-          return "Razorpay";
+          return AppLocalizations.of(context)!.
+      razorpay;
         case PaymentType.Free:
-          return "Free";
+          return AppLocalizations.of(context)!.
+      free;
       }
     }
-print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------paymentid:--${paymentid.toString()}-------duration:------${duration}');
+print('bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------paymentid:--${paymentid.toString()}-------duration:------${AppLocalizations.of(context)!.duration}');
     context.read<BookingExtendConfirmBloc>().add(PostBookingExtendConfirm(
-        widget.bookingId, razorpayid, paymentid.toString(), duration));
+        widget.bookingId, razorpayid, paymentid.toString(), AppLocalizations.of(context)!.duration));
   }
 
   void payThroughRazorPay(BuildContext context, int paymentid,
@@ -837,7 +847,8 @@ void overBookingdialogBox(BuildContext context, String message) {
                       Navigator.of(context).pop(); // Close the dialog
                     },
                     child: Text(
-                      'OK',
+                      AppLocalizations.of(context)!.
+                      ok,
                       textAlign: TextAlign.end,
                       style: TextStyle(color: booking_green),
                     ),

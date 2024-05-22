@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class DefaultPillButton extends StatelessWidget {
   DefaultPillButton({super.key});
@@ -19,7 +21,7 @@ class DefaultPillButton extends StatelessWidget {
         border: Border.all(color: pill), // Assuming light green color
       ),
       child: Text(
-        defaultpill,
+        AppLocalizations.of(context)!.defaultpill,
         style: TextStyle(color: booking_white),
       ),
     );
