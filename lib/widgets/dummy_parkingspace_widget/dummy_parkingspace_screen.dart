@@ -126,23 +126,16 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               onTap: () {
                                 final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
                                 final parkingSpace = parkingSpaces[selectedIndex];
+                                List<String> vehicleTypesList = parkingSpaces[selectedIndex].vehicleType;
+                                String vehicleTypesString = vehicleTypesList.join(',');
+                                print('vehicleType in dummy ${vehicleTypesList}');
                                 if (parkingSpace.availability != 0 ) {
                                   context.pushNamed(
                                     RouterPath.bookingPage,
                                     extra: widget.organization,
-                                    queryParameters: {
-                                      "parkingSpaceId": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[selectedIndex]
-                                          .parkingSpaceId,
-                                      "parkingSpaceName": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[selectedIndex]
-                                          .parkingSpaceName,
-                                      "vehicleType": state
-                                          .getParkingsListApiResponse
-                                          ?.parkingSpaces[selectedIndex]
-                                          .vehicleType
+                                    queryParameters: {"parkingSpaceId": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceId,
+                                      "parkingSpaceName": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceName,
+                                      "vehicleType": vehicleTypesString
                                     },
                                   );
                                 } else {
@@ -346,9 +339,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                 final parkingSpaces =
                     state.getParkingsListApiResponse!.parkingSpaces;
 
-                List<String> vehicleTypesList =
-                    parkingSpaces[selectedIndex].vehicleType;
-                print('parkingSpaces ------------${vehicleTypesList}');
+                List<String> vehicleTypesList = parkingSpaces[selectedIndex].vehicleType;
+
 
                 return SliverList(
                   delegate: SliverChildBuilderDelegate(

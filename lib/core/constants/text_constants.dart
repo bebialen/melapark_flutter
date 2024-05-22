@@ -110,7 +110,7 @@ const noOrg="Please add your organisation details in order to continue booking";
 const changeVehicleType="Please change the primary vehicle to another vehicle type";
 const bookCancel="Booking cancelled";
 const plVehSeg= "Please select vehicle segment";
-
+const parkingSuccess="Parking space is booked successfully";
 //BookLater DateTime Widget
 const selectDate= "Select date";
 const bookingDate="Booking date";
@@ -291,6 +291,8 @@ const dur= "Duration:";
 const hrs= "hrs";
 //TicketPageScreen
 const bookDet= "Booking Details";
+const parkingSlot="Parkingslot will be assigned at";
+const gate="gate";
 //ClickTextOrgField
 const emptyEntp= "The enterprise name cannot be empty";
 const orgEmpty= "The organization name cannot be empty";

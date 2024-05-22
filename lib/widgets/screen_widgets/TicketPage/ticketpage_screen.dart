@@ -89,11 +89,6 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
         : null;
 
-    print('bookingDetail -----------:${bookingDetail}');
-    print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
-    print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
-
-    // Await here if you have any asynchronous operations
 
     return TicketLayoutWidget(
       isActive: bookingDetail!.isActive ?? 0,
@@ -102,6 +97,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       cancelTime:bookingDetail.cancelTime ?? 0,
       isCancelled: widget.isCancelled,
       isExtend: widget.isExtend ?? false,
+      isExtended:bookingDetail.isExtended ?? 0,
       razorpayId: bookingDetail?.payId?.toString() ?? '',
       bookingId: widget.bookingId ?? '',
       paymentID: bookingDetail?.paymentId?.toString() ?? '',
