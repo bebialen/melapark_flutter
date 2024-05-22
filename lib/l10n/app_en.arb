@@ -202,6 +202,7 @@
 "actBook": "Active booking is available for this organization",
 "plVehSeg": "Please select vehicle segment",
 "valNum": "Please enter a valid number",
-"extendCharge": "Extend Charge"
+"extendCharge": "Extend Charge",
+"registerUserExist": "The number is already registered, Please confirm if you want to proceed with the login"
   }
   
