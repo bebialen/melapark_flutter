@@ -71,7 +71,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: List.generate(
                   (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-                  (index) => GFButton(
+                      (index) => Padding(
+                    padding: const EdgeInsets.only(right: 8.0, left: 2.0),
+                    child: GFButton(
+                    // (index) => GFButton(
                       onPressed: () {
                         GetOrgDetailsModel org =
                             widget.getOrgDetailsApiResponse!.orgDetails[index];
@@ -120,6 +123,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           : GFButtonType.outline,
                       color: booking_green),
                 ),
+                ),
               ),
             ),
             Container(
@@ -143,7 +147,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                    Text((AppLocalizations.of(context)!.clickAddOrg),
                       style: TextStyle(
                         color: green,
-                      ))
+                      ),
+                     maxLines: 1, // Limit to 1 line
+                     overflow: TextOverflow.ellipsis, // or TextOverflow.fade or TextOverflow.clip
+                   )
                 ],
               ),
             ),
