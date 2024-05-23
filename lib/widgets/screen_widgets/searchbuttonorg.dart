@@ -3,12 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
 import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/models/getcompanydetailsmodel.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../models/getenterprisedetailsmodel.dart';
 
 class SearchBarApp extends StatefulWidget {
@@ -38,24 +34,22 @@ class _SearchBarAppState extends State<SearchBarApp> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Material(
-              child: TextFormField(
-                controller: _controller,
-                onChanged: (_) {
-                  setState(() {}); // Trigger rebuild to update filtered list
-                },
-                decoration: InputDecoration(
-                  hintText: AppLocalizations.of(context)!.
-                  searchHere,
-                  prefixIcon: const Icon(Icons.search),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(0),
-                    borderSide: const BorderSide(color: background_black),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 15, // Adjust the vertical padding as needed
-                    horizontal: 20, // Adjust the horizontal padding as needed
-                  ),
+            TextFormField(
+              controller: _controller,
+              onChanged: (_) {
+                setState(() {}); // Trigger rebuild to update filtered list
+              },
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.
+                searchHere,
+                prefixIcon: const Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(0),
+                  borderSide: const BorderSide(color: background_black),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 15, // Adjust the vertical padding as needed
+                  horizontal: 20, // Adjust the horizontal padding as needed
                 ),
               ),
             ),
@@ -66,23 +60,21 @@ class _SearchBarAppState extends State<SearchBarApp> {
                 builder: (_context, state) {
                   _filteredOrganizations =
                       _filterOrganizations(state.getEnterpriseDetailsApiResponse?.organizations ?? []);
-                  return Material(
-                    child: ListView.separated(
-                      itemCount: _filteredOrganizations?.length ?? 0,
-                      separatorBuilder: (context, index) => const Divider(
-                        height: 0.5, // Specify the height of the divider
-                      ), // Add a divider between each item
-                      itemBuilder: (__context, index) {
-                        return Material(
-                          child: ListTile(
-                            onTap: () {
-                              context.pop(_filteredOrganizations?[index]);
-                            },
-                            title: Text(_filteredOrganizations?[index].orgname ?? ''),
-                          ),
-                        );
-                      },
-                    ),
+                  return ListView.separated(
+                    itemCount: _filteredOrganizations?.length ?? 0,
+                    separatorBuilder: (context, index) => const Divider(
+                      height: 0.5, // Specify the height of the divider
+                    ), // Add a divider between each item
+                    itemBuilder: (__context, index) {
+                      return ListTile(
+                        onTap: () {
+                          context.pop(_filteredOrganizations?[index]);
+                        },
+                        title: Text(_filteredOrganizations?[index].orgname ?? '',
+                        ),
+                        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor),
+                      );
+                    },
                   );
                 },
               ),

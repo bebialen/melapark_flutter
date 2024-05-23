@@ -43,6 +43,7 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(
       key: _scaffoldKey,
       extendBody: true,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Column(children: [
         Expanded(
             flex: 1,
@@ -60,9 +61,10 @@ class ProfilePage extends StatelessWidget {
                 child: _buildBody(context)))
       ]),
       drawer: Container(
-        color: booking_white,
+        color: Theme.of(context).scaffoldBackgroundColor,
         width: MediaQuery.of(context).size.width * 0.8, // Adjust the width as needed
         child: Drawer(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
             children: [
@@ -70,12 +72,13 @@ class ProfilePage extends StatelessWidget {
                 leading: Image.asset(
                   'assets/images/invite_frnd_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                   width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                  height: 24,
+                  color: Theme.of(context).hoverColor,// Adjust the height as needed
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.inviteFriends,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     // fontWeight: FontWeight.bold,
@@ -93,14 +96,15 @@ class ProfilePage extends StatelessWidget {
               const Divider(), // Add a divider
               ListTile(
                 leading: Image.asset(
-                  'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                  width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                    'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                    width: 24, // Adjust the width as needed
+                    height: 24,
+                    color: Theme.of(context).hoverColor// Adjust the height as needed
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.myBooking,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //     fontWeight: FontWeight.bold,
@@ -118,14 +122,15 @@ class ProfilePage extends StatelessWidget {
               const Divider(), // Add a divider
               ListTile(
                 leading: Image.asset(
-                  'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                  width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                    'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                    width: 24, // Adjust the width as needed
+                    height: 24, // Adjust the height as needed
+                    color: Theme.of(context).hoverColor
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.feedback,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -135,16 +140,18 @@ class ProfilePage extends StatelessWidget {
               const Divider(), // Add a divider
               ListTile(
                 leading: Image.asset(
-                  'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                  width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                    'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                    width: 24, // Adjust the width as needed
+                    height: 24, // Adjust the height as needed
+                    color: Theme.of(context).hoverColor
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.supportCall,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
+
                     //    fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -155,14 +162,15 @@ class ProfilePage extends StatelessWidget {
               const Divider(), // Add a divider
               ListTile(
                 leading: Image.asset(
-                  'assets/images/info_icon.png',
-                  width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                    'assets/images/info_icon.png',
+                    width: 24, // Adjust the width as needed
+                    height: 24, // Adjust the height as needed
+                    color: Theme.of(context).hoverColor
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.about,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -179,14 +187,15 @@ class ProfilePage extends StatelessWidget {
               const Divider(), // Add a divider
               ListTile(
                 leading: Image.asset(
-                  'assets/images/logout_icon.png',
-                  width: 24, // Adjust the width as needed
-                  height: 24, // Adjust the height as needed
+                    'assets/images/logout_icon.png',
+                    width: 24, // Adjust the width as needed
+                    height: 24, // Adjust the height as needed
+                    color: Theme.of(context).hoverColor
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.logout,
                   style: TextStyle(
-                    color: background_black,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
                     fontSize: 14,
                     //    fontWeight: FontWeight.bold,
@@ -233,7 +242,7 @@ class ProfilePage extends StatelessWidget {
                 child: Text(
                   AppLocalizations.of(context)!.no,
                   style: TextStyle(
-                    color: booking_green,
+                    color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat',
                   ),
                 ),
@@ -245,7 +254,7 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
                     style: TextStyle(
-                      color: booking_green,
+                      color: Theme.of(context).primaryColor,
                       fontFamily: 'Montserrat',
                     )),
               ),

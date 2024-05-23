@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,7 +9,6 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../../core/constants/text_constants.dart';
 
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
@@ -59,7 +57,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
     final String? phoneNumber = widget.extraData?['phone'];
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: booking_white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: booking_white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: booking_green),
@@ -93,18 +91,18 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                 children: [
                   Text(
                     AppLocalizations.of(context)!.verificationCode,
-                    style: const TextStyle(
+                    style:  TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
-                        color: dimblack),
+                        color: Theme.of(context).primaryColor),
                   ),
                   const SizedBox(height: 0),
                   Text(
                     '${AppLocalizations.of(context)!.verificationCodeSent}$phoneNumber',
-                    style: const TextStyle(
+                    style:  TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
-                        color: dimblack),
+                        color: Theme.of(context).primaryColor),
                     textAlign: TextAlign.center,
                   ),
                 ],
@@ -129,10 +127,10 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                           return null;
                         },
                         controller: _otpController,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.normal,
-                          color: background_black,
+                          color: Theme.of(context).primaryColor,
                         ),
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
@@ -158,7 +156,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   const SizedBox(height: 20),
                   CustomButton(
                     shape: ButtonShape.semiRounded,
-                    color: booking_green,
+                    color: Theme.of(context).splashColor,
                     text: AppLocalizations.of(context)!.verify,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {

@@ -238,9 +238,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               false, //to avoid overflow while using keyboard
               appBar: AppBar(
                 backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
-                title:  Text(AppLocalizations.of(context)!.veh, ),
+                title:  Text(AppLocalizations.of(context)!.veh),
                 centerTitle: false,
-                titleTextStyle: TextStyle(color: Theme.of(context).primaryColor,fontSize:20),
+                titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.backgroundColor,fontSize:20),
                 actions: [
                   IconButton(
                     onPressed: () {

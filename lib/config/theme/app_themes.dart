@@ -103,7 +103,7 @@ class AppTheme {
 
   static AppBarTheme appBarThemeDark() {
     return AppBarTheme(
-      color: Colors.white,
+      color: Colors.black54,
       elevation: 5,
       centerTitle: true,
       iconTheme: IconThemeData(color: Colors.grey),

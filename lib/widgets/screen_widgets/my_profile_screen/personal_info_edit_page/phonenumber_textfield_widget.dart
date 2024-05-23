@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../../../core/constants/asset_constants.dart';
+
 class PhoneNumberTextField extends StatelessWidget {
   final String? hintText;
   final String? labelText;
@@ -40,24 +42,49 @@ class PhoneNumberTextField extends StatelessWidget {
         labelText: labelText,
 
 
-          prefixText: prefixText,
-          prefixStyle: TextStyle(color: background_black),// Set the prefixText value
-          filled: true,
-          fillColor: booking_grey200,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(
-                color: background_black), // Set the outline border color
-          ),
 
-          focusedBorder: OutlineInputBorder(
+        // prefixText: prefixText,
 
-            borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(
-                color: background_black), // Set the outline border color
+        prefixIcon: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 24,
+                height: 24,
+                child: Image.asset(AssetsConstants.indian_flag),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                "+91",
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).primaryColor,
+                ),
+              )
+            ],
           ),
         ),
+        prefixStyle: TextStyle(color: Theme.of(context).primaryColor,fontSize: 15,
+          fontWeight: FontWeight.w500,),// Set the prefixText value
+        filled: true,
+        fillColor: Theme.of(context).scaffoldBackgroundColor,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide:  BorderSide(
+              color: Theme.of(context).primaryColorDark, width: 2), // Set the outline border color
+        ),
+
+        focusedBorder: OutlineInputBorder(
+
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(
+              color: Theme.of(context).primaryColorDark, width: 2), // Set the outline border color
+        ),
+      ),
 
     );
   }
