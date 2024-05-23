@@ -121,7 +121,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   Widget build(BuildContext context) {
     onBuild();
     return Container(
-      color: background_offwhite,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
         children: [
           DateTimeWidget (
@@ -151,6 +151,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     ),
                   ),
                 ),
+
                 Visibility(
                   visible: widget.isExtend,
                   child: Padding(
@@ -189,11 +190,11 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     ),
                     // Duration section
                     Card(
-                      color: booking_white,
+                      color: Theme.of(context).scaffoldBackgroundColor,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 25),
                         decoration: BoxDecoration(
-                          color: booking_white,
+                          color: Theme.of(context).cardTheme.color,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Column(

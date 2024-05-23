@@ -48,8 +48,7 @@ class _TimeSelectorState extends State<TimeSelector> {
   Widget build(BuildContext context) {
     print('######${widget.currentTime}');
     DateTime selectedDate = widget.currentTime ?? DateTime.now();
-    DateTime startTime =
-        DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
+    DateTime startTime = DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
 
     // Create a list to store DateTime objects
     List<DateTime> dateTimeList = [];
@@ -117,9 +116,9 @@ class _TimeSelectorState extends State<TimeSelector> {
         datetime.hour == selectedTimeofDay!.hour &&
         datetime.minute == selectedTimeofDay!.minute;
     bool isFutureTime = datetime.isAfter(DateTime.now());
-    Color bg = isSelected ? booking_green : background_offwhite;
+    Color bg = isSelected ? booking_green : Theme.of(context).scaffoldBackgroundColor;
     Color contentColor = isSelected
-        ? background_offwhite
+        ? Theme.of(context).scaffoldBackgroundColor
         : isFutureTime
             ? booking_green
             : booking_grey;
@@ -128,7 +127,7 @@ class _TimeSelectorState extends State<TimeSelector> {
         width: 52,
         height: 54,
         padding: const EdgeInsets.only(top: 8, bottom: 2, left: 4, right: 4),
-        decoration: BoxDecoration(color: bg),
+        decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
         child: Column(
           children: [
             Container(

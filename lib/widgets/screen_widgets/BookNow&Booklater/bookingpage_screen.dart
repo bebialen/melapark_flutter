@@ -5,9 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
-import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_state.dart';
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
@@ -31,7 +28,6 @@ import '../../../core/constants/text_constants.dart';
 import '../../../features/widgets/booknow_widgets/togglebuttonbooking.dart';
 import 'package:intl/intl.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
-import '../TicketPage/ticketpage_screen.dart';
 import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
@@ -168,12 +164,12 @@ class _BookingPageState extends State<BookingPage>
               ..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
       ],
       child: Scaffold(
-        backgroundColor: background_offwhite,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBar(
           title: widget.parkingSpaceName.toString(),
-          backgroundColor: background_offwhite,
-          arrowColor: booking_green,
-          titleColor: dimblack,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          arrowColor: Theme.of(context).splashColor,
+          titleColor: Theme.of(context).secondaryHeaderColor,
         ),
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
@@ -266,7 +262,7 @@ class _BookingPageState extends State<BookingPage>
                     ),
                   ],
                   child: Container(
-                    color: background_offwhite,
+                    color: Theme.of(context).scaffoldBackgroundColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -328,7 +324,7 @@ class _BookingPageState extends State<BookingPage>
                                       decoration: BoxDecoration(
                                         color: isSelected
                                             ? booking_green
-                                            : background_offwhite,
+                                            : Theme.of(context).scaffoldBackgroundColor,
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
                                             color: isSelected
@@ -458,7 +454,7 @@ class _BookingPageState extends State<BookingPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
                       accTnC,
                       style: TextStyle(color: booking_white, fontSize: 13),
@@ -507,10 +503,10 @@ class _BookingPageState extends State<BookingPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
                       parkingSuccess,
-                      style: TextStyle(color: booking_white, fontSize: 13),
+                      style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
                   ),
@@ -544,10 +540,10 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext bottomSheetContext) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: booking_white),
+              color: Theme.of(context).scaffoldBackgroundColor),
           height: 120,
           child: Center(
             child: Column(
@@ -633,12 +629,6 @@ class _BookingPageState extends State<BookingPage>
                       children: [
                         TextButton(
                           onPressed: () {
-                            // print('TicketPageScreen');
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //       builder: (context) => TicketPageScreen()),
-                            // );
                             Navigator.of(context).pop();
                             paymentType = PaymentType.Razorpay;
                             confirmPay(context);
@@ -777,14 +767,14 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor:Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
             padding: EdgeInsets.zero,
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
@@ -835,13 +825,13 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -898,13 +888,13 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor:Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

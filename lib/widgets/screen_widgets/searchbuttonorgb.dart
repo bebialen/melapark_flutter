@@ -43,22 +43,20 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Material(
-              child: TextFormField(
-                controller: _controller,
-                onChanged: _filterOptions,
-                decoration: InputDecoration(
-                  hintText: AppLocalizations.of(context)!.
-                  searchHere,
-                  prefixIcon: const Icon(Icons.search),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(0),
-                    borderSide: const BorderSide(color: background_black),
-                  ),
-                  contentPadding: const EdgeInsets.symmetric(
-                    vertical: 15,
-                    horizontal: 20,
-                  ),
+            TextFormField(
+              controller: _controller,
+              onChanged: _filterOptions,
+              decoration: InputDecoration(
+                hintText: AppLocalizations.of(context)!.
+                searchHere,
+                prefixIcon: const Icon(Icons.search),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(0),
+                  borderSide: const BorderSide(color: background_black),
+                ),
+                contentPadding: const EdgeInsets.symmetric(
+                  vertical: 15,
+                  horizontal: 20,
                 ),
               ),
             ),
@@ -72,24 +70,23 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
                         state.getCompanyDetailsApiResponse?.getCompanyDetails ??  [],
                         _controller.text);
                   }
-                  return Material(
-                    child: ListView.separated(
-                      itemCount: _filteredOrganizations.length,
-                      separatorBuilder: (context, index) => const Divider(
-                        height: 0.5,
-                      ),
-                      itemBuilder: (__context, index) {
-                        final organization = _filteredOrganizations[index];
-                        return Material(
-                          child: ListTile(
-                            onTap: () {
-                              Navigator.of(context).pop(organization);
-                            },
-                            title: Text(organization.orgname ?? ''),
-                          ),
-                        );
-                      },
+                  return ListView.separated(
+                    itemCount: _filteredOrganizations.length,
+                    separatorBuilder: (context, index) => const Divider(
+                      height: 0.5,
                     ),
+                    itemBuilder: (__context, index) {
+                      final organization = _filteredOrganizations[index];
+                      return ListTile(
+                        onTap: () {
+                          Navigator.of(context).pop(organization);
+                        },
+                        title: Text(organization.orgname ?? '',),
+                        titleTextStyle: TextStyle(
+                          color:  Theme.of(context).primaryColor
+                        ),
+                      );
+                    },
                   );
                 },
               ),

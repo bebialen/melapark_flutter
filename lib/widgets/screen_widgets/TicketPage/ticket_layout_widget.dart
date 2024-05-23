@@ -227,7 +227,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 topLeft: Radius.circular(10),
                                 bottomRight: Radius.circular(10),
                                 bottomLeft: Radius.circular(10)),
-                            color: booking_white,
+                            color: Theme.of(context).cardTheme.color,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(15.0),
@@ -246,7 +246,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14,
-                                                    color: dimblack)),
+                                                    color: Theme.of(context).secondaryHeaderColor)),
                                             SizedBox(
                                               width: 10,
                                             ),
@@ -254,7 +254,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               children: [
                                                 Text('${widget.paymentID}',
                                                     style: TextStyle(
-                                                        color: booking_grey500,
+                                                        color: Theme.of(context).primaryColor,
                                                         fontWeight:
                                                             FontWeight.w500,
                                                         fontSize: 18)),
@@ -282,11 +282,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     print('Image tapped');
                                                   },
                                                   child: PopupMenuButton<String>(
-                                                    color: Colors.white,
+                                                    color:Theme.of(context).scaffoldBackgroundColor,
                                                     icon: Container(
                                                       alignment: Alignment.center,
                                                       decoration: BoxDecoration(
-                                                        color: Colors.white,
+                                                        color: Theme.of(context).cardTheme.color,
                                                       ),
                                                       child: Image.asset(
                                                         'assets/images/kebab.png',
@@ -352,7 +352,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                             softWrap: true,
                                             maxLines: 3,
                                             style: TextStyle(
-                                              color: booking_grey500,
+                                              color: Theme.of(context).primaryColor,
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14,
                                             ))
@@ -365,7 +365,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                         Text(widget.location,
                                             style: TextStyle(
                                                 fontWeight: FontWeight.w400,
-                                                color: semiblackshade,
+                                                color: Theme.of(context).secondaryHeaderColor,
                                                 fontSize: 14)),
                                       ],
                                     ),
@@ -379,7 +379,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                       height: 0.5,
                                       width: MediaQuery.of(context).size.width -
                                           60,
-                                      color: black12,
+                                      color:Theme.of(context).primaryColor,
                                     ),
                                   ],
                                 ),
@@ -401,7 +401,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: Colors.black54)),
+                                                  color: Theme.of(context).secondaryHeaderColor)),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -412,7 +412,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: Colors.black54)),
+                                                  color: Theme.of(context).secondaryHeaderColor)),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -423,7 +423,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: Colors.black54)),
+                                                  color: Theme.of(context).secondaryHeaderColor)),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -434,7 +434,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: Colors.black54)),
+                                                  color: Theme.of(context).secondaryHeaderColor)),
                                         ),
                                       ],
                                     ),
@@ -451,7 +451,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   0.0), // Bottom and left padding
                                           child: Text(widget.name,
                                               style: TextStyle(
-                                                  color: booking_grey500,
+                                                  color:Theme.of(context).primaryColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 16)),
                                         ),
@@ -464,7 +464,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   0.0), // Bottom and left padding
                                           child: Text(widget.contact,
                                               style: TextStyle(
-                                                  color: booking_grey500,
+                                                  color: Theme.of(context).primaryColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 16)),
                                         ),
@@ -477,7 +477,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   0.0), // Bottom and left padding
                                           child: Text(widget.vehicle,
                                               style: TextStyle(
-                                                  color: booking_grey500,
+                                                  color: Theme.of(context).primaryColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 16)),
                                         ),
@@ -490,7 +490,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   0.0), // Bottom and left padding
                                           child: Text(widget.bookingStatus,
                                               style: TextStyle(
-                                                  color: booking_grey500,
+                                                  color: Theme.of(context).primaryColor,
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 16)),
                                         ),
@@ -506,7 +506,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                       height: 0.5,
                                       width: MediaQuery.of(context).size.width -
                                           60,
-                                      color: black12,
+                                      color: Theme.of(context).secondaryHeaderColor,
                                     ),
                                   ],
                                 ),
@@ -532,7 +532,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           style: TextStyle(
                                               fontWeight: FontWeight.w400,
                                               fontSize: 12,
-                                              color: dimblack)),
+                                              color: Theme.of(context).secondaryHeaderColor)),
                                     ),
                                   ],
                                 ),
@@ -551,7 +551,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                     Text(AppLocalizations.of(context)!.
                                     amtDet,
                                         style: TextStyle(
-                                            color: booking_grey500,
+                                            color: Theme.of(context).primaryColor,
                                             fontWeight: FontWeight.w500,
                                             fontSize: 16)),
                                   ],
@@ -574,7 +574,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: dimblack)),
+                                                  color: Theme.of(context).secondaryHeaderColor)),
                                         ),
                                       ],
                                     ),
@@ -597,7 +597,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
                                               Text('0.0',
                                                   style: TextStyle(
-                                                      color: booking_grey500,
+                                                      color: Theme.of(context).primaryColor,
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontSize: 18)),
@@ -616,7 +616,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                       height: 0.5,
                                       width: MediaQuery.of(context).size.width -
                                           60,
-                                      color: black12,
+                                      color: Theme.of(context).secondaryHeaderColor,
                                     ),
                                   ],
                                 ),
@@ -641,7 +641,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14,
-                                                    color: dimblack)),
+                                                    color: Theme.of(context).primaryColor)),
                                           ),
                                         ],
                                       ),
@@ -663,7 +663,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     size: Checkbox.width),
                                                 Text((widget.extendedAmount.toString().isNotEmpty ? widget.extendedAmount.toString() : "0.0"),
                                                     style: TextStyle(
-                                                        color: booking_grey500,
+                                                        color: Theme.of(context).primaryColor,
                                                         fontWeight: FontWeight.w500,
                                                         fontSize: 18)),
                                               ],
@@ -692,7 +692,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
-                                                  color: dimblack)),
+                                                  color: Theme.of(context).primaryColor)),
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.only(
@@ -703,7 +703,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 12,
-                                                  color: dimblack)),
+                                                  color: Theme.of(context).primaryColor)),
                                         )
                                       ],
                                     ),
@@ -728,7 +728,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 child: Text(
                                                     (widget.amount+widget.extendedAmount).toString(),
                                                     style: TextStyle(
-                                                        color: booking_grey500,
+                                                        color: Theme.of(context).primaryColor,
                                                         fontWeight:
                                                             FontWeight.w500,
                                                         fontSize: 18)),
@@ -737,7 +737,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 visible: widget.isExtended !=1,
                                                 child: Text(widget.amount.toString(),
                                                     style: TextStyle(
-                                                        color: booking_grey500,
+                                                        color: Theme.of(context).cardColor,
                                                         fontWeight:
                                                         FontWeight.w500,
                                                         fontSize: 18)),

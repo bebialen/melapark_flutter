@@ -23,7 +23,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
       elevation: 8.0,
       child: Container(
         height: 75,
-        color: booking_white, // Set the background color to white
+        color: Theme.of(context).scaffoldBackgroundColor, // Set the background color to white
         padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         // Optional padding
         child: Row(

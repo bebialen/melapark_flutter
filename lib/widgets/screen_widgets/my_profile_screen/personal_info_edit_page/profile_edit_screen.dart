@@ -150,7 +150,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         centerTitle: false,
         backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
         title: Text(AppLocalizations.of(context)!.changeProfile),
-        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor),
+        titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color, fontSize: 20),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
@@ -172,17 +172,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
             ),
 
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
-//           ),
-//           actions: [
-//             TextButton(
-//               onPressed: (){
-//                 validateAndSave();
-//               },
-//               child: Text(
-//                 save,
-//                 style: TextStyle(color: background_black),
-//               ),
+
           ),
         ],
       ),
@@ -201,30 +191,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 },
               ),
               SizedBox(height: 50),
-//                 CircularTextField(
-//                   controller: nameController,
-//                   hintText: name,
-//                   labelText: name,
-//                   errorText: nameError,
-//                 ),
-//                 SizedBox(height: 10),
-//                 CircularTextField(
-//                   controller: emailController,
-//                   hintText: email,
-//                   labelText: email,
-//                   errorText: emailError,
-//                 ),
-//                 SizedBox(height: 10),
-//                 PhoneNumberTextField(
-//                   controller: phoneController,
-//                   labelText: phone,
-//                   prefixText: '+91',
-//                   errorText: phoneError,
-//                 ),
-//                 SizedBox(height: 10),
-//               ],
-//             ),
-// =======
+
               SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,

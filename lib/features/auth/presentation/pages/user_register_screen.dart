@@ -69,8 +69,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                   context.goNamed(RouterPath.login);
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
-                    style: const TextStyle(
-                      color: booking_green,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
                       fontFamily: 'Montserrat',
                     )),
               ),
@@ -132,7 +132,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20.0),
-                                color: booking_white,
+                                color: Theme.of(context).scaffoldBackgroundColor,
                                 height: MediaQuery.of(context).size.height *
                                     0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
@@ -154,8 +154,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         ),
                                         Text(
                                           AppLocalizations.of(context)!.reg,
-                                          style: const TextStyle(
-                                            color: dimblack,
+                                          style:  TextStyle(
+                                            color: Theme.of(context).primaryColor,
                                             fontSize: 28.0,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -184,10 +184,10 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                 10),
                                           ],
                                           controller: _phonecontroller,
-                                          style: const TextStyle(
+                                          style:  TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: background_black,
+                                            color: Theme.of(context).primaryColor,
                                           ),
                                           keyboardType: TextInputType.phone,
                                           textAlign: TextAlign.start,
@@ -208,14 +208,14 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                       const SizedBox(
                                                         width: 10,
                                                       ),
-                                                      const Text(
+                                                      Text(
                                                         "+91",
                                                         style: TextStyle(
                                                           fontSize: 15,
                                                           fontWeight:
                                                               FontWeight.w500,
                                                           color:
-                                                              background_black,
+                                                          Theme.of(context).primaryColor,
                                                         ),
                                                       )
                                                     ],
@@ -237,13 +237,13 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                             .indian_flag),
                                                   ),
                                                   const SizedBox(width: 10),
-                                                  const Text(
+                                                  Text(
                                                     "+91",
                                                     style: TextStyle(
                                                       fontSize: 15,
                                                       fontWeight:
                                                           FontWeight.w500,
-                                                      color: background_black,
+                                                      color: Theme.of(context).primaryColor,
                                                     ),
                                                   )
                                                 ],
@@ -274,10 +274,10 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 15.0),
                                         TextFormField(
                                           controller: _emailcontroller,
-                                          style: const TextStyle(
+                                          style:  TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: background_black,
+                                            color: Theme.of(context).primaryColor,
                                           ),
                                           keyboardType:
                                               TextInputType.emailAddress,
@@ -306,10 +306,10 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 15.0),
                                         TextFormField(
                                           controller: _fullnamecontroller,
-                                          style: const TextStyle(
+                                          style:  TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: background_black,
+                                            color: Theme.of(context).primaryColor,
                                           ),
                                           keyboardType:
                                               TextInputType.emailAddress,
@@ -338,7 +338,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 30.0),
                                         CustomButton(
                                           shape: ButtonShape.rounded,
-                                          color: booking_green500,
+                                          color: Theme.of(context).shadowColor,
                                           text:
                                               AppLocalizations.of(context)!.reg,
                                           onPressed: () {

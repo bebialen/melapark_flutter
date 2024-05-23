@@ -34,7 +34,7 @@ class PersonalInfoCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, //Adjust alignment as needed
                 children: <Widget>[
                    Text(AppLocalizations.of(context)!.
-                  perInfo),
+                  perInfo, ),
                 ],
               ),
             ),
@@ -87,6 +87,7 @@ class PersonalInfoCard extends StatelessWidget {
                   ),
                   title: Text(profileName,
                   style: TextStyle(
+                      fontWeight: FontWeight.bold,
                     color: Theme.of(context).primaryColor
                   ),),
                   subtitle: Column(

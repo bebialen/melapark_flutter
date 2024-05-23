@@ -41,15 +41,16 @@ class _DateWidgetState extends State<DateWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
+        color: Theme.of(context).scaffoldBackgroundColor,
         padding: EdgeInsets.all(10.0), // Add padding to the Container
         child: Card(
-            color: booking_white,
+            color: Theme.of(context).cardTheme.color,
             elevation: 4,
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(Radius.circular(20))),
             child: Container(
               decoration: BoxDecoration(
-                  color: booking_white,
+                  color: Theme.of(context).cardTheme.color,
                   borderRadius: BorderRadius.all(Radius.circular(20))),
               child: Column(
                 children: [
@@ -67,7 +68,7 @@ class _DateWidgetState extends State<DateWidget> {
                         padding: const EdgeInsets.all(4),
                         child: Image.asset(
                           'assets/images/date.png',
-                          color: booking_white,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                         ),
                       )),
                   SizedBox(

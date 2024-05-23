@@ -47,8 +47,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         appBar: CustomAppBar(
           title: AppLocalizations.of(context)!.bookDet,
           backgroundColor: background_lightGrey,
-          arrowColor: booking_white,
-          titleColor: booking_white,
+          arrowColor: Theme.of(context).splashColor,
+          titleColor: Theme.of(context).primaryColor,
         ),
         body: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
           listener: (context, state) {
