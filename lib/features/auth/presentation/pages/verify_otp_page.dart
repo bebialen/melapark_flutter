@@ -178,7 +178,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          AppLocalizations.of(context)!.noOtp,
+                          AppLocalizations.of(context)!.noOtp,//
                           style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -205,7 +205,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                   });
                                 },
                                 child: Text(
-                                  AppLocalizations.of(context)!.resendOtp,
+                                  AppLocalizations.of(context)!.resendOtp,//
                                   style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
