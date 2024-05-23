@@ -102,11 +102,15 @@ const bookingLoading="Booking Loading";
 const bookingDuplicate="Cant extend a booking when there are multiple bookings";
 const parkingFull="Sorry Booking is full,cant extend";
 const noVehicle="Please add vehicle inorder to continue booking";
+const vehicleNotApplicable="This vehicle type is not allowed to park";
 const bookingDenied= "Booking is not allowed for the selected time period";
 const iAgree= "I agree to the ";//pending
-const noOrg="Please add your organisation details in order to continue booking";//
+const bookingAlreadyExist="You have a booking already for the same vehicle for the selected period, please check your current bookings.";
+const noOrg="Please add your organisation details in order to continue booking";
+const changeVehicleType="Please change the primary vehicle to another vehicle type";
+const bookCancel="Booking cancelled";
 const plVehSeg= "Please select vehicle segment";
-
+const parkingSuccess="Parking space is booked successfully";
 //BookLater DateTime Widget
 const selectDate= "Select date";
 const bookingDate="Booking date";
@@ -282,12 +286,13 @@ const tot= "Total:";
 const incGst= "(Including GST)";
 const confirmam= "Are you sure you want to cancel the booking? The amount of ";//
 const  confirmEnd = " will be refunded.";
-const bookCancel= "Booking cancelled successfully and refund amount will be credited within 5-10 working days";
 //TicketSlotWidget
 const dur= "Duration:";
 const hrs= "hrs";
 //TicketPageScreen
 const bookDet= "Booking Details";
+const parkingSlot="Parkingslot will be assigned at";
+const gate="gate";
 //ClickTextOrgField
 const emptyEntp= "The enterprise name cannot be empty";
 const orgEmpty= "The organization name cannot be empty";
