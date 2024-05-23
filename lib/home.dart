@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import 'package:flutter_svg/svg.dart';
+
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 
@@ -12,7 +12,7 @@ import 'package:winpark/screens/notificationpage.dart';
 import 'package:winpark/screens/parkingspaces.dart';
 
 import 'core/constants/Ui_Colors.dart';
-import 'core/constants/text_constants.dart';
+
 
 class Home extends StatefulWidget {
   const Home({Key? key}) : super(key: key);
@@ -64,7 +64,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           elevation: 8.0,
           child: Container(
             height: 60, // Adjust height as desired
-            color: booking_white, // Set a background color for the container
+            color: Theme.of(context).scaffoldBackgroundColor, // Set a background color for the container
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

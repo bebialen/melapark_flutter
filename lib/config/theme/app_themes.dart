@@ -7,6 +7,40 @@ class AppTheme {
       scaffoldBackgroundColor: Colors.white,
       textTheme: Typography().black.apply(fontFamily: 'Muli'),
       appBarTheme: appBarTheme(),
+      //background
+
+      bottomAppBarTheme: BottomAppBarTheme(
+          color: backgroundLight
+      ),
+      //primary colors
+      primaryColorDark:primaryColorLight ,
+      indicatorColor: secondaryColorLight,
+      //text colors
+      primaryColor: primaryTextColorLight,
+      secondaryHeaderColor: secondaryTextColorLight,
+      cardColor: listTrailingTextColorLight,
+      hintColor: hintTextColorLight,
+      dividerColor: buttonTextColorLight,
+      //button colors
+      splashColor: primaryButtonColorLight,
+      shadowColor: secondaryButtonColorLight,
+      //Other UI Colors
+      canvasColor: errorColorLight,
+      highlightColor: successColorLight,
+      disabledColor: warningColorLight,
+
+      //card colors
+      cardTheme: CardTheme(
+          color: cardColorLight
+      ),
+      //Button Colors
+
+
+
+      useMaterial3: true,
+      datePickerTheme: DatePickerThemeData(
+
+      ),
     );
   }
   AppBarTheme appBarTheme() {

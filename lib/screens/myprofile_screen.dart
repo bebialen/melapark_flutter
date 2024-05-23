@@ -73,7 +73,7 @@ class ProfilePage extends StatelessWidget {
                   'assets/images/invite_frnd_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                   width: 24, // Adjust the width as needed
                   height: 24,
-                  color: Theme.of(context).hoverColor,// Adjust the height as needed
+                  color: Theme.of(context).primaryColorDark,// Adjust the height as needed
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.inviteFriends,
@@ -99,7 +99,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24,
-                    color: Theme.of(context).hoverColor// Adjust the height as needed
+                    color: Theme.of(context).primaryColorDark// Adjust the height as needed
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.myBooking,
@@ -125,7 +125,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).hoverColor
+                    color: Theme.of(context).primaryColorDark
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.feedback,
@@ -143,7 +143,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).hoverColor
+                    color: Theme.of(context).primaryColorDark
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.supportCall,
@@ -165,7 +165,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/info_icon.png',
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).hoverColor
+                    color: Theme.of(context).primaryColorDark
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.about,
@@ -190,7 +190,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/logout_icon.png',
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).hoverColor
+                    color: Theme.of(context).primaryColorDark
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.logout,
