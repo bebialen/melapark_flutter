@@ -1,4 +1,5 @@
 
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -34,7 +35,7 @@ class PastBookingListWidget extends StatelessWidget {
               shape: BoxShape.rectangle,
               borderRadius: BorderRadius.circular(12),
               // Example: 12 as the radius value
-              color: booking_white,
+              color: Theme.of(context).cardTheme.color,
               boxShadow: [
                 BoxShadow(
                   color: Color.fromRGBO(0, 0, 0, 0.23),
@@ -50,35 +51,38 @@ class PastBookingListWidget extends StatelessWidget {
 
             child: Center(
               child: Stack(
+
                 children: <Widget>[
                   Column(
+
                     mainAxisSize: MainAxisSize.max,
                     children: <Widget>[
                       ListTile(
-                        //tileColor: Colors.white,
+
                         onTap: (){
                           String? bookingid=pastbookingDetailsApiResponse
                               ?.bookings[index].bookingId;
                           context.pushNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid});
                         },
+                        // tileColor: Theme.of(context).cardTheme.color,
                         contentPadding: const EdgeInsets.fromLTRB(10, 5, 5, 11),
                         title: Text(
                           pastbookingDetailsApiResponse
                               ?.bookings[index].parkingLotName ??
                               "",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Serguo UI',
                             fontWeight: FontWeight.bold,
-                            color: dimblack,
+                            color: Theme.of(context).primaryColor,
                           ),
                         ),
                         subtitle: Text(pastbookingDetailsApiResponse
                             ?.bookings[index].locationName ??
-                            "", style: const TextStyle(
+                            "", style:  TextStyle(
                           fontFamily: 'Segoe UI',
                           //       fontWeight: FontWeight.bold,
-                          color: dimblack,
+                          color: Theme.of(context).secondaryHeaderColor,
                         ),),
 
                       ),

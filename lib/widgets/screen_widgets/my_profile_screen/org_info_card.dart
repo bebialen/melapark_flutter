@@ -19,7 +19,7 @@ class OrgInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        color: booking_white,
+        color: Theme.of(context).cardTheme.color,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -47,7 +47,7 @@ class OrgInfoCard extends StatelessWidget {
                         context.pushNamed(RouterPath.orgDetails);
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: booking_white,
+                        backgroundColor: Theme.of(context).cardTheme.color,
                         padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -97,8 +97,12 @@ class OrgInfoCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  title: Text(organization.orgName ?? ""),
-                  subtitle: Text(organization.email ?? ""),
+                  title: Text(organization.orgName ?? "",style: TextStyle(
+                    color: Theme.of(context).primaryColor
+                  ),),
+                  subtitle: Text(organization.email ?? "",style: TextStyle(
+                    color: Theme.of(context).secondaryHeaderColor
+                  ),),
                   trailing: organization.status == 1
                       ? const VerifiedPillButton()
                       : null,

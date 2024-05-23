@@ -12,16 +12,26 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_e
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
-import '../../../../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
-import '../../../../core/constants/notificationconstants.dart';
+
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import 'package:flutter/cupertino.dart';
+
+import 'package:go_router/go_router.dart';
+
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
+import '../../../../../core/constants/Ui_Colors.dart';
+import '../../../../../core/constants/asset_constants.dart';
+import '../../../../../core/constants/text_constants.dart';
+
 class ProfileEditWidget extends StatefulWidget {
-  final UserProfile userProfile;
+  final UserProfile? userProfile;
   final BookingsService bookingsService;
 
-  ProfileEditWidget({Key? key, required this.userProfile})
+  ProfileEditWidget({Key? key, this.userProfile})
       : bookingsService = BookingsService(Dio()),
         super(key: key);
 
@@ -41,13 +51,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   void initState() {
+
     super.initState();
+
     nameController =
-        TextEditingController(text: widget.userProfile.fullName ?? '');
+        TextEditingController(text: widget.userProfile?.fullName ?? '');
     emailController =
-        TextEditingController(text: widget.userProfile.email ?? '');
+        TextEditingController(text: widget.userProfile?.email ?? '');
     phoneController =
-        TextEditingController(text: widget.userProfile.phone ?? '');
+        TextEditingController(text: widget.userProfile?.phone ?? '');
   }
 
   void validateAndSave() async {
@@ -105,16 +117,48 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
+// <<<<<<< HEAD
+//     // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
+//     return BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(
+//       listener: (context, state) {
+//         if (state is RemoteUpdatePhoneNumberDone) {
+//           context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+//           Navigator.pop(context); // Use Navigator.pop to go back
+//           ScaffoldMessenger.of(context).showSnackBar(
+//             SnackBar(content: Text('Profile updated successfully')),
+//           );}
+//         // } else if (state is RemoteUpdatePhoneNumberError) {
+//         //   ScaffoldMessenger.of(context).showSnackBar(
+//         //     SnackBar(content: Text('Failed to update profile: ${state.message}')),
+//         //   );
+//         // }
+//       },
+//       child: Scaffold(
+//         appBar: AppBar(
+//           backgroundColor: booking_white,
+//           title: Text(changeProfile),
+//           leading: IconButton(
+//             icon: Icon(Icons.arrow_back),
+//             onPressed: () {
+//               GoRouter.of(context).go('/profileScreen');
+//               // Navigate back when the back button is pressed
+//               // Navigator.pop(context);
+//             },
+// =======
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: booking_white,
+        centerTitle: false,
+        backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
         title: Text(AppLocalizations.of(context)!.changeProfile),
+        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor),
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
             // Navigate back when the back button is pressed
             Navigator.pop(context);
           },
+          color: Theme.of(context).splashColor,
+
         ),
         actions: [
           TextButton(
@@ -124,8 +168,21 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             },
             child: Text(
               AppLocalizations.of(context)!.save,
-              style: TextStyle(color: background_black),
+              style: TextStyle(color: Theme.of(context).splashColor),
+
             ),
+
+// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+//           ),
+//           actions: [
+//             TextButton(
+//               onPressed: (){
+//                 validateAndSave();
+//               },
+//               child: Text(
+//                 save,
+//                 style: TextStyle(color: background_black),
+//               ),
           ),
         ],
       ),
@@ -136,13 +193,38 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ChangeProfilePicture(
-                image: widget.userProfile.imageUrl ?? '',
+                image: widget.userProfile?.imageUrl ?? '',
                 onImageChanged: (File imageFile) {
                   setState(() {
                     pickedImageFile = imageFile;
                   });
                 },
               ),
+              SizedBox(height: 50),
+//                 CircularTextField(
+//                   controller: nameController,
+//                   hintText: name,
+//                   labelText: name,
+//                   errorText: nameError,
+//                 ),
+//                 SizedBox(height: 10),
+//                 CircularTextField(
+//                   controller: emailController,
+//                   hintText: email,
+//                   labelText: email,
+//                   errorText: emailError,
+//                 ),
+//                 SizedBox(height: 10),
+//                 PhoneNumberTextField(
+//                   controller: phoneController,
+//                   labelText: phone,
+//                   prefixText: '+91',
+//                   errorText: phoneError,
+//                 ),
+//                 SizedBox(height: 10),
+//               ],
+//             ),
+// =======
               SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,
@@ -158,14 +240,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 errorText: emailError,
               ),
               SizedBox(height: 10),
-              // PhoneNumberTextField(
-              //   controller: phoneController,
-              //   labelText: phone,
-              //   prefixText: '+91',
-              //   errorText: phoneError,
-              // ),
+              PhoneNumberTextField(
+                controller: phoneController,
+                labelText: phone,
+                prefixText: '+91',
+                errorText: phoneError,
+              ),
               SizedBox(height: 10),
             ],
+// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
           ),
         ),
       ),

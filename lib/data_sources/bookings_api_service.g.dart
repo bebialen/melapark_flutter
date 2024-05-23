@@ -441,6 +441,80 @@ class _BookingsService implements BookingsService {
   }
 
   @override
+  Future<HttpResponse<SendOtpResponse>> sendOtp({
+    String? token,
+    String? phone,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'phone': phone,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<SendOtpResponse>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_sendotp',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = SendOtpResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<UpdatePhoneNumberResponse>> updatePhoneNumber({
+    String? token,
+    String? phoneNumber,
+    String? otp,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.removeWhere((k, v) => v == null);
+    final _headers = <String, dynamic>{};
+    final _data = {
+      'token': token,
+      'phone': phoneNumber,
+      'otp': otp,
+    };
+    _data.removeWhere((k, v) => v == null);
+    final _result = await _dio.fetch<Map<String, dynamic>>(
+        _setStreamType<HttpResponse<UpdatePhoneNumberResponse>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+    )
+            .compose(
+              _dio.options,
+              '/api/usr_updatephone',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            ))));
+    final value = UpdatePhoneNumberResponse.fromJson(_result.data!);
+    final httpResponse = HttpResponse(value, _result);
+    return httpResponse;
+  }
+
+  @override
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
     String? token,
     String? vehtype,
@@ -699,8 +773,9 @@ class _BookingsService implements BookingsService {
     String? token,
     String? bookingid,
     String? razorpayid,
-    String? paymentid,
+    int? paymentid,
     String? duration,
+    String? paytype,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -712,6 +787,7 @@ class _BookingsService implements BookingsService {
       'razorpayid': razorpayid,
       'paymentid': paymentid,
       'duration': duration,
+      'paytype': paytype,
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(

@@ -54,3 +54,9 @@ class SaveVehicleDetailsValidation extends RemoteSaveVehicleDetailsState{
 
   const SaveVehicleDetailsValidation(this.message): super();
 }
+
+class SaveVehicleDetailsFormValidation extends RemoteSaveVehicleDetailsState{
+  final String message;
+
+  const SaveVehicleDetailsFormValidation(this.message): super();
+}

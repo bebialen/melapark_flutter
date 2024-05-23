@@ -111,16 +111,16 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   void initState() {
     super.initState();
     _initializeProperties();
-    _calculateCancelFlag();
+    //_calculateCancelFlag();
     _calculateCancelFlagMenu();
 
   }
-  Future<void> _calculateCancelFlag() async {
-    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
-    setState(() {
-      cancelFlag = _performCalculation(); // Replace with your calculation logic
-    });
-  }
+  // Future<void> _calculateCancelFlag() async {
+  //   await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+  //   setState(() {
+  //     cancelFlag = _performCalculation(); // Replace with your calculation logic
+  //   });
+  // }
 
   Future<void> _calculateCancelFlagMenu() async {
     await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
@@ -131,20 +131,20 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   }
 
   bool _performTimeCalculation() {
-
     if(combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) || combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))){
       return true;
     }
     return false;
   }
 
-  int _performCalculation() {
+  // int _performCalculation() {
+  //
+  //   if(widget.cancel !=0 && widget.cancelTime != 0) {
+  //     cancelFlag = 1;
+  //   }
+  //   return cancelFlag;
+  // }
 
-    if(widget.cancel !=0 && widget.cancelTime != 0) {
-      cancelFlag = 1;
-    }
-    return cancelFlag;
-  }
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
     dateString = "$dateString, $currentYear";
