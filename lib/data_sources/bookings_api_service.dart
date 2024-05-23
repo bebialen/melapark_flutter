@@ -5,6 +5,8 @@ import 'package:winpark/models/get_vehicledetails_model.dart';
 import 'package:winpark/models/notification_model.dart';
 import 'package:winpark/models/post/BookingCancelModel.dart';
 import 'package:winpark/models/post/BookingConfirmModel.dart';
+import 'package:winpark/models/post/sendOtp_model.dart';
+import 'package:winpark/models/post/updatePhoneNumber_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/models/pre_book_timing.dart';
 
@@ -100,7 +102,7 @@ abstract class BookingsService {
   @GET('/api/usr_getprebookdetails')
   Future<HttpResponse<PreBookDetailsApiResponse>> getPreBookDetails(
       {@Query("token") String? token,
-      @Query("parkingspaceid") String? parkingSpaceId});
+        @Query("parkingspaceid") String? parkingSpaceId});
 
   @GET('/api/usr_getprebooktiming')
   Future<HttpResponse<PrebookTimingApiResponse>> getPrebookTiming({
@@ -110,11 +112,30 @@ abstract class BookingsService {
   });
 
   @POST('/api/usr_saveprofile')
-// <<<<<<< HEAD
+
   Future<dynamic> editProfileDetails(
-    @Body() Map<String, dynamic> body,
-  );
-//save vehicle details
+      @Body() Map<String, dynamic> body,
+      );
+
+  //update phone number
+
+  @POST('/api/usr_sendotp')
+  Future<HttpResponse<SendOtpResponse>>sendOtp(
+      {
+        @Field("token") String? token,
+        @Field("phone") String? phone,
+
+      });
+  @POST('/api/usr_updatephone')
+  Future<HttpResponse<UpdatePhoneNumberResponse>>updatePhoneNumber(
+      {
+        @Field("token") String? token,
+        @Field("phone") String? phoneNumber,
+        @Field("otp") String? otp,
+
+      });
+
+  //save vehicle details
 
   @POST('/api/usr_savevehdetails')
   Future<HttpResponse<SaveVehicleDetailsResponse>> saveVehicleDetails({
@@ -122,14 +143,20 @@ abstract class BookingsService {
     @Field("vehtype") String? vehtype,
     @Field("segment") String? segment,
     @Field("vehno") String? vehno,
-    // @Field("vehmake") String? vehmake,
-    // @Field("vehmodel") String? vehmodel,
-    //  @Field("vehcolor") String? vehcolor,
     @Field("isprimary") int? isprimary,
     @Field("isowner") int? isowner,
-    @Field('edit') int? edit,
-    @Field('id') int? id,
+// <<<<<<< HEAD
+    @Field("edit") int? edit,
+    @Field("id") int? id,
+
+// =======
+//     @Field('edit') int? edit,
+//     @Field('id') int? id,
+// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
     // @Field("isverified") String? isverified
+    // @Field("vehmake") String? vehmake,
+    // @Field("vehmodel") String? vehmodel,r
+    //  @Field("vehcolor") String? vehcolor,
   });
 
   @POST('/api/usr_deletevehdetails')
@@ -168,11 +195,11 @@ abstract class BookingsService {
   @POST('/api/usr_bookingconfirm')
   Future<HttpResponse<BookingConfirmApiResponse>> bookingConfirm(
       {@Field("token") String? token,
-      @Field("bookingid") String? bookingid,
-      @Field("paymentid") int? paymentid,
-      @Field("payid") String? razorpayid,
-      @Field('amount') double? amount,
-      @Field('paytype') String? paytype});
+        @Field("bookingid") String? bookingid,
+        @Field("paymentid") int? paymentid,
+        @Field("payid") String? razorpayid,
+        @Field('amount') double? amount,
+        @Field('paytype') String? paytype});
 
   @POST('/api/usr_bookingcancel')
   Future<HttpResponse<BookingCancelApiResponse>> bookingCancel({
@@ -192,10 +219,10 @@ abstract class BookingsService {
   @POST('/api/usr_extendconfirm')
   Future<HttpResponse<BookingExtendConfirmApiResponse>> bookingExtendConfirm(
       {@Field("token") String? token,
-      @Field("bookingid") String? bookingid,
-      @Field("razorpayid") String? razorpayid,
-      @Field("paymentid") String? paymentid,
-      @Field('duration') String? duration});
+        @Field("bookingid") String? bookingid,
+        @Field("razorpayid") String? razorpayid,
+        @Field("paymentid") String? paymentid,
+        @Field('duration') String? duration});
 
   @POST('/api/usr_extendcancel')
   Future<HttpResponse<BookingExtendCancelApiResponse>> bookingExtendCancel({
