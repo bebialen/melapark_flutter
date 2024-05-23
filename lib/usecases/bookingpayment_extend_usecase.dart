@@ -17,10 +17,14 @@ class BookingPaymentExtendUseCase {
        bookingid, duration, amount);
   }
 
-  Future<DataState<BookingExtendConfirmApiResponse>> bookingExtendConfirm(String? bookingid,
-       String? razorpayid,String? paymentid, String? duration) {
+  Future<DataState<BookingExtendConfirmApiResponse>> bookingExtendConfirm(
+      String? bookingid,
+      String? razorpayid,
+      int? paymentid,
+      String? duration,
+      String? paytype) {
     return _BookingPaymentExtendRepository.bookingExtendConfirm(
-        bookingid, razorpayid, paymentid, duration);
+        bookingid, razorpayid, paymentid, duration,paytype);
   }
 
   Future<DataState<BookingExtendCancelApiResponse>> bookingExtendCancel(

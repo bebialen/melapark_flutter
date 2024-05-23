@@ -34,9 +34,9 @@ class TicketLayoutWidget extends StatefulWidget {
   final String location;
   final String parkinglotName;
   final String bookingStatus;
-  final String amount;
+  final double amount;
   final String bookingId;
-  final String extendedAmount;
+  final double extendedAmount;
 
   final String startDate;
   final String endDate;
@@ -89,9 +89,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   late String location;
   late String parkinglotName;
   late String bookingStatus;
-  late String amount;
+  late double amount;
   late String bookingId;
-  late String extendedAmount;
+  late double extendedAmount;
   late String startDate;
   late String endDate;
   late String duration;
@@ -111,16 +111,16 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   void initState() {
     super.initState();
     _initializeProperties();
-    _calculateCancelFlag();
+    //_calculateCancelFlag();
     _calculateCancelFlagMenu();
 
   }
-  Future<void> _calculateCancelFlag() async {
-    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
-    setState(() {
-      cancelFlag = _performCalculation(); // Replace with your calculation logic
-    });
-  }
+  // Future<void> _calculateCancelFlag() async {
+  //   await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+  //   setState(() {
+  //     cancelFlag = _performCalculation(); // Replace with your calculation logic
+  //   });
+  // }
 
   Future<void> _calculateCancelFlagMenu() async {
     await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
@@ -131,20 +131,20 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   }
 
   bool _performTimeCalculation() {
-
-    if(combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAfter(DateTime.now()) || combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now())){
+    if(combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) || combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))){
       return true;
     }
     return false;
   }
 
-  int _performCalculation() {
+  // int _performCalculation() {
+  //
+  //   if(widget.cancel !=0 && widget.cancelTime != 0) {
+  //     cancelFlag = 1;
+  //   }
+  //   return cancelFlag;
+  // }
 
-    if(widget.cancel !=0 && widget.cancelTime != 0) {
-      cancelFlag = 1;
-    }
-    return cancelFlag;
-  }
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
     dateString = "$dateString, $currentYear";
@@ -661,7 +661,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 Icon(
                                                     Icons.currency_rupee_outlined,
                                                     size: Checkbox.width),
-                                                Text((widget.extendedAmount.isNotEmpty ? widget.extendedAmount : "0.0"),
+                                                Text((widget.extendedAmount.toString().isNotEmpty ? widget.extendedAmount.toString() : "0.0"),
                                                     style: TextStyle(
                                                         color: booking_grey500,
                                                         fontWeight: FontWeight.w500,
@@ -725,7 +725,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   size: Checkbox.width),
                                               Visibility(
                                                 visible: widget.isExtended == 1,
-                                                child: Text(widget.amount+widget.extendedAmount,
+                                                child: Text(
+                                                    (widget.amount+widget.extendedAmount).toString(),
                                                     style: TextStyle(
                                                         color: booking_grey500,
                                                         fontWeight:
@@ -734,7 +735,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               ),
                                               Visibility(
                                                 visible: widget.isExtended !=1,
-                                                child: Text(widget.amount,
+                                                child: Text(widget.amount.toString(),
                                                     style: TextStyle(
                                                         color: booking_grey500,
                                                         fontWeight:
@@ -775,7 +776,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
    context.read<RefundRequestedBloc>().add(PostRefundRequested(
         widget.bookingId,
         widget.razorpayId,
-        widget.amount,
+        widget.amount.toString(),
         charges,
         cancelTime));
     bookingCancelSuccessDialog(context);

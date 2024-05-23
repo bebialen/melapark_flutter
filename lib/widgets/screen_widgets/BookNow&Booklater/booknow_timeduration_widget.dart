@@ -57,8 +57,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   void initState() {
     super.initState();
 
-    _unitEnds =
-        widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
+    _unitEnds = widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
 
     _unitEndPriceMap = {
       for (var unitData in widget.unitDataList)
@@ -114,6 +113,8 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     int index = _unitEnds.indexOf(_selectedUnitEnd);
     _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
     print('_futureTime:--------------${_futureTime}');
+
+    print('unit-=-=-=price:${_unitEndPriceMap}');
   }
 
   @override

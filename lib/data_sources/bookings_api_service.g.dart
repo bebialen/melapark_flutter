@@ -773,8 +773,9 @@ class _BookingsService implements BookingsService {
     String? token,
     String? bookingid,
     String? razorpayid,
-    String? paymentid,
+    int? paymentid,
     String? duration,
+    String? paytype,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -786,6 +787,7 @@ class _BookingsService implements BookingsService {
       'razorpayid': razorpayid,
       'paymentid': paymentid,
       'duration': duration,
+      'paytype': paytype,
     };
     _data.removeWhere((k, v) => v == null);
     final _result = await _dio.fetch<Map<String, dynamic>>(

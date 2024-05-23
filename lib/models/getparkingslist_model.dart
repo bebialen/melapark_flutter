@@ -101,24 +101,27 @@ class ParkingsList {
 
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
     return ParkingsList(
-      parkingSpaceName: json['parkingspacename'],
-      imageUrl: List<String>.from(
-          jsonDecode(json['imageurl']).map((url) => url.toString()).toList()),
-      parkingSpaceId: json['parkingspaceid'],
-      distanceInKm: json['distanceinkm'],
-      vehicleType: List<String>.from((json['vehicletype'] ?? "")
+      parkingSpaceName: json['parkingspacename'] ?? "",
+      imageUrl: json['imageurl'] != null
+          ? List<String>.from(jsonDecode(json['imageurl']).map((url) => url.toString()).toList())
+          : [],
+      parkingSpaceId: json['parkingspaceid'] ?? "",
+      distanceInKm: json['distanceinkm'] ?? 0,
+      vehicleType: json['vehicletype'] != null
+          ? List<String>.from((json['vehicletype'] ?? "")
           .replaceAll(RegExp(r'[\[\]]'), '')
           .split(',')
           .map((e) => e.trim())
-          .toList()),
-      vas: json['vas'],
-      location: json['location'],
+          .toList())
+          : [],
+      vas: json['vas'] ?? "",
+      location: json['location'] ?? "",
       longitude: json['longitude'] != null ? json['longitude'].toDouble() : 0.0,
       latitude: json['latitude'] != null ? json['latitude'].toDouble() : 0.0,
-      availability: json['availability'],
-      about: json['about'],
-      carCount: json['carcount'],
-      bikeCount: json['bikecount'],
+      availability: json['availability'] ?? "",
+      about: json['about'] ?? "",
+      carCount: json['carcount'] ?? 0,
+      bikeCount: json['bikecount'] ?? 0,
     );
   }
 }

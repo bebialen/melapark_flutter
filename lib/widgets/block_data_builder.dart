@@ -58,8 +58,10 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                 );
               }
               if (state is RemoteParkingspaceDone) {
+
                 return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                   builder: (context, locationState) {
+
                     return ParkingSpaceList(
                         organizations: state.parkingspaces?.organizations,
                         latitude: locationState.latitude.toString(),
@@ -108,6 +110,7 @@ class ParkingSpaceList extends StatelessWidget {
                       orgState.getOrgDetailsApiResponse!.orgDetails != null &&
                       orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty &&
                       orgState.getOrgDetailsApiResponse!.orgDetails.first.id != null) {
+
                     navigateToInsideParkingSpaceScreen(
                       context,
                       index,
@@ -139,9 +142,7 @@ class ParkingSpaceList extends StatelessWidget {
 
     final orgId = organizations?[index].id;
     if (context.mounted) {
-      context
-          .read<RemoteGetParkingsListBloc>()
-          .add(GetParkingsList(token.toString(), lat, lng, orgId!));
+      context.read<RemoteGetParkingsListBloc>().add(GetParkingsList(token.toString(), lat, lng, orgId!));
       context.pushNamed(RouterPath.parkingsLists, extra: organization);
     }
   }

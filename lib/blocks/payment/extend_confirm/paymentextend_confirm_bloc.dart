@@ -17,9 +17,10 @@ class BookingExtendConfirmBloc
       PostBookingExtendConfirm event, Emitter<BookingExtendConfirmState> emit) async {
     final dataState = await _getBookingPaymentExtendUseCase.bookingExtendConfirm(
         event.bookingid,
-        event.paymentid,
         event.razorpayid,
-        event.duration);
+        event.paymentid,
+        event.duration,
+        event.paytype);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(BookingExtendConfirmDone(dataState.data!));
     }

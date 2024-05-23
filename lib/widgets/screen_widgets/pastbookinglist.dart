@@ -1,8 +1,10 @@
 
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/constants/Ui_Colors.dart';
+import '../../core/constants/router_constants.dart';
 import '../../models/pastbooking_model.dart';
 import 'emptywidget.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -56,6 +58,13 @@ class PastBookingListWidget extends StatelessWidget {
                     mainAxisSize: MainAxisSize.max,
                     children: <Widget>[
                       ListTile(
+
+                        onTap: (){
+                          String? bookingid=pastbookingDetailsApiResponse
+                              ?.bookings[index].bookingId;
+                          context.pushNamed(RouterPath.ticketPage,
+                              queryParameters: {"bookingId": bookingid});
+                        },
                         // tileColor: Theme.of(context).cardTheme.color,
                         contentPadding: const EdgeInsets.fromLTRB(10, 5, 5, 11),
                         title: Text(

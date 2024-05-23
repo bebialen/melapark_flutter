@@ -221,8 +221,10 @@ abstract class BookingsService {
       {@Field("token") String? token,
         @Field("bookingid") String? bookingid,
         @Field("razorpayid") String? razorpayid,
-        @Field("paymentid") String? paymentid,
-        @Field('duration') String? duration});
+        @Field("paymentid") int? paymentid,
+        @Field('duration') String? duration,
+        @Field('paytype') String? paytype
+      });
 
   @POST('/api/usr_extendcancel')
   Future<HttpResponse<BookingExtendCancelApiResponse>> bookingExtendCancel({
