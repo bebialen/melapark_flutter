@@ -35,7 +35,7 @@
     "resendOtp": "OTP மீண்டும் அனுப்பவும்",
     "resend": "OTP ஐ மீண்டும் அனுப்பவும் 57",
     "confirmPay": "கட்டணம் உறுதிசெய்க",
-    "bookNow": "பதிவு செய்க",
+    "bookNow": "இப்போது பதிவு செய்க",
     "bookLater": "பிறகு பதிவு செய்க",
     "changeProfile": "சுயவிவரம் மாற்றவும்",
     "noProfile": "சுயவிவரம் இல்லை",
@@ -47,7 +47,8 @@
     "myBooking": "என் முன்பதிவு",
     "feedback": "கருத்துகள்/மதிப்பீடுகள்",
     "supportCall": "ஆதரவு அழைப்பு",
-    "about": "பற்றி",
+    "about":" இதைப் பற்றி",
+    "aboutWinpark": "வின்பார்க்கினை பற்றி",
     "logout": "வெளியேறு",
     "exitQn": "  நிச்சயமாக வெளியேற விரும்புகிறீர்களா?",
     "no": "இல்லை",
@@ -56,7 +57,6 @@
     "appLink": "என் புதிய Android செயலியைப் பார்க்கவும்: https://play.google.com/store/apps/details?id=com.example.myapp மற்றும் My IOS செயலி: https://www.apple.com/store/apps/details?id=com.example.myapp",
     "subjects": "என் செயலிக்கான அழைப்பு",
     "notifications": "அறிவிப்புகள்",
-    "bookNowButton": "பதிவு செய்க",
     "parkingspaces": "வாகன நிறுத்துமிடம்",
     "noGps": "ஜிபிஎஸ்  இல்லை",
     "bookNowButton": "இப்போது பதிவு செய்க",
@@ -206,6 +206,5 @@
 "extendCharge": "நீட்டிப்பு கட்டணம்",
 "registerUserExist": "எண்ணிக்கை ஏற்கனவே பதிவுசெய்யப்பட்டுள்ளது, நீங்கள் உள்நுழைய தொடர விரும்புகிறீர்களா என்பதை உறுதிப்படுத்தவும்",
  "parkingSuccess":"பார்க்கிங் இடம் வெற்றிகரமாக பதிவு செய்யப்பட்டது"
-
 }
   

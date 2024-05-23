@@ -70,7 +70,7 @@ class BookingPaymentExtendRepositoryImplementation extends BookingPaymentExtendR
 
   @override
   Future<DataState<BookingExtendConfirmApiResponse>> bookingExtendConfirm(String? bookingid,
-      String? razorpayid, String? paymentid, String? duration) async {
+      String? razorpayid, int? paymentid, String? duration,String? paytype) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await bookingsService.bookingExtendConfirm(
@@ -78,7 +78,8 @@ class BookingPaymentExtendRepositoryImplementation extends BookingPaymentExtendR
         bookingid: bookingid,
         razorpayid: razorpayid,
         paymentid: paymentid,
-        duration: duration,);
+        duration: duration,
+        paytype:paytype);
 
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);

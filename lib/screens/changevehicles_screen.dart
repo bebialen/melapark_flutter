@@ -32,136 +32,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-// <<<<<<< HEAD
-//     // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
-//     RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
-//
-//
-//
-//
-//     return Material(
-//       child: MultiBlocListener(
-//         listeners: [
-//           BlocListener<RemoteDeleteVehicleDetailsBloc, RemoteDeleteVehicleDetailsState>(
-//             listener: (context, state) {
-//               context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-//               ScaffoldMessenger.of(context).showSnackBar(
-//                 SnackBar(
-//                   content: Text('Vehicle details Deleted successfully'),
-//                   duration: Duration(seconds: 2), // Adjust duration as needed
-//                 ),
-//               );
-//             },
-//           ),
-//           BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
-//             listener: (context, state) {
-//
-//               if (state is RemoteSaveVehicleDetailsDone) {
-//                 context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-//                 ScaffoldMessenger.of(context).showSnackBar(
-//                   SnackBar(
-//                     content: Text("vehicle Details Saved Successfully"),
-//                     duration: Duration(seconds: 2), // Adjust duration as needed
-//                   ),
-//                 );
-//               }else{
-//
-//               }
-//               // if (state is RemoteSaveVehicleDetailsDone) {
-//               //   context.read<RemoteGetVehicleDetailsBloc>().add(
-//               //       getVehicleDetails());
-//               //   ScaffoldMessenger.of(context).showSnackBar(
-//               //     SnackBar(
-//               //       content: Text('vehicle details saved sucessfully'),
-//               //       duration: Duration(seconds: 2), // Adjust duration as needed
-//               //     ),
-//               //   );
-//                 //
-//                 // }if(state is SaveVehicleDetailsValidation){
-//                 //   print('the message from logcode ${state.message}');
-//                 // }else{
-//                 //   print('an error occured');
-//               }
-//               // if(state is RemoteSaveVehicleDetailsDone){
-//               //   // print("Your logcode is ${state.saveVehicleDetails?.logCodes[0].logCode==1060}");
-//               //   if (state.saveVehicleDetails?.logCodes[0].logCode==1064){
-//               //
-//               //     print(state.saveVehicleDetails?.logCodes[0].logMsg);
-//               //   }else{
-//
-//               //   }
-//               // }
-//
-//             ),
-//           // BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
-//           //   listener: (context, state) {
-//           //     if(state is RemoteSaveVehicleDetailsDone){
-//           //       // print("Your logcode is ${state.saveVehicleDetails?.logCodes[0].logCode==1060}");
-//           //       if (state.saveVehicleDetails?.logCodes[0].logCode==1064){
-//           //
-//           //         print(state.saveVehicleDetails?.logCodes[0].logMsg);
-//           //       }else{
-//           //         context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-//           //         ScaffoldMessenger.of(context).showSnackBar(
-//           //           SnackBar(
-//           //             content: Text('Vehicle details saved successfully'),
-//           //             duration: Duration(seconds: 2), // Adjust duration as needed
-//           //           ),
-//           //         );
-//           //       }
-//           //     }},
-//           // ),
-//           // BlocListener<RemoteSaveVehicleDetailsBloc, RemoteSaveVehicleDetailsState>(
-//           //   listener: (context, state) {
-//           //
-//           //
-//           //     if (state.saveVehicleDetails?.logCodes[1]==1060) {
-//           //       // print(state.saveVehicleDetails?.logCodes);
-//           //       // context.read<RemoteGetVehicleDetailsBloc>().add(getVehicleDetails());
-//           //       ScaffoldMessenger.of(context).showSnackBar(
-//           //         SnackBar(
-//           //           content: Text("Vehicle details already exists"),
-//           //           // Show the error message from the state
-//           //           duration: Duration(seconds: 2),
-//           //         ),
-//           //       );
-//           //     }
-//           //
-//           //   } ),
-//         ],
-//         child: BlocBuilder<RemoteGetVehicleDetailsBloc, RemoteGetVehicleDetailsState>(
-//           builder: (context, state) {
-//             final cardTheme = Theme.of(context).cardTheme.color;
-//
-//             // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
-//
-//
-//
-//             if (state is RemoteGetVehicleDetailsLoading) {
-//               return const Center(
-//                 child: CupertinoActivityIndicator(),
-//               );
-//             } else if (state is RemoteGetVehicleDetailsError) {
-//               return const Center(
-//                 child: Icon(Icons.refresh),
-//               );
-//             } else if (state is RemoteGetVehicleDetailsDone) {
-//               return Scaffold(
-//                   resizeToAvoidBottomInset:false, //to avoid overflow while using keyboard
-//                 appBar: AppBar(
-//                   title: const Text('Vehicle'),
-//                   actions: [
-//                     IconButton(
-//                       onPressed: () {
-//                         // print('om pressed ${}');
-//                         print('delete icon pressed');
-//                         context.read<RemoteDeleteVehicleDetailsBloc>().add(DeleteVehicleDetailsEvent());
-//                       },
-//                       icon: const Icon(Icons.delete),
-// =======
-    RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc =
-    BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
-
     return MultiBlocListener(
       listeners: [
         BlocListener<RemoteDeleteVehicleDetailsBloc,
@@ -238,9 +108,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               false, //to avoid overflow while using keyboard
               appBar: AppBar(
                 backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
-                title:  Text(AppLocalizations.of(context)!.veh, ),
+                title:  Text(AppLocalizations.of(context)!.veh),
                 centerTitle: false,
-                titleTextStyle: TextStyle(color: Theme.of(context).primaryColor,fontSize:20),
+                titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,fontSize:20),
                 actions: [
                   IconButton(
                     onPressed: () {
@@ -250,7 +120,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                           .read<RemoteDeleteVehicleDetailsBloc>()
                           .add(DeleteVehicleDetailsEvent());
                     },
-                    icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor, ),
+                    icon:  Icon(Icons.delete,color: Theme.of(context).shadowColor, ),
                   ),
                   TextButton(
                     onPressed: () {
@@ -263,74 +133,20 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                     child:  Text(
                       AppLocalizations.of(context)!.
                       save,
-                      style: TextStyle(color:Theme.of(context).hoverColor),
+                      style: TextStyle(color:Theme.of(context).splashColor),
                     ),
-                    // TextButton(
-                    //   onPressed: () {
-                    //     print(_saveVehicleDetailsBloc.vehno2);
-                    //     print(_saveVehicleDetailsBloc.vehno);
-                    //     print(_saveVehicleDetailsBloc.vehno3);
-                    //     print(_saveVehicleDetailsBloc.isowner);
-                    //     print(_saveVehicleDetailsBloc.isprimary);
-                    //     print(_saveVehicleDetailsBloc.segment);
-                    //     print(_saveVehicleDetailsBloc.vehtype);
-                    //     print(_saveVehicleDetailsBloc.isedit);
-                    //     print(_saveVehicleDetailsBloc.isId);
-                    //     //
-                    //     // if (_saveVehicleDetailsBloc.vehno!=null && _saveVehicleDetailsBloc.vehno!=''&&
-                    //     // _saveVehicleDetailsBloc.vehno2!=null&&_saveVehicleDetailsBloc.vehno2!=''
-                    //     //     &&_saveVehicleDetailsBloc.vehno3!=null&&_saveVehicleDetailsBloc.vehno3!=''){
-                    //     //   context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                    //     //
-                    //     // }if(_saveVehicleDetailsBloc.segment==null){
-                    //     //   ScaffoldMessenger.of(context).showSnackBar(
-                    //     //     SnackBar(
-                    //     //       content: Text('Select a segment'),
-                    //     //       duration: Duration(seconds: 2), // Adjust duration as needed
-                    //     //     ),
-                    //     //   );
-                    //     // }else{
-                    //     //   ScaffoldMessenger.of(context).showSnackBar(
-                    //     //     SnackBar(
-                    //     //       content: Text('Fields cannot be empty'),
-                    //     //       duration: Duration(seconds: 2), // Adjust duration as needed
-                    //     //     ),
-                    //     //   );
-                    //     // }
-                    //     context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                    //
-                    //     // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                    //     // context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                    //   },
-                    //
-                    //   child: const Text(
-                    //
-                    //     'Save',
-                    //     style: TextStyle(color:cardColor),
-                    //   ),
-                    //
+
                   ),
                 ],
                 leading: IconButton(
                   icon: const Icon(Icons.arrow_back),
-                  color: Theme.of(context).primaryColor,
+                  color: Theme.of(context).splashColor,
                   onPressed: () {
                     Navigator.pop(context);
                   },
                 ),
               ),
-// <<<<<<< HEAD
-//                 body: _buildBody(),
-//               );
-//             } else {
-//               return const SizedBox(
-//                 child: Text('No profile details available'),
-//               );
-//             }
-//           },
-//         ),
-// =======
-//               ),
+
               body: _buildBody(),
             );
           } else {

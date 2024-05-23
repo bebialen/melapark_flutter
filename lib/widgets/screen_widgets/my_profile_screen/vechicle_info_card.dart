@@ -92,13 +92,14 @@ class VehicleInfoCard extends StatelessWidget {
                       padding: const EdgeInsets.all(
                           8.0), // Adjust the padding as needed
                       child: ImageIcon(
-                        AssetImage('assets/images/icon_car_new.png'),
+                        AssetImage(vehicle.vehicleType == 'Bike' ? 'assets/images/icon_bike_new.png' : 'assets/images/icon_car_new.png'),
                         color:Theme.of(context).primaryColorDark,
                       ),
                     ),
                   ),
                   title: Text(vehicle.vehicleNo ?? "", style: TextStyle(
-                    color: Theme.of(context).primaryColor
+                    color: Theme.of(context).primaryColor,
+                    fontWeight:FontWeight.bold
                   ),),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );

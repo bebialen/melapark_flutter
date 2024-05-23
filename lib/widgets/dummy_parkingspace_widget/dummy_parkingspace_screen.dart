@@ -125,7 +125,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                     .getParkingsListApiResponse!.parkingSpaces;
                                 final parkingSpace =
                                 parkingSpaces[selectedIndex];
-
                                 if (parkingSpace.availability != 0) {
                                   context.pushNamed(RouterPath.bookingPage,
                                       extra: widget.organization,

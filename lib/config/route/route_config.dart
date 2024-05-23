@@ -215,7 +215,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
               organization: org,
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
               parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "",
-              vehicleType: state.uri.queryParameters['vehicleType'] ?? "");
+              vehicleType: state.uri.queryParameters['vehicleType'] != null
+              ? List<String>.from(state.uri.queryParametersAll['vehicleType']!)
+              : []);
         },
       ),
       GoRoute(

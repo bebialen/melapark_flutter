@@ -21,7 +21,6 @@ class DefaultPillButton extends StatelessWidget {
         border: Border.all(color: pill), // Assuming light green color
       ),
       child: Text(
-
         AppLocalizations.of(context)!.defaultpill,
         style:TextStyle(color: Theme.of(context).shadowColor),
 

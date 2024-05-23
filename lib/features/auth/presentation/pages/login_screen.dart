@@ -177,21 +177,21 @@ class _LoginScreenState extends State<LoginScreen> {
                                       Image.asset(AssetsConstants.indian_flag),
                                 ),
                                 const SizedBox(width: 10),
-                                const Text(
+                                Text(
                                   "+91",
                                   style: TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
-                                    color: background_black,
+                                    color: Theme.of(context).primaryColor
                                   ),
                                 )
                               ],
                             ),
                           ),
-                          prefixStyle: const TextStyle(
+                          prefixStyle:  TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
-                            color: background_black,
+                            color: Theme.of(context).primaryColor,
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(20.0),
@@ -234,7 +234,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomButton(
                       // disabled: _controller.text.length != 10,
                       shape: ButtonShape.rounded,
-                      color: booking_green,
+                      color: Theme.of(context).splashColor,
                       disabled: _isButtonDisabled,
                       text: AppLocalizations.of(context)!.logn,
                       onPressed: () {

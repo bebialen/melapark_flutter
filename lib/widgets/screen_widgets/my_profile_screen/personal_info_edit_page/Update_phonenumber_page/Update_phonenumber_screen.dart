@@ -42,17 +42,17 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: booking_white,
-        title: Text(phoneHeading, style: TextStyle(color: booking_green),),
+        backgroundColor:Theme.of(context).appBarTheme.backgroundColor,
+        title: Text(phoneHeading, style: TextStyle(color: Theme.of(context).primaryColor),),
         centerTitle: false,
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
-    onPressed: () {
-    GoRouter.of(context).go('/editprofile');
-    },
+          onPressed: () {
+            GoRouter.of(context).go('/editprofile');
+          },
 
-    // Navigate back when the back button is pressed
-            // Navigator.pop(context);
+          // Navigate back when the back button is pressed
+          // Navigator.pop(context);
         ),
         actions: [
           TextButton(
@@ -71,7 +71,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
             },
             child: Text(
               save,
-              style: TextStyle(color: booking_green,),
+              style: TextStyle(color:  Theme.of(context).shadowColor,),
             ),
           ),
         ],
@@ -90,7 +90,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           },
           child: Container(
             padding: const EdgeInsets.fromLTRB(20, 50, 20, 20),
-            color: booking_white,
+            color: Theme.of(context).scaffoldBackgroundColor,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -98,10 +98,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   key: _formKey,
                   child: TextFormField(
                     controller: _phoneController,
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.normal,
-                      color: background_black,
+                      color: Theme.of(context).primaryColor,
                     ),
                     keyboardType: TextInputType.phone,
                     textAlign: TextAlign.start,
@@ -109,6 +109,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                       label: const Text(phonenumber),
+                      labelStyle: TextStyle(color: Theme.of(context).hintColor),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Row(
@@ -120,21 +121,21 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                               child: Image.asset(AssetsConstants.indian_flag),
                             ),
                             const SizedBox(width: 10),
-                            const Text(
+                            Text(
                               "+91",
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
-                                color: background_black,
+                                color:Theme.of(context).primaryColor,
                               ),
                             )
                           ],
                         ),
                       ),
-                      prefixStyle: const TextStyle(
+                      prefixStyle:  TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
-                        color: background_black,
+                        color: Theme.of(context).primaryColor,
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
@@ -166,7 +167,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                 const SizedBox(height: 16.0),
                 CustomButton(
                   shape: ButtonShape.semiRounded,
-                  color: booking_green,
+                  color: Theme.of(context).shadowColor,
                   text: send_otp,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
@@ -200,12 +201,12 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         children: [
           Column(
             children: [
-              const Text(
+              Text(
                 Enter_otp,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
-                  color: dimblack,
+                  color: Theme.of(context).hintColor,
                 ),
               ),
               const SizedBox(height: 10),
@@ -229,10 +230,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       }
                       return null;
                     },
-                    style: const TextStyle(
+                    style:  TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.normal,
-                      color: background_black,
+                      color: Theme.of(context).shadowColor,
                     ),
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(

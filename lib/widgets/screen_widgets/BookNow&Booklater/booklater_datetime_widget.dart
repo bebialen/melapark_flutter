@@ -80,7 +80,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
     // Build and return your widget
 
     return Container(
-      color: background_offwhite,
+      color: Theme.of(context).scaffoldBackgroundColor,
       child: Visibility(
         visible: widget.status == 'booklater',
         child: Column(
