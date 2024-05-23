@@ -9,10 +9,10 @@ Color backgroundLight = Color(0xFFFFFFFF);
 Color primaryColorLight = Color(0xFF3E8701);
 Color secondaryColorLight = Color(0xFF3E7C0F);
 // Text Colors
-Color primaryTextColorLight = Color(0x8A000000);
+Color primaryTextColorLight = Color(0xff444444);
 
 Color secondaryTextColorLight = Color(0x8A000000);
-Color listTrailingTextColorLight = Color(0xff444444);
+Color listTrailingTextColorLight = Color(0x8A000000);
 Color hintTextColorLight = Color(0xFF9D9D9D);
 Color buttonTextColorLight = Color(0xFFFFFFFF);
 

@@ -34,44 +34,52 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
 
   @override
   Widget build(BuildContext context) {
-    return DropdownButtonFormField<String>(
-      value: widget.value,
-      items: widget.items.map((String item) {
-        return DropdownMenuItem<String>(
-          value: item,
-          child: Text(item),
-        );
-      }).toList(),
-      onChanged: (newValue) {
-        widget.onChanged?.call(newValue);
-      },
-      validator: widget.validator,
-      decoration: InputDecoration(
-        hintText: widget.hintText ??AppLocalizations.of(context)!.
-        select,
-
-        labelText: widget.labelText,
-        labelStyle: TextStyle(color: Theme.of(context).hintColor),
-        hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor),
-        filled: true,
-
-        fillColor: Theme.of(context).scaffoldBackgroundColor,
-
-
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10.0),
-          borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
-          // gapPadding: 10,
-
-          borderSide:  BorderSide(color: Theme.of(context).primaryColor, width: 2.0),
+    return Theme(
+      data: Theme.of(context).copyWith(
+        canvasColor: Theme.of(context).scaffoldBackgroundColor,
+      ),
+      child: DropdownButtonFormField<String>(
+        value: widget.value,
+        items: widget.items.map((String item) {
+          return DropdownMenuItem<String>(
+            value: item,
+      
+      
+            child: Text(item),
+      
+          );
+        }).toList(),
+        onChanged: (newValue) {
+          widget.onChanged?.call(newValue);
+        },
+        validator: widget.validator,
+        decoration: InputDecoration(
+          hintText: widget.hintText ??AppLocalizations.of(context)!.
+          select,
+      
+          labelText: widget.labelText,
+          labelStyle: TextStyle(color: Theme.of(context).hintColor),
+          hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor),
+          filled: true,
+      
+          fillColor: Theme.of(context).scaffoldBackgroundColor,
+      
+      
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10.0),
+            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 1.0),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+          ),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            // gapPadding: 10,
+      
+            borderSide:  BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+          ),
         ),
       ),
     );

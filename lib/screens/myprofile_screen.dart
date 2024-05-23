@@ -10,8 +10,6 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 
@@ -218,10 +216,11 @@ class ProfilePage extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
+
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),
-          surfaceTintColor: booking_white,
+          surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),

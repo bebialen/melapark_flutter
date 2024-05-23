@@ -98,7 +98,8 @@ class OrgInfoCard extends StatelessWidget {
                     ),
                   ),
                   title: Text(organization.orgName ?? "",style: TextStyle(
-                    color: Theme.of(context).primaryColor
+                    color: Theme.of(context).primaryColor,
+                      fontWeight: FontWeight.bold
                   ),),
                   subtitle: Text(organization.email ?? "",style: TextStyle(
                     color: Theme.of(context).secondaryHeaderColor

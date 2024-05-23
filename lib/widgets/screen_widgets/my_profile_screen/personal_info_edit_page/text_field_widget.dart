@@ -32,7 +32,7 @@ class CircularTextField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide:  BorderSide(
-              color: Theme.of(context).primaryColorDark, width: 2), // Set the outline border color
+              color: Theme.of(context).primaryColorDark, width: 1), // Set the outline border color
         ),
 
         focusedBorder: OutlineInputBorder(

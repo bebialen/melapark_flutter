@@ -98,7 +98,8 @@ class VehicleInfoCard extends StatelessWidget {
                     ),
                   ),
                   title: Text(vehicle.vehicleNo ?? "", style: TextStyle(
-                    color: Theme.of(context).primaryColor
+                    color: Theme.of(context).primaryColor,
+                    fontWeight:FontWeight.bold
                   ),),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );
