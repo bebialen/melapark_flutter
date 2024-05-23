@@ -248,6 +248,7 @@ const free= "Free";
 const bookStart= "Booking Started";
 //Bookingpagescreen
 const bookExist= "You have a booking already for the same vehicle for the selected period, please check your current bookings.";
+
 //Vehicleeditscreen
 const vehSel= "Select a vehicle to Edit";
 const vehSelType= "Select a vehicle Type";
