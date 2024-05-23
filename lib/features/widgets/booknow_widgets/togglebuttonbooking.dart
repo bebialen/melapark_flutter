@@ -74,6 +74,8 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                           child:  Text(
                             AppLocalizations.of(context)!.bookNow,
                             style: TextStyle(fontSize: 15),
+                            overflow: TextOverflow.clip,
+
                           ),
                         ),
                         Padding(
@@ -81,6 +83,8 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                           child:  Text(
                             AppLocalizations.of(context)!.bookLater,
                             style: TextStyle(fontSize: 15),
+                            overflow: TextOverflow.clip,
+
                           ),
                         ),
                       ],

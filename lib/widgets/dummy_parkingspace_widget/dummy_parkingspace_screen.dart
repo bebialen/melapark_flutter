@@ -106,9 +106,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   child: Column(
                     children: [
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const SizedBox(width: 8),
+                       //   const SizedBox(width: 8),
                            Text(
                              AppLocalizations.of(context)!.
                              about,
@@ -117,7 +118,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               fontSize: 15,
                             ),
                           ),
-                          const SizedBox(width: 145),
+                         // const SizedBox(width: 145),
                           Visibility(
                             visible: widget.organization?.reservation != 0,
                             child: RibbonButton(

@@ -19,8 +19,9 @@ class ConfirmPayButton extends StatelessWidget {
             margin: EdgeInsets.all(25),
             child: GestureDetector(
               child: Container(
+                //padding: EdgeInsets.fromLTRB(left, top, right, bottom),
                 height: 40,
-                width: 180,
+               width: 180,
                 decoration: BoxDecoration(
                   color: booking_green,
                   borderRadius: BorderRadius.circular(20), // Set border radius

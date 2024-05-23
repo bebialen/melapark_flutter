@@ -477,9 +477,9 @@ class _BookingPageState extends State<BookingPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
-                      accTnC,
+                      AppLocalizations.of(context)!.accTnC,
                       style: TextStyle(color: booking_white, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -488,8 +488,8 @@ class _BookingPageState extends State<BookingPage>
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text(
-                      close,
+                    child:  Text(
+                      AppLocalizations.of(context)!.close,
                       style: TextStyle(color: green_light, fontSize: 12),
                     ),
                   ),
@@ -537,8 +537,8 @@ class _BookingPageState extends State<BookingPage>
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
-                    child: const Text(
-                      close,
+                    child:  Text(
+                      AppLocalizations.of(context)!.close,
                       style: TextStyle(color: green_light, fontSize: 12),
                     ),
                   ),
@@ -588,8 +588,8 @@ class _BookingPageState extends State<BookingPage>
                                 paymentType = PaymentType.UPI;
                                 confirmPay(context);
                               },
-                              child: const Text(
-                                'UPI',
+                              child:  Text(
+                                AppLocalizations.of(context)!.upi,
                                 style: TextStyle(
                                   color: booking_green,
                                   fontSize: 16,
@@ -658,8 +658,8 @@ class _BookingPageState extends State<BookingPage>
                             paymentType = PaymentType.Razorpay;
                             confirmPay(context);
                           },
-                          child: const Text(
-                            'Netbanking/Credit/Dedit',
+                          child:  Text(
+                            AppLocalizations.of(context)!.optPay,
                             style: TextStyle(
                               color: booking_green,
                               fontSize: 16,
