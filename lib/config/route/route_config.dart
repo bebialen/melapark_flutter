@@ -1,3 +1,5 @@
+
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -30,6 +32,7 @@ import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_scr
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticketpage_screen.dart';
 
 import '../../screens/current_bookings.dart';
+import '../../screens/myprofile_screen.dart';
 import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
@@ -154,6 +157,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.searchpageb,
           name: RouterPath.searchpageb,
           builder: (context, state) => const SearchOrganizations()),
+      GoRoute(
+          path: RouterPath.profilePage,
+          name: RouterPath.profilePage,
+          builder: (context,state) => ProfilePage()),
 
       // GoRoute(
       //     path: RouterPath.searchpageb,

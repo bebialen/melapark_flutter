@@ -66,7 +66,6 @@ dependencies:
   google_maps_flutter: ^2.6.1
   map_launcher: ^3.3.0
   maps_launcher: ^2.2.1
-
   shared_preferences: ^2.2.3
   flutter_native_splash: ^2.4.0
   draggable_customized_btn_navy_bar: ^1.1.0
