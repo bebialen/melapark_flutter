@@ -1,13 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/darkTheme_Colors.dart';
 
 class AppTheme {
-  // final DarkUiColors darkColor;
-
-  // AppTheme(
-  //     this.darkColor
-  //     );
   ThemeData theme() {
     return ThemeData.light().copyWith(
       scaffoldBackgroundColor: Colors.white,
@@ -15,8 +9,6 @@ class AppTheme {
       appBarTheme: appBarTheme(),
     );
   }
-
-
   AppBarTheme appBarTheme() {
     return  AppBarTheme(
       color: Colors.white,
@@ -26,26 +18,19 @@ class AppTheme {
       titleTextStyle: TextStyle(color: Colors.blueGrey, fontSize: 18),
     );
   }
-
-
-
-  //============================/
+  //============================//
   //dark theming
   ThemeData darkTheme() {
     return ThemeData(
 
       textTheme: Typography().white.apply(fontFamily: 'Muli'),
       appBarTheme: appBarThemeDark(),
-
-
-     //background
+      //background
       scaffoldBackgroundColor: backgroundBlack,
 
       bottomAppBarTheme: BottomAppBarTheme(
         color: backgroundBlack
       ),
-
-
       //primary colors
       primaryColorDark:primaryColor ,
       indicatorColor: secondaryColor,
@@ -55,11 +40,9 @@ class AppTheme {
       cardColor: listTrailingTextColor,
       hintColor: hintTextColor,
       dividerColor: buttonTextColor,
-
       //button colors
       splashColor: primaryButtonColor,
       shadowColor: secondaryButtonColor,
-
       //Other UI Colors
       canvasColor: errorColor,
       highlightColor: successColor,

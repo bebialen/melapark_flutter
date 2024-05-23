@@ -31,7 +31,6 @@ import '../../../core/constants/text_constants.dart';
 import '../../../features/widgets/booknow_widgets/togglebuttonbooking.dart';
 import 'package:intl/intl.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
-import '../TicketPage/ticketpage_screen.dart';
 import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
@@ -175,10 +174,10 @@ class _BookingPageState extends State<BookingPage>
               ..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
       ],
       child: Scaffold(
-        backgroundColor: background_offwhite,
+        backgroundColor: Theme.of(context).primaryColor,
         appBar: CustomAppBar(
           title: widget.parkingSpaceName.toString(),
-          backgroundColor: background_offwhite,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           arrowColor: booking_green,
           titleColor: dimblack,
         ),
@@ -280,7 +279,7 @@ class _BookingPageState extends State<BookingPage>
                     ),
                   ],
                   child: Container(
-                    color: background_offwhite,
+                    color: Theme.of(context).scaffoldBackgroundColor,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -477,10 +476,10 @@ class _BookingPageState extends State<BookingPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
                       accTnC,
-                      style: TextStyle(color: booking_white, fontSize: 13),
+                      style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
                   ),
@@ -526,10 +525,10 @@ class _BookingPageState extends State<BookingPage>
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Expanded(
+                   Expanded(
                     child: Text(
                       parkingSuccess,
-                      style: TextStyle(color: booking_white, fontSize: 13),
+                      style: TextStyle(color: Theme.of(context).scaffoldBackgroundColor, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
                   ),
@@ -563,10 +562,10 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext bottomSheetContext) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: booking_white),
+              color: Theme.of(context).scaffoldBackgroundColor),
           height: 120,
           child: Center(
             child: Column(
@@ -648,12 +647,6 @@ class _BookingPageState extends State<BookingPage>
                       children: [
                         TextButton(
                           onPressed: () {
-                            // print('TicketPageScreen');
-                            // Navigator.push(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //       builder: (context) => TicketPageScreen()),
-                            // );
                             Navigator.of(context).pop();
                             paymentType = PaymentType.Razorpay;
                             confirmPay(context);
