@@ -12,7 +12,7 @@ class AboutPage extends StatelessWidget {
       debugShowCheckedModeBanner: false, // Set to false to hide the debug banner
       home: Scaffold(
         appBar: AppBar(
-          title: Text(AppLocalizations.of(context)!.about),
+          title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18),),
           leading: IconButton(
             icon: Icon(Icons.arrow_back),
             onPressed: () {

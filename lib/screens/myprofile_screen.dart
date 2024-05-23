@@ -160,7 +160,7 @@ class ProfilePage extends StatelessWidget {
                   height: 24, // Adjust the height as needed
                 ),
                 title: Text(
-                  AppLocalizations.of(context)!.about,
+                  AppLocalizations.of(context)!.aboutWinpark,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
