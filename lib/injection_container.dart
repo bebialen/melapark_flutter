@@ -4,6 +4,8 @@ import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
+import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
+import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
@@ -12,6 +14,7 @@ import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dar
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/repository/Booking_payment_repository.dart';
+import 'package:winpark/repository/UpdatePhoneNumber_repository.dart';
 import 'package:winpark/repository/booking_extend_repository.dart';
 import 'package:winpark/repository/booking_payment_extend_repository.dart';
 import 'package:winpark/repository/deleteVehicleDetails_repository.dart';
@@ -29,12 +32,15 @@ import 'package:winpark/repository/implementations/refundRequested_repository_im
 import 'package:winpark/repository/implementations/saveorgdetails_repository_impl.dart';
 
 import 'package:winpark/repository/implementations/savevehicledetails_repository_impl.dart';
+import 'package:winpark/repository/implementations/sendOtp_repository_impl.dart';
+import 'package:winpark/repository/implementations/updatePhoneNumber_repository_impl.dart';
 import 'package:winpark/repository/pastbooking_repository.dart';
 import 'package:winpark/repository/refundRequested_repository.dart';
 import 'package:winpark/repository/save_vehicleDetails_repository.dart';
 import 'package:winpark/repository/implementations/mybookingdetail_repository_impl.dart';
 import 'package:winpark/repository/mybookingdetail_repository.dart';
 import 'package:winpark/repository/saveorgdetails_repository.dart';
+import 'package:winpark/repository/sendOtp_repository.dart';
 import 'package:winpark/usecases/bookingpayment_extend_usecase.dart';
 
 import 'package:winpark/usecases/bookingpayment_usecase.dart';
@@ -88,6 +94,8 @@ import 'package:winpark/usecases/changevehicledetails.dart';
 import 'package:winpark/usecases/refundRequested_usecase.dart';
 import 'package:winpark/usecases/saveorgdetails.dart';
 import 'package:winpark/usecases/savevehicledetails.dart';
+import 'package:winpark/usecases/sendOtp_usecase.dart';
+import 'package:winpark/usecases/updatePhoneNumber_usecase.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
 import 'blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
@@ -194,7 +202,6 @@ Future<void> initializeDependencies() async {
   // sl.registerFactory<RemoteGetProfileDetailsBloc>(
   //     () => RemoteGetProfileDetailsBloc(sl()));
 
-  //same Alan territory///
 
   //Profile details
   sl.registerSingleton<GetProfileDetailsRepository>(
@@ -203,6 +210,18 @@ Future<void> initializeDependencies() async {
       GetProfileDetailsUsecase(sl()));
   sl.registerFactory<RemoteGetProfileDetailsBloc>(
       () => RemoteGetProfileDetailsBloc(sl()));
+//Update Phone Number
+  sl.registerSingleton<SendOtpRepository>(
+      SendOtpRepositoryImpl(sl()));
+  sl.registerSingleton<SendOtpUsecase>(SendOtpUsecase(sl()));
+  sl.registerFactory<RemoteSendOtpBloc>(
+          () => RemoteSendOtpBloc(sl()));
+
+  sl.registerSingleton<UpdatePhoneNumberRepository>(
+      UpdatePhoneNumberRepositoryImpl(sl()));
+  sl.registerSingleton<UpdatePhoneNumberUsecase>(UpdatePhoneNumberUsecase(sl()));
+  sl.registerFactory<RemoteUpdatePhoneNumberBloc>(
+          () => RemoteUpdatePhoneNumberBloc(sl()));
 
   sl.registerSingleton<GetOrgDetailsRepository>(
       GetOrgDetailsRepositoryImpl(sl()));

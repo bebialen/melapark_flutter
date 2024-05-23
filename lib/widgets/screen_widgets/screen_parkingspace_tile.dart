@@ -25,11 +25,11 @@ class ParkingspaceWidget extends StatelessWidget {
             child: Card(
               elevation: 2,
               surfaceTintColor: background_offwhite,
-              color: background_offwhite,
+              color: Theme.of(context).cardTheme.color,//needs change
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(15)),
-                  color: booking_white,
+                  color: Theme.of(context).cardTheme.color,
                 ),
                 child: Column(
                   children: [
@@ -85,11 +85,11 @@ class ParkingspaceWidget extends StatelessWidget {
                                       left: 14.0, top: 14.0, bottom: 4.0),
                                   child: Text(
                                     parkingspace!.orgname,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                         fontSize: 14,
                                         fontFamily: 'Montserrat',
                                         fontWeight: FontWeight.w600,
-                                        color: booking_grey500),
+                                        color: Theme.of(context).primaryColor),
                                   ),
                                 ),
                               ),
@@ -128,11 +128,11 @@ class ParkingspaceWidget extends StatelessWidget {
                                 bottom: 6.0), // Adjust padding between texts
                             child: Text(
                               parkingspace!.orgname,
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 14,
                                   fontFamily: 'Montserrat',
                                   fontWeight: FontWeight.w600,
-                                  color: booking_grey500),
+                                  color: Theme.of(context).primaryColor),
                             ),
                           ),
                         ],
@@ -146,11 +146,11 @@ class ParkingspaceWidget extends StatelessWidget {
                               bottom: 6.0), // Adjust padding between texts
                           child: Text(
                             parkingspace!.location,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Segoe UI',
                               fontWeight: FontWeight.w500,
                               fontStyle: FontStyle.normal,
-                              color: booking_grey500,
+                              color: Theme.of(context).secondaryHeaderColor,
                             ),
                           ),
                         ),
@@ -178,11 +178,11 @@ class ParkingspaceWidget extends StatelessWidget {
                           ),
                           Text(
                             parkingspace!.distanceinkm,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontFamily: 'Segoe UI',
                               fontWeight: FontWeight.w600,
                               fontStyle: FontStyle.normal,
-                              color: booking_grey500,
+                              color: Theme.of(context).cardColor,
                             ),
                           ),
                         ],
