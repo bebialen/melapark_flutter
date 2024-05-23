@@ -98,7 +98,6 @@ const nul= "null";
 const selectVehicle= "Select Vehicle to Park";
 const bookedVehicle="Booked Vehicle for park";
 const bookingStarted = "Booking Started";
-const bookingLoading="Booking Loading";
 const bookingDuplicate="Cant extend a booking when there are multiple bookings";
 const parkingFull="Sorry Booking is full,cant extend";
 const noVehicle="Please add vehicle inorder to continue booking";

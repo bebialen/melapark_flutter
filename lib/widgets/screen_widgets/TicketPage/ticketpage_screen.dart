@@ -60,6 +60,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               return const Center(child: CircularProgressIndicator());
             }
             if (state is MyBookingDetailDone) {
+              print(_bookingDetailBloc.state.getMyBookingDetailApiResponse?.myBookingDetails[0].bookingStatus=='Reserved');
               return FutureBuilder<Widget>(
                 future: showTicketWidget(context, state),
                 builder: (BuildContext context, AsyncSnapshot<Widget> snapshot) {
@@ -79,7 +80,18 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             return Container(); // Fallback empty container for other states
           },
         ),
-        bottomNavigationBar: Visibility(visible: _bookingDetailBloc.state.getMyBookingDetailApiResponse?.myBookingDetails.first.bookingStatus == 'Reserved', child: CustomBottomTicketPage()),
+        bottomNavigationBar: BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
+          builder: (context, state) {
+            if (state is MyBookingDetailDone) {
+              final bookingStatus = state.getMyBookingDetailApiResponse?.myBookingDetails[0].bookingStatus;
+              return Visibility(
+                visible: bookingStatus == 'Reserved',
+                child: CustomBottomTicketPage(),
+              );
+            }
+            return SizedBox.shrink(); // Return an empty widget when not applicable
+          },
+        ),
       ),
     );
   }
@@ -107,12 +119,12 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       location: bookingDetail?.locationName ?? '',
       parkinglotName: bookingDetail?.parkingLotName ?? '',
       bookingStatus: bookingDetail?.bookingStatus ?? '',
-      amount: bookingDetail?.amount?.toString() ?? '',
+      amount: bookingDetail?.amount ?? 0,
       startDate: bookingDetail?.startDate?.toString() ?? '',
       duration: bookingDetail?.duration?.toString() ?? '',
       endDate: bookingDetail?.endDate?.toString() ?? '',
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
-      extendedAmount: bookingDetail?.extendAmount?.toString() ?? '',
+      extendedAmount: bookingDetail?.extendAmount ?? 0,
     );
   }
 }

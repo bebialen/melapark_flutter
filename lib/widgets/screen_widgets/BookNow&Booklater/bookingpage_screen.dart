@@ -240,25 +240,17 @@ class _BookingPageState extends State<BookingPage>
                           Icons.refresh;
                         }
                         if (state is BookingStartedDone) {
-                          bookingDialog(
-                              AppLocalizations.of(context)!.bookingStarted);
-                          await Future.delayed(Duration(milliseconds: 10));
-                          Navigator.pop(context);
-                          if (state.bookingStartedApiResponse
-                                  ?.bookingStartedData !=
-                              null) {
-                            int? paymentId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.paymentid;
-                            String? bookingId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.bookingid;
+                          if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+                            bookingDialog(AppLocalizations.of(context)!.bookingStarted);
+                            await Future.delayed(Duration(milliseconds: 50));
+                            Navigator.pop(context);
+                            int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                            String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                             paymentid = paymentId;
                             bookingid = bookingId;
                             handleStartedPayment(paymentid ?? 0, bookingid);
                           } else {
-                            bookingdialogBox(
-                                context,
-                                AppLocalizations.of(context)!
-                                    .bookingAlreadyExist);
+                            bookingdialogBox(context, AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -267,15 +259,17 @@ class _BookingPageState extends State<BookingPage>
                       listener: (context, state)  {
                         if (state is BookingConfirmDone) {
                           print("navigate to ticket");
-
-
                           context.pushNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid});
                           WidgetsBinding.instance?.addPostFrameCallback((_) {
                             parkingSlotdialogBox(context,parkingSlot,gate);
                             showBottomDialog2(context);
                           });
-                        } else {}
+                        } else {
+                          if(state is BookingConfirmError){
+
+                          }
+                        }
                       },
                     ),
                   ],
@@ -327,8 +321,7 @@ class _BookingPageState extends State<BookingPage>
                                     .contains(vehicleDetail.vehicleType);
                                 return InkWell(
                                   onTap: () {
-                                    print(
-                                        "satisfiedVehicleTypes.contains(vehicleDetail.vehicleType) ${satisfiedVehicleTypes}");
+                                    print("satisfiedVehicleTypes.contains(vehicleDetail.vehicleType) ${satisfiedVehicleTypes}");
                                     setState(() {
                                       if (isSatisfiedType) {
                                         _selectedVehicle = vehicleDetail;
@@ -462,7 +455,7 @@ class _BookingPageState extends State<BookingPage>
           Colors.transparent, // Use a transparent background for the sheet
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
           child: Container(
             padding: EdgeInsets.only(
                 bottom: MediaQuery.of(context)
@@ -511,7 +504,7 @@ class _BookingPageState extends State<BookingPage>
       Colors.transparent, // Use a transparent background for the sheet
       builder: (context) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.only(left: 5, right: 5, bottom: 5),
           child: Container(
             padding: EdgeInsets.only(
                 bottom: MediaQuery.of(context)
@@ -601,18 +594,12 @@ class _BookingPageState extends State<BookingPage>
                           },
                           listener: (context, state) async {
                             if (state is BookingStartedDone) {
-                              bookingDialog(AppLocalizations.of(context)!.bookingStarted);
-                              await Future.delayed(Duration(milliseconds: 10));
-                              Navigator.pop(context);
-                              if (state.bookingStartedApiResponse
-                                      ?.bookingStartedData !=
-                                  null) {
-                                int? paymentId = state.bookingStartedApiResponse
-                                    ?.bookingStartedData?.paymentid;
-                                String? bookingId = state
-                                    .bookingStartedApiResponse
-                                    ?.bookingStartedData
-                                    ?.bookingid;
+                              if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+                                bookingDialog(AppLocalizations.of(context)!.bookingStarted);
+                                await Future.delayed(Duration(milliseconds: 50));
+                                Navigator.pop(context);
+                                int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                                String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                                 paymentid = paymentId;
                                 bookingid = bookingId;
                                 handleStartedPayment(paymentid ?? 0, bookingid);
