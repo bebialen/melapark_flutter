@@ -24,7 +24,7 @@ class PersonalInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        color: booking_white,
+        color: Theme.of(context).cardTheme.color,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -85,16 +85,24 @@ class PersonalInfoCard extends StatelessWidget {
                     backgroundImage: NetworkImage(profileImage),
                     backgroundColor: avt,// Load image from network
                   ),
-                  title: Text(profileName,),
+                  title: Text(profileName,
+                  style: TextStyle(
+                    color: Theme.of(context).primaryColor
+                  ),),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(email),
+                      Text(email, style:TextStyle(
+                        color: Theme.of(context).secondaryHeaderColor
+                      )),
                       SizedBox(height: 3,),
-                      Text(phone)
+                      Text(phone,style:TextStyle(
+                          color: Theme.of(context).secondaryHeaderColor
+                      ))
                     ],
                   ),
                   trailing: Padding(
+
                     padding: const EdgeInsets.fromLTRB(0,0, 20,15),
                     child: SizedBox(
                       width: 40,
@@ -109,7 +117,7 @@ class PersonalInfoCard extends StatelessWidget {
                           );
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: booking_white,
+                          backgroundColor:Theme.of(context).cardTheme.color,
                           padding: EdgeInsets.fromLTRB(0,10,0,10),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10),

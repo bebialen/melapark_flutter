@@ -56,6 +56,8 @@ const bookLater= "Book Later";
 //ChangeVehiclesScreen
 const changeProfile= "Change Profile";
 const noProfile= "No profile Details available";
+//updatePhoneNumber screen
+const phoneHeading = 'phone';
 
 //Current bookings
 const currentBooking= "Current bookings";
@@ -247,6 +249,7 @@ const free= "Free";
 const bookStart= "Booking Started";
 //Bookingpagescreen
 const bookExist= "You have a booking already for the same vehicle for the selected period, please check your current bookings.";
+
 //Vehicleeditscreen
 const vehSel= "Select a vehicle to Edit";
 const vehSelType= "Select a vehicle Type";
@@ -302,4 +305,12 @@ const nameVal= "Name cannot be empty";
 const emailVal="Email cannot be empty";
 const addVeh='Click here to add new vehicle';
 
+
+
+
+
+//update phone number page
+
+const send_otp = "Send OTP";
+const Enter_otp = "Enter the verification code send to";
 

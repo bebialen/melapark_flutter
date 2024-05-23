@@ -24,7 +24,7 @@ class VehicleInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-        color: booking_white,
+        color: Theme.of(context).cardTheme.color,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -57,7 +57,7 @@ class VehicleInfoCard extends StatelessWidget {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: booking_white,
+                        backgroundColor: Theme.of(context).cardTheme.color,
                         padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(10),
@@ -93,11 +93,13 @@ class VehicleInfoCard extends StatelessWidget {
                           8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/icon_car_new.png'),
-                        color: booking_green500,
+                        color:Theme.of(context).primaryColorDark,
                       ),
                     ),
                   ),
-                  title: Text(vehicle.vehicleNo ?? ""),
+                  title: Text(vehicle.vehicleNo ?? "", style: TextStyle(
+                    color: Theme.of(context).primaryColor
+                  ),),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );
               }).toList(),

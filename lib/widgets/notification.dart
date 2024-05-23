@@ -35,7 +35,7 @@ class NotificationWidget extends StatelessWidget {
             margin: const EdgeInsets.only(left: 12, top: 15, right: 12, bottom: 0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10.0),
-              color: booking_white,
+              color: Theme.of(context).cardTheme.color,
               boxShadow: const [
                 BoxShadow(
                   color: Color.fromRGBO(0, 0, 0, 0.23),
@@ -45,12 +45,12 @@ class NotificationWidget extends StatelessWidget {
               ],
             ),
             child: Card(
-              color: booking_white, // Set the background color to white
+              color: Theme.of(context).cardTheme.color, // Set the background color to white
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10.0),
               ),
               elevation: 0,
-              shadowColor: booking_white, // Change the shadow color to white
+              shadowColor:Theme.of(context).cardTheme.color, // Change the shadow color to white
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -61,10 +61,10 @@ class NotificationWidget extends StatelessWidget {
                       children: [
                         Text(
                           notification?.notificationType ?? "",
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
-                            color:dimblack,
+                            color:Theme.of(context).primaryColor,
                             fontFamily: 'Montserrat-Bold',
                           ),
                         ),
@@ -94,10 +94,10 @@ class NotificationWidget extends StatelessWidget {
                         margin: const EdgeInsets.fromLTRB(0, 8, 0, 0),
                         child: Text(
                           notification!.message,
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
-                              color: dimblack,
+                              color: Theme.of(context).secondaryHeaderColor,
                               fontFamily: 'Montserrat-Bold'),
                         ),
                       ),

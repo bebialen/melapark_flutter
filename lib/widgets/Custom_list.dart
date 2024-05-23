@@ -33,10 +33,11 @@ class BookingListWidget extends StatelessWidget {
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           return Container(
-            decoration: BoxDecoration(color: Colors.white),
+            // decoration: BoxDecoration(color: Theme.of(context).cardTheme.color),
             margin: const EdgeInsets.all(12.0),
             child: Center(
               child: Card(
+                color: Theme.of(context).cardTheme.color,
                 child: Stack(
                   children: <Widget>[
                     Column(
@@ -54,14 +55,17 @@ class BookingListWidget extends StatelessWidget {
                               11),
                           title: Text(bookingDetailsApiResponse
                               ?.bookingDetails[index].parkingLotName ?? "",
-                            style: const TextStyle(
+                            style:  TextStyle(
                               fontWeight: FontWeight.bold,
-                              color: background_black,
+                              color: Theme.of(context).primaryColor,
                             ),
                           ),
                           subtitle: Text(bookingDetailsApiResponse
                               ?.bookingDetails[index].locationName ??
-                              ""),
+                              "",style: TextStyle(
+                            color: Theme.of(context).secondaryHeaderColor
+                          ),
+                          ),
                         ),
                         space_md,
                       ],
