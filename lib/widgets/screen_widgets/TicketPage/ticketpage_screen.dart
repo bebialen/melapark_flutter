@@ -79,7 +79,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             return Container(); // Fallback empty container for other states
           },
         ),
-        bottomNavigationBar: Visibility(visible: !widget.isCancelled, child: CustomBottomTicketPage()),
+        bottomNavigationBar: Visibility(visible: _bookingDetailBloc.state.getMyBookingDetailApiResponse?.myBookingDetails.first.bookingStatus == 'Reserved', child: CustomBottomTicketPage()),
       ),
     );
   }

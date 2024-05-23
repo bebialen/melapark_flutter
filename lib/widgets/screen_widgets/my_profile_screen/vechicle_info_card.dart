@@ -92,7 +92,7 @@ class VehicleInfoCard extends StatelessWidget {
                       padding: const EdgeInsets.all(
                           8.0), // Adjust the padding as needed
                       child: ImageIcon(
-                        AssetImage('assets/images/icon_car_new.png'),
+                        AssetImage(vehicle.vehicleType == 'Bike' ? 'assets/images/icon_bike_new.png' : 'assets/images/icon_car_new.png'),
                         color: booking_green500,
                       ),
                     ),
