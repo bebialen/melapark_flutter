@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/screens/current_bookings.dart';
 import 'package:winpark/widgets/notification.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../core/constants/router_constants.dart';
 
@@ -28,7 +29,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: IconButton(
         icon: Icon(Icons.arrow_back, color: arrowColor),
         onPressed: () {
-        //  GoRouter.of(context).go('/DailyBookings');
+          GoRouter.of(context).go('/DailyBookings');
 
         },
       ),

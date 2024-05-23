@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/appbar_widgets/AppBarBuilder.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ScreenBuilderWidget extends StatelessWidget {
   final Widget child;

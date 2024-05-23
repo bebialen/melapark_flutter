@@ -9,6 +9,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../core/constants/text_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
@@ -16,9 +17,10 @@ import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 
 class ProfilePage extends StatelessWidget {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   ProfilePage({Key? key}) : super(key: key);
 
-  Future<void> _launchPhoneDialer(String phoneNumber) async {
+  Future<void> _launchPhoneDialer(BuildContext context, String phoneNumber) async {
     final Uri phoneUri = Uri(
       scheme: 'tel',
       path: phoneNumber,
@@ -27,7 +29,7 @@ class ProfilePage extends StatelessWidget {
     if (await canLaunchUrl(phoneUri)) {
       await launchUrl(phoneUri);
     } else {
-      throw '$launchFailed $phoneUri';
+      throw '${AppLocalizations.of(context)!.launchFailed} $phoneUri';
     }
   }
 
@@ -47,20 +49,19 @@ class ProfilePage extends StatelessWidget {
             child: ScreenBuilderWidget(
                 showDrawer: true,
                 openDrawer: openDrawer,
-                pageTitle: const Row(
+                pageTitle: Row(
                   children: [
                     Text(
-                      myProfile,
+                      AppLocalizations.of(context)!.myProfile,
                       style: TextStyle(color: booking_white),
                     ),
                   ],
                 ),
-                child: _buildBody()))
+                child: _buildBody(context)))
       ]),
       drawer: Container(
         color: booking_white,
-        width: MediaQuery.of(context).size.width *
-            0.8, // Adjust the width as neededDrawer(
+        width: MediaQuery.of(context).size.width * 0.8, // Adjust the width as needed
         child: Drawer(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
@@ -71,8 +72,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  inviteFriends,
+                title: Text(
+                  AppLocalizations.of(context)!.inviteFriends,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -82,9 +83,9 @@ class ProfilePage extends StatelessWidget {
                 ),
                 onTap: () {
                   // Define the text to be shared
-                  final String text = appLink;
+                  final String text = AppLocalizations.of(context)!.appLink;
                   // Optionally, define a subject for sharing via email
-                  final String subject = subjects;
+                  final String subject = AppLocalizations.of(context)!.subjects;
                   // Use the share_plus plugin to share the text
                   Share.share(text, subject: subject);
                 },
@@ -96,8 +97,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  myBooking,
+                title: Text(
+                  AppLocalizations.of(context)!.myBooking,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -121,8 +122,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  feedback,
+                title: Text(
+                  AppLocalizations.of(context)!.feedback,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -138,8 +139,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  supportCall,
+                title: Text(
+                  AppLocalizations.of(context)!.supportCall,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -148,7 +149,7 @@ class ProfilePage extends StatelessWidget {
                   ),
                 ),
                 onTap: () {
-                  _launchPhoneDialer('9895333466');
+                  _launchPhoneDialer(context, '9895333466');
                 },
               ),
               const Divider(), // Add a divider
@@ -158,8 +159,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  about,
+                title: Text(
+                  AppLocalizations.of(context)!.about,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -182,8 +183,8 @@ class ProfilePage extends StatelessWidget {
                   width: 24, // Adjust the width as needed
                   height: 24, // Adjust the height as needed
                 ),
-                title: const Text(
-                  logout,
+                title: Text(
+                  AppLocalizations.of(context)!.logout,
                   style: TextStyle(
                     color: background_black,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
@@ -216,8 +217,8 @@ class ProfilePage extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
           ),
-          content: const Text(
-            exitQn,
+          content: Text(
+            AppLocalizations.of(context)!.exitQn,
             style: TextStyle(
               fontSize: 15,
               fontFamily: 'Montserrat-Regular',
@@ -229,8 +230,8 @@ class ProfilePage extends StatelessWidget {
                 onPressed: () {
                   Navigator.of(context).pop(); // Close the dialog
                 },
-                child: const Text(
-                  no,
+                child: Text(
+                  AppLocalizations.of(context)!.no,
                   style: TextStyle(
                     color: booking_green,
                     fontFamily: 'Montserrat',
@@ -242,7 +243,7 @@ class ProfilePage extends StatelessWidget {
                 onPressed: () {
                   authenticationBloc.add(LogoutEvent());
                 },
-                child: const Text(yes,
+                child: Text(AppLocalizations.of(context)!.yes,
                     style: TextStyle(
                       color: booking_green,
                       fontFamily: 'Montserrat',
@@ -255,12 +256,11 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  _buildBody() {
+  _buildBody(BuildContext context) {
     return BlocBuilder<RemoteGetProfileDetailsBloc,
         RemoteGetProfileDetailsState>(builder: (_, state) {
       if (state is RemoteGetProfileDetailsLoading) {
         return const Center(child: CupertinoActivityIndicator());
-        // return const Center(child: ProfileWidget());
       }
       if (state is RemoteGetProfileDetailsError) {
         return const Center(child: Icon(Icons.refresh));
@@ -272,8 +272,8 @@ class ProfilePage extends StatelessWidget {
           ),
         );
       }
-      return const SizedBox(
-        child: Text(noProfile),
+      return SizedBox(
+        child: Text(AppLocalizations.of(context)!.noProfile),
       );
     });
   }

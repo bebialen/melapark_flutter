@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TicketSlotWidget extends StatelessWidget {
   final String startDate;
@@ -7,6 +10,7 @@ class TicketSlotWidget extends StatelessWidget {
   final String endDate;
   final String parkinglotName;
   final String parkingNumber;
+  final bool isExtend;
 
   TicketSlotWidget({
     required this.startDate,
@@ -14,6 +18,7 @@ class TicketSlotWidget extends StatelessWidget {
     required this.endDate,
     required this.parkinglotName,
     required this.parkingNumber,
+    required this.isExtend,
   });
 
   @override
@@ -43,7 +48,7 @@ class TicketSlotWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(
                         bottom: 4.0,left: 4.0), // Padding around each text
                     child: Text(
-                      startDate,
+                      startDate.toString(),
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
@@ -55,7 +60,9 @@ class TicketSlotWidget extends StatelessWidget {
                     padding: const EdgeInsets.only(
                         bottom: 4.0,left: 4.0), // Padding around each text
                     child: Text(
-                      'Duration: $duration hrs',
+                      '${AppLocalizations.of(context)!.
+                      dur} $duration ${AppLocalizations.of(context)!.
+                      hrs}',
                       style: TextStyle(
                         fontWeight: FontWeight.w500,
                         fontSize: 14,
@@ -140,3 +147,4 @@ List<String> splitName(String name,length) {
   lines.add(name);
   return lines;
 }
+

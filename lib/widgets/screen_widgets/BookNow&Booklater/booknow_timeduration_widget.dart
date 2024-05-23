@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -6,6 +7,7 @@ import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datet
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TimeAndDurationWidget extends StatefulWidget {
   TimeAndDurationWidget({
@@ -18,6 +20,7 @@ class TimeAndDurationWidget extends StatefulWidget {
     required this.showDurationView,
     required this.onDurationChanged,
     this.selectedTime,
+    required this.isExtend,
   }) : super(key: key);
 
   final Function(DateTime?) onDateChanged;
@@ -30,6 +33,7 @@ class TimeAndDurationWidget extends StatefulWidget {
   final Function(DateTime?) onTimeChanged;
   final DateTime? selectedTime;
   bool showTimePicker = false;
+  bool isExtend=false;
 
   @override
   _TimeAndDurationWidgetState createState() => _TimeAndDurationWidgetState();
@@ -47,6 +51,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   Map<String, String> _unitEndPriceMap = {};
   String _selectedUnitEnd = '';
   bool hideChildren = false;
+   bool isExtend=false;
 
   @override
   void initState() {
@@ -75,8 +80,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     super.didUpdateWidget(oldWidget);
     if (widget.selectedTime != oldWidget.selectedTime) {
       setState(() {
-        formattedDate = DateFormat('dd-MM-yyyy')
-            .format(widget.selectedTime ?? DateTime.now());
+        formattedDate = DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
       });
     }
   }
@@ -103,14 +107,13 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   }
 
   onBuild() {
-    widget.showTimePicker = widget.status == 'booklater';
-    formattedTime =
-        DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
-    formattedDate =
-        DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+    widget.showTimePicker = widget.status == 'booklater' && !widget.isExtend;
+    formattedTime = DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
+    formattedDate = DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+    print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
-    _futureTime =
-        calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
+    _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
+    print('_futureTime:--------------${_futureTime}');
   }
 
   @override
@@ -121,6 +124,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
       child: Column(
         children: [
           DateTimeWidget (
+              isExtend:widget.isExtend,
               status: widget.status,
               onChanged: widget.onTimeChanged,
               selectedTime: widget.selectedTime,
@@ -136,11 +140,24 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
             visible: widget.showDurationView,
             child: Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 20),
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: const Text(selectDuration),
+                Visibility(
+                  visible: !widget.isExtend,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child:  Text(AppLocalizations.of(context)!.selectDuration),
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: widget.isExtend,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 20),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child:  Text(AppLocalizations.of(context)!.bookingDuration),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -155,7 +172,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text(startTime),
+                               Text(AppLocalizations.of(context)!.startTime),
                               const SizedBox(height: 2),
                               Text(
                                 formattedTime,
@@ -181,9 +198,9 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const Padding(
+                             Padding(
                               padding: EdgeInsets.only(top: 5, bottom: 5),
-                              child: const Text(duration),
+                              child:  Text(AppLocalizations.of(context)!.duration),
                             ),
                             DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
@@ -232,16 +249,17 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                              const Text(endTime),
+                               Text(AppLocalizations.of(context)!.endTime),
                               const SizedBox(height: 2),
                               Text(
-                                DateFormat('h:mm a')
-                                    .format(_futureTime ?? DateTime.now()),
+                                DateFormat('h:mm a').format(_futureTime ?? DateTime.now()),
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 2),
-                              Text(formattedDate),
+                              Text( widget.isExtend
+                                  ? DateFormat('dd-MM-yyyy').format(_futureTime ?? selectedDate)
+                                  : formattedDate,),
                             ],
                           ),
                         ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_event.dart';
@@ -11,15 +12,18 @@ import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart'
 import 'package:winpark/blocks/refundRequested/refundRequested_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import '../../../blocks/refundRequested/refundRequested_bloc.dart';
+import '../../../core/common_utils.dart';
 import '../../../core/constants/router_constants.dart';
 import '../../../injection_container.dart';
 import 'customClipper.dart';
 import 'customPainter.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TicketLayoutWidget extends StatefulWidget {
   // Add the TicketData information as properties
@@ -32,6 +36,7 @@ class TicketLayoutWidget extends StatefulWidget {
   final String bookingStatus;
   final String amount;
   final String bookingId;
+  final String extendedAmount;
 
   final String startDate;
   final String endDate;
@@ -39,6 +44,14 @@ class TicketLayoutWidget extends StatefulWidget {
   final String parkingNumber;
   final String razorpayId;
   final bool isCancelled;
+  final bool isExtend;
+  final int isActive;
+  final int cancel;
+  final int cancelTime;
+  final int cancelFee;
+  final int isExtended;
+
+
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -56,16 +69,149 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.bookingId,
     required this.razorpayId,
     required this.isCancelled,
+    required this.isExtend,
+    required this.extendedAmount,
+    required this.isActive,
+    required this.cancel,
+    required this.cancelFee,
+    required this.cancelTime,
+    required this.isExtended,
   });
 
   @override
   _TicketLayoutWidgetState createState() => _TicketLayoutWidgetState();
 }
-
 class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
+  late String paymentID;
+  late String name;
+  late String contact;
+  late String vehicle;
+  late String location;
+  late String parkinglotName;
+  late String bookingStatus;
+  late String amount;
+  late String bookingId;
+  late String extendedAmount;
+  late String startDate;
+  late String endDate;
+  late String duration;
+  late String parkingNumber;
+  late String razorpayId;
+  late bool isCancelled;
+  late bool isExtend;
+  late int isExtended;
+  late int isActive;
+  late int cancel;
+  late int cancelTime;
+  late int cancelFee;
+  int cancelFlag = 0;
+  bool cancelFlagBool=true;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeProperties();
+    _calculateCancelFlag();
+    _calculateCancelFlagMenu();
+
+  }
+  Future<void> _calculateCancelFlag() async {
+    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+    setState(() {
+      cancelFlag = _performCalculation(); // Replace with your calculation logic
+    });
+  }
+
+  Future<void> _calculateCancelFlagMenu() async {
+    await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
+    setState(() {
+      cancelFlagBool = _performTimeCalculation();
+      print('cancelflagbool----${cancelFlagBool}');// Replace with your calculation logic
+    });
+  }
+
+  bool _performTimeCalculation() {
+
+    if(combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAfter(DateTime.now()) || combineDateTime(stringToDateTime(startDate),stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now())){
+      return true;
+    }
+    return false;
+  }
+
+  int _performCalculation() {
+
+    if(widget.cancel !=0 && widget.cancelTime != 0) {
+      cancelFlag = 1;
+    }
+    return cancelFlag;
+  }
+  DateTime stringToDateTime(String dateString) {
+    int currentYear = DateTime.now().year;
+    dateString = "$dateString, $currentYear";
+    DateFormat format = DateFormat("MMMM d, hh:mm a, y");
+    DateTime dateTime = format.parse(dateString);
+    return dateTime;
+  }
+
+
+  void _initializeProperties() {
+    paymentID = widget.paymentID;
+    name = widget.name;
+    contact = widget.contact;
+    vehicle = widget.vehicle;
+    location = widget.location;
+    parkinglotName = widget.parkinglotName;
+    bookingStatus = widget.bookingStatus;
+    amount = widget.amount;
+    bookingId = widget.bookingId;
+    extendedAmount = widget.extendedAmount;
+    startDate = widget.startDate;
+    endDate = widget.endDate;
+    duration = widget.duration;
+    parkingNumber = widget.parkingNumber;
+    razorpayId = widget.razorpayId;
+    isCancelled = widget.isCancelled;
+    isExtend = widget.isExtend;
+    isExtended=widget.isExtended;
+    isActive = widget.isActive;
+    cancel = widget.cancel;
+    cancelTime = widget.cancelTime;
+    cancelFee = widget.cancelFee;
+  }
+  @override
+  void didUpdateWidget(TicketLayoutWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.paymentID != widget.paymentID ||
+        oldWidget.name != widget.name ||
+        oldWidget.contact != widget.contact ||
+        oldWidget.vehicle != widget.vehicle ||
+        oldWidget.location != widget.location ||
+        oldWidget.parkinglotName != widget.parkinglotName ||
+        oldWidget.bookingStatus != widget.bookingStatus ||
+        oldWidget.amount != widget.amount ||
+        oldWidget.bookingId != widget.bookingId ||
+        oldWidget.extendedAmount != widget.extendedAmount ||
+        oldWidget.startDate != widget.startDate ||
+        oldWidget.endDate != widget.endDate ||
+        oldWidget.duration != widget.duration ||
+        oldWidget.parkingNumber != widget.parkingNumber ||
+        oldWidget.razorpayId != widget.razorpayId ||
+        oldWidget.isCancelled != widget.isCancelled ||
+        oldWidget.isExtend != widget.isExtend ||
+        oldWidget.isActive != widget.isActive ||
+        oldWidget.cancel != widget.cancel ||
+        oldWidget.cancelTime != widget.cancelTime ||
+        oldWidget.cancelFee != widget.cancelFee ||
+        oldWidget.isExtended != widget.isExtended) {
+      _initializeProperties();
+      setState(() {
+              });
+    }
+  }
   @override
   Widget build(BuildContext context) {
-            return SingleChildScrollView(
+
+    return SingleChildScrollView(
               child: Container(
                 padding: EdgeInsets.all(10),
                 child: Center(
@@ -96,7 +242,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                       children: [
                                         Row(
                                           children: [
-                                            Text('Payment ID:',
+                                            Text(AppLocalizations.of(context)!.pay,
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14,
@@ -125,10 +271,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               create: (context) => sl<RefundRequestedBloc>(),
                                             ),
                                           ],
+
                                           child: Column(
                                             children: [
                                               Visibility(
-                                                visible: !widget.isCancelled, // Show GestureDetector only if isCancelled is true
+                                                visible: widget.isActive==1, // Show GestureDetector only if isCancelled is true
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     // Define the behavior for the tap event
@@ -150,31 +297,42 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     ),
                                                     onSelected: (String value) {
                                                       // Handle the selected value here
-                                                      if (value == 'Cancel') {
+                                                      if (value == AppLocalizations.of(context)!.cancel) {
                                                         // Trigger the booking cancel dialog
-                                                        bookingCancelDialog(context);
+                                                          bookingCancelDialog(context);
                                                       }
-                                                      if(value =='Extend'){
+                                                      if(value ==AppLocalizations.of(context)!.
+                                                      extend){
                                                         navigateToBookingExtend(widget.bookingId,true);
                                                       }
                                                       // Handle other actions if needed
                                                     },
                                                     itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
                                                       PopupMenuItem<String>(
-                                                        value: 'Share',
-                                                        child: Text('Share'),
+                                                        value: AppLocalizations.of(context)!.
+                                                        share,
+                                                        child: Text(AppLocalizations.of(context)!.
+                                                        share),
                                                       ),
                                                       PopupMenuItem<String>(
-                                                        value: 'Support',
-                                                        child: Text('Support'),
+                                                        value: AppLocalizations.of(context)!.
+                                                        support,
+                                                        child: Text(AppLocalizations.of(context)!.
+                                                        support),
                                                       ),
+                                                      if(cancelFlagBool == true)
+                                                        PopupMenuItem<String>(
+                                                          value: AppLocalizations.of(context)!.
+                                                          cancel,
+                                                          child: Text(AppLocalizations.of(context)!.
+                                                          cancel),
+                                                        ),
+
                                                       PopupMenuItem<String>(
-                                                        value: 'Cancel',
-                                                        child: Text('Cancel'),
-                                                      ),
-                                                      PopupMenuItem<String>(
-                                                        value: 'Extend',
-                                                        child: Text('Extend'),
+                                                        value: AppLocalizations.of(context)!.
+                                                        extend,
+                                                        child: Text(AppLocalizations.of(context)!.
+                                                        extend),
                                                       ),
                                                     ],
                                                   ),
@@ -238,7 +396,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   12.0), // Bottom padding of 8.0
-                                          child: Text('Name:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          name,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -248,7 +407,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   12.0), // Bottom padding of 8.0
-                                          child: Text('Contact:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          contact,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -258,7 +418,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   12.0), // Bottom padding of 8.0
-                                          child: Text('Vehicle:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          vehField,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -268,7 +429,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   0.0), // Bottom padding of 8.0
-                                          child: Text('Booking Status:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                             bookStat,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -350,8 +512,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 ),
                                 SizedBox(height: 20),
                                 TicketSlotWidget(
+                                  isExtend:widget.isExtend,
                                   startDate: widget.startDate,
-                                  duration: widget.duration,
+                                  duration:widget.duration,
                                   endDate: widget.endDate,
                                   parkinglotName: widget.parkinglotName,
                                   parkingNumber: widget.parkingNumber,
@@ -363,7 +526,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                   children: [
                                     Container(
                                       child: Text(
-                                          'Parking slot will be assigned at parking gate',
+                                          AppLocalizations.of(context)!.
+                                          parkassign,
                                           textAlign: TextAlign.start,
                                           style: TextStyle(
                                               fontWeight: FontWeight.w400,
@@ -384,7 +548,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   children: [
-                                    Text("Amount Details",
+                                    Text(AppLocalizations.of(context)!.
+                                    amtDet,
                                         style: TextStyle(
                                             color: booking_grey500,
                                             fontWeight: FontWeight.w500,
@@ -404,7 +569,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   8.0), // Bottom padding of 8.0
-                                          child: Text('Service Charge:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          serCharge,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -455,6 +621,59 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                   ],
                                 ),
                                 SizedBox(height: 10),
+                                Visibility(
+                                  visible: widget.isExtended == 1,
+                                  child: Row(
+                                    mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                top: 8.0,
+                                                bottom:
+                                                4.0), // Bottom padding of 8.0
+                                            child: Text(AppLocalizations.of(context)!.
+                                            extendCharge,
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.w400,
+                                                    fontSize: 14,
+                                                    color: dimblack)),
+                                          ),
+                                        ],
+                                      ),
+                                      Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                                bottom: 8.0,
+                                                left: 10.0,
+                                                right: 0.0,
+                                                top:
+                                                0.0), // Bottom and left padding
+                                            child: Row(
+                                              children: [
+                                                Icon(
+                                                    Icons.currency_rupee_outlined,
+                                                    size: Checkbox.width),
+                                                Text((widget.extendedAmount.isNotEmpty ? widget.extendedAmount : "0.0"),
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight: FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
                                 Row(
                                   mainAxisAlignment:
                                       MainAxisAlignment.spaceBetween,
@@ -468,7 +687,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               top: 8.0,
                                               bottom:
                                                   4.0), // Bottom padding of 8.0
-                                          child: Text('Total:',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          total,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 14,
@@ -478,7 +698,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           padding: const EdgeInsets.only(
                                               bottom:
                                                   8.0), // Bottom padding of 8.0
-                                          child: Text('(Including GST)',
+                                          child: Text(AppLocalizations.of(context)!.
+                                          incGst,
                                               style: TextStyle(
                                                   fontWeight: FontWeight.w400,
                                                   fontSize: 12,
@@ -502,12 +723,24 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               Icon(
                                                   Icons.currency_rupee_outlined,
                                                   size: Checkbox.width),
-                                              Text(widget.amount,
-                                                  style: TextStyle(
-                                                      color: booking_grey500,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      fontSize: 18)),
+                                              Visibility(
+                                                visible: widget.isExtended == 1,
+                                                child: Text(widget.amount+widget.extendedAmount,
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ),
+                                              Visibility(
+                                                visible: widget.isExtended !=1,
+                                                child: Text(widget.amount,
+                                                    style: TextStyle(
+                                                        color: booking_grey500,
+                                                        fontWeight:
+                                                        FontWeight.w500,
+                                                        fontSize: 18)),
+                                              ),
                                             ],
                                           ),
                                         ),
@@ -550,13 +783,13 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   }
 
   void navigateToTicketPage(String bookingid, bool isCancelled) {
-    GoRouter.of(context).go('/ticketpage');
+    //GoRouter.of(context).go('/ticketpage');
     print('im in navigateToTicketPage------------------');
      context.pushNamed(RouterPath.ticketPage,queryParameters: {"bookingId": widget.bookingId,"isCancelled":isCancelled.toString()});
   }
 
   void navigateToBookingExtend(String bookingid, bool isExtend) {
-    //GoRouter.of(context).go('/booking-ExtendPage');
+   // GoRouter.of(context).go('/booking-ExtendPage');
     print('im in navigateToBookingExtend------------------');
     context.pushNamed(RouterPath.bookingExtendPage,queryParameters: {"bookingId": widget.bookingId,"parkingSpaceName":widget.parkinglotName});
   }
@@ -575,15 +808,15 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
               color: Colors.white,
             ),
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.symmetric(vertical: 10.0,horizontal: 10.0),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Are you sure you want to cancel the booking? The amount of ${widget.amount} will be refunded.',
+                    '${AppLocalizations.of(context)!.confirmam} ${widget.amount}${AppLocalizations.of(context)!.confirmEnd}',
                     style: TextStyle(color: booking_grey500, fontSize: 13),
-                    textAlign: TextAlign.start,
+                    textAlign: TextAlign.center,
                   ),
                   Row(mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -591,8 +824,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                       onPressed: () {
                         Navigator.of(context).pop();
                       },
-                      child: const Text(
-                        'NO',
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        no,
                         style: TextStyle(color: green_light, fontSize: 12),
                       ),
                     ),
@@ -601,8 +835,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                         Navigator.of(context).pop();
                         cancelBooking();
                       },
-                      child: const Text(
-                        'YES',
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        yes,
                         style: TextStyle(color: green_light, fontSize: 12),
                       ),
                     ),
@@ -611,7 +846,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
                 ],
               ),
-
             ),
 
           ),
@@ -625,6 +859,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
+
         return BlocListener<RefundRequestedBloc, RefundRequestedState>(
           listener: (context, state) {
             if (state is RefundRequestedLoading) {
@@ -651,7 +886,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'Booking cancelled successfully and refund amount will be credited within 5-10 working days',
+                      AppLocalizations.of(context)!.bookCancel,
                       style: TextStyle(color: booking_grey500, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -662,8 +897,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                           navigateToTicketPage(widget.bookingId,isCancelled ); // Navigate to ticket page
 
                       },
-                      child: const Text(
-                        'OK',
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        ok,
                         style: TextStyle(
                           color: green_light,
                           fontSize: 12,
@@ -681,3 +917,4 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     );
   }
 }
+

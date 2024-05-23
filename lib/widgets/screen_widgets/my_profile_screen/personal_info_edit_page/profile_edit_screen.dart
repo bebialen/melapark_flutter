@@ -14,6 +14,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_e
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
 import '../../../../models/GetProfileDetails.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter/cupertino.dart';
 
@@ -64,8 +65,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   void validateAndSave() async {
     context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
     setState(() {
-      nameError = nameController.text.isEmpty ? 'Name cannot be empty' : null;
-      emailError = emailController.text.isEmpty ? 'Email cannot be empty' : null;
+      nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.
+      nameVal : null;
+      emailError = emailController.text.isEmpty ?AppLocalizations.of(context)!.
+      emailVal : null;
       // phoneError = phoneController.text.isEmpty ? 'Phone number cannot be empty' : null;
     });
 
@@ -95,7 +98,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // Show a snackbar to indicate successful saving
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(profileSuccess),
+          content: Text(AppLocalizations.of(context)!.profileSuccess),
           duration: Duration(seconds: 2),
         ),
       );
@@ -105,7 +108,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // Show a snackbar to indicate an error occurred
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('$profileFailed $error'),
+          content: Text('${AppLocalizations.of(context)!.profileFailed} $error'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -114,83 +117,138 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
-    return BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(
-      listener: (context, state) {
-        if (state is RemoteUpdatePhoneNumberDone) {
-          context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
-          Navigator.pop(context); // Use Navigator.pop to go back
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Profile updated successfully')),
-          );}
-        // } else if (state is RemoteUpdatePhoneNumberError) {
-        //   ScaffoldMessenger.of(context).showSnackBar(
-        //     SnackBar(content: Text('Failed to update profile: ${state.message}')),
-        //   );
-        // }
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: booking_white,
-          title: Text(changeProfile),
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back),
-            onPressed: () {
-              GoRouter.of(context).go('/profileScreen');
-              // Navigate back when the back button is pressed
-              // Navigator.pop(context);
-            },
-          ),
-          actions: [
-            TextButton(
-              onPressed: (){
-                validateAndSave();
-              },
-              child: Text(
-                save,
-                style: TextStyle(color: background_black),
-              ),
-            ),
-          ],
+// <<<<<<< HEAD
+//     // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
+//     return BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(
+//       listener: (context, state) {
+//         if (state is RemoteUpdatePhoneNumberDone) {
+//           context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+//           Navigator.pop(context); // Use Navigator.pop to go back
+//           ScaffoldMessenger.of(context).showSnackBar(
+//             SnackBar(content: Text('Profile updated successfully')),
+//           );}
+//         // } else if (state is RemoteUpdatePhoneNumberError) {
+//         //   ScaffoldMessenger.of(context).showSnackBar(
+//         //     SnackBar(content: Text('Failed to update profile: ${state.message}')),
+//         //   );
+//         // }
+//       },
+//       child: Scaffold(
+//         appBar: AppBar(
+//           backgroundColor: booking_white,
+//           title: Text(changeProfile),
+//           leading: IconButton(
+//             icon: Icon(Icons.arrow_back),
+//             onPressed: () {
+//               GoRouter.of(context).go('/profileScreen');
+//               // Navigate back when the back button is pressed
+//               // Navigator.pop(context);
+//             },
+// =======
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: false,
+        backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
+        title: Text(AppLocalizations.of(context)!.changeProfile),
+        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () {
+            // Navigate back when the back button is pressed
+            Navigator.pop(context);
+          },
+          color: Theme.of(context).splashColor,
+
         ),
-        body: Center(
-          child: Container(
-            padding: EdgeInsets.all(20),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                ChangeProfilePicture(
-                  image: widget.userProfile?.imageUrl ?? '',
-                  onImageChanged: (File imageFile) {
-                    setState(() {
-                      pickedImageFile = imageFile;
-                    });
-                  },
-                ),
-                SizedBox(height: 50),
-                CircularTextField(
-                  controller: nameController,
-                  hintText: name,
-                  labelText: name,
-                  errorText: nameError,
-                ),
-                SizedBox(height: 10),
-                CircularTextField(
-                  controller: emailController,
-                  hintText: email,
-                  labelText: email,
-                  errorText: emailError,
-                ),
-                SizedBox(height: 10),
-                PhoneNumberTextField(
-                  controller: phoneController,
-                  labelText: phone,
-                  prefixText: '+91',
-                  errorText: phoneError,
-                ),
-                SizedBox(height: 10),
-              ],
+        actions: [
+          TextButton(
+            onPressed: (){
+              validateAndSave();
+
+            },
+            child: Text(
+              AppLocalizations.of(context)!.save,
+              style: TextStyle(color: Theme.of(context).splashColor),
+
             ),
+
+// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+//           ),
+//           actions: [
+//             TextButton(
+//               onPressed: (){
+//                 validateAndSave();
+//               },
+//               child: Text(
+//                 save,
+//                 style: TextStyle(color: background_black),
+//               ),
+          ),
+        ],
+      ),
+      body: Center(
+        child: Container(
+          padding: EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              ChangeProfilePicture(
+                image: widget.userProfile?.imageUrl ?? '',
+                onImageChanged: (File imageFile) {
+                  setState(() {
+                    pickedImageFile = imageFile;
+                  });
+                },
+              ),
+              SizedBox(height: 50),
+//                 CircularTextField(
+//                   controller: nameController,
+//                   hintText: name,
+//                   labelText: name,
+//                   errorText: nameError,
+//                 ),
+//                 SizedBox(height: 10),
+//                 CircularTextField(
+//                   controller: emailController,
+//                   hintText: email,
+//                   labelText: email,
+//                   errorText: emailError,
+//                 ),
+//                 SizedBox(height: 10),
+//                 PhoneNumberTextField(
+//                   controller: phoneController,
+//                   labelText: phone,
+//                   prefixText: '+91',
+//                   errorText: phoneError,
+//                 ),
+//                 SizedBox(height: 10),
+//               ],
+//             ),
+// =======
+              SizedBox(height: 50),
+              CircularTextField(
+                controller: nameController,
+                hintText: AppLocalizations.of(context)!.name,
+                labelText: AppLocalizations.of(context)!.name,
+                errorText: nameError,
+              ),
+              SizedBox(height: 10),
+              CircularTextField(
+                controller: emailController,
+                hintText: AppLocalizations.of(context)!.email,
+                labelText: AppLocalizations.of(context)!.email,
+                errorText: emailError,
+              ),
+              SizedBox(height: 10),
+              PhoneNumberTextField(
+                controller: phoneController,
+                labelText: phone,
+                prefixText: '+91',
+                errorText: phoneError,
+              ),
+              SizedBox(height: 10),
+            ],
+// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
           ),
         ),
       ),

@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/Custom_list.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class RibbonButton extends StatelessWidget {
   final String text;
@@ -15,17 +16,21 @@ class RibbonButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        padding: EdgeInsets.fromLTRB(10, 0, 50, 0),
         height: 22,
-        child: Center(
-          child: Text(text ,style: TextStyle(color: booking_white),),
-        ),
         decoration: BoxDecoration(
           color: booking_green,
           borderRadius: BorderRadius.only(topLeft: Radius.circular(15)),
           border: Border.all(color:booking_green ),
         ),
-        width: 145,
+        child: Center(
+          child: Text(text ,style: TextStyle(color: booking_white),
+            // overflow: TextOverflow.ellipsis, // Handle overflow
+            // maxLines: 1, // Ensure the text stays on one line
+          ),
+        ),
       ),
     );
   }
 }
+

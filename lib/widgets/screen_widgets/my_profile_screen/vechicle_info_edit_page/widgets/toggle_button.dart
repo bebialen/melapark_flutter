@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../../core/constants/text_constants.dart';
 
@@ -82,7 +83,7 @@ class _PillContainerWithSwitchesState extends State<PillContainerWithSwitches> {
             children: [
               CustomToggleButton(
                 isGreenToggle: isYesToggled,
-                text:smallYes,
+                text:AppLocalizations.of(context)!.smallYes,
                 onChanged: (value) {
                   _onToggled(true); // Notify when "Yes" button is pressed
                 },
@@ -90,7 +91,7 @@ class _PillContainerWithSwitchesState extends State<PillContainerWithSwitches> {
               SizedBox(width:5),
               CustomToggleButton(
                 isGreenToggle: isNoToggled,
-                text: smallNo,
+                text: AppLocalizations.of(context)!.smallNo,
 
                 onChanged: (value) {
                   _onToggled(false); // Notify when "No" button is pressed

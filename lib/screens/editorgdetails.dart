@@ -18,6 +18,7 @@ import '../blocks/saveorgdetails/remote_saveorgdetails_state.dart';
 import '../core/constants/Ui_Colors.dart';
 import '../core/constants/text_constants.dart';
 import '../injection_container.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/screen_widgets/EditOrgDetailsWidget.dart';
 
@@ -53,15 +54,17 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
               listener: (context, state) {
                 if (state is RemoteSaveOrgDetailsError) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Failed to save organization details'),
+                     SnackBar(
+                      content: Text(AppLocalizations.of(context)!.
+                      saveFail),
                       duration: Duration(seconds: 2),
                     ),
                   );
                 } else if (state is RemoteSaveOrgDetailsDone) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Organization details saved successfully.'),
+                     SnackBar(
+                      content: Text(AppLocalizations.of(context)!.
+                      saveOrg),
                       duration: Duration(seconds: 1),
                     ),
                   );
@@ -71,15 +74,17 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   context.pop();
                 } else if (state is RemoteSaveOrgExist) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Organization already exist'),
+                     SnackBar(
+                      content: Text(AppLocalizations.of(context)!.
+                      orgExist),
                       duration: Duration(seconds: 2),
                     ),
                   );
                 } else if (state is RemoteSaveOrgEmailexist) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Organization email already existst'),
+                     SnackBar(
+                      content: Text(AppLocalizations.of(context)!.
+                      orgExist),
                       duration: Duration(seconds: 2),
                     ),
                   );
@@ -90,10 +95,14 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 RemoteDeleteOrgDetailsState>(
               listener: (context, state) {
                 if (state is RemoteDeleteOrgDetailsDone) {
+                  context
+                      .read<RemoteGetProfileDetailsBloc>()
+                      .add(const getProfileDetails());
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                     SnackBar(
                       content:
-                          Text('Organization details deleted successfully'),
+                          Text(AppLocalizations.of(context)!.
+                          orgDel),
                       duration: Duration(seconds: 2),
                     ),
                   );
@@ -103,16 +112,18 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   context.pop();
                 } else if (state is RemoteDeleteOrgDetailsError) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Failed to delete organization details'),
+                     SnackBar(
+                      content: Text(AppLocalizations.of(context)!.
+                      saveFail),
                       duration: Duration(seconds: 2),
                     ),
                   );
                 } else if (state is RemoteDeleteOrgBookingExist) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                     SnackBar(
                       content: Text(
-                          'Active booking is available for this organization'),
+                          AppLocalizations.of(context)!.
+                          actBook),
                       duration: Duration(seconds: 2),
                     ),
                   );
@@ -132,7 +143,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 return Scaffold(
                   resizeToAvoidBottomInset: false,
                   appBar: AppBar(
-                    title: const Text(organization),
+                    title:  Text(AppLocalizations.of(context)!.organization),
                     leading: IconButton(
                       icon: const Icon(Icons.arrow_back),
                       onPressed: () {
@@ -158,8 +169,8 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                                 .add(saveOrgDetails());
                           }
                         },
-                        child: const Text(
-                          save,
+                        child:  Text(
+                          AppLocalizations.of(context)!.save,
                           style: TextStyle(color: green),
                         ),
                       ),
@@ -168,8 +179,9 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   body: _buildBody(),
                 );
               } else {
-                return const SizedBox(
-                  child: Text('No profile details available'),
+                return  SizedBox(
+                  child: Text(AppLocalizations.of(context)!.
+                  noProfile),
                 );
               }
             },

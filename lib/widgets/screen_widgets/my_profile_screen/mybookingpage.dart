@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -13,17 +12,19 @@ import '../../../core/constants/text_constants.dart';
 import '../../../injection_container.dart';
 import '../../Custom_list.dart';
 import '../pastbookinglist.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class MyBookinglist extends StatelessWidget {
   const MyBookinglist({Key? key}) : super(key: key);
 
-  static const List<Tab> myTabs = <Tab>[
-    Tab(text: active),
-    Tab(text:past),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    // Define the tabs here where context is available
+    final List<Tab> myTabs = <Tab>[
+      Tab(text: AppLocalizations.of(context)!.active),
+      Tab(text: AppLocalizations.of(context)!.past),
+    ];
+
     return MultiBlocProvider(
       providers: [
         BlocProvider<RemoteBookingsBloc>(
@@ -33,76 +34,80 @@ class MyBookinglist extends StatelessWidget {
           create: (context) => sl()..add(const GetPastBookings()),
         ),
       ],
-    child: DefaultTabController(
-      length: myTabs.length,
-      child: Scaffold(
-        appBar: AppBar(
-          surfaceTintColor: booking_white,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back,color: Colors.green,),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          ),
-          title: const Text(
-            myBooking,
-            style: TextStyle(
+      child: DefaultTabController(
+        length: myTabs.length,
+        child: Scaffold(
+          appBar: AppBar(
+            surfaceTintColor: booking_white,
+            leading: IconButton(
+              icon: Icon(Icons.arrow_back, color: Colors.green,),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            title: Text(
+              AppLocalizations.of(context)!.myBooking,
+              style: TextStyle(
                 fontSize: 18.0,
                 fontFamily: 'Montserrat-Regular',
-                color: background_black// Custom font size
+                color: background_black,
+              ),
+            ),
+            centerTitle: false,
+            bottom: TabBar(
+              tabs: myTabs,
+              labelStyle: TextStyle(
+                fontSize: 16.0,
+                fontFamily: 'Montserrat',
+              ),
+              indicatorColor: booking_green,
+              indicatorWeight: 5.0,
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelColor: booking_green,
             ),
           ),
-          centerTitle: false, // Aligns the title to the left end
-          bottom: const TabBar(
-            tabs: myTabs,
-            labelStyle: TextStyle(
-              fontSize: 16.0, // Custom font size
-              fontFamily: 'Montserrat',
-            ),
-            indicatorColor:booking_green,
-            indicatorWeight: 5.0,
-            indicatorSize: TabBarIndicatorSize.tab, // Set indicator size
-            labelColor: booking_green, // Set green as the label color for selected tab
+          body: TabBarView(
+            children: [
+              BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
+                builder: (_, state) {
+                  if (state is RemoteBookingsLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+                  if (state is RemoteBookingsError) {
+                    return Center(child: Icon(Icons.refresh));
+                  }
+                  if (state is RemoteBookingsDone) {
+                    return BookingListWidget(
+                      bookingDetailsApiResponse: state.bookingDetailsApiResponse!,
+                    );
+                  }
+                  return SizedBox();
+                },
+              ),
+              BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
+                builder: (_, state) {
+                  if (state is RemotePastBookingsLoading) {
+                    return Center(child: CircularProgressIndicator());
+                  }
+                  if (state is RemotePastBookingsError) {
+                    return Center(child: Icon(Icons.refresh));
+                  }
+                  if (state is RemotePastBookingsDone) {
+                    if (state.pastbookingDetailsApiResponse!.bookings.isEmpty) {
+                      return SizedBox();
+                    } else {
+                      return PastBookingListWidget(
+                        pastbookingDetailsApiResponse: state.pastbookingDetailsApiResponse!,
+                      );
+                    }
+                  }
+                  return SizedBox();
+                },
+              ),
+            ],
           ),
-        ),
-        body: TabBarView(
-          children:[
-            BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
-              builder: (_, state) {
-                if (state is RemoteBookingsLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is RemoteBookingsError) {
-                  return const Center(child: Icon(Icons.refresh));
-                }
-                if (state is RemoteBookingsDone) {
-                  return BookingListWidget(
-                      bookingDetailsApiResponse: state
-                          .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
-                }
-                return const SizedBox();
-              },
-            ),
-            BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
-              builder: (_, state) {
-                if (state is RemotePastBookingsLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is RemotePastBookingsError) {
-                  return const Center(child: Icon(Icons.refresh));
-                }
-                if (state is RemotePastBookingsDone) {
-                  return PastBookingListWidget(
-                      pastbookingDetailsApiResponse: state
-                          .pastbookingDetailsApiResponse!); // Pass the bookings data to ListWidget
-                }
-                return const SizedBox();
-              },
-            ),
-          ],
         ),
       ),
-    ),
     );
   }
 }

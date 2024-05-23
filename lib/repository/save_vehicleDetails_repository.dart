@@ -9,7 +9,8 @@ abstract class SaveVehicleDetailsRepository {
     String? vehno,
     int? isprimary,
     int? isowner,
-      int? edit,
-      int?id
+
+    int? edit,
+    int? id,
   );
 }

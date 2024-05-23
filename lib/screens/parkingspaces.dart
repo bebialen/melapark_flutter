@@ -10,6 +10,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/block_data_builder.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/location/location_services_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Parkingspaces extends StatelessWidget {
   const Parkingspaces({Key? key}) : super(key: key);
@@ -34,14 +35,17 @@ class Parkingspaces extends StatelessWidget {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('No Internet Connection'),
-          content: const Text('Please check your internet connection.'),
+          title:  Text(AppLocalizations.of(context)!.
+          noCon),
+          content:  Text(AppLocalizations.of(context)!.
+          conCheck),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text('OK'),
+              child:  Text(AppLocalizations.of(context)!.
+              ok),
             ),
           ],
         ),
@@ -61,7 +65,6 @@ class Parkingspaces extends StatelessWidget {
           ),
           BlocListener<ConnectivityBloc, ConnectivityState>(
             listener: (context, state) {
-              print(state);
               if (state is ConnectivityFailure) {
                 _showNoInternetDialog(context);
               }

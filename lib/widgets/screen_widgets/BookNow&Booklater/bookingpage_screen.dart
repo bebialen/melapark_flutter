@@ -2,8 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
+import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_state.dart';
+import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
@@ -16,6 +20,8 @@ import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/models/pre_book_details.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../blocks/getcompanydetails/remote_getcompanydetails_event.dart';
+import '../../../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
@@ -30,6 +36,7 @@ import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 enum PaymentType {
   UPI,
@@ -41,12 +48,14 @@ class BookingPage extends StatefulWidget {
   final Organization organization;
   final String parkingSpaceId;
   final String parkingSpaceName;
+  final String vehicleType;
 
   BookingPage(
       {Key? key,
       required this.organization,
       required this.parkingSpaceId,
-      required this.parkingSpaceName})
+      required this.parkingSpaceName,
+      required this.vehicleType})
       : super(key: key) {}
 
   @override
@@ -70,6 +79,8 @@ class _BookingPageState extends State<BookingPage>
   String? bookingid;
   final Razorpay _razorpay = Razorpay();
   late AnimationController _controller;
+  bool isExtend = false;
+  List<String> satisfiedVehicleTypes = [];
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -90,15 +101,17 @@ class _BookingPageState extends State<BookingPage>
     final vehid = _selectedVehicle?.id ?? '';
     final bookdate = DateFormat('dd-MM-yyyy').format(_selectedDate!);
     final booktime = DateFormat('h:mm a').format(_selectedTime!);
-    final duration = _selectedUnitEnd;
+    final durations = _selectedUnitEnd;
     final durationType = _unitType;
 
+    print(
+        'bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
     context.read<BookingStartedBloc>().add(PostBookingStarted(
         widget.parkingSpaceId,
         vehid.toString(),
         bookdate,
         booktime,
-        duration! + durationType!,
+        durations! + durationType!,
         amount));
   }
 
@@ -127,19 +140,26 @@ class _BookingPageState extends State<BookingPage>
     super.dispose();
   }
 
-  setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse) {
-    Vehicle primaryVehicle = preBookDetailsApiResponse!.vehicleDetails
-        .firstWhere((element) => element.isPrimary == 1);
 
-    Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
-        .typeDefByVehType(primaryVehicle.vehicleType);
-
-    if (typeDef != null) {
-      setState(() {
-        selectedUnitPrice = typeDef.unitForInitialDuration.price;
-        _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-        _unitType = preBookDetailsApiResponse.getTariff?.tariffunit;
-      });
+  setInitialState(PreBookDetailsApiResponse? preBookDetailsApiResponse,
+      List<String> selectedVehicleTypes) {
+    print('selectedvehicleTypes ${selectedVehicleTypes.toString()}');
+    for (String selectedVehicleType in selectedVehicleTypes) {
+      Vehicle? selectedVehicle = preBookDetailsApiResponse?.vehicleDetails
+          .firstWhereOrNull(
+              (vehicle) => vehicle.vehicleType == selectedVehicleType);
+      if (selectedVehicle != null) {
+        Vehicle primaryVehicle = selectedVehicle;
+        Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
+            .typeDefByVehType(selectedVehicleType);
+        if (typeDef != null) {
+          setState(() {
+            selectedUnitPrice = typeDef.unitForInitialDuration.price;
+            _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+            _unitType = preBookDetailsApiResponse?.getTariff?.tariffunit;
+          });
+        }
+      }
     }
   }
 
@@ -165,7 +185,32 @@ class _BookingPageState extends State<BookingPage>
         body: BlocConsumer<PrebookDetailsBloc, PrebookDetailsState>(
             listener: (_, state) {
           if (state is PrebookDetailsDone) {
-            setInitialState(state.preBookDetailsApiResponse);
+            final List<Vehicle>? vehicleDetails = state.preBookDetailsApiResponse?.vehicleDetails;
+            if (vehicleDetails != null) {
+                List<String> vehicleTypeList = widget.vehicleType.split(',');
+
+                print('vehicleTypeslist-----${vehicleTypeList}');
+                if (vehicleDetails != null) {
+                  for (var vehicleDetail in vehicleDetails) {
+                    String? vehicleType = vehicleDetail.vehicleType;
+                    List<String> types = widget.vehicleType.split(',').map((type) => type.replaceAll('"', '')).toList();
+                    print("widget.vehicleType $types");
+                    if (types.contains(vehicleType)) {
+                      satisfiedVehicleTypes.add(vehicleType); // Add to list of satisfied types
+                    }
+                  }
+                }
+              print('satisfiedvehicleTypes-----${satisfiedVehicleTypes}');
+              if (satisfiedVehicleTypes.isEmpty) {
+                context.pushNamed(RouterPath.editVehicle);
+                WidgetsBinding.instance?.addPostFrameCallback((_) {
+                  bookingdialogBox(context, noVehicle);
+                });
+              } else {
+                setInitialState(
+                    state.preBookDetailsApiResponse, satisfiedVehicleTypes);
+              }
+            }
           }
         }, builder: (_, state) {
           if (state is PrebookDetailsLoading) {
@@ -175,188 +220,212 @@ class _BookingPageState extends State<BookingPage>
             return const Center(child: Icon(Icons.refresh));
           }
           if (state is PrebookDetailsDone) {
-            _selectedVehicle ??= state.preBookDetailsApiResponse!.vehicleDetails
-                .firstWhere((vehicle) => vehicle == 1,
-                    orElse: () =>
-                        state.preBookDetailsApiResponse!.vehicleDetails.first);
+            if (state.preBookDetailsApiResponse!.vehicleDetails.isNotEmpty) {
+              _selectedVehicle ??= state
+                  .preBookDetailsApiResponse!.vehicleDetails
+                  .firstWhere((vehicle) => vehicle == 1,
+                      orElse: () => state
+                          .preBookDetailsApiResponse!.vehicleDetails.first);
 
-            return SingleChildScrollView(
-              child: MultiBlocListener(
-                listeners: [
-                  BlocListener<BookingStartedBloc, BookingStartedState>(
-                    listener: (context, state) async {
-                      if (state is BookingStartedError) {
-                        print(
-                            'in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
-                      }
-                      if (state is BookingStartedLoading) {
-                        Icons.refresh;
-                      }
-                      if (state is BookingStartedDone) {
-                        bookingStartedDialog();
-                        await Future.delayed(Duration(seconds: 1));
-                        Navigator.pop(context);
-                        if (state.bookingStartedApiResponse
-                                ?.bookingStartedData !=
-                            null) {
-                          int? paymentId = state.bookingStartedApiResponse
-                              ?.bookingStartedData?.paymentid;
-                          String? bookingId = state.bookingStartedApiResponse
-                              ?.bookingStartedData?.bookingid;
-                          paymentid = paymentId;
-                          bookingid = bookingId;
-                          handleStartedPayment(paymentid ?? 0, bookingid);
-                        } else {
-                          overBookingdialogBox();
+              return SingleChildScrollView(
+                child: MultiBlocListener(
+                  listeners: [
+                    BlocListener<BookingStartedBloc, BookingStartedState>(
+                      listener: (context, state) async {
+                        if (state is BookingStartedError) {
+                          print(
+                              'in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
                         }
-                      }
-                    },
-                  ),
-                  BlocListener<BookingConfirmBloc, BookingConfirmState>(
-                    listener: (context, state) {
-                      if (state is BookingConfirmDone) {
-                        print("navigate to ticket");
+                        if (state is BookingStartedLoading) {
+                          Icons.refresh;
+                        }
+                        if (state is BookingStartedDone) {
+                          bookingDialog(
+                              AppLocalizations.of(context)!.bookingStarted);
+                          await Future.delayed(Duration(milliseconds: 10));
+                          Navigator.pop(context);
+                          if (state.bookingStartedApiResponse
+                                  ?.bookingStartedData !=
+                              null) {
+                            int? paymentId = state.bookingStartedApiResponse
+                                ?.bookingStartedData?.paymentid;
+                            String? bookingId = state.bookingStartedApiResponse
+                                ?.bookingStartedData?.bookingid;
+                            paymentid = paymentId;
+                            bookingid = bookingId;
+                            handleStartedPayment(paymentid ?? 0, bookingid);
+                          } else {
+                            bookingdialogBox(
+                                context,
+                                AppLocalizations.of(context)!
+                                    .bookingAlreadyExist);
+                          }
+                        }
+                      },
+                    ),
+                    BlocListener<BookingConfirmBloc, BookingConfirmState>(
+                      listener: (context, state)  {
+                        if (state is BookingConfirmDone) {
+                          print("navigate to ticket");
 
-                        context.pushNamed(RouterPath.ticketPage,
-                            queryParameters: {"bookingId": bookingid});
-                      } else {}
-                    },
-                  ),
-                ],
-                child: Container(
-                  color: background_offwhite,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Center(
-                        child: ToggleButtonsSample(
-                          onIndexChanged: (index) {
-                            setState(() {
-                              selectedIndex = index;
-                              _selectedTime = getNearestFutureMultipleOfFifteen(
-                                  DateTime.now());
-                            });
-                            print('selectedTime--------${_selectedTime}');
-                          },
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.only(left: 20),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(selectVehicle),
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 20),
-                        child: SizedBox(
-                          height: 50,
-                          child: ListView(
-                            scrollDirection: Axis.horizontal,
-                            children: state
-                                .preBookDetailsApiResponse!.vehicleDetails
-                                .map((vehicleDetail) {
-                              bool isSelected =
-                                  _selectedVehicle?.id == vehicleDetail.id;
-                              return InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    _selectedVehicle = vehicleDetail;
-                                  });
-                                },
-                                child: Center(
-                                  child: Container(
-                                    margin: const EdgeInsets.symmetric(
-                                        horizontal: 4),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 8),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? booking_green
-                                          : background_offwhite,
-                                      borderRadius: BorderRadius.circular(20),
-                                      border: Border.all(
-                                          color: isSelected
-                                              ? booking_green
-                                              : booking_offgrey), // Assuming light green color
-                                    ),
-                                    child: Text(
-                                      vehicleDetail.vehicleNo,
-                                      style: TextStyle(
-                                          color: isSelected
-                                              ? background_offwhite
-                                              : booking_green,
-                                          fontSize: 16),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
+
+                          context.pushNamed(RouterPath.ticketPage,
+                              queryParameters: {"bookingId": bookingid});
+                          WidgetsBinding.instance?.addPostFrameCallback((_) {
+                            parkingSlotdialogBox(context,parkingSlot,gate);
+                            showBottomDialog2(context);
+                          });
+                        } else {}
+                      },
+                    ),
+                  ],
+                  child: Container(
+                    color: background_offwhite,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Center(
+                          child: ToggleButtonsSample(
+                            onIndexChanged: (index) {
+                              setState(() {
+                                selectedIndex = index;
+                                _selectedTime =
+                                    getNearestFutureMultipleOfFifteen(
+                                        DateTime.now());
+                              });
+                              print('selectedTime--------${_selectedTime}');
+                            },
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 5,
-                      ),
-                      // Add the conditionally rendered Text widget here
-                      Padding(
-                        padding: EdgeInsets.zero,
-                        child: buildConditionalWidget(selectedIndex, state),
-                      ),
-
-                      combineDateTime(_selectedDate, _selectedTime)!.isBefore(
-                              getNearestFutureMultipleOfFifteen(DateTime.now()))
-                          ? const Text(bookingDenied)
-                          : Padding(
-                              padding: const EdgeInsets.only(left: 7.5),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                children: [
-                                  Checkbox(
-                                    value: _isChecked,
-                                    activeColor: booking_green,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _isChecked = value!;
-                                      });
-                                    },
-                                  ),
-                                  const Text(
-                                    iAgree,
-                                    style: TextStyle(
-                                        color: dimblack,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          RouterPath.termsNConditions);
-                                    },
-                                    child: const Text(
-                                      tnc,
-                                      style: TextStyle(
-                                        color: booking_green,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.only(left: 20),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                                AppLocalizations.of(context)!.selectVehicle),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 20),
+                          child: SizedBox(
+                            height: 50,
+                            child: ListView(
+                              scrollDirection: Axis.horizontal,
+                              children: state
+                                  .preBookDetailsApiResponse!.vehicleDetails
+                                  .map((vehicleDetail) {
+                                bool isSelected =
+                                    _selectedVehicle?.id == vehicleDetail.id;
+                                bool isSatisfiedType = satisfiedVehicleTypes
+                                    .contains(vehicleDetail.vehicleType);
+                                return InkWell(
+                                  onTap: () {
+                                    print(
+                                        "satisfiedVehicleTypes.contains(vehicleDetail.vehicleType) ${satisfiedVehicleTypes}");
+                                    setState(() {
+                                      if (isSatisfiedType) {
+                                        _selectedVehicle = vehicleDetail;
+                                      } else {
+                                        bookingdialogBox(
+                                            context, vehicleNotApplicable);
+                                      }
+                                    });
+                                  },
+                                  child: Center(
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          horizontal: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? booking_green
+                                            : background_offwhite,
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                            color: isSelected
+                                                ? booking_green
+                                                : booking_offgrey), // Assuming light green color
+                                      ),
+                                      child: Text(
+                                        vehicleDetail.vehicleNo,
+                                        style: TextStyle(
+                                            color: isSelected
+                                                ? background_offwhite
+                                                : booking_green,
+                                            fontSize: 16),
                                       ),
                                     ),
                                   ),
-                                ],
-                              ),
+                                );
+                              }).toList(),
                             ),
-                    ],
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        ),
+                        // Add the conditionally rendered Text widget here
+                        Padding(
+                          padding: EdgeInsets.zero,
+                          child: buildConditionalWidget(selectedIndex, state),
+                        ),
+
+                        combineDateTime(_selectedDate, _selectedTime)!.isBefore(
+                                getNearestFutureMultipleOfFifteen(
+                                    DateTime.now()))
+                            ? Text(AppLocalizations.of(context)!.bookingDenied)
+                            : Padding(
+                                padding: const EdgeInsets.only(left: 7.5),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  children: [
+                                    Checkbox(
+                                      value: _isChecked,
+                                      activeColor: booking_green,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          _isChecked = value!;
+                                        });
+                                      },
+                                    ),
+                                    Text(
+                                      AppLocalizations.of(context)!.iAgree,
+                                      style: TextStyle(
+                                          color: dimblack,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w500),
+                                    ),
+                                    GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                            RouterPath.termsNConditions);
+                                      },
+                                      child: Text(
+                                        AppLocalizations.of(context)!.tnc,
+                                        style: TextStyle(
+                                          color: booking_green,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            );
+              );
+            }
           }
 
           return const SizedBox();
@@ -410,7 +479,7 @@ class _BookingPageState extends State<BookingPage>
                 children: [
                   const Expanded(
                     child: Text(
-                      'Please accept the terms and conditions to proceed.',
+                      accTnC,
                       style: TextStyle(color: booking_white, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -420,7 +489,7 @@ class _BookingPageState extends State<BookingPage>
                       Navigator.of(context).pop();
                     },
                     child: const Text(
-                      'CLOSE',
+                      close,
                       style: TextStyle(color: green_light, fontSize: 12),
                     ),
                   ),
@@ -432,6 +501,55 @@ class _BookingPageState extends State<BookingPage>
       },
       isScrollControlled:
           true, // Allows the bottom sheet to adjust to the keyboard height
+    );
+  }
+
+  void showBottomDialog2(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      barrierColor:
+      Colors.transparent, // Use a transparent background for the sheet
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Container(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context)
+                    .viewInsets
+                    .bottom), // Adjust for any keyboard
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+              color: booking_grey500,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Expanded(
+                    child: Text(
+                      parkingSuccess,
+                      style: TextStyle(color: booking_white, fontSize: 13),
+                      textAlign: TextAlign.start,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text(
+                      close,
+                      style: TextStyle(color: green_light, fontSize: 12),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      isScrollControlled:
+      true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
 
@@ -482,21 +600,9 @@ class _BookingPageState extends State<BookingPage>
                             );
                           },
                           listener: (context, state) async {
-                            /*
-                            if (state.bookingStartedApiResponse?.bookingStartedData != null) {
-
-                              int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
-                              String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
-                              paymentid = paymentId;
-                              bookingid = bookingId;
-                              context.pop({"paymentId": paymentid, "bookingId": bookingid
-                              });
-                            }
-
-                             */
                             if (state is BookingStartedDone) {
-                              bookingStartedDialog();
-                              await Future.delayed(Duration(seconds: 1));
+                              bookingDialog(AppLocalizations.of(context)!.bookingStarted);
+                              await Future.delayed(Duration(milliseconds: 10));
                               Navigator.pop(context);
                               if (state.bookingStartedApiResponse
                                       ?.bookingStartedData !=
@@ -511,19 +617,10 @@ class _BookingPageState extends State<BookingPage>
                                 bookingid = bookingId;
                                 handleStartedPayment(paymentid ?? 0, bookingid);
                               } else {
-                                overBookingdialogBox();
+                                bookingdialogBox(
+                                    context,AppLocalizations.of(context)!.bookingAlreadyExist);
                               }
                             }
-                            /*
-                            else if (state is BookingStartedError) {
-                              print('API Error: ${state.error}');
-                            } else if (state is BookingStartedLoading) {
-                              bookingStartedDialog();
-                            } else {
-                              overBookingdialogBox();
-                            }
-
-                             */
                           },
                         ),
                       ],
@@ -633,6 +730,7 @@ class _BookingPageState extends State<BookingPage>
         });
       },
       selectedTime: combineDateTime(_selectedDate, _selectedTime),
+      isExtend: false,
     );
   }
 
@@ -687,7 +785,7 @@ class _BookingPageState extends State<BookingPage>
     _razorpay.open(options);
   }
 
-  void bookingStartedDialog() {
+  void bookingDialog(String message) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -730,7 +828,7 @@ class _BookingPageState extends State<BookingPage>
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
-                        'Booking Started',
+                        message,
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -745,7 +843,7 @@ class _BookingPageState extends State<BookingPage>
     );
   }
 
-  void overBookingdialogBox() {
+  void bookingdialogBox(BuildContext context, String message) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -769,7 +867,69 @@ class _BookingPageState extends State<BookingPage>
                     children: [
                       Expanded(
                         child: Text(
-                          'You have a booking already for the same vehicle for the selected period, please check your current bookings.',
+                          message,
+                          textAlign: TextAlign.start,
+                          style: TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                      },
+                      child: Text(
+                        'OK',
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void parkingSlotdialogBox(BuildContext context, String message,String message2) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration: BoxDecoration(color: Colors.white),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          message+' '+widget.parkingSpaceName+message2,
                           textAlign: TextAlign.start,
                           style: TextStyle(
                               color: booking_grey500,

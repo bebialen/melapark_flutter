@@ -6,6 +6,8 @@ import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_
 import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';
 
@@ -43,7 +45,8 @@ class _SearchBarAppState extends State<SearchBarApp> {
                   setState(() {}); // Trigger rebuild to update filtered list
                 },
                 decoration: InputDecoration(
-                  hintText: 'Search here ',
+                  hintText: AppLocalizations.of(context)!.
+                  searchHere,
                   prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(0),

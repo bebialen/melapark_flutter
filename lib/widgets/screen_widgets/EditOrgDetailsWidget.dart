@@ -16,6 +16,7 @@ import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
 import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditOrgDetailsWidget extends StatefulWidget {
   final GetOrgDetailsApiResponse? getOrgDetailsApiResponse;
@@ -57,8 +58,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         return Column(
           children: [
             const SizedBox(height: 10),
-            const Text(
-              selectOrg, // Add your text here
+             Text(
+              AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
               ),
@@ -70,7 +71,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: List.generate(
                   (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-                  (index) => GFButton(
+                      (index) => Padding(
+                    padding: const EdgeInsets.only(right: 8.0, left: 2.0),
+                    child: GFButton(
+                    // (index) => GFButton(
                       onPressed: () {
                         GetOrgDetailsModel org =
                             widget.getOrgDetailsApiResponse!.orgDetails[index];
@@ -119,6 +123,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           : GFButtonType.outline,
                       color: booking_green),
                 ),
+                ),
               ),
             ),
             Container(
@@ -139,10 +144,13 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                     },
                     icon: const Icon(Icons.add),
                   ),
-                  const Text((clickAddOrg),
+                   Text((AppLocalizations.of(context)!.clickAddOrg),
                       style: TextStyle(
                         color: green,
-                      ))
+                      ),
+                     maxLines: 1, // Limit to 1 line
+                     overflow: TextOverflow.ellipsis, // or TextOverflow.fade or TextOverflow.clip
+                   )
                 ],
               ),
             ),

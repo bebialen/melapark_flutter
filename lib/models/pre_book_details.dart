@@ -43,6 +43,7 @@ class PreBookDetailsApiResponse {
     final dynamic curAvailjson = response[6][0];
     return CurAvail.fromJson(curAvailjson);
   }
+
 }
 
 class Tariff {

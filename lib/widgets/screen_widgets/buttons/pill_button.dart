@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
 import '../../../core/constants/text_constants.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class VerifiedPillButton extends StatelessWidget {
   const VerifiedPillButton({super.key});
@@ -19,7 +20,7 @@ class VerifiedPillButton extends StatelessWidget {
         border: Border.all(color: pill), // Assuming light green color
       ),
       child: Text(
-        verified,
+        AppLocalizations.of(context)!.verified,
         style: TextStyle(color: booking_white),
       ),
     );

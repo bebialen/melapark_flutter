@@ -21,6 +21,7 @@ class RouterPath {
   static const orgDetails = '/org-details';
   static const searchpage='/searchpage';
   static const searchpageb='/searchpageb';
+  static const profilePage='/profilePage';
   static const ticketPage = '/ticketpage';
   static const DailyBookings = '/DailyBookings';
   static const bookingExtendPage = '/booking-ExtendPage';

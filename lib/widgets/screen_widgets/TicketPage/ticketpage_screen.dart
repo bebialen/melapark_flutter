@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
 
 import '../../../blocks/getmybookingdetail/mybookingdetail_bloc.dart';
@@ -10,15 +11,18 @@ import '../../../core/constants/Ui_Colors.dart';
 import '../../../injection_container.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'customBottom_TicketPageBar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
+  final bool isExtend;
 
   const TicketPageScreen({
     Key? key,
     required this.bookingId,
     required this.isCancelled,
+    required this.isExtend,
   }) : super(key: key);
 
   @override
@@ -41,7 +45,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       child: Scaffold(
         backgroundColor: background_lightGrey,
         appBar: CustomAppBar(
-          title: 'Booking Details',
+          title: AppLocalizations.of(context)!.bookDet,
           backgroundColor: background_lightGrey,
           arrowColor: booking_white,
           titleColor: booking_white,
@@ -85,14 +89,15 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
         : null;
 
-    print('bookingDetail -----------:${bookingDetail}');
-    print('bookingDetail startdate-----------:${bookingDetail?.startDate}');
-    print('bookingDetail enddate-----------:${bookingDetail?.endDate}');
-
-    // Await here if you have any asynchronous operations
 
     return TicketLayoutWidget(
+      isActive: bookingDetail!.isActive ?? 0,
+      cancel:bookingDetail.cancel ?? 0,
+      cancelFee:bookingDetail.cancelFee ?? 0,
+      cancelTime:bookingDetail.cancelTime ?? 0,
       isCancelled: widget.isCancelled,
+      isExtend: widget.isExtend ?? false,
+      isExtended:bookingDetail.isExtended ?? 0,
       razorpayId: bookingDetail?.payId?.toString() ?? '',
       bookingId: widget.bookingId ?? '',
       paymentID: bookingDetail?.paymentId?.toString() ?? '',
@@ -107,6 +112,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       duration: bookingDetail?.duration?.toString() ?? '',
       endDate: bookingDetail?.endDate?.toString() ?? '',
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
+      extendedAmount: bookingDetail?.extendAmount?.toString() ?? '',
     );
   }
 }

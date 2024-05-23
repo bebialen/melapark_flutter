@@ -10,6 +10,7 @@ import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -24,6 +25,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focus = FocusNode();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool _isButtonDisabled = false;
   bool _isFocused = false;
   String phoneNumber = '';
 
@@ -51,14 +53,14 @@ class _LoginScreenState extends State<LoginScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('No Internet Connection'),
-        content: const Text('Please check your internet connection.'),
+        title: Text(AppLocalizations.of(context)!.noCon),
+        content: Text(AppLocalizations.of(context)!.conCheck),
         actions: <Widget>[
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('OK'),
+            child: Text(AppLocalizations.of(context)!.ok),
           ),
         ],
       ),
@@ -83,7 +85,6 @@ class _LoginScreenState extends State<LoginScreen> {
           }),
           BlocListener<ConnectivityBloc, ConnectivityState>(
             listener: (context, state) {
-              print(state);
               if (state is ConnectivityFailure) {
                 _showNoInternetDialog(context);
               }
@@ -112,22 +113,22 @@ class _LoginScreenState extends State<LoginScreen> {
                             height: 100, color: green_light),
                       ],
                     ),
-                    const Padding(
-                      padding: EdgeInsets.only(left: 10),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            contin,
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.contin,
+                            style: const TextStyle(
                               color: booking_white,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w300,
                             ),
                           ),
                           Text(
-                            login,
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.login,
+                            style: const TextStyle(
                               color: booking_white,
                               fontSize: 30.0,
                               fontWeight: FontWeight.bold,
@@ -162,7 +163,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           //labelText: 'Phone Number',
                           floatingLabelBehavior: FloatingLabelBehavior.always,
 
-                          label: const Text(phonenumber),
+                          label:
+                              Text(AppLocalizations.of(context)!.phonenumber),
                           prefixIcon: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: Row(
@@ -220,9 +222,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your phone number';
+                            return AppLocalizations.of(context)!.entPn;
                           } else if (value.length != 10) {
-                            return 'Phone number must be 10 digits';
+                            return AppLocalizations.of(context)!.pnCheck;
                           }
                           return null;
                         },
@@ -233,9 +235,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       // disabled: _controller.text.length != 10,
                       shape: ButtonShape.rounded,
                       color: booking_green,
-                      text: logn,
+                      disabled: _isButtonDisabled,
+                      text: AppLocalizations.of(context)!.logn,
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
+                          setState(() {
+                            _isButtonDisabled = true;
+                          });
                           context.read<AuthenticationBloc>().add(
                                 LoginEvent(phoneNumber, () {
                                   context.pushNamed(RouterPath.verifyOtp,
@@ -243,6 +249,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                         "from": RouterPath.login,
                                         "phone": _controller.text
                                       });
+                                  setState(() {
+                                    _isButtonDisabled = false;
+                                  });
+                                }, () {
+                                  setState(() {
+                                    _isButtonDisabled = false;
+                                  });
                                 }),
                               );
                         }
@@ -251,12 +264,12 @@ class _LoginScreenState extends State<LoginScreen> {
                       textColor: booking_white,
                     ),
                     const SizedBox(height: 16.0),
-                    const Text(or),
+                    Text(AppLocalizations.of(context)!.or),
                     const SizedBox(height: 16.0),
                     CustomButton(
                       shape: ButtonShape.rounded,
                       color: booking_white,
-                      text: continueWithGoogle,
+                      text: AppLocalizations.of(context)!.continueWithGoogle,
                       iconPath: AssetsConstants.google,
                       onPressed: () {},
                       height: 44,
@@ -267,18 +280,18 @@ class _LoginScreenState extends State<LoginScreen> {
                       onTap: () {
                         context.pushNamed(RouterPath.userRegister);
                       },
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            dontHaveAccount,
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.dontHaveAccount,
+                            style: const TextStyle(
                               color: booking_grey,
                             ),
                           ),
                           Text(
-                            register,
-                            style: TextStyle(
+                            AppLocalizations.of(context)!.register,
+                            style: const TextStyle(
                               color: booking_green,
                             ),
                           )

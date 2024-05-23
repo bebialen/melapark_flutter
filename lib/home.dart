@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
@@ -72,7 +73,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   child: buildTabItem(
                     context,
                     'assets/images/home_icon_new.png',
-                    home,
+                    AppLocalizations.of(context)!.home,
                     0,
                     _currentIndex,
                   ),
@@ -82,7 +83,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   child: buildTabItem(
                     context,
                     'assets/images/logo_offcl.png',
-                    booking,
+                    AppLocalizations.of(context)!.booking,
                     1,
                     _currentIndex,
                   ),
@@ -92,7 +93,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   child: buildTabItem(
                     context,
                     'assets/images/notification_icon_new.png',
-                    notifications,
+                    AppLocalizations.of(context)!.notifications,
                     2,
                     _currentIndex,
                   ),
@@ -102,7 +103,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
                   child: buildTabItem(
                     context,
                     'assets/images/user_icon_new.png',
-                    profile,
+                    AppLocalizations.of(context)!.profile,
                     3,
                     _currentIndex,
                   ),

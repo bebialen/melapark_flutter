@@ -110,12 +110,10 @@ Future<void> main() async {
           create: (context) => sl()..add(const getVehicleDetails())),
       // BlocProvider<RemoteChangeVehicleDetailsBloc>(
       //     create: (context) => sl()..add(const changeVehicleDetails())),
-      BlocProvider<RemoteSaveVehicleDetailsBloc>(create: (context) => sl()),
-      BlocProvider<RemoteDeleteVehicleDetailsBloc>(create: (context) => sl()),
+
       // BlocProvider<RemoteSaveVehicleDetailsBloc>(
       //     create: (context) => sl()..add( saveVehicleDetails())),
-      BlocProvider<RemoteChangeVehicleDetailsBloc>(
-          create: (context) => sl()..add(const changeVehicleDetails())),
+
       // BlocProvider<RemoteGetParkingsListBloc>(
       //     create: (context) => sl()..add(const GetParkingsList())),
       BlocProvider<RemoteGetParkingsListBloc>(create: (context) => sl()),
