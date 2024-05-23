@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 
@@ -13,9 +12,9 @@ import 'package:winpark/screens/parkingspaces.dart';
 
 import 'core/constants/Ui_Colors.dart';
 
-
 class Home extends StatefulWidget {
-  const Home({Key? key}) : super(key: key);
+  final int initialIndex;
+  const Home({Key? key, required this.initialIndex}) : super(key: key);
 
   @override
   _HomeState createState() => _HomeState();
@@ -27,7 +26,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   late final TabController _tabController = TabController(
     length: 4,
     vsync: this,
-    initialIndex: 0,
+    initialIndex: widget.initialIndex,
   );
 
   @override
@@ -35,7 +34,15 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     super.initState();
     // Add a listener to the TabController to call setState() when the selected tab changes
     _tabController.addListener(() => setState(() {}));
-    _currentIndex = 0;
+    _currentIndex = widget.initialIndex;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Access the DefaultTabController here
+    _tabController.index = widget.initialIndex;
+    _currentIndex = widget.initialIndex;
   }
 
   @override
@@ -64,7 +71,8 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           elevation: 8.0,
           child: Container(
             height: 60, // Adjust height as desired
-            color: Theme.of(context).scaffoldBackgroundColor, // Set a background color for the container
+            color: Theme.of(context)
+                .scaffoldBackgroundColor, // Set a background color for the container
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
