@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
@@ -18,11 +19,15 @@ import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/permissions/location_permission/printCurrentLocation.dart';
 import 'package:winpark/widgets/screen_widgets/screen_parkingspace_tile.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
+import '../blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
+import '../core/constants/Ui_Colors.dart';
+import '../core/constants/text_constants.dart';
 import '../injection_container.dart';
 import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -105,23 +110,36 @@ class ParkingSpaceList extends StatelessWidget {
             return InkWell(
               onTap: () {
                 if (orgState is RemoteGetOrgDetailsDone) {
-                  if (orgState is RemoteGetOrgDetailsDone &&
-                      orgState.getOrgDetailsApiResponse != null &&
-                      orgState.getOrgDetailsApiResponse!.orgDetails != null &&
-                      orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty &&
-                      orgState.getOrgDetailsApiResponse!.orgDetails.first.id != null) {
 
-                    navigateToInsideParkingSpaceScreen(
-                      context,
-                      index,
-                      organization,
-                      latitude,
-                      longitude,
-                    );
-                  } else {
-                    context.pushNamed(RouterPath.orgDetails);
+
+                    if (organizations?[index].displaytag == 'Employee only') {
+                      print(orgState.getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
+                      if (orgState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid == organizations?[index].id && orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty) {
+                        print('im here in if');
+                        navigateToInsideParkingSpaceScreen(
+                          context,
+                          index,
+                          organization,
+                          latitude,
+                          longitude,
+                        );
+                      } else {
+                        print('im here in else');
+                        context.pushNamed(RouterPath.orgDetails);
+                        WidgetsBinding.instance?.addPostFrameCallback((_) {
+                          bookingdialogBox(context, onlyforEmployee);
+                        });
+                      }
+                    } else {
+                      navigateToInsideParkingSpaceScreen(
+                        context,
+                        index,
+                        organization,
+                        latitude,
+                        longitude,
+                      );
+                    }
                   }
-                }
               },
               child: Padding(
                 padding: const EdgeInsets.only(left: 15, right: 15),
@@ -131,6 +149,69 @@ class ParkingSpaceList extends StatelessWidget {
               ),
             );
           },
+        );
+      },
+    );
+  }
+
+  void bookingdialogBox(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration:
+            BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          message,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                      },
+                      child: const Text(
+                        'OK',
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
         );
       },
     );
