@@ -7,7 +7,6 @@ import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_event.da
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
@@ -144,11 +143,14 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   resizeToAvoidBottomInset: false,
                   appBar: AppBar(
                     title:  Text(AppLocalizations.of(context)!.organization),
+                    centerTitle: false,
+                    titleTextStyle: TextStyle(fontSize: 20, color: Theme.of(context).appBarTheme.titleTextStyle?.color),
                     leading: IconButton(
                       icon: const Icon(Icons.arrow_back),
                       onPressed: () {
                         context.pop();
                       },
+                      color:Theme.of(context).indicatorColor,
                     ),
                     actions: [
                       IconButton(
@@ -160,6 +162,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                               .add(DeleteOrgDetailsEvent());
                         },
                         icon: const Icon(Icons.delete),
+                        color: Theme.of(context).indicatorColor,
                       ),
                       TextButton(
                         onPressed: () {

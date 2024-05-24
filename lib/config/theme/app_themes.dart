@@ -57,6 +57,7 @@ class AppTheme {
   ThemeData darkTheme() {
     return ThemeData(
 
+
       textTheme: Typography().white.apply(fontFamily: 'Muli'),
       appBarTheme: appBarThemeDark(),
       //background
@@ -117,11 +118,12 @@ class AppTheme {
 
 
 
-
   static AppBarTheme appBarThemeDark() {
     return AppBarTheme(
       color: Colors.black54,
       elevation: 5,
+
+
       centerTitle: true,
       iconTheme: IconThemeData(color: Colors.grey),
       titleTextStyle: TextStyle(color: Colors.blueGrey, fontSize: 18),

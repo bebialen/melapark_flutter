@@ -4,6 +4,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/asset_constants.dart';
+import '../../../../models/GetProfileDetails.dart';
 
 class PhoneNumberTextField extends StatelessWidget {
   final String? hintText;
@@ -12,7 +13,7 @@ class PhoneNumberTextField extends StatelessWidget {
   final bool obscureText;
   final TextEditingController? controller;
   final errorText;
-
+  final UserProfile? userProfile;
   const PhoneNumberTextField({
     Key? key,
     this.hintText,
@@ -20,7 +21,8 @@ class PhoneNumberTextField extends StatelessWidget {
     this.prefixText, // Initialize the prefixText parameter
     this.obscureText = false,
     this.controller,
-    this.errorText
+    this.errorText,
+    this.userProfile
   }) : super(key: key);
 
   @override

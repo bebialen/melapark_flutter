@@ -4,28 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
-
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'package:flutter/cupertino.dart';
 
-import 'package:go_router/go_router.dart';
 
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
-import '../../../../../core/constants/Ui_Colors.dart';
-import '../../../../../core/constants/asset_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile? userProfile;
@@ -117,34 +106,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-// <<<<<<< HEAD
-//     // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
-//     return BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(
-//       listener: (context, state) {
-//         if (state is RemoteUpdatePhoneNumberDone) {
-//           context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
-//           Navigator.pop(context); // Use Navigator.pop to go back
-//           ScaffoldMessenger.of(context).showSnackBar(
-//             SnackBar(content: Text('Profile updated successfully')),
-//           );}
-//         // } else if (state is RemoteUpdatePhoneNumberError) {
-//         //   ScaffoldMessenger.of(context).showSnackBar(
-//         //     SnackBar(content: Text('Failed to update profile: ${state.message}')),
-//         //   );
-//         // }
-//       },
-//       child: Scaffold(
-//         appBar: AppBar(
-//           backgroundColor: booking_white,
-//           title: Text(changeProfile),
-//           leading: IconButton(
-//             icon: Icon(Icons.arrow_back),
-//             onPressed: () {
-//               GoRouter.of(context).go('/profileScreen');
-//               // Navigate back when the back button is pressed
-//               // Navigator.pop(context);
-//             },
-// =======
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
