@@ -229,35 +229,33 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   pinned: true,
                   backgroundColor: Theme.of(context).primaryColorDark,
                   expandedHeight: 200,
-                  leading: Positioned(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          left: 15,
-                          right: 15,
-                          child: Container(
-                            width: 5,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Theme.of(context).primaryColorDark,
-                            ),
+                  leading: Stack(
+                    children: [
+                      Positioned.fill(
+                        left: 15,
+                        right: 15,
+                        child: Container(
+                          width: 5,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Theme.of(context).primaryColorDark,
                           ),
                         ),
-                        Center(
-                          child: IconButton(
-                            onPressed: () {
-                              GoRouter.of(context).go('/home');
-                            },
-                            icon: Icon(
-                              Icons.arrow_back,
-                              color: Theme.of(context).cardTheme.color,
-                            ),
-                            highlightColor: cyanacc,
+                      ),
+                      Center(
+                        child: IconButton(
+                          onPressed: () {
+                            GoRouter.of(context).go('/home');
+                          },
+                          icon: Icon(
+                            Icons.arrow_back,
+                            color: Theme.of(context).cardTheme.color,
                           ),
-                        )
-                      ],
-                    ),
+                          highlightColor: cyanacc,
+                        ),
+                      )
+                    ],
                   ),
                   flexibleSpace: FlexibleSpaceBar(
                     title: Container(
