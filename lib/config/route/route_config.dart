@@ -20,6 +20,7 @@ import 'package:winpark/features/auth/presentation/pages/user_register_screen.da
 import 'package:winpark/features/auth/presentation/pages/verify_otp_page.dart';
 import 'package:winpark/home.dart';
 import 'package:winpark/injection_container.dart';
+import 'package:winpark/models/GetProfileDetails.dart' as OrgDetails;
 import 'package:winpark/models/booking_model.dart';
 import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/editorgdetails.dart';
@@ -145,7 +146,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           name: RouterPath.editProfile,
           //so we need user profile model as an argument
           // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
-          builder: (context, state) => ProfileEditWidget()),
+          builder: (context, state) => ProfileEditWidget(
+                userProfile: state.extra as OrgDetails.UserProfile,
+              )),
 
       GoRoute(
           path: RouterPath.profileScreen,

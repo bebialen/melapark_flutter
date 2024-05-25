@@ -63,10 +63,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                 );
               }
               if (state is RemoteParkingspaceDone) {
-
                 return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                   builder: (context, locationState) {
-
                     return ParkingSpaceList(
                         organizations: state.parkingspaces?.organizations,
                         latitude: locationState.latitude.toString(),
@@ -90,10 +88,11 @@ class ParkingSpaceList extends StatelessWidget {
   final String latitude;
   final String longitude;
 
-  const ParkingSpaceList({Key? key,
-    this.organizations,
-    required this.latitude,
-    required this.longitude})
+  const ParkingSpaceList(
+      {Key? key,
+      this.organizations,
+      required this.latitude,
+      required this.longitude})
       : super(key: key);
 
   @override
@@ -110,27 +109,15 @@ class ParkingSpaceList extends StatelessWidget {
             return InkWell(
               onTap: () {
                 if (orgState is RemoteGetOrgDetailsDone) {
-
-
-                    if (organizations?[index].displaytag == 'Employee only') {
-                      print(orgState.getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
-                      if (orgState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid == organizations?[index].id && orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty) {
-                        print('im here in if');
-                        navigateToInsideParkingSpaceScreen(
-                          context,
-                          index,
-                          organization,
-                          latitude,
-                          longitude,
-                        );
-                      } else {
-                        print('im here in else');
-                        context.pushNamed(RouterPath.orgDetails);
-                        WidgetsBinding.instance?.addPostFrameCallback((_) {
-                          bookingdialogBox(context, onlyforEmployee);
-                        });
-                      }
-                    } else {
+                  if (organizations?[index].displaytag == 'Employee only') {
+                    print(orgState
+                        .getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
+                    if (orgState.getOrgDetailsApiResponse?.orgDetails
+                                .firstOrNull?.orgid ==
+                            organizations?[index].id &&
+                        orgState
+                            .getOrgDetailsApiResponse!.orgDetails.isNotEmpty) {
+                      print('im here in if');
                       navigateToInsideParkingSpaceScreen(
                         context,
                         index,
@@ -138,8 +125,23 @@ class ParkingSpaceList extends StatelessWidget {
                         latitude,
                         longitude,
                       );
+                    } else {
+                      print('im here in else');
+                      context.pushNamed(RouterPath.orgDetails);
+                      WidgetsBinding.instance?.addPostFrameCallback((_) {
+                        bookingdialogBox(context, onlyforEmployee);
+                      });
                     }
+                  } else {
+                    navigateToInsideParkingSpaceScreen(
+                      context,
+                      index,
+                      organization,
+                      latitude,
+                      longitude,
+                    );
                   }
+                }
               },
               child: Padding(
                 padding: const EdgeInsets.only(left: 15, right: 15),
@@ -166,7 +168,7 @@ class ParkingSpaceList extends StatelessWidget {
           ),
           child: Container(
             decoration:
-            BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+                BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -223,7 +225,9 @@ class ParkingSpaceList extends StatelessWidget {
 
     final orgId = organizations?[index].id;
     if (context.mounted) {
-      context.read<RemoteGetParkingsListBloc>().add(GetParkingsList(token.toString(), lat, lng, orgId!));
+      context
+          .read<RemoteGetParkingsListBloc>()
+          .add(GetParkingsList(lat, lng, orgId!));
       context.pushNamed(RouterPath.parkingsLists, extra: organization);
     }
   }

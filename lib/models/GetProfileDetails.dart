@@ -1,8 +1,3 @@
-import 'package:equatable/equatable.dart';
-
-
-
-
 class ProfileResponse {
   bool status;
   List<dynamic> response;
@@ -16,11 +11,11 @@ class ProfileResponse {
     );
   }
 
-
   List<UserProfile> get userProfiles {
     final List<dynamic> userProfileJson = response[1];
     return userProfileJson.map((json) => UserProfile.fromJson(json)).toList();
   }
+
   List<Vehicle> get vehicles {
     final List<dynamic> vehiclesJson = response[2];
     return vehiclesJson.map((json) => Vehicle.fromJson(json)).toList();
@@ -39,7 +34,12 @@ class UserProfile {
   String? imageUrl;
   int? isEmailVerified;
 
-  UserProfile({this.fullName, this.phone, this.email, this.imageUrl, this.isEmailVerified});
+  UserProfile(
+      {this.fullName,
+      this.phone,
+      this.email,
+      this.imageUrl,
+      this.isEmailVerified});
 
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
@@ -60,7 +60,13 @@ class Vehicle {
   int? isVerified;
   int? isOwner;
 
-  Vehicle({this.id, this.vehicleNo, this.vehicleType, this.isPrimary, this.isVerified, this.isOwner});
+  Vehicle(
+      {this.id,
+      this.vehicleNo,
+      this.vehicleType,
+      this.isPrimary,
+      this.isVerified,
+      this.isOwner});
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
@@ -93,5 +99,3 @@ class Organization {
     );
   }
 }
-
-
