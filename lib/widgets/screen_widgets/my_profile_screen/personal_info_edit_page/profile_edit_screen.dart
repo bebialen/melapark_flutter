@@ -48,7 +48,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     emailController =
         TextEditingController(text: widget.userProfile?.email ?? '');
     phoneController =
-        TextEditingController(text: widget.userProfile?.phone ?? '');
+        TextEditingController(text: widget.userProfile?.phone.toString() ?? '');
   }
 
   void validateAndSave() async {
@@ -137,46 +137,48 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           ),
         ],
       ),
-      body: Center(
-        child: Container(
-          padding: EdgeInsets.all(20),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ChangeProfilePicture(
-                image: widget.userProfile?.imageUrl ?? '',
-                onImageChanged: (File imageFile) {
-                  setState(() {
-                    pickedImageFile = imageFile;
-                  });
-                },
-              ),
-              SizedBox(height: 50),
-
-              SizedBox(height: 50),
-              CircularTextField(
-                controller: nameController,
-                hintText: AppLocalizations.of(context)!.name,
-                labelText: AppLocalizations.of(context)!.name,
-                errorText: nameError,
-              ),
-              SizedBox(height: 10),
-              CircularTextField(
-                controller: emailController,
-                hintText: AppLocalizations.of(context)!.email,
-                labelText: AppLocalizations.of(context)!.email,
-                errorText: emailError,
-              ),
-              SizedBox(height: 10),
-              PhoneNumberTextField(
-                controller: phoneController,
-                labelText: phone,
-                prefixText: '+91',
-                errorText: phoneError,
-              ),
-              SizedBox(height: 10),
-            ],
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+      body: SingleChildScrollView(
+        child: Center(
+          child: Container(
+            padding: EdgeInsets.all(20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ChangeProfilePicture(
+                  image: widget.userProfile?.imageUrl ?? '',
+                  onImageChanged: (File imageFile) {
+                    setState(() {
+                      pickedImageFile = imageFile;
+                    });
+                  },
+                ),
+                SizedBox(height: 50),
+        
+                SizedBox(height: 50),
+                CircularTextField(
+                  controller: nameController,
+                  hintText: AppLocalizations.of(context)!.name,
+                  labelText: AppLocalizations.of(context)!.name,
+                  errorText: nameError,
+                ),
+                SizedBox(height: 10),
+                CircularTextField(
+                  controller: emailController,
+                  hintText: AppLocalizations.of(context)!.email,
+                  labelText: AppLocalizations.of(context)!.email,
+                  errorText: emailError,
+                ),
+                SizedBox(height: 10),
+                PhoneNumberTextField(
+                  controller: phoneController,
+                  labelText: phone,
+                  prefixText: '+91',
+                  errorText: phoneError,
+                ),
+                SizedBox(height: 10),
+              ],
+        // >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+            ),
           ),
         ),
       ),

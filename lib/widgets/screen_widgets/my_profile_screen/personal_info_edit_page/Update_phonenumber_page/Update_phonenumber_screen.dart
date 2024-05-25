@@ -10,6 +10,7 @@ import 'package:winpark/blocks/sendOtp_bloc/sendOtp_event.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
+import 'package:winpark/models/GetProfileDetails.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
 import '../../../../../core/constants/text_constants.dart';
@@ -18,7 +19,8 @@ import '../../../../custom_button.dart';
 
 
 class UpdatePhoneNumberScreen extends StatefulWidget {
-  const UpdatePhoneNumberScreen({super.key});
+  final UserProfile? userProfile;
+  const UpdatePhoneNumberScreen({Key? key, required this.userProfile}) :super(key: key);
 
   @override
   State<UpdatePhoneNumberScreen> createState() => _UpdatePhoneNumberScreenState();
@@ -29,6 +31,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   final TextEditingController _otpController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final GlobalKey<FormState> _otpFormKey = GlobalKey<FormState>();
+
   bool _isOtpVisible = false;
 
   @override

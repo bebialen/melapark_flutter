@@ -100,7 +100,6 @@ const nul= "null";
 const selectVehicle= "Select Vehicle to Park";
 const bookedVehicle="Booked Vehicle for park";
 const bookingStarted = "Booking Started";
-const bookingLoading="Booking Loading";
 const bookingDuplicate="Cant extend a booking when there are multiple bookings";
 const parkingFull="Sorry Booking is full,cant extend";
 const noVehicle="Please add vehicle inorder to continue booking";
@@ -249,6 +248,7 @@ const free= "Free";
 const bookStart= "Booking Started";
 //Bookingpagescreen
 const bookExist= "You have a booking already for the same vehicle for the selected period, please check your current bookings.";
+
 //Vehicleeditscreen
 const vehSel= "Select a vehicle to Edit";
 const vehSelType= "Select a vehicle Type";

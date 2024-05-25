@@ -20,12 +20,20 @@ class OrgInfoCard extends StatelessWidget {
     return Center(
       child: Card(
         color: Theme.of(context).cardTheme.color,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(15), // Adjust the radius here
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child:  Row(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(15), // Match the radius here
+                ),
+              ),
+              child: Row(
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.orgInfo),
                 ],
@@ -35,8 +43,7 @@ class OrgInfoCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
+                  padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
                   child: SizedBox(
                     height: 40,
                     width: 40,
@@ -67,18 +74,6 @@ class OrgInfoCard extends StatelessWidget {
                       ),
                     ),
                   ),
-
-                  // child: ElevatedButton(
-                  //   onPressed: () {
-                  //     context.pushNamed(RouterPath.orgDetails);
-                  //   },
-                  //   style: ElevatedButton.styleFrom(
-                  //     shape: RoundedRectangleBorder(
-                  //       borderRadius: BorderRadius.circular(10),
-                  //     ),
-                  //   ),
-                  //   child: Icon(Icons.edit),
-                  // ),
                 ),
               ],
             ),
@@ -89,24 +84,27 @@ class OrgInfoCard extends StatelessWidget {
                     maxRadius: 30,
                     backgroundColor: lighticon,
                     child: Padding(
-                      padding:
-                          EdgeInsets.all(8.0), // Adjust the padding as needed
+                      padding: EdgeInsets.all(8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/organization_icon_new.png'),
                         color: booking_green500,
                       ),
                     ),
                   ),
-                  title: Text(organization.orgName ?? "",style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                      fontWeight: FontWeight.bold
-                  ),),
-                  subtitle: Text(organization.email ?? "",style: TextStyle(
-                    color: Theme.of(context).secondaryHeaderColor
-                  ),),
-                  trailing: organization.status == 1
-                      ? const VerifiedPillButton()
-                      : null,
+                  title: Text(
+                    organization.orgName ?? "",
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  subtitle: Text(
+                    organization.email ?? "",
+                    style: TextStyle(
+                      color: Theme.of(context).secondaryHeaderColor,
+                    ),
+                  ),
+                  trailing: organization.status == 1 ? const VerifiedPillButton() : null,
                 );
               }).toList(),
             ),

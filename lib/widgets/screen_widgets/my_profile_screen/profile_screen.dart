@@ -36,7 +36,7 @@ class ProfileWidget extends StatelessWidget {
                     // email: '',
                     // profileImage: '',
                     profileName:
-                        profileDetailsApiResponse!.userProfiles[0].fullName ??
+                        profileDetailsApiResponse?.userProfiles[0].fullName ??
                             "",
                     email:
                         profileDetailsApiResponse?.userProfiles[0].email ?? "",

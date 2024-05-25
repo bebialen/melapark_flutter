@@ -15,8 +15,16 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color arrowColor;
 
   final Color titleColor;
+  final Widget leading;
 
-  CustomAppBar({Key? key, required this.title, required this.backgroundColor, required this.arrowColor, required this.titleColor}) : super(key: key);
+  CustomAppBar(
+      {Key? key,
+      required this.title,
+      required this.backgroundColor,
+      required this.arrowColor,
+      required this.titleColor,
+      required this.leading})
+      : super(key: key);
 
   @override
   Size get preferredSize => Size.fromHeight(56.0);
@@ -26,13 +34,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: backgroundColor ?? background_offwhite,
       elevation: 0.0,
-      leading: IconButton(
-        icon: Icon(Icons.arrow_back, color: arrowColor),
-        onPressed: () {
-          GoRouter.of(context).go('/DailyBookings');
-
-        },
-      ),
+      leading: leading,
       title: Text(
         title,
         overflow: TextOverflow.ellipsis, // Handle overflow with ellipsis
@@ -45,7 +47,4 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       centerTitle: false, // Ensure the title is aligned to the start (left)
     );
   }
-
-
 }
-

@@ -1,8 +1,3 @@
-import 'package:equatable/equatable.dart';
-
-
-
-
 class ProfileResponse {
   bool status;
   List<dynamic> response;

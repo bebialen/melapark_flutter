@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
 
@@ -11,6 +12,11 @@ import '../../../core/constants/Ui_Colors.dart';
 import '../../../injection_container.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'customBottom_TicketPageBar.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:winpark/screens/current_bookings.dart';
+import 'package:winpark/widgets/notification.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TicketPageScreen extends StatefulWidget {
@@ -35,7 +41,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
   @override
   void initState() {
     super.initState();
-    _bookingDetailBloc = sl<MyBookingDetailBloc>()..add(GetMyBookingDetail(widget.bookingId));
+    _bookingDetailBloc = sl<MyBookingDetailBloc>()
+      ..add(GetMyBookingDetail(widget.bookingId));
   }
 
   @override
@@ -49,55 +56,93 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           backgroundColor: background_lightGrey,
           arrowColor: Theme.of(context).splashColor,
           titleColor: Theme.of(context).primaryColor,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
+            onPressed: () {
+              // context.pushNamed(RouterPath.DailyBookings);
+              while (context.canPop()) {
+                context.pop();
+              }
+              context.pushReplacementNamed(RouterPath.home,
+                  extra: {"initialScreenIndex": 1});
+            },
+          ),
         ),
-        body: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
-          listener: (context, state) {
-            if (state is MyBookingDetailDone) {
+        body: PopScope(
+          canPop: false,
+          onPopInvoked: (bool didPop) async {
+            print('pop caught');
+            if (didPop) {
+              return;
             }
           },
+          child: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
+            listener: (context, state) {
+              if (state is MyBookingDetailDone) {}
+            },
+            builder: (context, state) {
+              if (state is MyBookingDetailLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state is MyBookingDetailDone) {
+                print(_bookingDetailBloc.state.getMyBookingDetailApiResponse
+                        ?.myBookingDetails[0].bookingStatus ==
+                    'Reserved');
+                return FutureBuilder<Widget>(
+                  future: showTicketWidget(context, state),
+                  builder:
+                      (BuildContext context, AsyncSnapshot<Widget> snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else if (snapshot.hasError) {
+                      return const Center(child: Icon(Icons.error));
+                    } else {
+                      return snapshot.data!;
+                    }
+                  },
+                );
+              }
+              if (state is MyBookingDetailError) {
+                return const Center(child: Icon(Icons.refresh));
+              }
+              return Container(); // Fallback empty container for other states
+            },
+          ),
+        ),
+        bottomNavigationBar:
+            BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
           builder: (context, state) {
-            if (state is MyBookingDetailLoading) {
-              return const Center(child: CircularProgressIndicator());
-            }
             if (state is MyBookingDetailDone) {
-              return FutureBuilder<Widget>(
-                future: showTicketWidget(context, state),
-                builder: (BuildContext context, AsyncSnapshot<Widget> snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return const Center(child: CircularProgressIndicator());
-                  } else if (snapshot.hasError) {
-                    return const Center(child: Icon(Icons.error));
-                  } else {
-                    return snapshot.data!;
-                  }
-                },
+              final bookingStatus = state.getMyBookingDetailApiResponse
+                  ?.myBookingDetails[0].bookingStatus;
+              return Visibility(
+                visible: bookingStatus == 'Reserved',
+                child: CustomBottomTicketPage(),
               );
             }
-            if (state is MyBookingDetailError) {
-              return const Center(child: Icon(Icons.refresh));
-            }
-            return Container(); // Fallback empty container for other states
+            return SizedBox
+                .shrink(); // Return an empty widget when not applicable
           },
         ),
-        bottomNavigationBar: Visibility(visible: !widget.isCancelled, child: CustomBottomTicketPage()),
       ),
     );
   }
 
-  Future<Widget> showTicketWidget(BuildContext context, MyBookingDetailState state) async {
-    final bookingDetail = state.getMyBookingDetailApiResponse!.myBookingDetails.isNotEmpty
-        ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
-        : null;
-
+  Future<Widget> showTicketWidget(
+      BuildContext context, MyBookingDetailState state) async {
+    final bookingDetail =
+        state.getMyBookingDetailApiResponse!.myBookingDetails.isNotEmpty
+            ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
+            : null;
 
     return TicketLayoutWidget(
       isActive: bookingDetail!.isActive ?? 0,
-      cancel:bookingDetail.cancel ?? 0,
-      cancelFee:bookingDetail.cancelFee ?? 0,
-      cancelTime:bookingDetail.cancelTime ?? 0,
+      cancel: bookingDetail.cancel ?? 0,
+      cancelFee: bookingDetail.cancelFee ?? 0,
+      cancelTime: bookingDetail.cancelTime ?? 0,
       isCancelled: widget.isCancelled,
       isExtend: widget.isExtend ?? false,
-      isExtended:bookingDetail.isExtended ?? 0,
+      isExtended: bookingDetail.isExtended ?? 0,
       razorpayId: bookingDetail?.payId?.toString() ?? '',
       bookingId: widget.bookingId ?? '',
       paymentID: bookingDetail?.paymentId?.toString() ?? '',
@@ -107,13 +152,12 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       location: bookingDetail?.locationName ?? '',
       parkinglotName: bookingDetail?.parkingLotName ?? '',
       bookingStatus: bookingDetail?.bookingStatus ?? '',
-      amount: bookingDetail?.amount?.toString() ?? '',
+      amount: bookingDetail?.amount ?? 0,
       startDate: bookingDetail?.startDate?.toString() ?? '',
       duration: bookingDetail?.duration?.toString() ?? '',
       endDate: bookingDetail?.endDate?.toString() ?? '',
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
-      extendedAmount: bookingDetail?.extendAmount?.toString() ?? '',
+      extendedAmount: bookingDetail?.extendAmount ?? 0,
     );
   }
 }
-

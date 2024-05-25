@@ -1,8 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../models/GetProfileDetails.dart';
 
@@ -14,6 +11,8 @@ class PhoneNumberTextField extends StatelessWidget {
   final TextEditingController? controller;
   final errorText;
   final UserProfile? userProfile;
+
+
   const PhoneNumberTextField({
     Key? key,
     this.hintText,
@@ -29,6 +28,16 @@ class PhoneNumberTextField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       onTap: (){
+        // MaterialPageRoute(
+        //   builder: (context) => UpdatePhoneNumberScreen(
+        //     userProfile: UserProfile(
+        //       fullName: userProfile?.fullName,
+        //       email: userProfile?.email,
+        //       phone: userProfile?.phone,
+        //       imageUrl: userProfile?.imageUrl,
+        //     ),
+        //   ),
+        // );
         GoRouter.of(context).go('/updatephone');
       },
       readOnly: true,

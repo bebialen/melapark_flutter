@@ -48,6 +48,7 @@
     "feedback": "Feedback/Reviews",
     "supportCall": "Support Call",
     "about": "About",
+   "aboutWinpark":"About",
     "logout": "Logout",
     "exitQn": "Are you sure you want to logout?",
     "no": "NO",
@@ -203,6 +204,7 @@
 "plVehSeg": "Please select vehicle segment",
 "valNum": "Please enter a valid number",
 "extendCharge": "Extend Charge",
-"registerUserExist": "The number is already registered, Please confirm if you want to proceed with the login"
+"registerUserExist": "The number is already registered, Please confirm if you want to proceed with the login",
+"parkingSuccess":"Parking space is booked successfully"
   }
   

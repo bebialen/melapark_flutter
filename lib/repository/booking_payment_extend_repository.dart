@@ -9,7 +9,7 @@ abstract class BookingPaymentExtendRepository {
       String? duration,
       String? amount);
   Future<DataState<BookingExtendConfirmApiResponse>> bookingExtendConfirm(String? bookingid,
-      String? razorpayid,String? paymentid,  String? duration);
+      String? razorpayid,int? paymentid,  String? duration, String? paytype);
 
   Future<DataState<BookingExtendCancelApiResponse>> bookingExtendCancel(
       String? bookingid, String? paymentid,String? duration );

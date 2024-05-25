@@ -166,7 +166,7 @@ class ProfilePage extends StatelessWidget {
                     color: Theme.of(context).primaryColorDark
                 ),
                 title: Text(
-                  AppLocalizations.of(context)!.about,
+                  AppLocalizations.of(context)!.aboutWinpark,
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
