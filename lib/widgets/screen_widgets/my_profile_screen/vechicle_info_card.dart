@@ -30,7 +30,7 @@ class VehicleInfoCard extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              child:  Row(
+              child: Row(
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.vehicleInfo),
                 ],
@@ -92,15 +92,19 @@ class VehicleInfoCard extends StatelessWidget {
                       padding: const EdgeInsets.all(
                           8.0), // Adjust the padding as needed
                       child: ImageIcon(
-                        AssetImage(vehicle.vehicleType == 'Bike' ? 'assets/images/icon_bike_new.png' : 'assets/images/icon_car_new.png'),
-                        color:Theme.of(context).primaryColorDark,
+                        AssetImage(vehicle.vehicleType == 'Bike'
+                            ? 'assets/images/icon_bike_new.png'
+                            : 'assets/images/icon_car_new.png'),
+                        color: Theme.of(context).primaryColorDark,
                       ),
                     ),
                   ),
-                  title: Text(vehicle.vehicleNo ?? "", style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontWeight:FontWeight.bold
-                  ),),
+                  title: Text(
+                    vehicle.vehicleNo ?? "",
+                    style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.bold),
+                  ),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );
               }).toList(),

@@ -18,7 +18,8 @@ class ProfilePage extends StatelessWidget {
 
   ProfilePage({Key? key}) : super(key: key);
 
-  Future<void> _launchPhoneDialer(BuildContext context, String phoneNumber) async {
+  Future<void> _launchPhoneDialer(
+      BuildContext context, String phoneNumber) async {
     final Uri phoneUri = Uri(
       scheme: 'tel',
       path: phoneNumber,
@@ -52,7 +53,7 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.myProfile,
-                      style: TextStyle(color: booking_white),
+                      style: const TextStyle(color: booking_white),
                     ),
                   ],
                 ),
@@ -60,7 +61,8 @@ class ProfilePage extends StatelessWidget {
       ]),
       drawer: Container(
         color: Theme.of(context).scaffoldBackgroundColor,
-        width: MediaQuery.of(context).size.width * 0.8, // Adjust the width as needed
+        width: MediaQuery.of(context).size.width *
+            0.8, // Adjust the width as needed
         child: Drawer(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           child: ListView(
@@ -71,7 +73,8 @@ class ProfilePage extends StatelessWidget {
                   'assets/images/invite_frnd_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                   width: 24, // Adjust the width as needed
                   height: 24,
-                  color: Theme.of(context).primaryColorDark,// Adjust the height as needed
+                  color: Theme.of(context)
+                      .primaryColorDark, // Adjust the height as needed
                 ),
                 title: Text(
                   AppLocalizations.of(context)!.inviteFriends,
@@ -97,8 +100,9 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24,
-                    color: Theme.of(context).primaryColorDark// Adjust the height as needed
-                ),
+                    color: Theme.of(context)
+                        .primaryColorDark // Adjust the height as needed
+                    ),
                 title: Text(
                   AppLocalizations.of(context)!.myBooking,
                   style: TextStyle(
@@ -123,8 +127,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark
-                ),
+                    color: Theme.of(context).primaryColorDark),
                 title: Text(
                   AppLocalizations.of(context)!.feedback,
                   style: TextStyle(
@@ -141,8 +144,7 @@ class ProfilePage extends StatelessWidget {
                     'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark
-                ),
+                    color: Theme.of(context).primaryColorDark),
                 title: Text(
                   AppLocalizations.of(context)!.supportCall,
                   style: TextStyle(
@@ -159,12 +161,10 @@ class ProfilePage extends StatelessWidget {
               ),
               const Divider(), // Add a divider
               ListTile(
-                leading: Image.asset(
-                    'assets/images/info_icon.png',
+                leading: Image.asset('assets/images/info_icon.png',
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark
-                ),
+                    color: Theme.of(context).primaryColorDark),
                 title: Text(
                   AppLocalizations.of(context)!.aboutWinpark,
                   style: TextStyle(
@@ -184,12 +184,10 @@ class ProfilePage extends StatelessWidget {
               ),
               const Divider(), // Add a divider
               ListTile(
-                leading: Image.asset(
-                    'assets/images/logout_icon.png',
+                leading: Image.asset('assets/images/logout_icon.png',
                     width: 24, // Adjust the width as needed
                     height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark
-                ),
+                    color: Theme.of(context).primaryColorDark),
                 title: Text(
                   AppLocalizations.of(context)!.logout,
                   style: TextStyle(
@@ -216,7 +214,6 @@ class ProfilePage extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),
@@ -227,7 +224,7 @@ class ProfilePage extends StatelessWidget {
           ),
           content: Text(
             AppLocalizations.of(context)!.exitQn,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 15,
               fontFamily: 'Montserrat-Regular',
             ),

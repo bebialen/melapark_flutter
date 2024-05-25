@@ -15,16 +15,11 @@ class ParkingspaceImpl implements ParkingspaceRepository {
 
   @override
   Future<DataState<BookingApiResponse>> getParkingspace(
-      String? lat,
-      String? lng,
-      ) async {
+      String? lat, String? lng) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _parkingspaceAPIService.getParkingspace(
-        token: token,
-        lat: lat,
-        lng: lng,
-      );
+          token: token, lat: lat, lng: lng);
 
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data);

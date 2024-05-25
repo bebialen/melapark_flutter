@@ -1,18 +1,19 @@
 import 'dart:convert';
-
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map_event.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map_state.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/location/location_services_state.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_event.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
-import 'package:winpark/models/booking_model.dart';
+import 'package:winpark/models/getparkingslist_model.dart';
+import 'package:winpark/models/map_item.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -28,6 +29,8 @@ class _MapScreenState extends State<MapScreen> {
   late GoogleMapController mapController;
   int _selectedIndex = 0;
   Set<Marker> _markers = {};
+  List<MapItem> _places = [];
+  int _currentCarouselIndex = 0;
 
   @override
   void initState() {
@@ -43,27 +46,24 @@ class _MapScreenState extends State<MapScreen> {
     String placeType;
     switch (index) {
       case 0:
-        placeType =AppLocalizations.of(context)!.
-        cusData;
+        placeType = AppLocalizations.of(context)!.cusData;
         break;
       case 1:
-        placeType = AppLocalizations.of(context)!.
-        atm;
+        placeType = AppLocalizations.of(context)!.atm;
         break;
       case 2:
-        placeType = AppLocalizations.of(context)!.
-        chargingStation;
+        placeType = AppLocalizations.of(context)!.chargingStation;
         break;
       case 3:
-        placeType = AppLocalizations.of(context)!.
-        gasStation;
+        placeType = AppLocalizations.of(context)!.gasStation;
         break;
       default:
-        placeType =AppLocalizations.of(context)!.
-        cusData;
+        placeType = AppLocalizations.of(context)!.cusData;
     }
 
-    getPlacesFromAPI(placeType, latitude, longitude);
+    if (index != 0) {
+      getPlacesFromAPI(placeType, latitude, longitude);
+    }
   }
 
   Future<void> getPlacesFromAPI(
@@ -90,6 +90,7 @@ class _MapScreenState extends State<MapScreen> {
 
       setState(() {
         _markers = newMarkers;
+        _places = results.map((result) => MapItem.fromPlace(result)).toList();
       });
     } else {
       // If the server returns an error response, throw an exception
@@ -97,18 +98,40 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  Set<Marker> mapOrganizationsToMarkers(List<Organization> organizations) {
-    return organizations
+  Set<Marker> mapOrganizationsToMarkers(List<ParkingsList> organizations) {
+    List<MapItem> items = organizations
         .where((org) => org.latitude != null && org.longitude != null)
-        .map((org) => Marker(
-              markerId: MarkerId(org.id),
-              position: LatLng(org.latitude!, org.longitude!),
-              infoWindow: InfoWindow(
-                title: org.orgname,
-                snippet: org.location,
-              ),
-            ))
-        .toSet();
+        .map((org) => MapItem.fromOrganization(org))
+        .toList();
+
+    Set<Marker> markers = items.map((item) {
+      return Marker(
+        markerId: MarkerId(item.id),
+        position: LatLng(item.latitude, item.longitude),
+        infoWindow: InfoWindow(
+          title: item.name,
+          snippet: item.location,
+        ),
+      );
+    }).toSet();
+
+    setState(() {
+      _markers = markers;
+      _places = items;
+    });
+
+    return markers;
+  }
+
+  void _onCarouselItemChanged(int index) {
+    setState(() {
+      _currentCarouselIndex = index;
+    });
+    var place = _places[index];
+    mapController.animateCamera(CameraUpdate.newLatLng(LatLng(
+      place.latitude,
+      place.longitude,
+    )));
   }
 
   @override
@@ -120,17 +143,17 @@ class _MapScreenState extends State<MapScreen> {
             BlocListener<LocationServiceBloc, LocationServiceState>(
                 listener: (context, state) {
               if (state is LocationLoaded) {
-                context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
-                    state.latitude.toString(), state.longitude.toString()));
+                context.read<RemoteGetParkingsListMapBloc>().add(
+                    GetParkingsListMap(state.latitude.toString(),
+                        state.longitude.toString(), 'map'));
               }
             }),
-            BlocListener<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+            BlocListener<RemoteGetParkingsListMapBloc,
+                    RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
-              if (parkingSpaceState is RemoteParkingspaceDone) {
-                setState(() {
-                  _markers = mapOrganizationsToMarkers(
-                      parkingSpaceState.parkingspaces!.organizations);
-                });
+              if (parkingSpaceState is RemoteGetParkingsListMapDone) {
+                mapOrganizationsToMarkers(parkingSpaceState
+                    .getParkingsListApiResponse!.parkingSpaces);
               }
             })
           ],
@@ -171,47 +194,73 @@ class _MapScreenState extends State<MapScreen> {
                             ),
                           );
                         },
-                      )
+                      ),
+                      if (_places.isNotEmpty)
+                        Positioned(
+                          bottom: 20,
+                          left: 0,
+                          right: 0,
+                          child: CarouselSlider.builder(
+                            options: CarouselOptions(
+                              height: 150,
+                              viewportFraction: 0.8,
+                              enlargeCenterPage: true,
+                              onPageChanged: (index, reason) {
+                                _onCarouselItemChanged(index);
+                              },
+                            ),
+                            itemCount: _places.length,
+                            itemBuilder: (context, index, realIndex) {
+                              var place = _places[index];
+                              return Card(
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(place.name,
+                                        style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold)),
+                                    const SizedBox(height: 8),
+                                    Text(place.location,
+                                        style: const TextStyle(fontSize: 14)),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                     ],
                   )
                 : const Center(child: CircularProgressIndicator()),
-            bottomNavigationBar:
-                BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+            bottomNavigationBar: BlocBuilder<RemoteGetParkingsListMapBloc,
+                RemoteGetParkingsListMapState>(
               builder: (context, parkingSpaceState) {
-                if (parkingSpaceState is RemoteParkingspaceDone) {
+                if (parkingSpaceState is RemoteGetParkingsListMapDone) {
                   return BottomNavigationBar(
-                    items:  <BottomNavigationBarItem>[
+                    items: <BottomNavigationBarItem>[
                       BottomNavigationBarItem(
-                        icon: Icon(Icons.data_usage),
-                        label: AppLocalizations.of(context)!.
-                        cusData,
+                        icon: const Icon(Icons.data_usage),
+                        label: AppLocalizations.of(context)!.cusData,
                       ),
                       BottomNavigationBarItem(
-                        icon: Icon(Icons.local_atm),
-                        label:AppLocalizations.of(context)!.
-                        atm,
+                        icon: const Icon(Icons.local_atm),
+                        label: AppLocalizations.of(context)!.atm,
                       ),
                       BottomNavigationBarItem(
-                        icon: Icon(Icons.electric_car),
-                        label: AppLocalizations.of(context)!.
-                        evCharge,
+                        icon: const Icon(Icons.electric_car),
+                        label: AppLocalizations.of(context)!.evCharge,
                       ),
                       BottomNavigationBarItem(
-                        icon: Icon(Icons.local_gas_station),
-                        label: AppLocalizations.of(context)!.
-                        fuelStation,
+                        icon: const Icon(Icons.local_gas_station),
+                        label: AppLocalizations.of(context)!.fuelStation,
                       ),
                     ],
                     currentIndex: _selectedIndex,
                     selectedItemColor: Colors.blue,
                     onTap: (type) {
                       if (type == 0) {
-                        setState(() {
-                          _markers = mapOrganizationsToMarkers(
-                              parkingSpaceState.parkingspaces!.organizations);
-                        });
-
-                        return;
+                        mapOrganizationsToMarkers(parkingSpaceState
+                            .getParkingsListApiResponse!.parkingSpaces);
                       }
                       _onItemTapped(type, state.latitude.toString(),
                           state.longitude.toString());

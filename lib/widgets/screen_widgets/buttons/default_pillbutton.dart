@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -22,11 +20,11 @@ class DefaultPillButton extends StatelessWidget {
       ),
       child: Text(
         AppLocalizations.of(context)!.defaultpill,
-        style:TextStyle(color: Theme.of(context).shadowColor),
-
+        style: TextStyle(color: booking_white),
       ),
     );
-    onTap: () {
+    onTap:
+    () {
       // Implement onTap functionality if needed
     };
   }
