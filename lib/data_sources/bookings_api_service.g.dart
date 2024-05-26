@@ -534,7 +534,7 @@ class _BookingsService implements BookingsService {
       'vehtype': vehtype,
       'segment': segment,
       'vehno': vehno,
-      'isprimary': isprimary,
+      'isdefault': isprimary,
       'isowner': isowner,
       'edit': edit,
       'id': id,

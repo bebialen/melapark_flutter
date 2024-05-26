@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
@@ -18,10 +19,12 @@ import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
+import 'package:winpark/features/auth/presentation/bloc/google_register_bloc.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/config/route/route_config.dart';
@@ -57,6 +60,8 @@ import '../blocks/pastbooking/remote_pastbookings_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'core/constants/Ui_Colors.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -76,7 +81,9 @@ Future<void> main() async {
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
+      BlocProvider<VerifyOtpBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
+      BlocProvider<GoogleRegistrationBloc>(create: (context) => sl()),
 
       BlocProvider<RemoteParkingspacesBloc>(create: (context) => sl()),
       BlocProvider<RemoteBookingsBloc>(
@@ -102,7 +109,6 @@ Future<void> main() async {
       BlocProvider<RemoteSendOtpBloc>(create: (context) => sl()),
       BlocProvider<RemoteUpdatePhoneNumberBloc>(create: (context) => sl()),
 
-
       BlocProvider<PrebookDetailsBloc>(create: (context) => sl()),
       BlocProvider<PrebookTimingBloc>(
           create: (context) => sl()..add(const GetPrebookTiming())),
@@ -117,6 +123,7 @@ Future<void> main() async {
       // BlocProvider<RemoteGetParkingsListBloc>(
       //     create: (context) => sl()..add(const GetParkingsList())),
       BlocProvider<RemoteGetParkingsListBloc>(create: (context) => sl()),
+      BlocProvider<RemoteGetParkingsListMapBloc>(create: (context) => sl()),
       BlocProvider<PrebookDetailsBloc>(
           create: (context) =>
               sl()..add(GetPrebookDetails(parkingSpaceId: ''))),
@@ -151,6 +158,9 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   void initState() {
+    Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     context.read<AuthenticationBloc>().add(AppStarted());
     super.initState();
   }
@@ -175,66 +185,66 @@ class _MyAppState extends State<MyApp> {
           theme: appTheme.theme(),
           darkTheme: appTheme.darkTheme(),
           // themeMode: ThemeMode.dark,
-        //   theme: ThemeData.light().copyWith(
-        //       extensions: <ThemeExtension<dynamic>>[
-        //   const CustomThemeExtension(
-        //       bookingGreen: Color(0xFF2E5C0B),
-        //   bookingGreen500: Color(0xFF2E5C0B),
-        //   bookingWhite: Color(0xFFBBBBBB),
-        //   bookingOffgrey: Color(0xffb2b2b2),
-        //   bookingGrey500: Color(0xff333333),
-        //   bookingGrey200: Color(0xFFCCCCCC),
-        //   backgroundOffwhite: Color(0xffbfbfbf),
-        //   backgroundLightGrey: Color(0xFFB4B4B4),
-        //   greenLight: Color(0xFF4C9A00),
-        //   greenDark: Color(0xFF2E6801),
-        //   bookingGreenlight: Color(0xFF6C7D57),
-        //   tabGreen: Color(0xFF3C5F26),
-        //   bookingGrey: Color(0xFF505050),
-        //   dimblack: Color(0x6A000000),
-        //   black12: Color(0x0F000000),
-        //   deeporange: Color(0xFFCC461B),
-        //   backgroundBlack: Color(0xFF111111),
-        //   green: Color(0xFF3C8E3B),
-        //   semiblackshade: Color(0x50000000),
-        //   cyanacc: Color(0xFF14CCCC),
-        //   red: Color(0xFFCC0000),
-        //   lightGreen: Color(0xFF70C070),
-        //   avt: Color(0xFF2D6B01),
-        //   pill: Color(0xFF2E5C0B),
-        //   lighticon: Color(0xFFAFC1A0),
-        // ),],),
-        //   darkTheme: ThemeData.dark().copyWith(
-        //     extensions: <ThemeExtension<dynamic>>[
-        //       const CustomThemeExtension(
-        //         bookingGreen: Color(0xFF2E5C0B),
-        //         bookingGreen500: Color(0xFF2E5C0B),
-        //         bookingWhite: Color(0xFFBBBBBB),
-        //         bookingOffgrey: Color(0xffb2b2b2),
-        //         bookingGrey500: Color(0xff333333),
-        //         bookingGrey200: Color(0xFFCCCCCC),
-        //         backgroundOffwhite: Color(0xffbfbfbf),
-        //         backgroundLightGrey: Color(0xFFB4B4B4),
-        //         greenLight: Color(0xFF4C9A00),
-        //         greenDark: Color(0xFF2E6801),
-        //         bookingGreenlight: Color(0xFF6C7D57),
-        //         tabGreen: Color(0xFF3C5F26),
-        //         bookingGrey: Color(0xFF505050),
-        //         dimblack: Color(0x6A000000),
-        //         black12: Color(0x0F000000),
-        //         deeporange: Color(0xFFCC461B),
-        //         backgroundBlack: Color(0xFF111111),
-        //         green: Color(0xFF3C8E3B),
-        //         semiblackshade: Color(0x50000000),
-        //         cyanacc: Color(0xFF14CCCC),
-        //         red: Color(0xFFCC0000),
-        //         lightGreen: Color(0xFF70C070),
-        //         avt: Color(0xFF2D6B01),
-        //         pill: Color(0xFF2E5C0B),
-        //         lighticon: Color(0xFFAFC1A0),
-        //       )
-        //     ]
-        //   ),
+          //   theme: ThemeData.light().copyWith(
+          //       extensions: <ThemeExtension<dynamic>>[
+          //   const CustomThemeExtension(
+          //       bookingGreen: Color(0xFF2E5C0B),
+          //   bookingGreen500: Color(0xFF2E5C0B),
+          //   bookingWhite: Color(0xFFBBBBBB),
+          //   bookingOffgrey: Color(0xffb2b2b2),
+          //   bookingGrey500: Color(0xff333333),
+          //   bookingGrey200: Color(0xFFCCCCCC),
+          //   backgroundOffwhite: Color(0xffbfbfbf),
+          //   backgroundLightGrey: Color(0xFFB4B4B4),
+          //   greenLight: Color(0xFF4C9A00),
+          //   greenDark: Color(0xFF2E6801),
+          //   bookingGreenlight: Color(0xFF6C7D57),
+          //   tabGreen: Color(0xFF3C5F26),
+          //   bookingGrey: Color(0xFF505050),
+          //   dimblack: Color(0x6A000000),
+          //   black12: Color(0x0F000000),
+          //   deeporange: Color(0xFFCC461B),
+          //   backgroundBlack: Color(0xFF111111),
+          //   green: Color(0xFF3C8E3B),
+          //   semiblackshade: Color(0x50000000),
+          //   cyanacc: Color(0xFF14CCCC),
+          //   red: Color(0xFFCC0000),
+          //   lightGreen: Color(0xFF70C070),
+          //   avt: Color(0xFF2D6B01),
+          //   pill: Color(0xFF2E5C0B),
+          //   lighticon: Color(0xFFAFC1A0),
+          // ),],),
+          //   darkTheme: ThemeData.dark().copyWith(
+          //     extensions: <ThemeExtension<dynamic>>[
+          //       const CustomThemeExtension(
+          //         bookingGreen: Color(0xFF2E5C0B),
+          //         bookingGreen500: Color(0xFF2E5C0B),
+          //         bookingWhite: Color(0xFFBBBBBB),
+          //         bookingOffgrey: Color(0xffb2b2b2),
+          //         bookingGrey500: Color(0xff333333),
+          //         bookingGrey200: Color(0xFFCCCCCC),
+          //         backgroundOffwhite: Color(0xffbfbfbf),
+          //         backgroundLightGrey: Color(0xFFB4B4B4),
+          //         greenLight: Color(0xFF4C9A00),
+          //         greenDark: Color(0xFF2E6801),
+          //         bookingGreenlight: Color(0xFF6C7D57),
+          //         tabGreen: Color(0xFF3C5F26),
+          //         bookingGrey: Color(0xFF505050),
+          //         dimblack: Color(0x6A000000),
+          //         black12: Color(0x0F000000),
+          //         deeporange: Color(0xFFCC461B),
+          //         backgroundBlack: Color(0xFF111111),
+          //         green: Color(0xFF3C8E3B),
+          //         semiblackshade: Color(0x50000000),
+          //         cyanacc: Color(0xFF14CCCC),
+          //         red: Color(0xFFCC0000),
+          //         lightGreen: Color(0xFF70C070),
+          //         avt: Color(0xFF2D6B01),
+          //         pill: Color(0xFF2E5C0B),
+          //         lighticon: Color(0xFFAFC1A0),
+          //       )
+          //     ]
+          //   ),
           title: "Win Park",
           builder: (context, child) {
             return ScreenWrapper(child: child!);

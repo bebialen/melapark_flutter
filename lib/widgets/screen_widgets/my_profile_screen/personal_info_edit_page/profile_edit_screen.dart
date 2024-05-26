@@ -2,10 +2,9 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
@@ -17,15 +16,6 @@ import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter/cupertino.dart';
-
-import 'package:go_router/go_router.dart';
-
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
-import '../../../../../core/constants/Ui_Colors.dart';
-import '../../../../../core/constants/asset_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile? userProfile;
@@ -43,7 +33,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController phoneController;
-  File? pickedImageFile; // Define pickedImageFile variable
+  File? pickedImageFile;
+  String imageUrl = ""; // Define pickedImageFile variable
 
   String? nameError;
   String? emailError;
@@ -51,7 +42,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   void initState() {
-
     super.initState();
 
     nameController =
@@ -63,16 +53,18 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   }
 
   void validateAndSave() async {
-    context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+    context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     setState(() {
-      nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.
-      nameVal : null;
-      emailError = emailController.text.isEmpty ?AppLocalizations.of(context)!.
-      emailVal : null;
+      nameError = nameController.text.isEmpty
+          ? AppLocalizations.of(context)!.nameVal
+          : null;
+      emailError = emailController.text.isEmpty
+          ? AppLocalizations.of(context)!.emailVal
+          : null;
       // phoneError = phoneController.text.isEmpty ? 'Phone number cannot be empty' : null;
     });
 
-    if (nameError != null || emailError != null ) {
+    if (nameError != null || emailError != null) {
       return;
     }
 
@@ -82,24 +74,30 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       Map<String, dynamic> requestBody = {
         "token": token,
         "fullname": nameController.text,
-        "imgurl": pickedImageFile,
+        "imgurl": imageUrl,
         "email": emailController.text,
         "address": "random one",
       };
 
       // Send the updated image file along with the request body
       if (pickedImageFile != null) {
-        requestBody['imgurl'] = pickedImageFile?.path ?? '';
+        requestBody['imgurl'] = imageUrl;
       }
 
       await widget.bookingsService.editProfileDetails(requestBody);
-      Navigator.pop(context);
+      if (context.mounted) {
+        // RemoteGetProfileDetailsBloc
+        context.pop();
+        context
+            .read<RemoteGetProfileDetailsBloc>()
+            .add(const getProfileDetails());
+      }
 
       // Show a snackbar to indicate successful saving
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.profileSuccess),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         ),
       );
     } catch (error) {
@@ -108,8 +106,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // Show a snackbar to indicate an error occurred
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context)!.profileFailed} $error'),
-          duration: Duration(seconds: 2),
+          content:
+              Text('${AppLocalizations.of(context)!.profileFailed} $error'),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -117,103 +116,76 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-// <<<<<<< HEAD
-//     // final CustomThemeExtension customTheme = Theme.of(context).extension<CustomThemeExtension>()!;
-//     return BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(
-//       listener: (context, state) {
-//         if (state is RemoteUpdatePhoneNumberDone) {
-//           context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
-//           Navigator.pop(context); // Use Navigator.pop to go back
-//           ScaffoldMessenger.of(context).showSnackBar(
-//             SnackBar(content: Text('Profile updated successfully')),
-//           );}
-//         // } else if (state is RemoteUpdatePhoneNumberError) {
-//         //   ScaffoldMessenger.of(context).showSnackBar(
-//         //     SnackBar(content: Text('Failed to update profile: ${state.message}')),
-//         //   );
-//         // }
-//       },
-//       child: Scaffold(
-//         appBar: AppBar(
-//           backgroundColor: booking_white,
-//           title: Text(changeProfile),
-//           leading: IconButton(
-//             icon: Icon(Icons.arrow_back),
-//             onPressed: () {
-//               GoRouter.of(context).go('/profileScreen');
-//               // Navigate back when the back button is pressed
-//               // Navigator.pop(context);
-//             },
-// =======
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
+        backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(AppLocalizations.of(context)!.changeProfile),
-        titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color, fontSize: 20),
+        titleTextStyle: TextStyle(
+            color: Theme.of(context).appBarTheme.titleTextStyle?.color,
+            fontSize: 20),
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
+            context
+                .read<RemoteGetProfileDetailsBloc>()
+                .add(const getProfileDetails());
+
             // Navigate back when the back button is pressed
-            Navigator.pop(context);
+            context.pop();
           },
           color: Theme.of(context).splashColor,
-
         ),
         actions: [
           TextButton(
-            onPressed: (){
+            onPressed: () {
               validateAndSave();
-
             },
             child: Text(
               AppLocalizations.of(context)!.save,
               style: TextStyle(color: Theme.of(context).splashColor),
-
             ),
-
-
           ),
         ],
       ),
       body: Center(
         child: Container(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               ChangeProfilePicture(
                 image: widget.userProfile?.imageUrl ?? '',
-                onImageChanged: (File imageFile) {
+                onImageChanged: (File imageFile, String image) {
                   setState(() {
                     pickedImageFile = imageFile;
+                    imageUrl = image;
                   });
                 },
               ),
-              SizedBox(height: 50),
-
-              SizedBox(height: 50),
+              const SizedBox(height: 50),
+              const SizedBox(height: 50),
               CircularTextField(
                 controller: nameController,
                 hintText: AppLocalizations.of(context)!.name,
                 labelText: AppLocalizations.of(context)!.name,
                 errorText: nameError,
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               CircularTextField(
                 controller: emailController,
                 hintText: AppLocalizations.of(context)!.email,
                 labelText: AppLocalizations.of(context)!.email,
                 errorText: emailError,
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               PhoneNumberTextField(
                 controller: phoneController,
                 labelText: phone,
                 prefixText: '+91',
                 errorText: phoneError,
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
 // >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
           ),

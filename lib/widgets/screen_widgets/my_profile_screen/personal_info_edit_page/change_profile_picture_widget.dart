@@ -1,15 +1,24 @@
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:uuid/uuid.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
-  final Function(File) onImageChanged; // Callback function to notify the parent widget of the new image
+  final Function(File, String)
+      onImageChanged; // Callback function to notify the parent widget of the new image
 
-  const ChangeProfilePicture({Key? key, required this.image, required this.onImageChanged}) : super(key: key);
+  const ChangeProfilePicture(
+      {Key? key, required this.image, required this.onImageChanged})
+      : super(key: key);
 
   @override
   _ChangeProfilePictureState createState() => _ChangeProfilePictureState();
@@ -31,7 +40,10 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircleAvatar(
-            backgroundImage: image.contains("http") ? NetworkImage(image) :FileImage(File(image)) as ImageProvider, // Use NetworkImage to load the image from a URL
+            backgroundImage: image.contains("http")
+                ? NetworkImage(image)
+                : FileImage(File(image))
+                    as ImageProvider, // Use NetworkImage to load the image from a URL
             radius: 50, // Adjust the radius as needed
           ),
           const SizedBox(height: 20),
@@ -48,18 +60,34 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
 
   Future<void> pickImage() async {
     try {
-      final pickedImage = await ImagePicker().pickImage(source: ImageSource.gallery);
+      final pickedImage =
+          await ImagePicker().pickImage(source: ImageSource.gallery);
       if (pickedImage == null) return;
 
       final File imageFile = File(pickedImage.path);
 
-      setState(() {
-        image = pickedImage.path;
-        print(image);
-      });
+      try {
+        await FirebaseAuth.instance.signInAnonymously();
+        final storageRef = FirebaseStorage.instance.ref();
+        final String imageName = const Uuid().v4();
+        final Reference profileImageRef =
+            storageRef.child("winpark-profile/$imageName");
+        await profileImageRef.putFile(imageFile);
+        final String fileUrl = await profileImageRef.getDownloadURL();
+        print("##########doewnlaod#$image");
+        setState(() {
+          image = fileUrl;
+        });
+        widget.onImageChanged(imageFile, fileUrl);
+      } on FirebaseAuthException catch (e) {
+        switch (e.code) {
+          case "operation-not-allowed":
+            break;
+          default:
+        }
+      }
 
       // Notify the parent widget of the new image
-      widget.onImageChanged(imageFile);
     } catch (e) {
       print('${AppLocalizations.of(context)!.profileChangeFailed}$e');
     }
