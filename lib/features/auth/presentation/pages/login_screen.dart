@@ -53,14 +53,14 @@ class _LoginScreenState extends State<LoginScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppLocalizations.of(context)!.noCon),
+       // title: Text(AppLocalizations.of(context)!.noCon),
         content: Text(AppLocalizations.of(context)!.conCheck),
         actions: <Widget>[
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: Text(AppLocalizations.of(context)!.ok),
+            child: Text(AppLocalizations.of(context)!.close),
           ),
         ],
       ),

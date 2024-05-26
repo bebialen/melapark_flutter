@@ -201,7 +201,7 @@ class _ChangeVehicleDetailsWidgetState
                 child: RoundedDropdownField(
                     items: vehicleType,
                     value: saveVehDetailsBloc.vehtype ?? vehicleType[0],
-                    labelText: AppLocalizations.of(context)!.vehType, //
+                    labelText: AppLocalizations.of(context)!.vehSelType, //
                     hintText: AppLocalizations.of(context)!.select, //
                     onChanged: (newValue) {
                       context
@@ -212,7 +212,7 @@ class _ChangeVehicleDetailsWidgetState
                       if (value == null ||
                           value.isEmpty ||
                           value == AppLocalizations.of(context)!.vehSelType) {
-                        return AppLocalizations.of(context)!.vehType; //
+                        return AppLocalizations.of(context)!.vehSelType; //
                       }
                       return null;
                     }),
