@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map_event.dart';
@@ -10,13 +11,16 @@ import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/location/location_services_state.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/getparkingslist_model.dart';
 import 'package:winpark/models/map_item.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({Key? key}) : super(key: key);
@@ -26,11 +30,16 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
-  late GoogleMapController mapController;
+  GoogleMapController? mapController;
+  final CarouselController _controller = CarouselController();
   int _selectedIndex = 0;
   Set<Marker> _markers = {};
   List<MapItem> _places = [];
   int _currentCarouselIndex = 0;
+  bool _isCarouselVisible = false;
+  LatLng? _currentLocation;
+  PolylinePoints polylinePoints = PolylinePoints();
+  Map<PolylineId, Polyline> polylines = {};
 
   @override
   void initState() {
@@ -41,6 +50,7 @@ class _MapScreenState extends State<MapScreen> {
   void _onItemTapped(int index, String latitude, String longitude) {
     setState(() {
       _selectedIndex = index;
+      _isCarouselVisible = false;
     });
 
     String placeType;
@@ -66,6 +76,38 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
+  void _getPolyline(double latitude, double longitude, double destLatitude,
+      double destLongitude) async {
+    List<LatLng> polylineCoordinates = [];
+
+    PolylineResult result = await polylinePoints.getRouteBetweenCoordinates(
+      mapApiKey,
+      PointLatLng(latitude, longitude),
+      PointLatLng(destLatitude, destLongitude),
+      travelMode: TravelMode.driving,
+    );
+    if (result.points.isNotEmpty) {
+      result.points.forEach((PointLatLng point) {
+        polylineCoordinates.add(LatLng(point.latitude, point.longitude));
+      });
+    } else {
+      print(result.errorMessage);
+    }
+    _addPolyLine(polylineCoordinates);
+  }
+
+  _addPolyLine(List<LatLng> polylineCoordinates) {
+    PolylineId id = PolylineId("poly");
+    Polyline polyline = Polyline(
+      polylineId: id,
+      color: Colors.blue,
+      points: polylineCoordinates,
+      width: 8,
+    );
+    polylines[id] = polyline;
+    setState(() {});
+  }
+
   Future<void> getPlacesFromAPI(
       String type, String latitude, String longitude) async {
     String url =
@@ -85,6 +127,13 @@ class _MapScreenState extends State<MapScreen> {
             title: result['name'],
             snippet: result['vicinity'],
           ),
+          onTap: () {
+            setState(() {
+              _isCarouselVisible = true;
+              _currentCarouselIndex =
+                  _places.indexWhere((place) => place.id == result['place_id']);
+            });
+          },
         );
       }).toSet();
 
@@ -92,6 +141,15 @@ class _MapScreenState extends State<MapScreen> {
         _markers = newMarkers;
         _places = results.map((result) => MapItem.fromPlace(result)).toList();
       });
+
+      if (mapController != null && _places.isNotEmpty) {
+        mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
+          _places[0].latitude,
+          _places[0].longitude,
+        )));
+      }
+
+      _addCurrentLocationMarker();
     } else {
       // If the server returns an error response, throw an exception
       throw Exception(placeFail);
@@ -112,6 +170,14 @@ class _MapScreenState extends State<MapScreen> {
           title: item.name,
           snippet: item.location,
         ),
+        onTap: () {
+          setState(() {
+            _isCarouselVisible = true;
+            _controller.animateToPage(items.indexOf(item));
+            _currentCarouselIndex =
+                _places.indexWhere((place) => place.id == item.id);
+          });
+        },
       );
     }).toSet();
 
@@ -120,7 +186,31 @@ class _MapScreenState extends State<MapScreen> {
       _places = items;
     });
 
+    if (mapController != null && items.isNotEmpty) {
+      mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
+        items[0].latitude,
+        items[0].longitude,
+      )));
+    }
+
+    _addCurrentLocationMarker();
+
     return markers;
+  }
+
+  void _addCurrentLocationMarker() {
+    if (_currentLocation != null) {
+      _markers.add(Marker(
+        markerId: const MarkerId('current_location'),
+        position: _currentLocation!,
+        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
+        infoWindow: InfoWindow(
+          // title: AppLocalizations.of(context)!.youAreHere,
+          title: "You are here",
+        ),
+      ));
+      setState(() {});
+    }
   }
 
   void _onCarouselItemChanged(int index) {
@@ -128,7 +218,7 @@ class _MapScreenState extends State<MapScreen> {
       _currentCarouselIndex = index;
     });
     var place = _places[index];
-    mapController.animateCamera(CameraUpdate.newLatLng(LatLng(
+    mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
       place.latitude,
       place.longitude,
     )));
@@ -143,6 +233,7 @@ class _MapScreenState extends State<MapScreen> {
             BlocListener<LocationServiceBloc, LocationServiceState>(
                 listener: (context, state) {
               if (state is LocationLoaded) {
+                _currentLocation = LatLng(state.latitude!, state.longitude!);
                 context.read<RemoteGetParkingsListMapBloc>().add(
                     GetParkingsListMap(state.latitude.toString(),
                         state.longitude.toString(), 'map'));
@@ -152,8 +243,12 @@ class _MapScreenState extends State<MapScreen> {
                     RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
               if (parkingSpaceState is RemoteGetParkingsListMapDone) {
-                mapOrganizationsToMarkers(parkingSpaceState
-                    .getParkingsListApiResponse!.parkingSpaces);
+                bool done = false;
+                while (mapController != null && !done) {
+                  done = true;
+                  mapOrganizationsToMarkers(parkingSpaceState
+                      .getParkingsListApiResponse!.parkingSpaces);
+                }
               }
             })
           ],
@@ -161,18 +256,26 @@ class _MapScreenState extends State<MapScreen> {
             body: (state is LocationLoaded)
                 ? Stack(
                     children: [
-                      GoogleMap(
-                        onMapCreated: (GoogleMapController controller) {
-                          mapController = controller;
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _isCarouselVisible = false;
+                          });
                         },
-                        initialCameraPosition: CameraPosition(
-                          target: LatLng(
-                            state.latitude!,
-                            state.longitude!,
+                        child: GoogleMap(
+                          onMapCreated: (GoogleMapController controller) {
+                            mapController = controller;
+                          },
+                          polylines: Set<Polyline>.of(polylines.values),
+                          initialCameraPosition: CameraPosition(
+                            target: LatLng(
+                              state.latitude!,
+                              state.longitude!,
+                            ),
+                            zoom: 14.0,
                           ),
-                          zoom: 14.0,
+                          markers: _markers,
                         ),
-                        markers: _markers,
                       ),
                       BlocBuilder<MapSwitchBloc, bool>(
                         builder: (context, isMapVisible) {
@@ -195,15 +298,17 @@ class _MapScreenState extends State<MapScreen> {
                           );
                         },
                       ),
-                      if (_places.isNotEmpty)
+                      if (_isCarouselVisible && _places.isNotEmpty)
                         Positioned(
-                          bottom: 20,
-                          left: 0,
-                          right: 0,
+                          bottom: 16,
+                          left: 16,
+                          right: 16,
                           child: CarouselSlider.builder(
+                            carouselController: _controller,
                             options: CarouselOptions(
+                              initialPage: _currentCarouselIndex,
                               height: 150,
-                              viewportFraction: 0.8,
+                              viewportFraction: 1.0,
                               enlargeCenterPage: true,
                               onPageChanged: (index, reason) {
                                 _onCarouselItemChanged(index);
@@ -212,18 +317,107 @@ class _MapScreenState extends State<MapScreen> {
                             itemCount: _places.length,
                             itemBuilder: (context, index, realIndex) {
                               var place = _places[index];
-                              return Card(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(place.name,
-                                        style: const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold)),
-                                    const SizedBox(height: 8),
-                                    Text(place.location,
-                                        style: const TextStyle(fontSize: 14)),
-                                  ],
+                              print("###########");
+                              print(place.image);
+                              return SizedBox(
+                                width: MediaQuery.of(context).size.width - 32,
+                                child: Card(
+                                  child: Row(
+                                    children: [
+                                      if (place.image
+                                          .isNotEmpty) // Only show if image URL is available
+                                        Container(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.4, // Adjust as needed
+                                          height: double.infinity,
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                const BorderRadius.only(
+                                                    topLeft:
+                                                        Radius.circular(12),
+                                                    bottomLeft:
+                                                        Radius.circular(12)),
+                                            image: DecorationImage(
+                                              image: NetworkImage(place.image),
+                                              fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        ),
+                                      Expanded(
+                                        child: Padding(
+                                          padding:
+                                              const EdgeInsets.only(left: 8),
+                                          child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                place.name,
+                                                style: const TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                place.location,
+                                                style: const TextStyle(
+                                                    fontSize: 14),
+                                              ),
+                                              const SizedBox(height: 4),
+                                              Text(
+                                                place.distance,
+                                                style: const TextStyle(
+                                                    fontSize: 14),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      Column(
+                                        children: [
+                                          IconButton(
+                                            icon: Icon(Icons.directions),
+                                            onPressed: () {
+                                              // Handle route button press
+                                              _getPolyline(
+                                                  _currentLocation!.latitude,
+                                                  _currentLocation!.longitude,
+                                                  place.latitude,
+                                                  place.longitude);
+                                            },
+                                          ),
+                                          Spacer(), // Add a spacer to push the book now button to the bottom
+                                          if (place.availability > 0)
+                                            ElevatedButton(
+                                              onPressed: () {
+                                                final parkingSpace = place;
+                                                if (parkingSpace.availability !=
+                                                    0) {
+                                                  context.pushNamed(
+                                                      RouterPath.bookingPage,
+                                                      queryParameters: {
+                                                        "parkingSpaceId":
+                                                            place.id,
+                                                        "parkingSpaceName":
+                                                            place.name,
+                                                        "vehicleType":
+                                                            place.vehicleType
+                                                      });
+                                                } else {
+                                                  showBottomDialog(context);
+                                                }
+                                              },
+                                              child: Text('Book Now'),
+                                            ),
+                                        ],
+                                      )
+                                    ],
+                                  ),
                                 ),
                               );
                             },
@@ -274,6 +468,64 @@ class _MapScreenState extends State<MapScreen> {
           ),
         );
       },
+    );
+  }
+
+  void showBottomDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      barrierColor:
+          Colors.transparent, // Use a transparent background for the sheet
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Container(
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.of(context)
+                    .viewInsets
+                    .bottom), // Adjust for any keyboard
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.all(Radius.circular(4)),
+              color: booking_grey500,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Text(
+                        AppLocalizations.of(context)!.noParkAv,
+                        style: const TextStyle(
+                            color: booking_white,
+                            fontSize: 14,
+                            fontFamily: 'Segoe UI'),
+                        textAlign: TextAlign.start,
+                      ),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text(
+                      AppLocalizations.of(context)!.close,
+                      style: const TextStyle(
+                          color: green_light,
+                          fontSize: 14,
+                          fontFamily: 'Segoe UI'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+      isScrollControlled:
+          true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
 }

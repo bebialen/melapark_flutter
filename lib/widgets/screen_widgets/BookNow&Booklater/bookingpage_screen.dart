@@ -41,14 +41,12 @@ enum PaymentType {
 }
 
 class BookingPage extends StatefulWidget {
-  final Organization organization;
   final String parkingSpaceId;
   final String parkingSpaceName;
   final List<String> vehicleType;
 
   BookingPage(
       {Key? key,
-      required this.organization,
       required this.parkingSpaceId,
       required this.parkingSpaceName,
       required this.vehicleType})
