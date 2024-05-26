@@ -220,9 +220,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         name: RouterPath.bookingPage,
         path: RouterPath.bookingPage,
         builder: (context, state) {
-          Organization org = state.extra as Organization;
           return BookingPage(
-              organization: org,
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
               parkingSpaceName:
                   state.uri.queryParameters['parkingSpaceName'] ?? "",
