@@ -15,10 +15,10 @@ class RemoteGetParkingsListMapBloc
 
   void onGetParkingsList(GetParkingsListMap event,
       Emitter<RemoteGetParkingsListMapState> emit) async {
-    // final dataState = await _GetParkingsListUseCase.getParkingsList(
-    //     event.lat, event.lng, event.orgId);
     final dataState = await _GetParkingsListUseCase.getParkingsList(
-        "8.5241", "76.9366", event.orgId);
+        event.lat, event.lng, event.orgId);
+    // final dataState = await _GetParkingsListUseCase.getParkingsList(
+    //     "8.5241", "76.9366", event.orgId);
     if (dataState is DataSuccess && dataState.data!.status) {
       emit(RemoteGetParkingsListMapDone(dataState.data!));
     }
