@@ -19,6 +19,7 @@ import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
 
 import 'package:winpark/config/theme/app_themes.dart';
 
@@ -80,6 +81,7 @@ Future<void> main() async {
       ),
 
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
+      BlocProvider<VerifyOtpBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
       BlocProvider<GoogleRegistrationBloc>(create: (context) => sl()),
 
