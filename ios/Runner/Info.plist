@@ -2,7 +2,31 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+		<key>GIDClientID</key>
+		<string>871737559569-qaipq9mbv1djssh70hjg339t87i8vv6i.apps.googleusercontent.com</string>
+		<!-- Put me in the [my_project]/ios/Runner/Info.plist file -->
+		<!-- Google Sign-in Section -->
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<!-- TODO Replace this value: -->
+					<!-- Copied from GoogleService-Info.plist key REVERSED_CLIENT_ID -->
+					<string>com.googleusercontent.apps.871737559569-qaipq9mbv1djssh70hjg339t87i8vv6i</string>
+				</array>
+			</dict>
+		</array>
 		<!-- Permission options for the location group -->
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>We need access to your photo library to allow you to select a profile picture for your account.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>We need access to your camera to allow you to take a profile picture for your account.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>We need access to your microphone if you intend to record videos for your profile or other features in the app.</string>
+
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Need location when in use</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

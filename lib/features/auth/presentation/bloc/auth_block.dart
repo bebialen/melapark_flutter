@@ -25,8 +25,6 @@ class AuthenticationBloc
 
     on<UserRegisterEvent>(onRegister);
 
-    on<OtpVerifyEvent>(onVerifyOtp);
-
     on<CheckAuth>((event, emit) {});
 
     on<LogoutEvent>((event, emit) async {
@@ -100,31 +98,6 @@ class AuthenticationBloc
       emit(AuthError(DioException(
           requestOptions: RequestOptions(path: ''),
           error: 'An error occurred during app register.')));
-    }
-  }
-
-  void onVerifyOtp(
-      OtpVerifyEvent event, Emitter<AuthenticationState> emit) async {
-    try {
-      final dataState =
-          await _authenticationUseCase.verifyOtp(event.phone, event.otp);
-
-      if (dataState is DataSuccess) {
-        if (dataState.data!.authToken != null) {
-          emit(AuthOtpVerified(dataState.data!));
-          SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
-          print(dataState.data!);
-        } else {
-          emit(AuthOtpVerificationFailed());
-        }
-      } else if (dataState is DataFailed) {
-        emit(AuthOtpVerificationFailed());
-      }
-    } catch (e) {
-      emit(AuthOtpVerificationFailed());
-      // emit(AuthError(DioException(
-      //     requestOptions: RequestOptions(path: ''),
-      //     error: 'An error occurred during app verifying otp.')));
     }
   }
 }
