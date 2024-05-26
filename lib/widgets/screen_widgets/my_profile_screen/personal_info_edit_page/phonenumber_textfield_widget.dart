@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../models/GetProfileDetails.dart';
+import 'Update_phonenumber_page/Update_phonenumber_screen.dart';
 
 class PhoneNumberTextField extends StatelessWidget {
   final String? hintText;
@@ -10,18 +11,22 @@ class PhoneNumberTextField extends StatelessWidget {
   final bool obscureText;
   final TextEditingController? controller;
   final errorText;
-  final UserProfile? userProfile;
+  // final UserProfile? userProfile;
+  final String? phoneNumber;
 
 
   const PhoneNumberTextField({
     Key? key,
     this.hintText,
+
+    // requ
     this.labelText,
     this.prefixText, // Initialize the prefixText parameter
     this.obscureText = false,
     this.controller,
     this.errorText,
-    this.userProfile
+    // this.userProfile,
+    this.phoneNumber
   }) : super(key: key);
 
   @override
@@ -30,14 +35,15 @@ class PhoneNumberTextField extends StatelessWidget {
       onTap: (){
         // MaterialPageRoute(
         //   builder: (context) => UpdatePhoneNumberScreen(
-        //     userProfile: UserProfile(
-        //       fullName: userProfile?.fullName,
-        //       email: userProfile?.email,
-        //       phone: userProfile?.phone,
-        //       imageUrl: userProfile?.imageUrl,
-        //     ),
-        //   ),
-        // );
+        //
+        //   //   userProfile: UserProfile(
+        //   //     fullName: profileName,
+        //   //     email: email,
+        //   //     phone: phone,
+        //   //     imageUrl: profileImage,
+        //   //   ),
+        //   // ),
+        // ),
         GoRouter.of(context).go('/updatephone');
       },
       readOnly: true,

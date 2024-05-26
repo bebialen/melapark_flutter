@@ -246,6 +246,7 @@ const optPay= "Netbanking/Credit/Debit";
 const razorpay= "Razorpay";
 const free= "Free";
 const bookStart= "Booking Started";
+const onlyforEmployee="Please add your organisation in order to park here";
 //Bookingpagescreen
 const bookExist= "You have a booking already for the same vehicle for the selected period, please check your current bookings.";
 

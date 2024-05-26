@@ -229,35 +229,33 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   pinned: true,
                   backgroundColor: Theme.of(context).primaryColorDark,
                   expandedHeight: 200,
-                  leading: Positioned(
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          left: 15,
-                          right: 15,
-                          child: Container(
-                            width: 5,
-                            height: 5,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Theme.of(context).primaryColorDark,
-                            ),
+                  leading: Stack(
+                    children: [
+                      Positioned.fill(
+                        left: 15,
+                        right: 15,
+                        child: Container(
+                          width: 5,
+                          height: 5,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Theme.of(context).primaryColorDark,
                           ),
                         ),
-                        Center(
-                          child: IconButton(
-                            onPressed: () {
-                              GoRouter.of(context).go('/home');
-                            },
-                            icon: Icon(
-                              Icons.arrow_back,
-                              color: Theme.of(context).cardTheme.color,
-                            ),
-                            highlightColor: cyanacc,
+                      ),
+                      Center(
+                        child: IconButton(
+                          onPressed: () {
+                            GoRouter.of(context).go('/home');
+                          },
+                          icon: Icon(
+                            Icons.arrow_back,
+                            color: Theme.of(context).cardTheme.color,
                           ),
-                        )
-                      ],
-                    ),
+                          highlightColor: cyanacc,
+                        ),
+                      )
+                    ],
                   ),
                   flexibleSpace: FlexibleSpaceBar(
                     title: Container(
@@ -347,6 +345,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       final parkingSpace = parkingSpaces[index];
+                      print('parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
@@ -403,22 +402,33 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             subtitle: Row(
                               children: [
                                 const SizedBox(width: 5),
-                                Image.asset(
-                                  'assets/images/icon_bike_new.png',
-                                  height: 20,
-                                  width: 20,
-                                  color: Theme.of(context).primaryColorDark,
-                                ),
-                                const SizedBox(width: 5),
-                                Image.asset('assets/images/rickshaw_icon.png',
+                                if (parkingSpace.vehicleType.contains('"Bike"')) ...[
+                                  Image.asset(
+                                    'assets/images/icon_bike_new.png',
                                     height: 20,
                                     width: 20,
-                                    color: Theme.of(context).primaryColorDark),
-                                const SizedBox(width: 5),
-                                Image.asset('assets/images/car.png',
+                                    color: Theme.of(context).primaryColorDark,
+                                  ),
+                                  const SizedBox(width: 5),
+                                ],
+                                if (parkingSpace.vehicleType.contains('"Auto"')) ...[
+                                  Image.asset(
+                                    'assets/images/rickshaw_icon.png',
+                                    height: 20,
+                                    width: 20,
+                                    color: Theme.of(context).primaryColorDark,
+                                  ),
+                                  const SizedBox(width: 5),
+                                ],
+                                if (parkingSpace.vehicleType.contains('"Car"')) ...[
+                                  Image.asset(
+                                    'assets/images/car.png',
                                     height: 25,
                                     width: 25,
-                                    color: Theme.of(context).primaryColorDark),
+                                    color: Theme.of(context).primaryColorDark,
+                                  ),
+                                  const SizedBox(width: 5),
+                                ],
                               ],
                             ),
                             trailing: Column(

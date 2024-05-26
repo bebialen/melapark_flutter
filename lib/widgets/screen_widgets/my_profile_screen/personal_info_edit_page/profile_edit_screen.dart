@@ -174,6 +174,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                   labelText: phone,
                   prefixText: '+91',
                   errorText: phoneError,
+                  phoneNumber: widget.userProfile?.phone,
                 ),
                 SizedBox(height: 10),
               ],

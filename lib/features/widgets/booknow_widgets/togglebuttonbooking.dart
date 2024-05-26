@@ -7,6 +7,7 @@ import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
 import '../../../widgets/screen_widgets/buttons/default_pillbutton.dart';
 
+
 class ToggleButtonsSample extends StatefulWidget {
   final void Function(int)? onIndexChanged;
   ToggleButtonsSample({Key? key, this.onIndexChanged}) : super(key: key);
@@ -29,6 +30,7 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
+// <<<<<<< HEAD
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Container(
@@ -74,6 +76,48 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                       ),
                     ],
                   ),
+// =======
+//               Expanded(
+//                 child: Padding(
+//                   padding: const EdgeInsets.all(4.0),
+//                   child: LayoutBuilder(builder: (context, constraints) {
+//                     return ToggleButtons(
+//                       selectedBorderColor: booking_green,
+//                       borderColor: booking_green,
+//                       constraints: BoxConstraints.expand(
+//                           width: (constraints.maxWidth / 2) - 2),
+//                       borderRadius: BorderRadius.all(Radius.circular(20)),
+//                       onPressed: (int index) {
+//                         setState(() {
+//                           for (int i = 0; i < _selectedBooking.length; i++) {
+//                             _selectedBooking[i] = i == index;
+//                           }
+//                         });
+//                         if (widget.onIndexChanged != null) {
+//                           widget.onIndexChanged!(index);
+//                         }
+//                       },
+//                       selectedColor: booking_white,
+//                       fillColor: booking_green,
+//                       isSelected: _selectedBooking,
+//                       children: [
+//                         Text(
+//                           AppLocalizations.of(context)!.bookNow,
+//                           style: TextStyle(fontSize: 15),
+//                           // overflow: TextOverflow.clip,
+//                           //  maxLines: 2,
+//                           softWrap: true,
+//                         ),
+//                         Text(
+//                           AppLocalizations.of(context)!.bookLater,
+//                           style: TextStyle(fontSize: 15),
+//                           //  overflow: TextOverflow.clip,
+//                           softWrap: true,
+//                         ),
+//                       ],
+//                     );
+//                   }),
+// >>>>>>> b5e58ecd8181f9a0ba993fd634c3298a065ffd70
                 ),
               ),
             ],
@@ -81,6 +125,7 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
           // Add some vertical spacing between the ToggleButtons and the DefaultPillButton
         ],
       ),
+// <<<<<<< HEAD
 // =======
 //         child: Column(
 //           children: [
@@ -141,6 +186,7 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
 //           ],
 //         ),
 // >>>>>>> df17145348e5dcb991ccf05f408246687cc0cfa1
+
     );
   }
 }
