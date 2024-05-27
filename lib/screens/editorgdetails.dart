@@ -143,9 +143,11 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 return Scaffold(
                   resizeToAvoidBottomInset: false,
                   appBar: AppBar(
-                    title:  Text(AppLocalizations.of(context)!.organization),
+                    surfaceTintColor: booking_white,
+                    centerTitle: false,
+                    title:  Text(AppLocalizations.of(context)!.organization,style: TextStyle(color:background_black,fontFamily: 'Segoe UI'),),
                     leading: IconButton(
-                      icon: const Icon(Icons.arrow_back),
+                      icon: const Icon(Icons.arrow_back,color: booking_green),
                       onPressed: () {
                         context.pop();
                       },
@@ -159,7 +161,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                               .read<RemoteDeleteOrgDetailsBloc>()
                               .add(DeleteOrgDetailsEvent());
                         },
-                        icon: const Icon(Icons.delete),
+                        icon: const Icon(Icons.delete,color: booking_green),
                       ),
                       TextButton(
                         onPressed: () {

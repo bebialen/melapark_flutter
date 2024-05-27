@@ -74,11 +74,10 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                       (index) => Padding(
                     padding: const EdgeInsets.only(right: 8.0, left: 2.0),
                     child: GFButton(
-                    // (index) => GFButton(
                       onPressed: () {
                         GetOrgDetailsModel org =
-                            widget.getOrgDetailsApiResponse!.orgDetails[index];
-                        //set all save block data
+                        widget.getOrgDetailsApiResponse!.orgDetails[index];
+                        // Set all save block data
                         context
                             .read<RemoteSaveOrgDetailsBloc>()
                             .add(OnChangeOrgid(org.orgid));
@@ -99,11 +98,9 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                             .add(OnChangeEmpid(org.empid));
 
                         context.read<RemoteDeleteOrgDetailsBloc>().add(
-                            OnChangeIds(widget.getOrgDetailsApiResponse
-                                ?.orgDetails[index].id));
+                            OnChangeIds(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
                         context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(
-                            widget.getOrgDetailsApiResponse?.orgDetails[index]
-                                .id));
+                            widget.getOrgDetailsApiResponse?.orgDetails[index].id));
 
                         setState(() {
                           selectedOrgIndex = index;
@@ -111,18 +108,14 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           enableFields = false;
                         });
                       },
-                      text: widget.getOrgDetailsApiResponse?.orgDetails[index]
-                              .orgname
-                              ?.split(' ')[0] ??
-                          '',
-                      shape: GFButtonShape.pills,
-                      type: saveOrgDetailsBloc.id ==
-                              widget.getOrgDetailsApiResponse?.orgDetails[index]
-                                  .id
+                      text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
+                      shape: GFButtonShape.standard, // Change shape to standard
+                      type: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
                           ? GFButtonType.solid
                           : GFButtonType.outline,
-                      color: booking_green),
-                ),
+                      color: booking_green,
+                    ),
+                  ),
                 ),
               ),
             ),
