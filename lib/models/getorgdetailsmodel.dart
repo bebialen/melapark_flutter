@@ -24,7 +24,7 @@ class GetOrgDetailsModel {
       id: json['id'],
       orgname: json['orgname'],
       email: json['email'],
-      empid: json['empid'],
+      empid: json['empid'] == 'undefined' ? '' : json['empid'],
       status: json['status'],
       orgid: json['orgid'],
       entpname: json['entpname'],
