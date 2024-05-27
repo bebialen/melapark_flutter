@@ -8,7 +8,8 @@ class GetParkingspaceUseCase {
 
   GetParkingspaceUseCase(this._parkingspaceRepository);
   @override
-  Future<DataState<BookingApiResponse>> getParkingspace(String lat, String? lng) {
-    return _parkingspaceRepository.getParkingspace(lat,lng);
+  Future<DataState<BookingApiResponse>> getParkingspace(
+      String lat, String? lng) {
+    return _parkingspaceRepository.getParkingspace(lat, lng);
   }
 }

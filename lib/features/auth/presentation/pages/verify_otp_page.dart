@@ -177,18 +177,18 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       children: [
                         Text(
                           AppLocalizations.of(context)!.noOtp,//
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: dimblack),
+                              color: Theme.of(context).secondaryHeaderColor),
                         ),
                         _remainingTime > 0
                             ? Text(
                                 '${AppLocalizations.of(context)!.resend} $_remainingTime',
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: dimblack),
+                                    color: Theme.of(context).secondaryHeaderColor),
                               )
                             : GestureDetector(
                                 onTap: () {

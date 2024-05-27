@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
@@ -12,6 +13,7 @@ import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository_impl.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/features/auth/presentation/bloc/google_register_bloc.dart';
 import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
 import 'package:winpark/repository/Booking_payment_repository.dart';
 import 'package:winpark/repository/UpdatePhoneNumber_repository.dart';
@@ -158,6 +160,7 @@ Future<void> initializeDependencies() async {
 
   sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
   sl.registerSingleton<RegistrationBloc>(RegistrationBloc(sl()));
+  sl.registerSingleton<GoogleRegistrationBloc>(GoogleRegistrationBloc(sl()));
   sl.registerSingleton<BookingsService>(BookingsService(sl()));
 
   //main screen
@@ -202,7 +205,6 @@ Future<void> initializeDependencies() async {
   // sl.registerFactory<RemoteGetProfileDetailsBloc>(
   //     () => RemoteGetProfileDetailsBloc(sl()));
 
-
   //Profile details
   sl.registerSingleton<GetProfileDetailsRepository>(
       GetProfileDetailsRepositoryImpl(sl()));
@@ -211,17 +213,16 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteGetProfileDetailsBloc>(
       () => RemoteGetProfileDetailsBloc(sl()));
 //Update Phone Number
-  sl.registerSingleton<SendOtpRepository>(
-      SendOtpRepositoryImpl(sl()));
+  sl.registerSingleton<SendOtpRepository>(SendOtpRepositoryImpl(sl()));
   sl.registerSingleton<SendOtpUsecase>(SendOtpUsecase(sl()));
-  sl.registerFactory<RemoteSendOtpBloc>(
-          () => RemoteSendOtpBloc(sl()));
+  sl.registerFactory<RemoteSendOtpBloc>(() => RemoteSendOtpBloc(sl()));
 
   sl.registerSingleton<UpdatePhoneNumberRepository>(
       UpdatePhoneNumberRepositoryImpl(sl()));
-  sl.registerSingleton<UpdatePhoneNumberUsecase>(UpdatePhoneNumberUsecase(sl()));
+  sl.registerSingleton<UpdatePhoneNumberUsecase>(
+      UpdatePhoneNumberUsecase(sl()));
   sl.registerFactory<RemoteUpdatePhoneNumberBloc>(
-          () => RemoteUpdatePhoneNumberBloc(sl()));
+      () => RemoteUpdatePhoneNumberBloc(sl()));
 
   sl.registerSingleton<GetOrgDetailsRepository>(
       GetOrgDetailsRepositoryImpl(sl()));
@@ -276,6 +277,8 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetParkingsListUseCase>(GetParkingsListUseCase(sl()));
   sl.registerFactory<RemoteGetParkingsListBloc>(
       () => RemoteGetParkingsListBloc(sl()));
+  sl.registerFactory<RemoteGetParkingsListMapBloc>(
+      () => RemoteGetParkingsListMapBloc(sl()));
 
   //save vehicle details
 

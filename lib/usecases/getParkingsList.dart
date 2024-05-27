@@ -12,9 +12,8 @@ class GetParkingsListUseCase {
   GetParkingsListUseCase(this._parkingsListRepository);
 
   @override
-  Future<DataState<ParkingsListResponse>> getParkingsList(String? token,String? lat,String? lng,String? orgId) {
-    return _parkingsListRepository.getParkingsList(token,lat,lng,orgId);
+  Future<DataState<ParkingsListResponse>> getParkingsList(
+      String? lat, String? lng, String? orgId) {
+    return _parkingsListRepository.getParkingsList(lat, lng, orgId);
   }
-
-
 }

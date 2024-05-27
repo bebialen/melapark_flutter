@@ -14,6 +14,7 @@ import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.da
 import 'package:winpark/models/GetProfileDetails.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
+import '../../../../../core/constants/router_constants.dart';
 import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
 
@@ -37,10 +38,10 @@ import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
 
 class UpdatePhoneNumberScreen extends StatefulWidget {
-  // final UserProfile? userProfile;
+  final UserProfile? userProfile;
   // final phoneNumber;
   // final ProfileResponse? profileResponse;
-  const UpdatePhoneNumberScreen({Key? key}) : super(key: key);
+  const UpdatePhoneNumberScreen({Key? key, this.userProfile}) : super(key: key);
 
   @override
   State<UpdatePhoneNumberScreen> createState() => _UpdatePhoneNumberScreenState();
@@ -71,7 +72,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         leading: IconButton(
           icon: Icon(Icons.arrow_back),
           onPressed: () {
-            GoRouter.of(context).go('/editprofile');
+            GoRouter.of(context).go('/editProfilePage');
           },
         ),
         actions: [
@@ -182,6 +183,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                               return 'Please enter your phone number';
                             } else if (value.length != 10) {
                               return 'Phone number must be 10 digits';
+                            }else if (value == state.getProfileDetails?.userProfiles[0].phone){
+                              return 'Phone Number Already exists';
                             }
                             return null;
                           },

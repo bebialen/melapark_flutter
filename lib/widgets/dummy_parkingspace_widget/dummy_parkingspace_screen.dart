@@ -1,11 +1,5 @@
-import 'dart:ui';
-import 'package:carousel_slider/carousel_options.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
-import 'package:flutter/animation.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -345,7 +339,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   delegate: SliverChildBuilderDelegate(
                     (context, index) {
                       final parkingSpace = parkingSpaces[index];
-                      print('parkingSpace-------${parkingSpace.vehicleType.toString()}');
+                      print(
+                          'parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
@@ -402,7 +397,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             subtitle: Row(
                               children: [
                                 const SizedBox(width: 5),
-                                if (parkingSpace.vehicleType.contains('"Bike"')) ...[
+                                if (parkingSpace.vehicleType
+                                    .contains('"Bike"')) ...[
                                   Image.asset(
                                     'assets/images/icon_bike_new.png',
                                     height: 20,
@@ -411,7 +407,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   ),
                                   const SizedBox(width: 5),
                                 ],
-                                if (parkingSpace.vehicleType.contains('"Auto"')) ...[
+                                if (parkingSpace.vehicleType
+                                    .contains('"Auto"')) ...[
                                   Image.asset(
                                     'assets/images/rickshaw_icon.png',
                                     height: 20,
@@ -420,7 +417,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   ),
                                   const SizedBox(width: 5),
                                 ],
-                                if (parkingSpace.vehicleType.contains('"Car"')) ...[
+                                if (parkingSpace.vehicleType
+                                    .contains('"Car"')) ...[
                                   Image.asset(
                                     'assets/images/car.png',
                                     height: 25,

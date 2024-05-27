@@ -12,16 +12,9 @@ class GetParkingsListRepositoryImpl implements GetParkingsListRepository {
   GetParkingsListRepositoryImpl(this._getParkingsListApiService);
   @override
   Future<DataState<ParkingsListResponse>> getParkingsList(
-      String? token,
-      String? lat,
-      String? lng,
-      String? orgId
-      ) async {
-
+      String? lat, String? lng, String? orgId) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
-      print('your token is ${token}');
-
       final httpResponse = await _getParkingsListApiService.getParkingsList(
           token: token, lat: lat, lng: lng, orgId: orgId);
       if (httpResponse.response.statusCode == HttpStatus.ok) {

@@ -1,5 +1,6 @@
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
+import 'package:winpark/models/google_register_response.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
 import 'package:winpark/models/post/VerifyOtpModel.dart';
@@ -21,5 +22,11 @@ class AuthenticationUseCase {
 
   Future<DataState<VerifyOtpResponse>> verifyOtp(String? phone, String? otp) {
     return _authenticationRepository.verifyOtp(phone, otp);
+  }
+
+  Future<DataState<GoogleRegisterResponse>> registerGoogleUser(
+      String profileId, String name, String email, String image) {
+    return _authenticationRepository.registerGoogleUser(
+        profileId, name, email, image);
   }
 }

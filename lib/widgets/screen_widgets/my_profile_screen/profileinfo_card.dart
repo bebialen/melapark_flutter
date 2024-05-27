@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/text_constants.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
+import 'package:winpark/core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
 
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
@@ -15,6 +16,7 @@ class PersonalInfoCard extends StatelessWidget {
   final String email;
   final String phone; // Subtitle, e.g., email
 
+// <<<<<<< HEAD
   const PersonalInfoCard({
     Key? key,
     required this.profileImage,
@@ -22,6 +24,15 @@ class PersonalInfoCard extends StatelessWidget {
     required this.email,
     required this.phone,
   }) : super(key: key);
+// =======
+//   const PersonalInfoCard(
+//       {Key? key,
+//       required this.profileImage,
+//       required this.profileName,
+//       required this.email,
+//       required this.phone})
+//       : super(key: key);
+// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
 
   @override
   Widget build(BuildContext context) {
@@ -43,9 +54,18 @@ class PersonalInfoCard extends StatelessWidget {
                 ),
               ),
               child: Row(
+// <<<<<<< HEAD
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.perInfo),
+// =======
+//                 mainAxisAlignment:
+//                     MainAxisAlignment.spaceBetween, //Adjust alignment as needed
+//                 children: <Widget>[
+//                   Text(
+//                     AppLocalizations.of(context)!.perInfo,
+//                   ),
+// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
                 ],
               ),
             ),
@@ -54,6 +74,7 @@ class PersonalInfoCard extends StatelessWidget {
               children: [
 
               ],
+
             ),
             Column(
               children: <Widget>[
@@ -82,6 +103,27 @@ class PersonalInfoCard extends StatelessWidget {
                         phone,
                         style: TextStyle(color: Theme.of(context).secondaryHeaderColor),
                       ),
+// =======
+//                   ),
+//                   title: Text(
+//                     profileName,
+//                     style: TextStyle(
+//                         fontWeight: FontWeight.bold,
+//                         color: Theme.of(context).primaryColor),
+//                   ),
+//                   subtitle: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.start,
+//                     children: [
+//                       Text(email,
+//                           style: TextStyle(
+//                               color: Theme.of(context).secondaryHeaderColor)),
+//                       SizedBox(
+//                         height: 3,
+//                       ),
+//                       Text(phone,
+//                           style: TextStyle(
+//                               color: Theme.of(context).secondaryHeaderColor))
+// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
                     ],
                   ),
                   trailing: Padding(
@@ -93,6 +135,9 @@ class PersonalInfoCard extends StatelessWidget {
                         onPressed: () {
                           context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
                           // Navigate to the ProfileEditWidget page
+
+                          // GoRouter.of(context).go('/editprofile');
+
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -106,6 +151,8 @@ class PersonalInfoCard extends StatelessWidget {
                               ),
                             ),
                           );
+
+
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Theme.of(context).cardTheme.color,
@@ -129,7 +176,12 @@ class PersonalInfoCard extends StatelessWidget {
                       ),
                     ),
                   ),
+// <<<<<<< HEAD
                   contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+// =======
+//                   contentPadding:
+//                       EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
                 ),
               ],
             ),

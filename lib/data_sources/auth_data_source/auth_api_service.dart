@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
 import 'package:winpark/core/constants/constants.dart';
+import 'package:winpark/models/google_register_response.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
 import 'package:winpark/models/post/VerifyOtpModel.dart';
@@ -28,5 +29,14 @@ abstract class AuthenticationService {
     @Field("phone") String? phone,
     @Field("name") String? name,
     @Field("email") String? email,
+  });
+
+  @POST('/api/usr_registerfbandg')
+  Future<HttpResponse<GoogleRegisterResponse>> registerGoogleUser({
+    @Field("profileid") String? profileId,
+    @Field("loginmethod") int? loginMethod,
+    @Field("name") String? name,
+    @Field("email") String? email,
+    @Field("image") String? image,
   });
 }

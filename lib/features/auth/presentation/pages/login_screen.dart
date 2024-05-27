@@ -9,8 +9,12 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
+import 'package:winpark/features/auth/presentation/bloc/google_register_bloc.dart';
+import 'package:winpark/features/auth/presentation/bloc/google_register_event.dart';
+import 'package:winpark/features/auth/presentation/bloc/google_register_state.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../../../core/constants/text_constants.dart';
 
@@ -67,6 +71,25 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  void onPressGoogle(BuildContext context) async {
+    try {
+      final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
+      print(googleUser);
+      if (googleUser != null) {
+        String? personName = googleUser.displayName;
+        String personEmail = googleUser.email;
+        String? personId = googleUser.id;
+        String? personPhoto = googleUser.photoUrl;
+        if (context.mounted) {
+          context.read<GoogleRegistrationBloc>().add(GoogleUserRegisterEvent(
+              personId, personName ?? "", personEmail, personPhoto ?? ""));
+        }
+      }
+    } catch (e) {
+      print(e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -90,6 +113,13 @@ class _LoginScreenState extends State<LoginScreen> {
               }
             },
           ),
+          BlocListener<GoogleRegistrationBloc, GoogleRegistrationState>(
+            listener: (context, state) {
+              if (state is GoogleAuthRegistered) {
+                context.go(RouterPath.home);
+              }
+            },
+          )
         ],
         child: Container(
           decoration: const BoxDecoration(
@@ -180,15 +210,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                 Text(
                                   "+91",
                                   style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w500,
-                                    color: Theme.of(context).primaryColor
-                                  ),
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w500,
+                                      color: Theme.of(context).primaryColor),
                                 )
                               ],
                             ),
                           ),
-                          prefixStyle:  TextStyle(
+                          prefixStyle: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
                             color: Theme.of(context).primaryColor,
@@ -271,7 +300,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: booking_white,
                       text: AppLocalizations.of(context)!.continueWithGoogle,
                       iconPath: AssetsConstants.google,
-                      onPressed: () {},
+                      onPressed: () => onPressGoogle(context),
                       height: 44,
                       textColor: booking_grey,
                     ),
