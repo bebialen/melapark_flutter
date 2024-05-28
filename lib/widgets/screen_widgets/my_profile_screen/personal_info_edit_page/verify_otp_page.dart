@@ -7,6 +7,8 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../../../blocks/verify_otp/verify_otp_block.dart';
+import '../../../../blocks/verify_otp/verify_otp_event.dart';
 import '../../../../core/constants/text_constants.dart';
 
 class VerifyPhoneOtpPage extends StatefulWidget {
@@ -129,7 +131,7 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                     text: AppLocalizations.of(context)!.verify,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        context.read<AuthenticationBloc>().add(
+                        context.read<VerifyOtpBloc>().add(
                               OtpVerifyEvent(widget.extraData?['phone']!, otp),
                             );
                       }
