@@ -111,16 +111,10 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   void initState() {
     super.initState();
     _initializeProperties();
-    //_calculateCancelFlag();
     _calculateCancelFlagMenu();
 
   }
-  // Future<void> _calculateCancelFlag() async {
-  //   await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
-  //   setState(() {
-  //     cancelFlag = _performCalculation(); // Replace with your calculation logic
-  //   });
-  // }
+
 
   Future<void> _calculateCancelFlagMenu() async {
     await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
@@ -137,13 +131,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     return false;
   }
 
-  // int _performCalculation() {
-  //
-  //   if(widget.cancel !=0 && widget.cancelTime != 0) {
-  //     cancelFlag = 1;
-  //   }
-  //   return cancelFlag;
-  // }
 
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
@@ -595,7 +582,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                   Icons.currency_rupee_outlined,
                                                   size: Checkbox.width),
                                               //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
-                                              Text('0.0',
+                                              Text(widget.amount.toString(),
                                                   style: TextStyle(
                                                       color: Theme.of(context).primaryColor,
                                                       fontWeight:
@@ -854,6 +841,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         );
       },
     );
+  }
+
+  void takeScreenShot(){
   }
 
   void bookingCancelSuccessDialog(BuildContext context) {

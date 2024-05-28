@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
 
 import '../../../blocks/getmybookingdetail/mybookingdetail_bloc.dart';
@@ -14,10 +13,7 @@ import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'customBottom_TicketPageBar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/screens/current_bookings.dart';
-import 'package:winpark/widgets/notification.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
@@ -71,10 +67,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: PopScope(
           canPop: false,
           onPopInvoked: (bool didPop) async {
-            print('pop caught');
-            if (didPop) {
-              return;
-            }
+              context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
           },
           child: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
             listener: (context, state) {

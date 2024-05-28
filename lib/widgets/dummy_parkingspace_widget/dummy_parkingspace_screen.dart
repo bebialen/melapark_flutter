@@ -45,7 +45,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   Widget build(BuildContext context) {
     int maxLength = 20;
     return Scaffold(
-      extendBody: true,
+      extendBody: false,
       bottomNavigationBar: Container(
         height: 200,
         // padding: const EdgeInsets.symmetric(vertical: 40,horizontal: 40),
@@ -309,8 +309,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                       child: CarousalWidget(
                         imageUrls: parkingSpaces[selectedIndex].imageUrl,
                         latitude: parkingSpaces[selectedIndex].latitude ?? 0.0,
-                        longitude:
-                            parkingSpaces[selectedIndex].longitude ?? 0.0,
+                        longitude: parkingSpaces[selectedIndex].longitude ?? 0.0,
                       ),
                     ),
                     stretchModes: const [StretchMode.fadeTitle],
@@ -343,8 +342,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           'parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
-                        margin: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 10),
+                        margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
                         elevation: 10,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
@@ -430,8 +428,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               ],
                             ),
                             trailing: Column(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                const SizedBox(height: 10),
+                                // const SizedBox(height: 10),
                                 Text(
                                   parkingSpace.availability != 0
                                       ? AppLocalizations.of(context)!.available
