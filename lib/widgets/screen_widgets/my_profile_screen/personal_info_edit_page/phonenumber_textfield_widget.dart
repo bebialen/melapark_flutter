@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../core/constants/asset_constants.dart';
+import '../../../../core/constants/router_constants.dart';
+import '../../../../models/GetProfileDetails.dart';
+import 'Update_phonenumber_page/Update_phonenumber_screen.dart';
 
 class PhoneNumberTextField extends StatelessWidget {
   final String? hintText;
@@ -12,22 +12,41 @@ class PhoneNumberTextField extends StatelessWidget {
   final bool obscureText;
   final TextEditingController? controller;
   final errorText;
+  // final UserProfile? userProfile;
+  final String? phoneNumber;
+
 
   const PhoneNumberTextField({
     Key? key,
     this.hintText,
+
+    // requ
     this.labelText,
     this.prefixText, // Initialize the prefixText parameter
     this.obscureText = false,
     this.controller,
-    this.errorText
+    this.errorText,
+    // this.userProfile,
+    this.phoneNumber
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       onTap: (){
-        GoRouter.of(context).go('/updatephone');
+        // MaterialPageRoute(
+        //   builder: (context) => UpdatePhoneNumberScreen(
+        //
+        //   //   userProfile: UserProfile(
+        //   //     fullName: profileName,
+        //   //     email: email,
+        //   //     phone: phone,
+        //   //     imageUrl: profileImage,
+        //   //   ),
+        //   // ),
+        // ),
+        // GoRouter.of(context).go('/updatephone');
+        context.pushNamed(RouterPath.updatePhone, queryParameters: {"phone": controller?.text});
       },
       readOnly: true,
       controller: controller,

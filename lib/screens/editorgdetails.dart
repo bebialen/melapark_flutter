@@ -7,7 +7,6 @@ import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_event.da
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
@@ -142,16 +141,18 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 return Scaffold(
                   resizeToAvoidBottomInset: false,
                   appBar: AppBar(
+
                     surfaceTintColor: booking_white,
                     centerTitle: false,
                     title:  Text(AppLocalizations.of(context)!.organization,
-                      style: const TextStyle(color:background_black,
+                      style: TextStyle(color:Theme.of(context).appBarTheme.titleTextStyle?.color,
                         fontFamily: 'Segoe UI'),),
                     leading: IconButton(
                       icon: const Icon(Icons.arrow_back,color: booking_green),
                       onPressed: () {
                         context.pop();
                       },
+                      color:Theme.of(context).indicatorColor,
                     ),
                     actions: [
                       if(_showDelete)
@@ -162,7 +163,8 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
 
 
                         },
-                        icon: const Icon(Icons.delete,color: booking_green),
+
+                        icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor,),
                       ),
                       TextButton(
                         onPressed: () {

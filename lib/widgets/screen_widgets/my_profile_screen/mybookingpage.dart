@@ -50,7 +50,7 @@ class MyBookinglist extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18.0,
                 fontFamily: 'Montserrat-Regular',
-                color: background_black,
+                color: Theme.of(context).appBarTheme.titleTextStyle?.color,
               ),
             ),
             centerTitle: false,

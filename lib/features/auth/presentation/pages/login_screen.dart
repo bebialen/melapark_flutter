@@ -16,8 +16,6 @@ import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../../../core/constants/text_constants.dart';
-
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -57,8 +55,15 @@ class _LoginScreenState extends State<LoginScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+
+        // title: Text(AppLocalizations.of(context)!.noCon),
+        titleTextStyle:TextStyle(color: Theme.of(context).primaryColor) ,
+
        // title: Text(AppLocalizations.of(context)!.noCon),
+
         content: Text(AppLocalizations.of(context)!.conCheck),
+        contentTextStyle: TextStyle(color: Theme.of(context).indicatorColor),
         actions: <Widget>[
           TextButton(
             onPressed: () {
@@ -287,6 +292,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                   });
                                 }),
                               );
+                        }else{
+                          setState(() {
+                            _isButtonDisabled = false;
+                          });
+
                         }
                       },
                       height: 44,

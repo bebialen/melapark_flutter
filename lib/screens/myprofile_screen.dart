@@ -217,7 +217,9 @@ class ProfilePage extends StatelessWidget {
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),
-          surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+
+          // surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
@@ -271,10 +273,8 @@ class ProfilePage extends StatelessWidget {
         return const Center(child: Icon(Icons.refresh));
       }
       if (state is RemoteGetProfileDetailsDone) {
-        return Center(
-          child: ProfileWidget(
-            profileDetailsApiResponse: state.getProfileDetails,
-          ),
+        return ProfileWidget(
+          profileDetailsApiResponse: state.getProfileDetails,
         );
       }
       return SizedBox(

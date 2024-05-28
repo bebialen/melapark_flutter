@@ -43,7 +43,7 @@ bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
 
 final GlobalKey<NavigatorState> _rootNavigatorKey =
-    GlobalKey<NavigatorState>(debugLabel: 'root');
+GlobalKey<NavigatorState>(debugLabel: 'root');
 
 GoRouter generateRouteConfig(AuthenticationState authState) {
   if (authState is FirstTimeAppLogin) {
@@ -124,12 +124,12 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
                 child: showmap
                     ? const MapScreen()
                     : DefaultTabController(
-                        length: 4,
-                        child: Home(
-                          initialIndex: initialScreenIndex,
-                        ),
-                        initialIndex: initialScreenIndex,
-                      ));
+                  length: 4,
+                  child: Home(
+                    initialIndex: initialScreenIndex,
+                  ),
+                  initialIndex: initialScreenIndex,
+                ));
             // if (showmap) {
             //   return MapScreen();
             // } else {
@@ -157,23 +157,33 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
           builder: (context, state) => ProfilePage()),
 
+      // editProfilePage
+
+      GoRoute(
+          path: RouterPath.editProfilePage,
+          name: RouterPath.editProfilePage,
+          //so we need user profile model as an argument
+          // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
+          builder: (context, state) => ProfileEditWidget()),
+
+
       GoRoute(
           path: RouterPath.updatePhone,
           name: RouterPath.updatePhone,
-          builder: (context, state) => const UpdatePhoneNumberScreen()),
+          builder: (context, state) =>  UpdatePhoneNumberScreen(phone: state.uri.queryParameters['phone'] ?? "")),
 
       GoRoute(
           path: RouterPath.editVehicle,
           name: RouterPath.editVehicle,
           builder: (context, state) => MultiBlocProvider(providers: [
-                BlocProvider<RemoteSaveVehicleDetailsBloc>(
-                    create: (context) => sl()),
-                BlocProvider<RemoteDeleteVehicleDetailsBloc>(
-                    create: (context) => sl()),
-                BlocProvider<RemoteChangeVehicleDetailsBloc>(
-                    create: (context) =>
-                        sl()..add(const changeVehicleDetails())),
-              ], child: const ChangeVehicleDetailsPage())),
+            BlocProvider<RemoteSaveVehicleDetailsBloc>(
+                create: (context) => sl()),
+            BlocProvider<RemoteDeleteVehicleDetailsBloc>(
+                create: (context) => sl()),
+            BlocProvider<RemoteChangeVehicleDetailsBloc>(
+                create: (context) =>
+                sl()..add(const changeVehicleDetails())),
+          ], child: const ChangeVehicleDetailsPage())),
 
       GoRoute(
           path: RouterPath.searchpage,
@@ -223,10 +233,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           return BookingPage(
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
               parkingSpaceName:
-                  state.uri.queryParameters['parkingSpaceName'] ?? "",
+              state.uri.queryParameters['parkingSpaceName'] ?? "",
               vehicleType: state.uri.queryParameters['vehicleType'] != null
                   ? List<String>.from(
-                      state.uri.queryParametersAll['vehicleType']!)
+                  state.uri.queryParametersAll['vehicleType']!)
                   : []);
         },
       ),
@@ -234,11 +244,11 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           name: RouterPath.orgDetails,
           path: RouterPath.orgDetails,
           builder: (context, state) => MultiBlocProvider(providers: [
-                BlocProvider<RemoteSaveOrgDetailsBloc>(
-                    create: (context) => sl()),
-                BlocProvider<RemoteDeleteOrgDetailsBloc>(
-                    create: (context) => sl()),
-              ], child: const EditOrgDetailsPage())),
+            BlocProvider<RemoteSaveOrgDetailsBloc>(
+                create: (context) => sl()),
+            BlocProvider<RemoteDeleteOrgDetailsBloc>(
+                create: (context) => sl()),
+          ], child: const EditOrgDetailsPage())),
 
       GoRoute(
           name: RouterPath.DailyBookings,
@@ -260,7 +270,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           return BookingExtendPage(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
               parkingSpaceName:
-                  state.uri.queryParameters['parkingSpaceName'] ?? "");
+              state.uri.queryParameters['parkingSpaceName'] ?? "");
         },
       ),
     ],

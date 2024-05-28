@@ -11,17 +11,10 @@ class RemoteSaveVehicleDetailsBloc
   String? vehno;
   String? vehno2;
   String? vehno3;
-// <<<<<<< HEAD
-//   int? isprimary;
-//   int? isowner;
   int? isedit;
-  // int? isId;
-// =======
   int? isprimary = 0;
   int? isowner = 0;
-  // int? edit = 0;
   int? id = 0;
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
   final SaveVehicleDetailsUsecase _saveVehicleDetailsUseCase;
 
   RemoteSaveVehicleDetailsBloc(this._saveVehicleDetailsUseCase)
@@ -34,17 +27,15 @@ class RemoteSaveVehicleDetailsBloc
     on<OnChangeVehNo3>(onChangeVehNo3);
     on<OnChangeIsPrimary>(onChangeisPrimary);
     on<OnChangeisOwner>(onChangeIsOwner);
-// <<<<<<< HEAD
+
     on<OnChangeisEdit>(onChangeIsEdit);
-//     on<OnChangeisId>(onChangeIsId);
-// =======
+
     on<OnChangeSaveId>(onChangeId);
   }
 
   void onChangeId(
       OnChangeSaveId event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
     id = event.id;
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
   }
 
   void onChangeVehType(OnChangeVehType event,
@@ -62,47 +53,13 @@ class RemoteSaveVehicleDetailsBloc
       Emitter<RemoteSaveVehicleDetailsState> emit,
       ) async {
     if (!event.isValid()) {
-      emit(SaveVehicleDetailsNullError(
-          'Vehno is null or empty')); // Emit error state if validation fails
+      emit(SaveVehicleDetailsNullError('Vehno is null or empty')); // Emit error state if validation fails
       return;
     }
     print(event.vehno);
     vehno = event.vehno;
     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
-
-// <<<<<<< HEAD
-//     void onChangeVehNo(
-//        OnChangeVehNo event,
-//        Emitter<RemoteSaveVehicleDetailsState> emit,
-//        ) async {
-//
-//      print(event.vehno);
-//      vehno = event.vehno;
-//      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
-//    }
-//
-//    void onChangeVehNo2(
-//        OnChangeVehNo2 event,
-//        Emitter<RemoteSaveVehicleDetailsState> emit,
-//        ) async {
-//
-//      print(event.vehno2);
-//      vehno2 = event.vehno2;
-//      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
-//    }
-//
-//    void onChangeVehNo3(
-//        OnChangeVehNo3 event,
-//        Emitter<RemoteSaveVehicleDetailsState> emit,
-//        ) async {
-//
-//      print(event.vehno3);
-//      vehno3 = event.vehno3;
-//      // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
-//    }
-//
-// =======
   void onChangeVehNo2(
       OnChangeVehNo2 event,
       Emitter<RemoteSaveVehicleDetailsState> emit,
@@ -116,7 +73,6 @@ class RemoteSaveVehicleDetailsBloc
     vehno2 = event.vehno2;
     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
 
   void onChangeVehNo3(
       OnChangeVehNo3 event,
@@ -129,7 +85,6 @@ class RemoteSaveVehicleDetailsBloc
     }
     print(event.vehno3);
     vehno3 = event.vehno3;
-    // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
 
   void onChangeisPrimary(OnChangeIsPrimary event,
@@ -154,9 +109,7 @@ class RemoteSaveVehicleDetailsBloc
   void onSaveVehicleDetails(SaveVehicleDetailsEvent event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
     final dataState = await _saveVehicleDetailsUseCase.saveVehicleDetails(
-// <<<<<<< HEAD
-//         vehtype, segment, '${vehno}${vehno2}${vehno3}', isprimary, isowner,isedit,isId);
-// =======
+
         vehtype,
         segment,
         '${vehno}${vehno2}${vehno3}',
@@ -164,7 +117,6 @@ class RemoteSaveVehicleDetailsBloc
         isowner,
         id == 0 ? 0 : 1,
         id);
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsDone(dataState.data!));
       if (state.saveVehicleDetails?.logCodes[0].logCode == 1064) {
@@ -172,18 +124,14 @@ class RemoteSaveVehicleDetailsBloc
             state.saveVehicleDetails!.logCodes[0].logMsg.toString()));
       } else {
         emit(RemoteSaveVehicleDetailsDone(dataState.data!));
-        emit(SaveVehicleDetailsValidation('Vehicle Saved Sucessfully'));
+        emit(SaveVehicleDetailsValidation('Vehicle Save Sucessfully'));
 
         print('--data state done');
       }
 
       print(dataState);
     }
-    // if (dataState.data==null||dataState.data==''){
-    //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
-    //   print('--data state null');
-    //   print(dataState);
-    // }
+
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsLoading());
       print('--data state loading');

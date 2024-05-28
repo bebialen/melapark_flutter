@@ -1,10 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
 import 'package:winpark/core/resources/data_state.dart';
-import '../../usecases/savevehicledetails.dart';
 import '../../usecases/updatePhoneNumber_usecase.dart';
 
 class RemoteUpdatePhoneNumberBloc
@@ -38,20 +35,18 @@ class RemoteUpdatePhoneNumberBloc
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
     final dataState = await _updatePhoneNumberUseCase.updatePhoneNumber(phoneNumber, otp);
     if (dataState is DataSuccess) {
-      emit(RemoteUpdatePhoneNumberDone(dataState.data!));
+      if (dataState.data?.response[0][0]['_logcode'] == 3002) {
+        emit(RemoteUpdatePhoneNumberValidation());
+      } else {
+        emit(RemoteUpdatePhoneNumberDone(dataState.data!));
+      }
     }
-    // if (dataState.data==null||dataState.data==''){
+    // if (dataState.data.logCodes.||dataState.data==''){
     //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
     //   print('--data state null');
     //   print(dataState);
     // }
-    if (dataState is DataSuccess) {
-      emit(RemoteUpdatePhoneNumberLoading());
-      print('--data state loading');
-      print(dataState);
-
-    }
-    if (dataState is DataFailed) {
+    else if (dataState is DataFailed) {
       print('--data state error');
       emit(RemoteUpdatePhoneNumberError(dataState.error!));
     }
