@@ -273,10 +273,8 @@ class ProfilePage extends StatelessWidget {
         return const Center(child: Icon(Icons.refresh));
       }
       if (state is RemoteGetProfileDetailsDone) {
-        return Center(
-          child: ProfileWidget(
-            profileDetailsApiResponse: state.getProfileDetails,
-          ),
+        return ProfileWidget(
+          profileDetailsApiResponse: state.getProfileDetails,
         );
       }
       return SizedBox(

@@ -35,30 +35,29 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          CircleAvatar(
-            backgroundImage: image.contains("http")
-                ? NetworkImage(image)
-                : FileImage(File(image))
-                    as ImageProvider, // Use NetworkImage to load the image from a URL
-            radius: 50, // Adjust the radius as needed
-          ),
-          const SizedBox(height: 20),
-          TextButton(
-            onPressed: () {
-              pickImage();
-            },
-            child: Text(AppLocalizations.of(context)!.profileChange),
-          ),
-        ],
-      ),
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        CircleAvatar(
+          backgroundImage: image.contains("http")
+              ? NetworkImage(image)
+              : FileImage(File(image))
+                  as ImageProvider, // Use NetworkImage to load the image from a URL
+          radius: 50, // Adjust the radius as needed
+        ),
+        const SizedBox(height: 20),
+        TextButton(
+          onPressed: () {
+            pickImage();
+          },
+          child: Text(AppLocalizations.of(context)!.profileChange),
+        ),
+      ],
     );
   }
 
   Future<void> pickImage() async {
+
     try {
       final pickedImage =
           await ImagePicker().pickImage(source: ImageSource.gallery);
@@ -67,6 +66,14 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       final File imageFile = File(pickedImage.path);
 
       try {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Uploading...'),
+            duration: Duration(seconds: 10),
+
+            // Adjust duration as needed
+          ),
+        );
         await FirebaseAuth.instance.signInAnonymously();
         final storageRef = FirebaseStorage.instance.ref();
         final String imageName = const Uuid().v4();
@@ -74,12 +81,15 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
             storageRef.child("winpark-profile/$imageName");
         await profileImageRef.putFile(imageFile);
         final String fileUrl = await profileImageRef.getDownloadURL();
-        print("##########doewnlaod#$image");
+
         setState(() {
           image = fileUrl;
         });
         widget.onImageChanged(imageFile, fileUrl);
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
       } on FirebaseAuthException catch (e) {
+        print("##########excwp#$image");
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
         switch (e.code) {
           case "operation-not-allowed":
             break;

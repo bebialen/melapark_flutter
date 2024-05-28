@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/asset_constants.dart';
+import '../../../../core/constants/router_constants.dart';
 import '../../../../models/GetProfileDetails.dart';
 import 'Update_phonenumber_page/Update_phonenumber_screen.dart';
 
@@ -44,7 +45,8 @@ class PhoneNumberTextField extends StatelessWidget {
         //   //   ),
         //   // ),
         // ),
-        GoRouter.of(context).go('/updatephone');
+        // GoRouter.of(context).go('/updatephone');
+        context.pushNamed(RouterPath.updatePhone, queryParameters: {"phone": controller?.text});
       },
       readOnly: true,
       controller: controller,

@@ -31,12 +31,6 @@ class RemoteSendOtpBloc
     if (dataState is DataSuccess) {
       emit(RemoteSendOtpDone(dataState.data!));
     }
-    if (dataState is DataSuccess) {
-      emit(RemoteSendOtpLoading());
-      print('--data state loading');
-      print(dataState);
-
-    }
     if (dataState is DataFailed) {
       print('--data state error');
       emit(RemoteSendOtpError(dataState.error!));

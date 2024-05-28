@@ -23,10 +23,3 @@ class UserRegisterEvent extends AuthenticationEvent {
 
   UserRegisterEvent(this.phone, this.name, this.email);
 }
-
-class OtpVerifyEvent extends AuthenticationEvent {
-  final String phone;
-  final String otp;
-
-  OtpVerifyEvent(this.phone, this.otp);
-}

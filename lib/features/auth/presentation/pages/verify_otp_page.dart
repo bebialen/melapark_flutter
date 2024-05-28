@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_event.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
@@ -66,14 +69,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
           },
         ),
       ),
-      body: BlocListener<AuthenticationBloc, AuthenticationState>(
+      body: BlocListener<VerifyOtpBloc, VerifyOtpState>(
         listener: (_context, state) {
           print(state);
-          if (state is AuthStateInit) {
+          if (state is VerifyOtpInit) {
             const CircularProgressIndicator();
-          } else if (state is AuthOtpVerified) {
+          } else if (state is OtpVerified) {
             context.go(RouterPath.home);
-          } else if (state is AuthOtpVerificationFailed) {
+          } else if (state is OtpVerificationFailed) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.inOtp),
@@ -91,7 +94,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                 children: [
                   Text(
                     AppLocalizations.of(context)!.verificationCode,
-                    style:  TextStyle(
+                    style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w500,
                         color: Theme.of(context).primaryColor),
@@ -99,7 +102,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                   const SizedBox(height: 0),
                   Text(
                     '${AppLocalizations.of(context)!.verificationCodeSent}$phoneNumber',
-                    style:  TextStyle(
+                    style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: Theme.of(context).primaryColor),
@@ -160,7 +163,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                     text: AppLocalizations.of(context)!.verify,
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        context.read<AuthenticationBloc>().add(
+                        context.read<VerifyOtpBloc>().add(
                               OtpVerifyEvent(widget.extraData?['phone']!, otp),
                             );
                       }
@@ -176,8 +179,9 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          AppLocalizations.of(context)!.noOtp,//
-                          style: TextStyle(
+
+                          AppLocalizations.of(context)!.noOtp, //
+                          style:  TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: Theme.of(context).secondaryHeaderColor),
@@ -203,7 +207,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                   });
                                 },
                                 child: Text(
-                                  AppLocalizations.of(context)!.resendOtp,//
+                                  AppLocalizations.of(context)!.resendOtp, //
                                   style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,

@@ -15,9 +15,7 @@ import 'package:winpark/widgets/shared_pref_helper.dart';
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
-
 import '../../../../screens/myprofile_screen.dart';
-
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile? userProfile;
@@ -42,7 +40,22 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   String? emailError;
   String? phoneError;
 
+  @override
+  void initState() {
+    super.initState();
 
+    nameController = TextEditingController();
+    emailController = TextEditingController();
+    phoneController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    super.dispose();
+  }
 
   void validateAndSave() async {
     setState(() {
@@ -107,16 +120,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
             context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
-            // GoRouter.of(context).pop();
-            // ProfilePage
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ProfilePage()
-              ),
-            );
-
-            // context.pop();
+            GoRouter.of(context).pop();
           },
           color: Theme.of(context).splashColor,
         ),
@@ -133,27 +137,26 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       body: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
         builder: (context, state) {
           if (state is RemoteGetProfileDetailsLoading) {
-            return Center(
-              child: CircularProgressIndicator(),
-            );
+            return CircularProgressIndicator();
           } else if (state is RemoteGetProfileDetailsDone) {
             final getProfileDetails = state.getProfileDetails?.userProfiles[0];
 
-
-              nameController = TextEditingController(text: getProfileDetails?.fullName ?? '');
-              emailController = TextEditingController(text: getProfileDetails?.email ?? '');
-              phoneController = TextEditingController(text: getProfileDetails?.phone ?? '');
-
-
+            if (nameController.text.isEmpty) {
+              nameController.text = getProfileDetails?.fullName ?? '';
+            }
+            if (emailController.text.isEmpty) {
+              emailController.text = getProfileDetails?.email ?? '';
+            }
+            if (phoneController.text.isEmpty) {
+              phoneController.text = getProfileDetails?.phone ?? '';
+            }
 
             return Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   ChangeProfilePicture(
                     image: getProfileDetails?.imageUrl ?? '',
-                    // image: widget.userProfile?.imageUrl ?? '',
                     onImageChanged: (File imageFile, String image) {
                       setState(() {
                         pickedImageFile = imageFile;
@@ -195,13 +198,5 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         },
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    nameController.dispose();
-    emailController.dispose();
-    phoneController.dispose();
-    super.dispose();
   }
 }

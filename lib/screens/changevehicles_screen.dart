@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,13 +8,11 @@ import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
-
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import '../blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import '../blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
-import '../core/constants/Ui_Colors.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -30,6 +26,19 @@ class ChangeVehicleDetailsPage extends StatefulWidget {
 
 class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  bool showDeleteButton = false;
+
+
+  void showDelete(){
+    setState(() {
+      showDeleteButton = true;
+    });
+  }
+  void hideDelete(){
+    setState(() {
+      showDeleteButton = false;
+    });
+  }
   @override
   Widget build(BuildContext context) {
     return MultiBlocListener(
@@ -41,6 +50,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               context.pop();
               context
                   .read<RemoteGetVehicleDetailsBloc>()
+
                   .add(const getVehicleDetails());
               context
                   .read<RemoteGetProfileDetailsBloc>()
@@ -57,9 +67,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
         BlocListener<RemoteSaveVehicleDetailsBloc,
             RemoteSaveVehicleDetailsState>(listener: (context, state) {
           if (state is SaveVehicleDetailsValidation) {
-            context
-                .read<RemoteGetVehicleDetailsBloc>()
-                .add(const getVehicleDetails());
+            context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(state.message),
@@ -112,7 +120,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 centerTitle: false,
                 titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,fontSize:20),
                 actions: [
-                  IconButton(
+                  if(showDeleteButton)IconButton(
                     onPressed: () {
                       // print('om pressed ${}');
                       print('delete icon pressed');
@@ -155,7 +163,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             );
           }
         },
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
       ),
     );
   }
@@ -176,6 +183,12 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           } else if (state is RemoteGetVehicleDetailsDone) {
             return ChangeVehicleDetailsWidget(
                 vehicleDetailsApiResponse: state.getVehicleDetails,
+                onSelectVehicle:(){
+                  showDelete();
+                },
+                onDeselectVehicle:(){
+                  hideDelete();
+                },
                 formKey: _formKey);
           } else {
             return  SizedBox(

@@ -170,7 +170,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           path: RouterPath.updatePhone,
           name: RouterPath.updatePhone,
-          builder: (context, state) =>  UpdatePhoneNumberScreen()),
+          builder: (context, state) =>  UpdatePhoneNumberScreen(phone: state.uri.queryParameters['phone'] ?? "")),
 
       GoRoute(
           path: RouterPath.editVehicle,

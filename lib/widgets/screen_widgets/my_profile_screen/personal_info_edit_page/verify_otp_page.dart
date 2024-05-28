@@ -7,7 +7,6 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../../core/constants/text_constants.dart';
 
 class VerifyPhoneOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;

@@ -21,13 +21,13 @@ class _SwitchExampleState extends State<SwitchExample> {
   void initState() {
     super.initState();
     // Initialize the switch value with the default value
-    _switchValue = widget.defaultValue;
   }
 
   @override
   Widget build(BuildContext context) {
     return Switch(
-      value: _switchValue,
+
+      value: widget.defaultValue,
       activeColor: green,
       onChanged: (bool value) {
         widget.onChanged(value); // Pass the new value to the callback

@@ -19,21 +19,18 @@ class ProfileWidget extends StatelessWidget {
     }
 
     return Container(
+      padding: EdgeInsets.zero,
+      margin: EdgeInsets.only(top: 20),
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            // SizedBox(height: 20,),
             Container(
               color: Theme.of(context).scaffoldBackgroundColor,
-              padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
               child: Column(
                 children: [
                   PersonalInfoCard(
-
-                    // profileName: '',
-                    // email: '',
-                    // profileImage: '',
                     profileName:
                         profileDetailsApiResponse?.userProfiles[0].fullName ??
                             "",

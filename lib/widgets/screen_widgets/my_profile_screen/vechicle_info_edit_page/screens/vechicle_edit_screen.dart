@@ -22,8 +22,10 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
   final VehicleResponse? vehicleDetailsApiResponse;
 
   final GlobalKey<FormState> formKey;
+  final Function onSelectVehicle;
+  final Function onDeselectVehicle;
   ChangeVehicleDetailsWidget(
-      {Key? key, this.vehicleDetailsApiResponse, required this.formKey})
+      {Key? key, this.vehicleDetailsApiResponse, required this.formKey, required this.onSelectVehicle, required this.onDeselectVehicle})
       : super(key: key);
 
   @override
@@ -41,8 +43,7 @@ class _ChangeVehicleDetailsWidgetState
 
   @override
   Widget build(BuildContext context) {
-    RemoteSaveVehicleDetailsBloc saveVehDetailsBloc =
-        BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
+    RemoteSaveVehicleDetailsBloc saveVehDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
     return Column(
       children: [
         const SizedBox(height: 10),
@@ -64,6 +65,7 @@ class _ChangeVehicleDetailsWidgetState
                       const SizedBox(height: 5),
                       GFButton(
                         onPressed: () {
+                          widget.onSelectVehicle();
                           context
                               .read<RemoteSaveVehicleDetailsBloc>()
                               .add(OnChangeisEdit(1));
@@ -136,6 +138,8 @@ class _ChangeVehicleDetailsWidgetState
           children: [
             IconButton(
               onPressed: () {
+                widget.onDeselectVehicle();
+
                 context
                     .read<RemoteSaveVehicleDetailsBloc>()
                     .add(OnChangeSaveId(0));
@@ -143,6 +147,7 @@ class _ChangeVehicleDetailsWidgetState
                   initialControllerText1 = '';
                   initialControllerText2 = '';
                   initialControllerText3 = '';
+                  selectedVehicleIndex = -1;
                   showBottomWidget = true;
                 });
               },
@@ -159,19 +164,7 @@ class _ChangeVehicleDetailsWidgetState
   }
 
   Widget buildBottomWidget(RemoteSaveVehicleDetailsBloc saveVehDetailsBloc) {
-    // var vehicleType = [AppLocalizations.of(context)!.
-    // vehSelType,AppLocalizations.of(context)!.
-    // car];//
-    // var vehicleSegment = [
-    //   AppLocalizations.of(context)!.
-    //   vehSeg,
-    //   AppLocalizations.of(context)!.
-    //   hatchBack,
-    //   AppLocalizations.of(context)!.
-    //   suv,
-    //   AppLocalizations.of(context)!.
-    //   sed
-    // ];//
+
     var vehicleType = [AppLocalizations.of(context)!.vehSelType, 'Car'];
     var vehicleSegment = [
       AppLocalizations.of(context)!.vehSeg,
@@ -277,15 +270,13 @@ class _ChangeVehicleDetailsWidgetState
               Text(AppLocalizations.of(context)!.setDef), //
               const SizedBox(width: 185),
               SwitchExample(
-                  // defaultValue: saveVehDetailsBloc.isprimary == 0 ? false : true,
-                  defaultValue: selectedVehicleIndex != -1 &&
+                  defaultValue: (selectedVehicleIndex != -1 &&
                           widget.vehicleDetailsApiResponse
-                                  ?.vehicles[selectedVehicleIndex].isPrimary ==
-                              1
-                      ? true
-                      : false,
+                                  ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
                   onChanged: (value) {
-                    print(value);
+                    print((selectedVehicleIndex != -1 &&
+                        widget.vehicleDetailsApiResponse
+                            ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false);
                     context
                         .read<RemoteSaveVehicleDetailsBloc>()
                         .add(OnChangeIsPrimary(value ? 1 : 0));

@@ -7,6 +7,7 @@ import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart
 import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
 import 'package:winpark/data_sources/auth_data_source/auth_api_service.dart';
 
 import 'package:winpark/data_sources/bookings_api_service.dart';
@@ -159,6 +160,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
 
   sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
+  sl.registerSingleton<VerifyOtpBloc>(VerifyOtpBloc(sl()));
   sl.registerSingleton<RegistrationBloc>(RegistrationBloc(sl()));
   sl.registerSingleton<GoogleRegistrationBloc>(GoogleRegistrationBloc(sl()));
   sl.registerSingleton<BookingsService>(BookingsService(sl()));

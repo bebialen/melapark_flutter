@@ -137,20 +137,12 @@ class PersonalInfoCard extends StatelessWidget {
                           // Navigate to the ProfileEditWidget page
 
                           // GoRouter.of(context).go('/editprofile');
-
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => ProfileEditWidget(
-                                userProfile: UserProfile(
-                                  fullName: profileName,
-                                  email: email,
-                                  phone: phone,
-                                  imageUrl: profileImage,
-                                ),
-                              ),
-                            ),
-                          );
+                          context.pushNamed(RouterPath.editProfile, extra: UserProfile(
+                            fullName: profileName,
+                            email: email,
+                            phone: phone,
+                            imageUrl: profileImage,
+                          ));
 
 
                         },
