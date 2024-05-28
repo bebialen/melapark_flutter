@@ -42,7 +42,7 @@ class ClickTextFieldOrg extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20,10, 20, 0),
               child: TextFormField(
                 onTap: () async {
                   if (isEditable) {
@@ -199,11 +199,12 @@ class ClickTextFieldOrg extends StatelessWidget {
         onChanged: onChanged,
         controller: controller,
         validator: validator,
+
         decoration: InputDecoration(
           hintText: hintText,
           labelText: labelText,
-          filled: true,
-          fillColor: Colors.white, // Assuming you have a booking_white variable
+          // filled: false,
+          // fillColor: Colors.white, // Assuming you have a booking_white variable
           labelStyle: const TextStyle(fontSize: 14),
           hintStyle: const TextStyle(fontSize: 14),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),

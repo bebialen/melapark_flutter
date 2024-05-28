@@ -8,7 +8,6 @@ import 'package:winpark/core/constants/text_constants.dart';
 
 import '../../../../../blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 
-
 class VehicleNumberTextField extends StatelessWidget {
   final TextEditingController controller1;
   final TextEditingController controller2;
@@ -56,16 +55,16 @@ class VehicleNumberTextField extends StatelessWidget {
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
                 ),
@@ -90,16 +89,16 @@ class VehicleNumberTextField extends StatelessWidget {
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 5),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
                 ),
@@ -122,21 +121,20 @@ class VehicleNumberTextField extends StatelessWidget {
                   maxLength: 4,
                   decoration: InputDecoration(
                     filled: true,
-
                     counterText: '',
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                      borderSide:  BorderSide(color: Theme.of(context).primaryColorDark),
+                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
                 ),

@@ -22,6 +22,10 @@ class RemoteUpdatePhoneNumberDone extends RemoteUpdatePhoneNumberState {
 class RemoteUpdatePhoneNumberError extends RemoteUpdatePhoneNumberState {
   const RemoteUpdatePhoneNumberError(DioException error) : super(error: error);
 }
+class RemoteUpdatePhoneNumberValidation extends RemoteUpdatePhoneNumberState{
+  const RemoteUpdatePhoneNumberValidation(): super();
+}
+
 
 
 

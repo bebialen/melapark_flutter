@@ -86,10 +86,7 @@ Future<void> main() async {
       BlocProvider<GoogleRegistrationBloc>(create: (context) => sl()),
 
       BlocProvider<RemoteParkingspacesBloc>(create: (context) => sl()),
-      BlocProvider<RemoteBookingsBloc>(
-          create: (context) => sl()..add(const GetBookings())),
 
-      BlocProvider<RemoteParkingspacesBloc>(create: (context) => sl()),
       BlocProvider<BookingConfirmBloc>(create: (context) => sl()),
 
       BlocProvider<RemoteNotificationBloc>(

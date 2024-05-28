@@ -31,8 +31,9 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        surfaceTintColor: booking_white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back,color: booking_green,),
           onPressed: () {
             Navigator.of(context).pop();
           },

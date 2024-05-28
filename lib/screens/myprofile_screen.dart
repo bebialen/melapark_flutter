@@ -64,7 +64,7 @@ class ProfilePage extends StatelessWidget {
         width: MediaQuery.of(context).size.width *
             0.8, // Adjust the width as needed
         child: Drawer(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,surfaceTintColor: booking_white,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
             children: [
@@ -217,7 +217,9 @@ class ProfilePage extends StatelessWidget {
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),
-          surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+
+          // surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
@@ -271,10 +273,8 @@ class ProfilePage extends StatelessWidget {
         return const Center(child: Icon(Icons.refresh));
       }
       if (state is RemoteGetProfileDetailsDone) {
-        return Center(
-          child: ProfileWidget(
-            profileDetailsApiResponse: state.getProfileDetails,
-          ),
+        return ProfileWidget(
+          profileDetailsApiResponse: state.getProfileDetails,
         );
       }
       return SizedBox(

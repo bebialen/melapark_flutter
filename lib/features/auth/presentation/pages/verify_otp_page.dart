@@ -12,6 +12,7 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
@@ -178,19 +179,20 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
+
                           AppLocalizations.of(context)!.noOtp, //
-                          style: const TextStyle(
+                          style:  TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
-                              color: dimblack),
+                              color: Theme.of(context).secondaryHeaderColor),
                         ),
                         _remainingTime > 0
                             ? Text(
                                 '${AppLocalizations.of(context)!.resend} $_remainingTime',
-                                style: const TextStyle(
+                                style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: dimblack),
+                                    color: Theme.of(context).secondaryHeaderColor),
                               )
                             : GestureDetector(
                                 onTap: () {

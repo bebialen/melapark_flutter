@@ -8,8 +8,6 @@ import 'package:winpark/widgets/shared_pref_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
-import '../../../../core/constants/text_constants.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TermsConditonAcceptScreen extends StatefulWidget {
   const TermsConditonAcceptScreen({super.key});
@@ -55,8 +53,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                     ),
                     Text(
                       AppLocalizations.of(context)!.readAndAgree,
-                      style: const TextStyle(
-                          color: dimblack,
+                      style: TextStyle(
+                          color: Theme.of(context).secondaryHeaderColor,
                           fontSize: 11,
                           fontWeight: FontWeight.w500),
                     ),

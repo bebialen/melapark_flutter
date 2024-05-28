@@ -3,7 +3,6 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/org_info_card.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ProfileWidget extends StatelessWidget {
   final ProfileResponse? profileDetailsApiResponse;
@@ -20,23 +19,20 @@ class ProfileWidget extends StatelessWidget {
     }
 
     return Container(
+      padding: EdgeInsets.zero,
+      margin: EdgeInsets.only(top: 20),
       child: SingleChildScrollView(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            // SizedBox(height: 20,),
             Container(
               color: Theme.of(context).scaffoldBackgroundColor,
-              padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+              padding: const EdgeInsets.fromLTRB(10, 0, 10, 0),
               child: Column(
                 children: [
                   PersonalInfoCard(
-
-                    // profileName: '',
-                    // email: '',
-                    // profileImage: '',
                     profileName:
-                        profileDetailsApiResponse!.userProfiles[0].fullName ??
+                        profileDetailsApiResponse?.userProfiles[0].fullName ??
                             "",
                     email:
                         profileDetailsApiResponse?.userProfiles[0].email ?? "",
