@@ -23,12 +23,15 @@ class EditOrgDetailsWidget extends StatefulWidget {
   final GetEnterpriseDetailsResponse? getEnterpriseDetailsResponse;
   final BookingDetailsApiResponse? bookingDetailsApiResponse;
   final GlobalKey<FormState> formKey;
+  final Function() onSelectOrg;
+  final Function() onDeSelectOrg;
+
   const EditOrgDetailsWidget(
       {Key? key,
       this.bookingDetailsApiResponse,
       this.getOrgDetailsApiResponse,
       this.getEnterpriseDetailsResponse,
-      required this.formKey})
+      required this.formKey, required this.onSelectOrg, required this.onDeSelectOrg})
       : super(key: key);
 
   @override
@@ -40,7 +43,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool showAdditionalWidget = false;
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
-
+  //bool showActions=false;
   @override
   void initState() {
     super.initState();
@@ -62,6 +65,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
               AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
+                color: dimblack,
+                fontFamily:'Segoe UI',
               ),
             ),
             const SizedBox(height: 10),
@@ -74,11 +79,12 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                       (index) => Padding(
                     padding: const EdgeInsets.only(right: 8.0, left: 2.0),
                     child: GFButton(
-                    // (index) => GFButton(
                       onPressed: () {
+                      widget.onSelectOrg();
+                      //  showActions=true;
                         GetOrgDetailsModel org =
-                            widget.getOrgDetailsApiResponse!.orgDetails[index];
-                        //set all save block data
+                        widget.getOrgDetailsApiResponse!.orgDetails[index];
+                        // Set all save block data
                         context
                             .read<RemoteSaveOrgDetailsBloc>()
                             .add(OnChangeOrgid(org.orgid));
@@ -99,30 +105,25 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                             .add(OnChangeEmpid(org.empid));
 
                         context.read<RemoteDeleteOrgDetailsBloc>().add(
-                            OnChangeIds(widget.getOrgDetailsApiResponse
-                                ?.orgDetails[index].id));
+                            OnChangeIds(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
                         context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(
-                            widget.getOrgDetailsApiResponse?.orgDetails[index]
-                                .id));
+                            widget.getOrgDetailsApiResponse?.orgDetails[index].id));
 
                         setState(() {
                           selectedOrgIndex = index;
                           showAdditionalWidget = true;
                           enableFields = false;
+                         // showAction=true;
                         });
                       },
-                      text: widget.getOrgDetailsApiResponse?.orgDetails[index]
-                              .orgname
-                              ?.split(' ')[0] ??
-                          '',
-                      shape: GFButtonShape.pills,
-                      type: saveOrgDetailsBloc.id ==
-                              widget.getOrgDetailsApiResponse?.orgDetails[index]
-                                  .id
+                      text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
+                      shape: GFButtonShape.standard, // Change shape to standard
+                      type: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
                           ? GFButtonType.solid
                           : GFButtonType.outline,
-                      color: booking_green),
-                ),
+                      color: booking_green,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -133,23 +134,28 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 children: [
                   IconButton(
                     onPressed: () {
+                      widget.onDeSelectOrg();
                       clearBlockData(context);
                       setState(() {
                         showAdditionalWidget = true;
                         enableFields =
                             true; // Enable fields when + icon is pressed
                         isEditing =
-                            false; // When + icon is pressed, set to add mode
+                            false;
+                        // When + icon is pressed, set to add mode
+                     //   showActions=false;
                       });
                     },
                     icon: const Icon(Icons.add),
                   ),
                    Text((AppLocalizations.of(context)!.clickAddOrg),
                       style: TextStyle(
-                        color: green,
+                        color: booking_green,
+                        fontFamily: 'Segoe UI',
+                        fontSize: 14
                       ),
                      maxLines: 1, // Limit to 1 line
-                     overflow: TextOverflow.ellipsis, // or TextOverflow.fade or TextOverflow.clip
+                     overflow: TextOverflow.ellipsis,
                    )
                 ],
               ),

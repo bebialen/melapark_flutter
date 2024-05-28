@@ -21,9 +21,9 @@ class _SearchBarAppState extends State<SearchBarApp> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppBar(surfaceTintColor: booking_white,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back,color: booking_green,),
           onPressed: () {
             Navigator.of(context).pop();
           },

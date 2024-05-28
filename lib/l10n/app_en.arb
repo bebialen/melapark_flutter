@@ -83,7 +83,7 @@
     "employeeIdLabel": "Employee Id (Optional)",
     "employeeId": "EmployeeId",
     "selectOrg": "Select an Organization to edit",
-    "clickAddOrg": "Click here to add Organization",
+    "clickAddOrg": "Click here to add new Organization",
     "nobookings": "No Bookings !!!",
     "slotNo": "Slot No",
     "failedLaunch": "Could not launch the phone dialer for:",
@@ -203,8 +203,7 @@
 "valNum": "Please enter a valid number",
 "extendCharge": "Extend Charge",
 "registerUserExist": "The number is already registered, Please confirm if you want to proceed with the login",
-"parkingSuccess":"Parking space is booked successfully"
-
-
+"parkingSuccess":"Parking space is booked successfully",
+"confirmDeleteMessage":"Do you want to delete the organization?"
   }
   
