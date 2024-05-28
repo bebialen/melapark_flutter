@@ -11,10 +11,12 @@ import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_state.dart';
+import 'package:winpark/widgets/screen_widgets/supportscreen.dart';
 import '../blocks/bookings/remote_bookings_bloc.dart';
 import '../blocks/deleteorgdetails/remote_deleteorgdetails_state.dart';
 import '../blocks/saveorgdetails/remote_saveorgdetails_state.dart';
 import '../core/constants/Ui_Colors.dart';
+import '../core/constants/router_constants.dart';
 import '../core/constants/text_constants.dart';
 import '../injection_container.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -72,6 +74,50 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     .read<RemoteGetProfileDetailsBloc>()
                     .add(const getProfileDetails());
                 context.pop();
+                if(state.saveOrgDetails?.response[1][0]['valid'] == 0) {
+                  showDialog(
+
+                    context: context,
+                    builder: (BuildContext context) {
+                      print("######Show email alert inside dialog");
+
+                      return AlertDialog(
+                        insetPadding: const EdgeInsets.symmetric(
+                          horizontal: 30,
+                        ),
+                        elevation: 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(0),
+                        ),
+                        content: Text(
+                          "Organization details updated successfully.Your organization email domain didn't match with our data",
+                          style: const TextStyle(fontSize: 18),
+                        ),
+                        surfaceTintColor: booking_white,
+                        actions: <Widget>[
+                          TextButton(
+                            onPressed: () {
+                              context.pop();
+                            },
+                            child: Text(
+                              "CLOSE",
+                              style: TextStyle(color: booking_green),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                                  context.pushNamed(RouterPath.supportScreen);
+                            },
+                            child: Text(
+                              "HELP",
+                              style: TextStyle(color: booking_green),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                }
               } else if (state is RemoteSaveOrgExist) {
                 ScaffoldMessenger.of(context).showSnackBar(
                    SnackBar(
@@ -160,8 +206,6 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                         onPressed: () {
                           print('delete icon pressed');
                           _showDeleteConfirmationDialog(context);
-
-
                         },
 
                         icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor,),
