@@ -10,7 +10,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../blocks/verify_otp/verify_otp_block.dart';
 import '../../../../blocks/verify_otp/verify_otp_event.dart';
 
-
 class VerifyPhoneOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
@@ -132,7 +131,9 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         context.read<VerifyOtpBloc>().add(
-                              OtpVerifyEvent(widget.extraData?['phone']!, otp),
+
+                              OtpVerifyEvent(widget.extraData?['phone']!, otp) ,
+
                             );
                       }
                     },
