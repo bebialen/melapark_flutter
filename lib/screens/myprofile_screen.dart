@@ -64,7 +64,7 @@ class ProfilePage extends StatelessWidget {
         width: MediaQuery.of(context).size.width *
             0.8, // Adjust the width as needed
         child: Drawer(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,surfaceTintColor: booking_white,
           child: ListView(
             padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
             children: [

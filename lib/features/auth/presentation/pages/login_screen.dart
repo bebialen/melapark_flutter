@@ -57,8 +57,11 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
 
-        title: Text(AppLocalizations.of(context)!.noCon),
+        // title: Text(AppLocalizations.of(context)!.noCon),
         titleTextStyle:TextStyle(color: Theme.of(context).primaryColor) ,
+
+       // title: Text(AppLocalizations.of(context)!.noCon),
+
         content: Text(AppLocalizations.of(context)!.conCheck),
         contentTextStyle: TextStyle(color: Theme.of(context).indicatorColor),
         actions: <Widget>[
@@ -66,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: Text(AppLocalizations.of(context)!.ok),
+            child: Text(AppLocalizations.of(context)!.close),
           ),
         ],
       ),

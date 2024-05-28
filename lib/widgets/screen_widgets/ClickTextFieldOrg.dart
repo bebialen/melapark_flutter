@@ -42,7 +42,7 @@ class ClickTextFieldOrg extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20,10, 20, 0),
               child: TextFormField(
                 onTap: () async {
                   if (isEditable) {

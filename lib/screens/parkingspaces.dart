@@ -36,7 +36,7 @@ class Parkingspaces extends StatelessWidget {
         context: context,
         builder: (context) => AlertDialog(
           title:  Text(AppLocalizations.of(context)!.
-          noCon),
+          conCheck),
           content:  Text(AppLocalizations.of(context)!.
           conCheck),
           actions: <Widget>[

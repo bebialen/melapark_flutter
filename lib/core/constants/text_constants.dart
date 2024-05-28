@@ -32,8 +32,8 @@ const readAndAgree= "I have read and agree to the "; //pending
 const tnc= "terms and conditions";
 
 //User Register Screen
-const hello= "Hello";
-const reg= "Register!";
+const hello= "Hello,";
+const reg= "Register";
 const email= "Email";
 const emails="Email (Optional)";
 const fullNames= "Full Name (Optional)";
@@ -110,7 +110,7 @@ const bookingAlreadyExist="You have a booking already for the same vehicle for t
 const noOrg="Please add your organisation details in order to continue booking";
 const changeVehicleType="Please change the primary vehicle to another vehicle type";
 const bookCancel="Booking cancelled";
-const plVehSeg= "Please select vehicle segment";
+const plVehSeg= "Please select segment";
 const parkingSuccess="Parking space is booked successfully";
 //BookLater DateTime Widget
 const selectDate= "Select date";
@@ -198,11 +198,13 @@ const vehicleInfo= "Vehicle Info";
 
 //----------------------------------------------------------------------------------------------------------------------------------------//
 //Login Screen
-const noCon= "No Internet Connection";
-const conCheck= "Please check your internet connection.";
+// const noCon= "No Internet Connection";
+// const conCheck= "Please check your internet connection.";
+const conCheck="No internet or poor connection.Please try again";
+
 const ok= "OK";
 const entPn= "Please enter your phone number";
-const pnCheck= "Phone number must be 10 digits";
+const pnCheck= "Please enter a valid 10 digit phone number";
 const entOtp= "Please enter OTP correctly";
 
 const valNum= "Please enter a valid number";
