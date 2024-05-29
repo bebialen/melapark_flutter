@@ -5,4 +5,5 @@ class UrlConstants {
   static const String categoryQuery = 'general';
   static const String termsNConditionBaseUrl = 'https://elvicto.in';
   static const String termsNConditions = '$termsNConditionBaseUrl/privacy_policy/privacy_policy.html';
+
 }

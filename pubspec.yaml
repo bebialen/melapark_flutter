@@ -57,7 +57,7 @@ dependencies:
   flutter_svg: ^2.0.6
   geocoding: ^2.0.5
   share_plus: ^8.0.3
-
+  webview_flutter: ^4.8.0
   toggle_switch: ^2.3.0
   getwidget: ^4.0.0
   image_picker: ^0.8.4+4
@@ -132,7 +132,8 @@ flutter:
   #   - images/a_dot_ham.jpeg
   assets:
     - assets/images/
-  
+    - assets/html/support.html
+    - assets/html/support_style.css
   generate: true
 
   # An image asset can refer to one or more resolution-specific "variants", see

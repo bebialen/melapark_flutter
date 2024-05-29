@@ -166,6 +166,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
           builder: (context, state) => ProfileEditWidget()),
 
+      GoRoute(
+          path: RouterPath.supportScreen,
+          name: RouterPath.supportScreen,
+          builder: (context, state) => SupportScreen()),
 
       GoRoute(
           path: RouterPath.updatePhone,
