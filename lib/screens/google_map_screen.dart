@@ -152,7 +152,7 @@ class _MapScreenState extends State<MapScreen> {
       _addCurrentLocationMarker();
     } else {
       // If the server returns an error response, throw an exception
-      throw Exception(placeFail);
+      throw Exception(AppLocalizations.of(context)!.placeFail);
     }
   }
 
@@ -284,7 +284,7 @@ class _MapScreenState extends State<MapScreen> {
                             right: 4,
                             child: Row(
                               children: [
-                                const Text(list),
+                                 Text(AppLocalizations.of(context)!.list),
                                 SwitchExample(
                                   defaultValue: isMapVisible,
                                   onChanged: (value) {
@@ -412,7 +412,7 @@ class _MapScreenState extends State<MapScreen> {
                                                   showBottomDialog(context);
                                                 }
                                               },
-                                              child: Text('Book Now'),
+                                              child: Text(AppLocalizations.of(context)!.bookNow),
                                             ),
                                         ],
                                       )

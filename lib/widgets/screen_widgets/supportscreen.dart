@@ -2,6 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../../core/constants/text_constants.dart';
 
 class SupportScreen extends StatefulWidget {
   const SupportScreen({Key? key}) : super(key: key);
@@ -37,7 +40,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 },
                 icon: Icon(
                   Icons.arrow_back,
-                  color: Colors.white,
+                  color: booking_white,
                 ),
                 highlightColor: Colors.cyan,
               ),
@@ -46,10 +49,10 @@ class _SupportScreenState extends State<SupportScreen> {
               title: Container(
                 padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                 child: Text(
-                  'Support & Help',
+                  AppLocalizations.of(context)!.support_Help,
                   textAlign: TextAlign.start,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color:booking_white,
                     fontSize: 22,
                   ),
                 ),

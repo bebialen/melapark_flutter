@@ -39,6 +39,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
       _showDelete = false;
     });
   }
+
   void showDelete() {
     setState(() {
       _showDelete = true;
@@ -47,7 +48,6 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: MultiBlocListener(
@@ -56,17 +56,15 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
             listener: (context, state) {
               if (state is RemoteSaveOrgDetailsError) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(AppLocalizations.of(context)!.
-                    saveFail),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.saveFail),
                     duration: Duration(seconds: 2),
                   ),
                 );
               } else if (state is RemoteSaveOrgDetailsDone) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(AppLocalizations.of(context)!.
-                    saveOrg),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.saveOrg),
                     duration: Duration(seconds: 1),
                   ),
                 );
@@ -74,13 +72,10 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     .read<RemoteGetProfileDetailsBloc>()
                     .add(const getProfileDetails());
                 context.pop();
-                if(state.saveOrgDetails?.response[1][0]['valid'] == 0) {
+                if (state.saveOrgDetails?.response[1][0]['valid'] == 0) {
                   showDialog(
-
                     context: context,
                     builder: (BuildContext context) {
-                      print("######Show email alert inside dialog");
-
                       return AlertDialog(
                         insetPadding: const EdgeInsets.symmetric(
                           horizontal: 30,
@@ -90,7 +85,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           borderRadius: BorderRadius.circular(0),
                         ),
                         content: Text(
-                          "Organization details updated successfully.Your organization email domain didn't match with our data",
+                          AppLocalizations.of(context)!.dialog,
                           style: const TextStyle(fontSize: 18),
                         ),
                         surfaceTintColor: booking_white,
@@ -100,16 +95,16 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                               context.pop();
                             },
                             child: Text(
-                              "CLOSE",
+                              AppLocalizations.of(context)!.close,
                               style: TextStyle(color: booking_green),
                             ),
                           ),
                           TextButton(
                             onPressed: () {
-                                  context.pushNamed(RouterPath.supportScreen);
+                              context.pushNamed(RouterPath.supportScreen);
                             },
                             child: Text(
-                              "HELP",
+                              AppLocalizations.of(context)!.help,
                               style: TextStyle(color: booking_green),
                             ),
                           ),
@@ -120,35 +115,29 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 }
               } else if (state is RemoteSaveOrgExist) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(AppLocalizations.of(context)!.
-                    orgExist),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.orgExist),
                     duration: Duration(seconds: 2),
                   ),
                 );
               } else if (state is RemoteSaveOrgEmailexist) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(AppLocalizations.of(context)!.
-                    orgEmailExist),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.orgEmailExist),
                     duration: Duration(seconds: 2),
                   ),
                 );
               }
             },
           ),
-          BlocListener<RemoteDeleteOrgDetailsBloc,
-              RemoteDeleteOrgDetailsState>(
+          BlocListener<RemoteDeleteOrgDetailsBloc, RemoteDeleteOrgDetailsState>(
             listener: (context, state) {
               if (state is RemoteDeleteOrgDetailsDone) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content:
-                    Text(AppLocalizations.of(context)!.
-                    orgDel),
+                    content: Text(AppLocalizations.of(context)!.orgDel),
                     duration: Duration(seconds: 2),
                   ),
-
                 );
                 context
                     .read<RemoteGetProfileDetailsBloc>()
@@ -156,18 +145,15 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 context.pop();
               } else if (state is RemoteDeleteOrgDetailsError) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(AppLocalizations.of(context)!.
-                    saveFail),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.saveFail),
                     duration: Duration(seconds: 2),
                   ),
                 );
               } else if (state is RemoteDeleteOrgBookingExist) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                   SnackBar(
-                    content: Text(
-                        AppLocalizations.of(context)!.
-                        actBook),
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.actBook),
                     duration: Duration(seconds: 2),
                   ),
                 );
@@ -184,54 +170,60 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
               return const Center(child: Icon(Icons.refresh));
             }
             if (state is RemoteGetOrgDetailsDone) {
-                return Scaffold(
-                  resizeToAvoidBottomInset: false,
-                  appBar: AppBar(
-
-                    surfaceTintColor: booking_white,
-                    centerTitle: false,
-                    title:  Text(AppLocalizations.of(context)!.organization,
-                      style: TextStyle(color:Theme.of(context).appBarTheme.titleTextStyle?.color,
-                        fontFamily: 'Segoe UI'),),
-                    leading: IconButton(
-                      icon: const Icon(Icons.arrow_back,color: booking_green),
-                      onPressed: () {
-                        context.pop();
-                      },
-                      color:Theme.of(context).indicatorColor,
-                    ),
-                    actions: [
-                      if(_showDelete)
+              return Scaffold(
+                resizeToAvoidBottomInset: false,
+                appBar: AppBar(
+                  surfaceTintColor: booking_white,
+                  centerTitle: false,
+                  title: Text(
+                    AppLocalizations.of(context)!.organization,
+                    style: TextStyle(
+                        color:
+                            Theme.of(context).appBarTheme.titleTextStyle?.color,
+                        fontFamily: 'Segoe UI'),
+                  ),
+                  leading: IconButton(
+                    icon: const Icon(Icons.arrow_back, color: booking_green),
+                    onPressed: () {
+                      context.pop();
+                    },
+                    color: Theme.of(context).indicatorColor,
+                  ),
+                  actions: [
+                    if (_showDelete)
                       IconButton(
                         onPressed: () {
                           print('delete icon pressed');
                           _showDeleteConfirmationDialog(context);
                         },
-
-                        icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor,),
-                      ),
-                      TextButton(
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            context
-                                .read<RemoteSaveOrgDetailsBloc>()
-                                .add(saveOrgDetails());
-                          }
-                        },
-                        child:  Text(
-                          AppLocalizations.of(context)!.save,
-                          style: TextStyle(color: booking_green,
-                              fontFamily: 'Segoe UI',fontSize: 18),
+                        icon: Icon(
+                          Icons.delete,
+                          color: Theme.of(context).indicatorColor,
                         ),
                       ),
-                    ],
-                  ),
-                   body: _buildBody(),
-                );
+                    TextButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          context
+                              .read<RemoteSaveOrgDetailsBloc>()
+                              .add(saveOrgDetails());
+                        }
+                      },
+                      child: Text(
+                        AppLocalizations.of(context)!.save,
+                        style: TextStyle(
+                            color: booking_green,
+                            fontFamily: 'Segoe UI',
+                            fontSize: 18),
+                      ),
+                    ),
+                  ],
+                ),
+                body: _buildBody(),
+              );
             } else {
-              return  SizedBox(
-                child: Text(AppLocalizations.of(context)!.
-                noProfile),
+              return SizedBox(
+                child: Text(AppLocalizations.of(context)!.noProfile),
               );
             }
           },
@@ -251,46 +243,59 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
         }
         if (state is RemoteGetOrgDetailsDone) {
           return EditOrgDetailsWidget(
-              getOrgDetailsApiResponse: state.getOrgDetailsApiResponse,
-              formKey: _formKey,
-            onSelectOrg: (){showDelete();
-                },
-              onDeSelectOrg: (){hideDelete();
-              },
+            getOrgDetailsApiResponse: state.getOrgDetailsApiResponse,
+            formKey: _formKey,
+            onSelectOrg: () {
+              showDelete();
+            },
+            onDeSelectOrg: () {
+              hideDelete();
+            },
           );
         }
         return const SizedBox();
       },
     );
   }
+
   void _showDeleteConfirmationDialog(BuildContext _context) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-           insetPadding: const EdgeInsets.symmetric(
-          horizontal: 30,
-        ),
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 30,
+          ),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
           ),
-          content: Text(AppLocalizations.of(context)!.confirmDeleteMessage, style: TextStyle(fontSize: 18),),
+          content: Text(
+            AppLocalizations.of(context)!.confirmDeleteMessage,
+            style: TextStyle(fontSize: 18),
+          ),
           surfaceTintColor: booking_white,
           actions: <Widget>[
             TextButton(
               onPressed: () {
-               context.pop();
+                context.pop();
               },
-              child: Text(AppLocalizations.of(context)!.no,style: TextStyle(color: booking_green),),
+              child: Text(
+                AppLocalizations.of(context)!.no,
+                style: TextStyle(color: booking_green),
+              ),
             ),
             TextButton(
               onPressed: () {
                 context.pop();
-                _context.read<RemoteDeleteOrgDetailsBloc>()
+                _context
+                    .read<RemoteDeleteOrgDetailsBloc>()
                     .add(DeleteOrgDetailsEvent());
               },
-              child: Text(AppLocalizations.of(context)!.yes,style: TextStyle(color: booking_green),),
+              child: Text(
+                AppLocalizations.of(context)!.yes,
+                style: TextStyle(color: booking_green),
+              ),
             ),
           ],
         );
@@ -298,4 +303,3 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
     );
   }
 }
-
