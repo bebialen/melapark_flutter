@@ -70,7 +70,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
                     style: TextStyle(
-                      color: Theme.of(context).primaryColor,
+                      color: Theme.of(context).secondaryHeaderColor,
                       fontFamily: 'Montserrat',
                     )),
               ),
