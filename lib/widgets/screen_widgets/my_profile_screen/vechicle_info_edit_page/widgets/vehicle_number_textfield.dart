@@ -22,7 +22,8 @@ class VehicleNumberTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
+    RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc =
+    BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
     final _formKey = GlobalKey<FormState>();
 
     return Container(
@@ -39,11 +40,19 @@ class VehicleNumberTextField extends StatelessWidget {
                 flex: 2,
                 child: TextFormField(
                   onChanged: (val) {
+                    if (val.length == 4) {
+                      if (_validateStateCode(val)) {
+                        FocusScope.of(context).nextFocus();
+                      }
+                    }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return AppLocalizations.of(context)!.valNum;
+                    }
+                    if (!_validateStateCode(value)) {
+                      return 'Invalid state code';
                     }
                     return null;
                   },
@@ -76,13 +85,21 @@ class VehicleNumberTextField extends StatelessWidget {
                     if (value == null || value.isEmpty) {
                       return AppLocalizations.of(context)!.valNum;
                     }
+                    if (!_validateAlpha(value)) {
+                      return 'Invalid alpha character';
+                    }
                     return null;
                   },
                   onChanged: (val) {
+                    if (val.length == 1) {
+                      if (_validateAlpha(val)) {
+                        FocusScope.of(context).nextFocus();
+                      }
+                    }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
-                  maxLength: 2,
+                  maxLength: 1,
                   decoration: InputDecoration(
                     counterText: '',
                     filled: true,
@@ -111,9 +128,17 @@ class VehicleNumberTextField extends StatelessWidget {
                     if (value == null || value.isEmpty) {
                       return AppLocalizations.of(context)!.valNum;
                     }
+                    if (!_validateNumber(value)) {
+                      return 'Invalid number';
+                    }
                     return null;
                   },
                   onChanged: (val) {
+                    if (val.length == 4) {
+                      if (_validateNumber(val)) {
+                        FocusScope.of(context).unfocus(); // Remove focus after completing entry
+                      }
+                    }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
                   },
                   controller: controller3,
@@ -144,5 +169,20 @@ class VehicleNumberTextField extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  bool _validateStateCode(String value) {
+    // Example: "tn75" - must start with two characters and be followed by 2-4 characters
+    return RegExp(r'^[a-zA-Z]{2}[a-zA-Z0-9]{2,4}$').hasMatch(value);
+  }
+
+  bool _validateAlpha(String value) {
+    // Example: "X" - must be a single alphabet character
+    return RegExp(r'^[a-zA-Z]$').hasMatch(value);
+  }
+
+  bool _validateNumber(String value) {
+    // Example: "1000" - must be 4 digits
+    return RegExp(r'^\d{4}$').hasMatch(value);
   }
 }

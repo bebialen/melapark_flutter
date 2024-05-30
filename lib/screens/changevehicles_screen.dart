@@ -13,6 +13,7 @@ import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import '../blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import '../blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
+import '../core/constants/Ui_Colors.dart';
 import '../widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/screens/vechicle_edit_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -122,11 +123,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 actions: [
                   if(showDeleteButton)IconButton(
                     onPressed: () {
-                      // print('om pressed ${}');
+                      _showDeleteConfirmationDialog(context);
                       print('delete icon pressed');
-                      context
-                          .read<RemoteDeleteVehicleDetailsBloc>()
-                          .add(DeleteVehicleDetailsEvent());
+
                     },
                     icon:  Icon(Icons.delete,color: Theme.of(context).shadowColor, ),
                   ),
@@ -198,6 +197,41 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           }
         },
       ),
+    );
+  }
+  void _showDeleteConfirmationDialog(BuildContext _context) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          insetPadding: const EdgeInsets.symmetric(
+            horizontal: 30,
+          ),
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(0),
+          ),
+          content: Text('Are you sure you want to delete this vehicle?', style: TextStyle(fontSize: 18),),
+          surfaceTintColor: booking_white,
+          actions: <Widget>[
+            TextButton(
+              onPressed: () {
+                context.pop();
+              },
+              child: Text(AppLocalizations.of(context)!.no,style: TextStyle(color: booking_green),),
+            ),
+            TextButton(
+              onPressed: () {
+                _context.read<RemoteDeleteVehicleDetailsBloc>().add(DeleteVehicleDetailsEvent());
+                context.pop();
+
+                
+              },
+              child: Text(AppLocalizations.of(context)!.yes,style: TextStyle(color: booking_green),),
+            ),
+          ],
+        );
+      },
     );
   }
 }

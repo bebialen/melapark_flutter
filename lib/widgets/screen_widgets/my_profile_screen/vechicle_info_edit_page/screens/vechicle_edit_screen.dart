@@ -47,7 +47,8 @@ class _ChangeVehicleDetailsWidgetState
     return Column(
       children: [
         const SizedBox(height: 10),
-        Center(child: Text(AppLocalizations.of(context)!.vehSel)),
+        if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
+          Center(child: Text(AppLocalizations.of(context)!.vehSel)),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
@@ -78,8 +79,6 @@ class _ChangeVehicleDetailsWidgetState
                           context.read<RemoteSaveVehicleDetailsBloc>().add(
                               OnChangeVehType(widget.vehicleDetailsApiResponse!
                                   .vehicles[index].vehicleType));
-                          print(widget.vehicleDetailsApiResponse!
-                              .vehicles[index].segment);
                           context.read<RemoteSaveVehicleDetailsBloc>().add(
                               OnChangeSegment(widget.vehicleDetailsApiResponse!
                                   .vehicles[index].segment));
@@ -179,8 +178,9 @@ class _ChangeVehicleDetailsWidgetState
         TextEditingController(text: initialControllerText2);
     TextEditingController controller3 =
         TextEditingController(text: initialControllerText3);
-    print("####");
-    print(saveVehDetailsBloc.segment);
+    print(selectedVehicleIndex != -1 &&
+        widget.vehicleDetailsApiResponse
+            ?.vehicles[selectedVehicleIndex].isPrimary == 1);
     return Form(
       key: widget.formKey,
       child: Column(
@@ -269,18 +269,15 @@ class _ChangeVehicleDetailsWidgetState
             children: [
               Text(AppLocalizations.of(context)!.setDef), //
               const SizedBox(width: 185),
+
               SwitchExample(
                   defaultValue: (selectedVehicleIndex != -1 &&
                           widget.vehicleDetailsApiResponse
                                   ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
                   onChanged: (value) {
-                    print((selectedVehicleIndex != -1 &&
-                        widget.vehicleDetailsApiResponse
-                            ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false);
-                    context
-                        .read<RemoteSaveVehicleDetailsBloc>()
-                        .add(OnChangeIsPrimary(value ? 1 : 0));
+                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
                   }),
+
             ],
           ),
           const SizedBox(height: 10),

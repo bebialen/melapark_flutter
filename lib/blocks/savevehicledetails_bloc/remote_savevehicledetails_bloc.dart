@@ -56,7 +56,6 @@ class RemoteSaveVehicleDetailsBloc
       emit(SaveVehicleDetailsNullError('Vehno is null or empty')); // Emit error state if validation fails
       return;
     }
-    print(event.vehno);
     vehno = event.vehno;
     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
@@ -69,7 +68,6 @@ class RemoteSaveVehicleDetailsBloc
           'Vehno2 is null or empty')); // Emit error state if validation fails
       return;
     }
-    print(event.vehno2);
     vehno2 = event.vehno2;
     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
@@ -83,7 +81,6 @@ class RemoteSaveVehicleDetailsBloc
           'Vehno3 is null or empty')); // Emit error state if validation fails
       return;
     }
-    print(event.vehno3);
     vehno3 = event.vehno3;
   }
 
@@ -126,19 +123,14 @@ class RemoteSaveVehicleDetailsBloc
         emit(RemoteSaveVehicleDetailsDone(dataState.data!));
         emit(SaveVehicleDetailsValidation('Vehicle Save Sucessfully'));
 
-        print('--data state done');
       }
 
-      print(dataState);
     }
 
     if (dataState is DataSuccess) {
       emit(RemoteSaveVehicleDetailsLoading());
-      print('--data state loading');
-      print(dataState);
     }
     if (dataState is DataFailed) {
-      print('--data state error');
       emit(RemoteSaveVehicleDetailsError(dataState.error!));
     }
   }

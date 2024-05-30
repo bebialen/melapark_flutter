@@ -4,7 +4,6 @@ import 'package:winpark/core/constants/notificationconstants.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
-import '../../models/get_vehicledetails_model.dart';
 import '../changevehicledetails_repository.dart';
 
 class ChangeVehicleDetailsRepositoryImpl
@@ -12,10 +11,7 @@ class ChangeVehicleDetailsRepositoryImpl
   final BookingsService _ChangeVehicleDetailsApiService;
   Map<String, dynamic> requestBody = {
     "token": Token,
-    // "fullname": nameController.text,
-    // "imgurl": pickedImageFile,
-    // "email": emailController.text,
-    // "address": "random one",
+
   };
   ChangeVehicleDetailsRepositoryImpl(this._ChangeVehicleDetailsApiService);
   @override

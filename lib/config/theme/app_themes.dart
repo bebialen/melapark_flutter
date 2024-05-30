@@ -29,6 +29,12 @@ class AppTheme {
       highlightColor: successColorLight,
       disabledColor: warningColorLight,
 
+      dialogTheme: DialogTheme(
+          backgroundColor: backgroundLight,
+          titleTextStyle: TextStyle(color: primaryTextColorLight),
+          contentTextStyle: TextStyle(color: secondaryTextColorLight)
+      ),
+
       //card colors
       cardTheme: CardTheme(
           color: cardColorLight
@@ -88,6 +94,12 @@ class AppTheme {
           color: cardColor
       ),
       //Button Colors
+
+      dialogTheme: DialogTheme(
+        backgroundColor: backgroundBlack,
+        titleTextStyle: TextStyle(color: primaryTextColor),
+        contentTextStyle: TextStyle(color: secondaryTextColor)
+      ),
 
 
 
