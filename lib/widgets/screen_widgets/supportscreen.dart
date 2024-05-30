@@ -1,5 +1,8 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 
@@ -18,41 +21,70 @@ class _SupportScreenState extends State<SupportScreen> {
     super.initState();
     _controller = WebViewController();
     _controller.loadFlutterAsset('assets/html/support.html');
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+    ));
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: booking_white,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
-            automaticallyImplyLeading: false,
             pinned: true,
             backgroundColor: Theme.of(context).primaryColorDark,
             expandedHeight: 200,
-            leading: Center(
+            leading: Container(
+              padding: EdgeInsets.fromLTRB(0, 10, 0, 0), // Adjust the top padding as needed Center(
               child: IconButton(
                 onPressed: () {
                   Navigator.of(context).pop();
                 },
                 icon: Icon(
                   Icons.arrow_back,
-                  color: Colors.white,
+                  color: booking_white,
                 ),
                 highlightColor: Colors.cyan,
               ),
             ),
             flexibleSpace: FlexibleSpaceBar(
-              title: Container(
-                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
-                child: Text(
-                  'Support & Help',
-                  textAlign: TextAlign.start,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 22,
-                  ),
-                ),
+              title: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints constraints) {
+                  double scale = 1.0;
+                  double minFontSize = 20; // Minimum font size
+                  double fontSize = 22; // Original font size
+
+                  if (constraints.maxHeight < 100) {
+                    scale = constraints.maxHeight / 100;
+                    if (fontSize * scale < minFontSize) {
+                      scale = minFontSize / fontSize;
+                    }
+                  }
+
+                  return Transform.scale(
+                    scale: scale,
+                    alignment: Alignment.topRight,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Support & Help',
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              color: booking_white,
+                              fontSize: 22 * scale,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
               background: Container(
                 padding: const EdgeInsets.fromLTRB(0, 35, 0, 0),
@@ -63,17 +95,35 @@ class _SupportScreenState extends State<SupportScreen> {
               ),
               stretchModes: const [StretchMode.fadeTitle],
               collapseMode: CollapseMode.parallax,
-              titlePadding: const EdgeInsets.symmetric(horizontal: 10),
+              titlePadding:
+                  const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
           ),
-          SliverFillRemaining(
-            child: Center(
-              child: WebViewWidget(controller: _controller),
-              
+          SliverToBoxAdapter(
+            child: Container(
+              height: MediaQuery.of(context).size.height, // Set a finite height
+              child: Center(
+                child: GestureDetector(
+                  onVerticalDragUpdate: (details) {
+                    // Do nothing to prevent the default vertical scrolling
+                  },
+                  child: WebViewWidget(
+                    controller: _controller,
+                  ),
+                ),
+              ),
             ),
           ),
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+    ));
+    super.dispose();
   }
 }
