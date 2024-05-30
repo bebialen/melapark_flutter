@@ -71,8 +71,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           elevation: 8.0,
           child: Container(
             height: 60, // Adjust height as desired
-            color: Theme.of(context)
-                .scaffoldBackgroundColor, // Set a background color for the container
+            color: Theme.of(context).scaffoldBackgroundColor, // Set a background color for the container
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

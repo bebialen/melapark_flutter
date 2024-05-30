@@ -243,7 +243,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                           },
                           icon: Icon(
                             Icons.arrow_back,
-                            color: Theme.of(context).cardTheme.color,
+                            color: Colors.white,
                           ),
                           highlightColor: cyanacc,
                         ),
@@ -367,7 +367,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               title: Container(
                                 padding: EdgeInsets.only(top: 10),
                                 child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [
                                     IconButton(
                                       onPressed: () {
@@ -384,21 +383,18 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                         color: Theme.of(context).primaryColor,
                                       ),
                                     ),
-                                    Wrap(
-                                      alignment: WrapAlignment.center,
-                                      children: [
-                                        Text(
-                                          parkingSpace.parkingSpaceName ?? "",
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          textAlign: TextAlign.start,
-                                          style: TextStyle(
-                                            color: Theme.of(context).primaryColor,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 12,
-                                          ),
+                                    Expanded(
+                                      child: Text(
+                                        parkingSpace.parkingSpaceName ?? "",
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        textAlign: TextAlign.start,
+                                        style: TextStyle(
+                                          color: Theme.of(context).primaryColor,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
                                         ),
-                                      ],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -463,6 +459,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     childCount: parkingSpaces.length,
                   ),
                 );
+
 
               }
               return SliverToBoxAdapter(
