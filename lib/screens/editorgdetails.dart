@@ -213,15 +213,12 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       TextButton(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
-                            context
-                                .read<RemoteSaveOrgDetailsBloc>()
-                                .add(saveOrgDetails());
+                            context.read<RemoteSaveOrgDetailsBloc>().add(saveOrgDetails());
                           }
                         },
                         child:  Text(
                           AppLocalizations.of(context)!.save,
-                          style: TextStyle(color: booking_green,
-                              fontFamily: 'Segoe UI',fontSize: 18),
+                          style: TextStyle(color: booking_green, fontFamily: 'Segoe UI',fontSize: 18),
                         ),
                       ),
                     ],

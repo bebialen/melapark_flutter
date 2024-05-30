@@ -38,6 +38,7 @@ import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/U
 import '../../widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
+import '../../widgets/screen_widgets/supportscreen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;

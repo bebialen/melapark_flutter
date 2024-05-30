@@ -433,7 +433,6 @@ class _BookingPageState extends State<BookingPage>
                                     Text(
                                       AppLocalizations.of(context)!.iAgree,
                                       style: const TextStyle(
-                                          color: dimblack,
                                           fontSize: 11,
                                           fontWeight: FontWeight.w500),
                                     ),
@@ -469,10 +468,11 @@ class _BookingPageState extends State<BookingPage>
               .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
-            selectedDate: _selectedDate,
             onTap: () async {
+              print('BottomAppBarWidget---------${selectedUnitPrice}');
               if (_isChecked == true) {
                 if (int.parse(selectedUnitPrice ?? "0") == 0) {
+                  print('selectedUnitPrice---------${selectedUnitPrice}');
                   paymentType = PaymentType.Free;
                   confirmPay(context);
                 } else {
@@ -515,7 +515,7 @@ class _BookingPageState extends State<BookingPage>
                     child: Text(
                       AppLocalizations.of(context)!.accTnC,
                       style:
-                          const TextStyle(color: booking_white, fontSize: 13),
+                           TextStyle(color: Theme.of(context).dialogBackgroundColor, fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
                   ),
@@ -565,7 +565,7 @@ class _BookingPageState extends State<BookingPage>
                     child: Text(
                       parkingSuccess,
                       style: TextStyle(
-                          color: Theme.of(context).scaffoldBackgroundColor,
+                          color: Theme.of(context).dialogBackgroundColor,
                           fontSize: 13),
                       textAlign: TextAlign.start,
                     ),
@@ -603,7 +603,7 @@ class _BookingPageState extends State<BookingPage>
           decoration: BoxDecoration(
               borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: Theme.of(context).scaffoldBackgroundColor),
+              color: Theme.of(context).cardTheme.color),
           height: 120,
           child: Center(
             child: Column(
@@ -689,6 +689,7 @@ class _BookingPageState extends State<BookingPage>
       },
     );
   }
+
 
   Widget buildConditionalWidget(int index, PrebookDetailsState state) {
     List<UnitData> unitDataList = [];
@@ -810,7 +811,7 @@ class _BookingPageState extends State<BookingPage>
           child: Container(
             padding: EdgeInsets.zero,
             decoration:
-                BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
@@ -868,7 +869,7 @@ class _BookingPageState extends State<BookingPage>
           ),
           child: Container(
             decoration:
-                BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -925,14 +926,14 @@ class _BookingPageState extends State<BookingPage>
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).dialogBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
             decoration:
-                BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

@@ -66,7 +66,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
               AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
-                color: dimblack,
+                color: Theme.of(context).secondaryHeaderColor,
                 fontFamily:'Segoe UI',
               ),
             ),
