@@ -5,6 +5,7 @@ import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_state.dart';
 
 import 'package:winpark/models/getorgdetailsmodel.dart';
+import 'package:winpark/widgets/ribbonbuttonorg.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
@@ -43,7 +44,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool showAdditionalWidget = false;
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
-  //bool showActions=false;
+  bool showVerifiedPillButton = false;
   @override
   void initState() {
     super.initState();
@@ -65,7 +66,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
               AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
-                color: dimblack,
+                color: Theme.of(context).secondaryHeaderColor,
                 fontFamily:'Segoe UI',
               ),
             ),
@@ -113,7 +114,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           selectedOrgIndex = index;
                           showAdditionalWidget = true;
                           enableFields = false;
-                         // showAction=true;
+                          showVerifiedPillButton = (org.status == 1);
                         });
                       },
                       text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
@@ -143,7 +144,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                         isEditing =
                             false;
                         // When + icon is pressed, set to add mode
-                     //   showActions=false;
+                        showVerifiedPillButton = false;
                       });
                     },
                     icon: const Icon(Icons.add),
@@ -169,6 +170,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 formKey: widget.formKey,
                 isEditable: saveOrgDetailsBloc.id == null,
               ),
+            if (showVerifiedPillButton)
+              RibbonButtonOrg(),
           ],
         );
       },

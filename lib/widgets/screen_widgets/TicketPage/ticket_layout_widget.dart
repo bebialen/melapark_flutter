@@ -111,16 +111,10 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   void initState() {
     super.initState();
     _initializeProperties();
-    //_calculateCancelFlag();
     _calculateCancelFlagMenu();
 
   }
-  // Future<void> _calculateCancelFlag() async {
-  //   await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
-  //   setState(() {
-  //     cancelFlag = _performCalculation(); // Replace with your calculation logic
-  //   });
-  // }
+
 
   Future<void> _calculateCancelFlagMenu() async {
     await Future.delayed(Duration(milliseconds: 20)); // Simulating async operation
@@ -137,13 +131,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     return false;
   }
 
-  // int _performCalculation() {
-  //
-  //   if(widget.cancel !=0 && widget.cancelTime != 0) {
-  //     cancelFlag = 1;
-  //   }
-  //   return cancelFlag;
-  // }
 
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
@@ -282,7 +269,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     print('Image tapped');
                                                   },
                                                   child: PopupMenuButton<String>(
-                                                    color:Theme.of(context).scaffoldBackgroundColor,
+                                                    color:Theme.of(context).dialogBackgroundColor,
                                                     icon: Container(
                                                       alignment: Alignment.center,
                                                       decoration: BoxDecoration(
@@ -290,7 +277,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                       ),
                                                       child: Image.asset(
                                                         'assets/images/kebab.png',
-                                                        color: booking_green,
+                                                        color: Theme.of(context).primaryColorDark,
                                                         height: 30.0,
                                                         width: 30.0,
                                                       ),
@@ -301,8 +288,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         // Trigger the booking cancel dialog
                                                           bookingCancelDialog(context);
                                                       }
-                                                      if(value ==AppLocalizations.of(context)!.
-                                                      extend){
+                                                      if(value ==AppLocalizations.of(context)!.extend){
                                                         navigateToBookingExtend(widget.bookingId,true);
                                                       }
                                                       // Handle other actions if needed
@@ -593,11 +579,12 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                             children: [
                                               Icon(
                                                   Icons.currency_rupee_outlined,
+                                                  color: Theme.of(context).secondaryHeaderColor,
                                                   size: Checkbox.width),
                                               //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
-                                              Text('0.0',
+                                              Text(widget.amount.toString(),
                                                   style: TextStyle(
-                                                      color: Theme.of(context).primaryColor,
+                                                      color: Theme.of(context).secondaryHeaderColor,
                                                       fontWeight:
                                                           FontWeight.w500,
                                                       fontSize: 18)),
@@ -641,7 +628,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 style: TextStyle(
                                                     fontWeight: FontWeight.w400,
                                                     fontSize: 14,
-                                                    color: Theme.of(context).primaryColor)),
+                                                    color: Theme.of(context).secondaryHeaderColor)),
                                           ),
                                         ],
                                       ),
@@ -663,7 +650,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                     size: Checkbox.width),
                                                 Text((widget.extendedAmount.toString().isNotEmpty ? widget.extendedAmount.toString() : "0.0"),
                                                     style: TextStyle(
-                                                        color: Theme.of(context).primaryColor,
+                                                        color: Theme.of(context).secondaryHeaderColor,
                                                         fontWeight: FontWeight.w500,
                                                         fontSize: 18)),
                                               ],
@@ -722,6 +709,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                             children: [
                                               Icon(
                                                   Icons.currency_rupee_outlined,
+                                                  color: Theme.of(context).primaryColor,
                                                   size: Checkbox.width),
                                               Visibility(
                                                 visible: widget.isExtended == 1,
@@ -737,7 +725,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 visible: widget.isExtended !=1,
                                                 child: Text(widget.amount.toString(),
                                                     style: TextStyle(
-                                                        color: Theme.of(context).cardColor,
+                                                        color: Theme.of(context).primaryColor,
                                                         fontWeight:
                                                         FontWeight.w500,
                                                         fontSize: 18)),
@@ -854,6 +842,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         );
       },
     );
+  }
+
+  void takeScreenShot(){
   }
 
   void bookingCancelSuccessDialog(BuildContext context) {

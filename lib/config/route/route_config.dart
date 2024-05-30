@@ -38,6 +38,7 @@ import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/U
 import '../../widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
+import '../../widgets/screen_widgets/supportscreen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
@@ -166,6 +167,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
           builder: (context, state) => ProfileEditWidget()),
 
+      GoRoute(
+          path: RouterPath.supportScreen,
+          name: RouterPath.supportScreen,
+          builder: (context, state) => SupportScreen()),
 
       GoRoute(
           path: RouterPath.updatePhone,

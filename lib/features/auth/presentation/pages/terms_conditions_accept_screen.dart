@@ -34,6 +34,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       bottom: MediaQuery.of(context).size.height / 2),
                   child: Image.asset(
                     AssetsConstants.demoLogo,
+                    color: Theme.of(context).primaryColorDark,
                     width: MediaQuery.of(context).size.width * 0.25,
                     height: MediaQuery.of(context).size.width * 0.25,
                   ),
@@ -112,7 +113,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w300,
-                        color: _isChecked ? booking_white : booking_grey500,
+                        color: _isChecked ? Theme.of(context).cardTheme.color : booking_grey500,
                       ),
                     ),
                   ),

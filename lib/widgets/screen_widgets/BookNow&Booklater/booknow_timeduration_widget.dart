@@ -112,9 +112,6 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
     _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
-    print('_futureTime:--------------${_futureTime}');
-
-    print('unit-=-=-=price:${_unitEndPriceMap}');
   }
 
   @override
