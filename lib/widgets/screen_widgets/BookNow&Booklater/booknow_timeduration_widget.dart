@@ -117,6 +117,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   @override
   Widget build(BuildContext context) {
     onBuild();
+    print('timeduration widget-=-=-=-=-=-${_unitEndPriceMap.toString()}');
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(

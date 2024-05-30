@@ -696,6 +696,8 @@ class _BookingPageState extends State<BookingPage>
   Widget buildConditionalWidget(int index, PrebookDetailsState state) {
     List<UnitData> unitDataList = [];
     String? unitType;
+    String? price;
+    String unitEnd;
     if (state.preBookDetailsApiResponse?.getTariff != null) {
       unitType = state.preBookDetailsApiResponse?.getTariff?.details.unitType;
     }
@@ -708,35 +710,14 @@ class _BookingPageState extends State<BookingPage>
         if (typeDef.vehType == selectedVehicleType) {
           for (Unit unit in typeDef.unitValues.units) {
             if (unit.chargingMethod == 'Fixed') {
-              String price = unit.price;
-              String unitEnd = unit.unitEnd;
+               price = unit.price;
+               unitEnd = unit.unitEnd;
               print('unitend-=-=-=-${unitEnd}-------price:${price}');
               unitDataList.add(UnitData(
                   unitEnd: unitEnd,
                   unitPrice: price,
                   unitType: unitType ?? '',
               ));
-
-
-              // Vehicle? primaryVehicle = preBookDetailsApiResponse?.vehicleDetails
-              //     .firstWhereOrNull((element) => element.isPrimary == 1);
-              // String defaultVehicleType = primaryVehicle?.vehicleType ?? 'Car';
-              // String? vehicleTypeToUse = selectedVehicleTypes.contains(defaultVehicleType)
-              //     ? defaultVehicleType
-              //     : 'Car';
-              // Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
-              //     .typeDefByVehType(vehicleTypeToUse);
-              // if (typeDef != null) {
-              //   setState(() {
-              //     selectedUnitPrice = typeDef.unitForInitialDuration.price;
-              //     _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
-              //     _unitType = preBookDetailsApiResponse?.getTariff?.tariffunit;
-              //   });
-              // }
-
-
-
-
             }
           }
         }
