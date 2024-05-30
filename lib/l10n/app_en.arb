@@ -37,7 +37,7 @@
     "confirmPay": "Confirm Pay",
     "bookNow": "Book Now",
     "bookLater": "Book Later",
-    "changeProfile": "Change Profile",
+    "changeProfile": "Profile",
     "noProfile": "No profile Details available",
     "currentBooking": "Current bookings",
     "organization": "Organization",
@@ -204,6 +204,19 @@
 "extendCharge": "Extend Charge",
 "registerUserExist": "The number is already registered, Please confirm if you want to proceed with the login",
 "parkingSuccess":"Parking space is booked successfully",
-"confirmDeleteMessage":"Do you want to delete the organization?"
+"confirmDeleteMessage":"Do you want to delete the organization?",
+"support_Help":"Support & Help",
+"help":"HELP",
+"dialog":"Organization details updated successfully.Your organization email domain didn't match with our data",
+"send_Otp" :"Send OTP",
+"phoneUpdate" :"Phone number updated successfully",
+"upload":"Uploading..",
+"verOrg":"Verified Organization",
+"parkingSlot":"Parkingslot will be assigned at",
+"gate":"gate",
+"vehicleNotApplicable":"This vehicle type is not allowed to park",
+"phoneHeading":"phone",
+"onlyforEmployee":"Please add your organization in order to park here"
+
   }
   
