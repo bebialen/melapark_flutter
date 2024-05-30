@@ -196,10 +196,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           print('delete icon pressed');
                           _showDeleteConfirmationDialog(context);
                         },
-                        icon: Icon(
-                          Icons.delete,
-                          color: Theme.of(context).indicatorColor,
-                        ),
+                        icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor,),
                       ),
                     TextButton(
                       onPressed: () {
