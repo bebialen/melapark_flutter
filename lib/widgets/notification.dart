@@ -22,8 +22,7 @@ class NotificationWidget extends StatelessWidget {
         title: AppLocalizations.of(context)!.noNotification,
         image: Image.asset(
           'assets/images/no_notification.png',
-          height: 80,
-          width: 80,), // Provide actual path
+          height: 90,),
       );
     } else {
       return ListView.builder(
@@ -65,7 +64,7 @@ class NotificationWidget extends StatelessWidget {
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color:Theme.of(context).primaryColor,
-                            fontFamily: 'Montserrat-Bold',
+                            fontFamily: 'Segoe UI',
                           ),
                         ),
                         Row(
@@ -77,7 +76,7 @@ class NotificationWidget extends StatelessWidget {
                               margin: const EdgeInsets.fromLTRB(0, 0, 4, 0),
                               child: const Icon(
                                 CupertinoIcons.clock_fill,
-                                color: green,
+                                color: booking_green,
                                 size: 16,
                               ),
                             ),
@@ -96,9 +95,9 @@ class NotificationWidget extends StatelessWidget {
                           notification!.message,
                           style: TextStyle(
                               fontSize: 13,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w600,
                               color: Theme.of(context).secondaryHeaderColor,
-                              fontFamily: 'Montserrat-Bold'),
+                              fontFamily: 'Segoe UI'),
                         ),
                       ),
                   ],

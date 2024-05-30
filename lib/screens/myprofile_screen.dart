@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
@@ -10,6 +11,7 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../core/constants/router_constants.dart';
 import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 
@@ -53,7 +55,7 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.myProfile,
-                      style: const TextStyle(color: booking_white),
+                      style: const TextStyle(color: booking_white,fontFamily: "Segoe UI",fontSize: 16),
                     ),
                   ],
                 ),
@@ -81,7 +83,7 @@ class ProfilePage extends StatelessWidget {
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,
+                    fontSize: 14,fontWeight: FontWeight.w500,
                     // fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -108,17 +110,13 @@ class ProfilePage extends StatelessWidget {
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,
+                    fontSize: 14,fontWeight: FontWeight.w500,
                     //     fontWeight: FontWeight.bold,
                   ),
                 ),
                 onTap: () {
-                  // Navigate to the MyBookingPage
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const MyBookinglist()),
-                  );
+                  // Navigate to the MyBookingPag
+                  context.pushNamed(RouterPath.myBookingList);
                 },
               ),
               const Divider(), // Add a divider
@@ -133,7 +131,7 @@ class ProfilePage extends StatelessWidget {
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,
+                    fontSize: 14,fontWeight: FontWeight.w500,
                     //    fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -149,10 +147,8 @@ class ProfilePage extends StatelessWidget {
                   AppLocalizations.of(context)!.supportCall,
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
+                    fontFamily: 'Montserrat-Regular',fontWeight: FontWeight.w500,// Specify Montserrat font
                     fontSize: 14,
-
-                    //    fontWeight: FontWeight.bold,
                   ),
                 ),
                 onTap: () {
@@ -170,16 +166,13 @@ class ProfilePage extends StatelessWidget {
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,
+                    fontSize: 14,fontWeight: FontWeight.w500,
                     //    fontWeight: FontWeight.bold,
                   ),
                 ),
                 onTap: () {
-                  // Navigate to the MyBookingPage
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => AboutPage()),
-                  );
+                  // Navigate to the MyBookingPag
+                  context.pushNamed(RouterPath.aboutPage);
                 },
               ),
               const Divider(), // Add a divider
@@ -193,7 +186,7 @@ class ProfilePage extends StatelessWidget {
                   style: TextStyle(
                     color: Theme.of(context).primaryColor,
                     fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,
+                    fontSize: 14,fontWeight: FontWeight.w500,
                     //    fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -227,21 +220,24 @@ class ProfilePage extends StatelessWidget {
           content: Text(
             AppLocalizations.of(context)!.exitQn,
             style: const TextStyle(
-              fontSize: 15,
-              fontFamily: 'Montserrat-Regular',
+              fontSize: 16,
+              fontFamily: 'Sergoe UI',
             ),
           ),
+          actionsPadding: EdgeInsets.symmetric(horizontal: 20,vertical: 5),
           actions: <Widget>[
-            Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+            Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
               TextButton(
                 onPressed: () {
-                  Navigator.of(context).pop(); // Close the dialog
+                  context.pop(); // Close the dialog
                 },
                 child: Text(
                   AppLocalizations.of(context)!.no,
                   style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat',
+                    color: Theme.of(context).shadowColor,
+                    fontFamily: 'Sergoe UI',
                   ),
                 ),
               ),
@@ -252,8 +248,8 @@ class ProfilePage extends StatelessWidget {
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
                     style: TextStyle(
-                      color: Theme.of(context).primaryColor,
-                      fontFamily: 'Montserrat',
+                      color: Theme.of(context).shadowColor,
+                      fontFamily: 'Sergoe UI',
                     )),
               ),
             ])
