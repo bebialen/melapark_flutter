@@ -34,6 +34,8 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_e
 import '../../screens/current_bookings.dart';
 import '../../screens/myprofile_screen.dart';
 import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
+import '../../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
+import '../../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/Update_phonenumber_page/Update_phonenumber_screen.dart';
 import '../../widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
@@ -171,6 +173,16 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           path: RouterPath.supportScreen,
           name: RouterPath.supportScreen,
           builder: (context, state) => SupportScreen()),
+
+      GoRoute(
+          path: RouterPath.aboutPage,
+          name: RouterPath.aboutPage,
+          builder: (context, state) => AboutPage()),
+
+      GoRoute(
+          path: RouterPath.myBookingList,
+          name: RouterPath.myBookingList,
+          builder: (context, state) => MyBookinglist()),
 
       GoRoute(
           path: RouterPath.updatePhone,

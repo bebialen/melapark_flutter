@@ -49,7 +49,7 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
               onChanged: _filterOptions,
               decoration: InputDecoration(
                 hintText: AppLocalizations.of(context)!.
-                searchHere,
+                searchHere,hintStyle: TextStyle(fontFamily: "Segoe UI",color: booking_grey500),
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(0),
@@ -84,7 +84,7 @@ class _SearchOrganizationsState extends State<SearchOrganizations> {
                         },
                         title: Text(organization.orgname ?? '',),
                         titleTextStyle: TextStyle(
-                          color:  Theme.of(context).primaryColor
+                          color:  Theme.of(context).primaryColor,fontFamily: "Segoe UI",
                         ),
                       );
                     },

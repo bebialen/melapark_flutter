@@ -56,14 +56,10 @@ class _LoginScreenState extends State<LoginScreen> {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-
-        // title: Text(AppLocalizations.of(context)!.noCon),
-        titleTextStyle:TextStyle(color: Theme.of(context).primaryColor) ,
-
-       // title: Text(AppLocalizations.of(context)!.noCon),
-
-        content: Text(AppLocalizations.of(context)!.conCheck),
-        contentTextStyle: TextStyle(color: Theme.of(context).indicatorColor),
+        title: Text(
+          AppLocalizations.of(context)!.conCheck,
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
         actions: <Widget>[
           TextButton(
             onPressed: () {
