@@ -574,7 +574,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                               left: 10.0,
                                               right: 0.0,
                                               top:
-                                                  0.0), // Bottom and left padding
+                                                  5.0), // Bottom and left padding
                                           child: Row(
                                             children: [
                                               Icon(
@@ -642,11 +642,12 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 left: 10.0,
                                                 right: 0.0,
                                                 top:
-                                                0.0), // Bottom and left padding
+                                                10.0), // Bottom and left padding
                                             child: Row(
                                               children: [
                                                 Icon(
                                                     Icons.currency_rupee_outlined,
+                                                    color: Theme.of(context).secondaryHeaderColor,
                                                     size: Checkbox.width),
                                                 Text((widget.extendedAmount.toString().isNotEmpty ? widget.extendedAmount.toString() : "0.0"),
                                                     style: TextStyle(

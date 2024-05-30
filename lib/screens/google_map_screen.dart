@@ -21,6 +21,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_e
 import 'package:http/http.dart' as http;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({Key? key}) : super(key: key);
@@ -203,7 +204,7 @@ class _MapScreenState extends State<MapScreen> {
       _markers.add(Marker(
         markerId: const MarkerId('current_location'),
         position: _currentLocation!,
-        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue),
+        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
         infoWindow: InfoWindow(
           // title: AppLocalizations.of(context)!.youAreHere,
           title: "You are here",
@@ -212,6 +213,7 @@ class _MapScreenState extends State<MapScreen> {
       setState(() {});
     }
   }
+
 
   void _onCarouselItemChanged(int index) {
     setState(() {
@@ -356,6 +358,8 @@ class _MapScreenState extends State<MapScreen> {
                                                 CrossAxisAlignment.start,
                                             children: [
                                               Text(
+                                                softWrap: true,
+                                                maxLines: 2,
                                                 place.name,
                                                 style: const TextStyle(
                                                   fontSize: 16,
@@ -366,12 +370,16 @@ class _MapScreenState extends State<MapScreen> {
                                               Text(
                                                 place.location,
                                                 style: const TextStyle(
+                                                  color: booking_grey500,
                                                     fontSize: 14),
                                               ),
                                               const SizedBox(height: 4),
                                               Text(
+                                                softWrap: true,
+                                                maxLines: 2,
                                                 place.distance,
                                                 style: const TextStyle(
+                                                  color: booking_grey500,
                                                     fontSize: 14),
                                               ),
                                             ],
@@ -381,7 +389,8 @@ class _MapScreenState extends State<MapScreen> {
                                       Column(
                                         children: [
                                           IconButton(
-                                            icon: Icon(Icons.directions),
+                                            icon: Icon(Icons.directions,color: booking_greenlight,),
+
                                             onPressed: () {
                                               // Handle route button press
                                               _getPolyline(
@@ -394,6 +403,10 @@ class _MapScreenState extends State<MapScreen> {
                                           Spacer(), // Add a spacer to push the book now button to the bottom
                                           if (place.availability > 0)
                                             ElevatedButton(
+                                              style: ElevatedButton.styleFrom(
+                                                foregroundColor: Colors.white, backgroundColor: booking_green, // Button text color
+                                                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+                                              ),
                                               onPressed: () {
                                                 final parkingSpace = place;
                                                 if (parkingSpace.availability !=
@@ -433,24 +446,29 @@ class _MapScreenState extends State<MapScreen> {
                   return BottomNavigationBar(
                     items: <BottomNavigationBarItem>[
                       BottomNavigationBarItem(
-                        icon: const Icon(Icons.data_usage),
-                        label: AppLocalizations.of(context)!.cusData,
+                        icon: Image.asset('assets/images/elvicto_logo_white.png',color:_selectedIndex==0 ? Colors.white:Colors.black87,width: 22.5,height: 22.5,),
+                        label: AppLocalizations.of(context)!.parkingspaces,
+                        backgroundColor: booking_green
                       ),
                       BottomNavigationBarItem(
                         icon: const Icon(Icons.local_atm),
                         label: AppLocalizations.of(context)!.atm,
+                        backgroundColor: booking_green
                       ),
                       BottomNavigationBarItem(
                         icon: const Icon(Icons.electric_car),
                         label: AppLocalizations.of(context)!.evCharge,
+                        backgroundColor: booking_green
                       ),
                       BottomNavigationBarItem(
                         icon: const Icon(Icons.local_gas_station),
                         label: AppLocalizations.of(context)!.fuelStation,
+                        backgroundColor: booking_green
                       ),
                     ],
                     currentIndex: _selectedIndex,
-                    selectedItemColor: Colors.blue,
+                    selectedItemColor: Colors.white,
+                    unselectedItemColor: booking_grey500, // Color for unselected items
                     onTap: (type) {
                       if (type == 0) {
                         mapOrganizationsToMarkers(parkingSpaceState
