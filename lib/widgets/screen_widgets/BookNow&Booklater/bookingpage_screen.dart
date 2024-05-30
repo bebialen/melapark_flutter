@@ -346,13 +346,15 @@ class _BookingPageState extends State<BookingPage>
                                                     defaultVehicleType)
                                                 ? defaultVehicleType
                                                 : 'Car';
-                                        Typedef? typeDef = prebookDetailBloc
-                                            .state
-                                            .preBookDetailsApiResponse
-                                            ?.getTariff
-                                            ?.details
-                                            .typeDefByVehType(vehicleTypeToUse);
+                                        Tariff? tariff = state
+                                            .preBookDetailsApiResponse!
+                                            ?.getTariff;
+                                        TariffDetail? detail = tariff?.details;
+                                        Typedef? typeDef =
+
+                                            detail?.typeDefByVehType(vehicleTypeToUse);
                                         if (typeDef != null) {
+                                          print('selectedUnitPrice-------------/*/****${selectedUnitPrice}');
                                           setState(() {
                                             selectedUnitPrice = typeDef
                                                 .unitForInitialDuration.price;
@@ -712,7 +714,29 @@ class _BookingPageState extends State<BookingPage>
               unitDataList.add(UnitData(
                   unitEnd: unitEnd,
                   unitPrice: price,
-                  unitType: unitType ?? ''));
+                  unitType: unitType ?? '',
+              ));
+
+
+              // Vehicle? primaryVehicle = preBookDetailsApiResponse?.vehicleDetails
+              //     .firstWhereOrNull((element) => element.isPrimary == 1);
+              // String defaultVehicleType = primaryVehicle?.vehicleType ?? 'Car';
+              // String? vehicleTypeToUse = selectedVehicleTypes.contains(defaultVehicleType)
+              //     ? defaultVehicleType
+              //     : 'Car';
+              // Typedef? typeDef = preBookDetailsApiResponse?.getTariff?.details
+              //     .typeDefByVehType(vehicleTypeToUse);
+              // if (typeDef != null) {
+              //   setState(() {
+              //     selectedUnitPrice = typeDef.unitForInitialDuration.price;
+              //     _selectedUnitEnd = typeDef.unitForInitialDuration.unitEnd;
+              //     _unitType = preBookDetailsApiResponse?.getTariff?.tariffunit;
+              //   });
+              // }
+
+
+
+
             }
           }
         }
