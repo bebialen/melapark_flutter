@@ -254,7 +254,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             });
                         WidgetsBinding.instance
                             ?.addPostFrameCallback((_) async {
-                          showBottomDialog(context, parkingSuccess);
+                          showBottomDialog(context, AppLocalizations.of(context)!.parkingSuccess);
                           await Future.delayed(Duration(seconds: 1));
                           Navigator.pop(context);
                         });

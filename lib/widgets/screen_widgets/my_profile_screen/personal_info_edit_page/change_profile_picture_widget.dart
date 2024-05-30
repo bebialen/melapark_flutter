@@ -68,7 +68,8 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       try {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Uploading...'),
+            content: Text(AppLocalizations.of(context)!.
+            upload),
             duration: Duration(seconds: 10),
 
             // Adjust duration as needed

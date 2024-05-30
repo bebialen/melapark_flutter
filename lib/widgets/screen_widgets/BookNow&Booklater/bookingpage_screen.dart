@@ -201,7 +201,7 @@ class _BookingPageState extends State<BookingPage>
               if (satisfiedVehicleTypes.isEmpty) {
                 context.pushNamed(RouterPath.editVehicle);
                 WidgetsBinding.instance?.addPostFrameCallback((_) {
-                  bookingdialogBox(context, noVehicle);
+                  bookingdialogBox(context, AppLocalizations.of(context)!.noVehicle);
                 });
               } else {
                 setInitialState(
@@ -275,7 +275,7 @@ class _BookingPageState extends State<BookingPage>
                             showBottomDialog2(context);
                             await Future.delayed(const Duration(seconds: 1));
                             Navigator.pop(context);
-                            parkingSlotdialogBox(context, parkingSlot, gate);
+                            parkingSlotdialogBox(context,   AppLocalizations.of(context)!.parkingSlot,   AppLocalizations.of(context)!.gate);
                           });
                         } else {
                           if (state is BookingConfirmError) {}
@@ -367,7 +367,7 @@ class _BookingPageState extends State<BookingPage>
                                         }
                                       } else {
                                         bookingdialogBox(
-                                            context, vehicleNotApplicable);
+                                            context, AppLocalizations.of(context)!.vehicleNotApplicable);
                                       }
                                     });
                                   },
@@ -563,7 +563,7 @@ class _BookingPageState extends State<BookingPage>
                 children: [
                   Expanded(
                     child: Text(
-                      parkingSuccess,
+                      AppLocalizations.of(context)!. parkingSuccess,
                       style: TextStyle(
                           color: Theme.of(context).dialogBackgroundColor,
                           fontSize: 13),
@@ -904,8 +904,9 @@ class _BookingPageState extends State<BookingPage>
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child: const Text(
-                        'OK',
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        ok,
                         textAlign: TextAlign.end,
                         style: TextStyle(color: booking_green),
                       ),
@@ -968,8 +969,9 @@ class _BookingPageState extends State<BookingPage>
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child: const Text(
-                        'OK',
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        ok,
                         textAlign: TextAlign.end,
                         style: TextStyle(color: booking_green),
                       ),
