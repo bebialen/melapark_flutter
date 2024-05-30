@@ -97,53 +97,52 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     children: [
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          const SizedBox(width: 8),
-
-                          Text(
-                            AppLocalizations.of(context)!.about,
-                            style: TextStyle(
-                                color: Theme.of(context).primaryColorDark,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 15),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 8),
+                            child: Text(
+                              AppLocalizations.of(context)!.about,
+                              style: TextStyle(
+                                  color: Theme.of(context).primaryColorDark,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15),
+                            ),
                           ),
                           // const SizedBox(width: 145),
                           Visibility(
                             visible: widget.organization?.reservation != 0,
-                            child: RibbonButton(
-                              text: AppLocalizations.of(context)!.bookNow,
-                              onTap: () {
-                                final parkingSpaces = state
-                                    .getParkingsListApiResponse!.parkingSpaces;
-                                final parkingSpace =
-                                    parkingSpaces[selectedIndex];
-                                if (parkingSpace.availability != 0) {
-                                  context.pushNamed(RouterPath.bookingPage,
+                            child:
+                            Padding(
+                              padding: const EdgeInsets.only(right:4),
+                              child: ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  foregroundColor: Colors.white, backgroundColor: booking_green, // Button text color
+                                  padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+                                ),
+                                onPressed: () {
+                                  final parkingSpaces = state.getParkingsListApiResponse!.parkingSpaces;
+                                  final parkingSpace = parkingSpaces[selectedIndex];
+                                  if (parkingSpace.availability != 0) {
+                                    context.pushNamed(
+                                      RouterPath.bookingPage,
                                       extra: widget.organization,
                                       queryParameters: {
-                                        "parkingSpaceId": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[selectedIndex]
-                                            .parkingSpaceId,
-                                        "parkingSpaceName": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[selectedIndex]
-                                            .parkingSpaceName,
-                                        "vehicleType": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[selectedIndex]
-                                            .vehicleType
-                                      });
-                                } else {
-                                  showBottomDialog(context);
-                                }
-                              },
+                                        "parkingSpaceId": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceId,
+                                        "parkingSpaceName": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].parkingSpaceName,
+                                        "vehicleType": state.getParkingsListApiResponse?.parkingSpaces[selectedIndex].vehicleType,
+                                      },
+                                    );
+                                  } else {
+                                    showBottomDialog(context);
+                                  }
+                                },
+                                child: Text(AppLocalizations.of(context)!.bookNow),
+                              ),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: 25),
+                     // const SizedBox(height: 25),
                       Card(
                         color: Theme.of(context).cardTheme.color,
                         shadowColor: Theme.of(context).cardTheme.color,
@@ -336,10 +335,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     state.getParkingsListApiResponse!.parkingSpaces;
                 return SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, index) {
+                        (context, index) {
                       final parkingSpace = parkingSpaces[index];
-                      print(
-                          'parkingSpace-------${parkingSpace.vehicleType.toString()}');
+                      print('parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
@@ -353,108 +351,111 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             border: Border(
                               left: BorderSide(
                                 width: 12,
-                                color: selectedIndex == index
-                                    ? green
-                                    : booking_white,
+                                color: selectedIndex == index ? green : booking_white,
                               ),
                             ),
                           ),
-                          child: ListTile(
-                            tileColor: Theme.of(context).cardTheme.color,
-                            title: Container(
-                              child: Row(
-                                children: [
-                                  IconButton(
-                                    onPressed: () {
-                                      double lat = parkingSpace.latitude ?? 0.0;
-                                      double lng =
-                                          parkingSpace.longitude ?? 0.0;
-                                      MapsLauncher.launchCoordinates(
-                                          lat,
-                                          lng,
-                                          AppLocalizations.of(context)!
-                                              .destination);
-                                    },
-                                    icon: const Icon(Icons.location_on),
-                                  ),
-                                  Wrap(
-                                    children: [
-                                      Text(
-                                        parkingSpace.parkingSpaceName ?? "",
-                                        style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                            subtitle: Row(
-                              children: [
-                                const SizedBox(width: 5),
-                                if (parkingSpace.vehicleType
-                                    .contains('"Bike"')) ...[
-                                  Image.asset(
-                                    'assets/images/icon_bike_new.png',
-                                    height: 20,
-                                    width: 20,
-                                    color: Theme.of(context).primaryColorDark,
-                                  ),
-                                  const SizedBox(width: 5),
-                                ],
-                                if (parkingSpace.vehicleType
-                                    .contains('"Auto"')) ...[
-                                  Image.asset(
-                                    'assets/images/rickshaw_icon.png',
-                                    height: 20,
-                                    width: 20,
-                                    color: Theme.of(context).primaryColorDark,
-                                  ),
-                                  const SizedBox(width: 5),
-                                ],
-                                if (parkingSpace.vehicleType
-                                    .contains('"Car"')) ...[
-                                  Image.asset(
-                                    'assets/images/car.png',
-                                    height: 25,
-                                    width: 25,
-                                    color: Theme.of(context).primaryColorDark,
-                                  ),
-                                  const SizedBox(width: 5),
-                                ],
-                              ],
-                            ),
-                            trailing: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                // const SizedBox(height: 10),
-                                Text(
-                                  parkingSpace.availability != 0
-                                      ? AppLocalizations.of(context)!.available
-                                      : AppLocalizations.of(context)!.full,
-                                  style: TextStyle(
-                                      fontStyle: FontStyle.italic,
-                                      color: parkingSpace.availability != 0
-                                          ? booking_green
-                                          : red),
-                                ),
-                                const SizedBox(height: 14),
-                                Text(
-                                  parkingSpace.distanceInKm,
-                                  style: TextStyle(
-                                      color: Theme.of(context).cardColor),
-                                ),
-                              ],
-                            ),
+                          child: GestureDetector(
                             onTap: () {
                               setState(() {
                                 selectedIndex = index;
                                 carouselController.animateToPage(index);
                               });
                             },
+                            child: ListTile(
+                              tileColor: Theme.of(context).cardTheme.color,
+                              title: Container(
+                                padding: EdgeInsets.only(top: 10),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    IconButton(
+                                      onPressed: () {
+                                        double lat = parkingSpace.latitude ?? 0.0;
+                                        double lng = parkingSpace.longitude ?? 0.0;
+                                        MapsLauncher.launchCoordinates(
+                                          lat,
+                                          lng,
+                                          AppLocalizations.of(context)!.destination,
+                                        );
+                                      },
+                                      icon: Icon(
+                                        Icons.location_on,
+                                        color: Theme.of(context).primaryColor,
+                                      ),
+                                    ),
+                                    Wrap(
+                                      alignment: WrapAlignment.center,
+                                      children: [
+                                        Text(
+                                          parkingSpace.parkingSpaceName ?? "",
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          textAlign: TextAlign.start,
+                                          style: TextStyle(
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              subtitle: Row(
+                                children: [
+                                  const SizedBox(width: 5),
+                                  if (parkingSpace.vehicleType.contains('"Bike"')) ...[
+                                    Image.asset(
+                                      'assets/images/icon_bike_new.png',
+                                      height: 20,
+                                      width: 20,
+                                      color: Theme.of(context).primaryColorDark,
+                                    ),
+                                    const SizedBox(width: 5),
+                                  ],
+                                  if (parkingSpace.vehicleType.contains('"Auto"')) ...[
+                                    Image.asset(
+                                      'assets/images/rickshaw_icon.png',
+                                      height: 20,
+                                      width: 20,
+                                      color: Theme.of(context).primaryColorDark,
+                                    ),
+                                    const SizedBox(width: 5),
+                                  ],
+                                  if (parkingSpace.vehicleType.contains('"Car"')) ...[
+                                    Image.asset(
+                                      'assets/images/car.png',
+                                      height: 25,
+                                      width: 25,
+                                      color: Theme.of(context).primaryColorDark,
+                                    ),
+                                    const SizedBox(width: 5),
+                                  ],
+                                ],
+                              ),
+                              trailing: Column(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    parkingSpace.availability != 0
+                                        ? AppLocalizations.of(context)!.available
+                                        : AppLocalizations.of(context)!.full,
+                                    style: TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                      color: parkingSpace.availability != 0 ? booking_green : red,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 14),
+                                  Text(
+                                    parkingSpace.distanceInKm,
+                                    style: TextStyle(color: Theme.of(context).cardColor),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       );
@@ -462,6 +463,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     childCount: parkingSpaces.length,
                   ),
                 );
+
               }
               return SliverToBoxAdapter(
                 child: Text(AppLocalizations.of(context)!.noProfile),

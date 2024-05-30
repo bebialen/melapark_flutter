@@ -1,35 +1,28 @@
 import 'package:flutter/material.dart';
-
-import 'package:winpark/core/constants/Ui_Colors.dart';
-
-import '../../../core/constants/text_constants.dart';
-import '../../notification.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class BottomAppBarWidget extends StatefulWidget {
+import '../../../core/constants/Ui_Colors.dart';
+import '../../../core/constants/text_constants.dart';
+import '../../notification.dart';
+
+class BottomAppBarWidget extends StatelessWidget {
   final String? selectedUnitPrice;
   final Function onTap;
 
-  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap, DateTime? selectedDate});
+  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap});
 
-  @override
-  State<BottomAppBarWidget> createState() => _BottomAppBarWidgetState();
-}
-
-class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
   @override
   Widget build(BuildContext context) {
+    print('bottomappbarwidget---------${selectedUnitPrice}');
     return Material(
       elevation: 8.0,
       child: Container(
         height: 75,
-        color: Theme.of(context).scaffoldBackgroundColor, // Set the background color to white
+        color: Theme.of(context).scaffoldBackgroundColor,
         padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
-        // Optional padding
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // Total and amount section
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32),
               child: Column(
@@ -40,7 +33,7 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 16,
-                      color: booking_grey500,
+                      color: Theme.of(context).secondaryHeaderColor,
                       fontWeight: FontWeight.normal,
                     ),
                   ),
@@ -48,14 +41,14 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
                     children: [
                       Icon(
                         Icons.currency_rupee_outlined,
-                        color: booking_grey500,
+                         color:Theme.of(context).secondaryHeaderColor,
                         size: Checkbox.width,
                       ),
                       Text(
-                        widget.selectedUnitPrice ?? '0.0', // Use the received selectedUnitPrice or show '0.0' if null
+                        selectedUnitPrice ?? '0.0',
                         style: TextStyle(
-                          color: booking_grey500,
-                          fontSize: 18, // Set the desired font size
+                          color: Theme.of(context).secondaryHeaderColor,
+                          fontSize: 18,
                           fontWeight: FontWeight.normal,
                         ),
                       ),
@@ -64,13 +57,12 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
                 ],
               ),
             ),
-            // Confirm Pay button section
             Container(
               alignment: Alignment.centerRight,
               width: 220,
               height: 50,
               decoration: BoxDecoration(
-                color: booking_green, // Set button background color
+                color: booking_green,
                 borderRadius: BorderRadius.circular(26),
                 border: Border.all(
                   color: booking_green,
@@ -79,14 +71,13 @@ class _BottomAppBarWidgetState extends State<BottomAppBarWidget> {
               child: Center(
                 child: TextButton(
                   onPressed: () {
-                    // Add functionality for the button tap
-                    widget.onTap();
+                    onTap();
                   },
                   child: Text(
                     AppLocalizations.of(context)!.confirmPay,
                     style: TextStyle(
                       color: booking_white,
-                      fontSize: 18, // Set font size for button text
+                      fontSize: 18,
                       fontWeight: FontWeight.w300,
                     ),
                   ),

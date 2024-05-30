@@ -217,7 +217,7 @@ class ProfilePage extends StatelessWidget {
           insetPadding: const EdgeInsets.symmetric(
             horizontal: 20,
           ),
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).cardTheme.color,
 
           // surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
           elevation: 0,

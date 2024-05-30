@@ -15,7 +15,9 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
 import '../../../../../core/constants/text_constants.dart';
+import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 class UpdatePhoneNumberScreen extends StatefulWidget {
@@ -58,7 +60,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(
-          phoneHeading,
+          AppLocalizations.of(context)!.phoneHeading,/////////////////////////
           style: TextStyle(color: Theme.of(context).primaryColor),
         ),
         centerTitle: false,
@@ -81,6 +83,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               }
             },
             child: Text(
+              AppLocalizations.of(context)!.
               save,
               style: TextStyle(color: Theme.of(context).shadowColor),
             ),
@@ -94,7 +97,9 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
               GoRouter.of(context).go('/profileScreen');
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Phone number updated successfully')),
+                SnackBar(content: Text(
+                    AppLocalizations.of(context)!.
+                    phoneUpdate)),
               );
             }
             if (state is RemoteUpdatePhoneNumberValidation){
@@ -133,7 +138,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                             textAlignVertical: TextAlignVertical.center,
                             decoration: InputDecoration(
                               floatingLabelBehavior: FloatingLabelBehavior.always,
-                              labelText: phonenumber,
+                              labelText: AppLocalizations.of(context)!.phonenumber,
                               labelStyle: TextStyle(color: Theme.of(context).hintColor),
                               prefixIcon: Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -198,7 +203,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                         CustomButton(
                           shape: ButtonShape.semiRounded,
                           color: Theme.of(context).shadowColor,
-                          text: send_otp,
+                          text: AppLocalizations.of(context)!.
+                          send_Otp,
                           onPressed: () {
                             if (_formKey.currentState!.validate()) {
                               String phoneNumber = _phoneController.text;
@@ -237,7 +243,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           Column(
             children: [
               Text(
-                enterOtp,
+                AppLocalizations.of(context)!.
+                verificationCodeSent,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -261,10 +268,12 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     ],
                     validator: (value) {
                       if(_isInvalidOtp) {
-                        return 'The OTP you entered is incorrect.';
+                        return   AppLocalizations.of(context)!.
+                        inOtp;
                       }
                       if (value == null || value.isEmpty || value.length != 4) {
-                        return 'Please enter OTP correctly';
+                        return AppLocalizations.of(context)!.
+                        entOtp;
                       }
                       return null;
                     },
@@ -275,7 +284,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     ),
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: enterOtp,
+                      labelText: AppLocalizations.of(context)!.enterOtp,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
                       ),

@@ -157,12 +157,12 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                 sl()..add(GetExtendbookDetails(widget.bookingId))),
       ],
       child: Scaffold(
-        backgroundColor: background_offwhite,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: CustomAppBar(
             title: widget.parkingSpaceName.toString(),
-            backgroundColor: background_offwhite,
-            arrowColor: booking_green,
-            titleColor: dimblack,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            arrowColor: Theme.of(context).splashColor,
+            titleColor: Theme.of(context).secondaryHeaderColor,
             leading: IconButton(
               icon:
                   Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
@@ -217,8 +217,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 null &&
                             state.bookingExtendStartedApiResponse?.logCode ==
                                 5060) {
-                          bookingExtendStartedDialog(
-                              AppLocalizations.of(context)!.bookingStarted);
+                          bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingStarted);
                           await Future.delayed(Duration(milliseconds: 200));
                           Navigator.pop(context);
                           int? paymentId = state.bookingExtendStartedApiResponse
@@ -255,7 +254,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             });
                         WidgetsBinding.instance
                             ?.addPostFrameCallback((_) async {
-                          showBottomDialog(context, parkingSuccess);
+                          showBottomDialog(context, AppLocalizations.of(context)!.parkingSuccess);
                           await Future.delayed(Duration(seconds: 1));
                           Navigator.pop(context);
                         });
@@ -266,7 +265,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                   ),
                 ],
                 child: Container(
-                  color: background_offwhite,
+                  color: Theme.of(context).scaffoldBackgroundColor,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -311,7 +310,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                     decoration: BoxDecoration(
                                       color: isSelected
                                           ? booking_green
-                                          : background_offwhite,
+                                          : Theme.of(context)
+                                          .scaffoldBackgroundColor,
                                       borderRadius: BorderRadius.circular(20),
                                       border: Border.all(
                                           color: isSelected
@@ -322,7 +322,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                       vehicleDetail.vehicleNo,
                                       style: TextStyle(
                                           color: isSelected
-                                              ? background_offwhite
+                                              ? Theme.of(context)
+                                              .scaffoldBackgroundColor
                                               : booking_green,
                                           fontSize: 16),
                                     ),
@@ -362,7 +363,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                   Text(
                                     AppLocalizations.of(context)!.iAgree,
                                     style: TextStyle(
-                                        color: dimblack,
                                         fontSize: 11,
                                         fontWeight: FontWeight.w500),
                                   ),
@@ -397,7 +397,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
               .isBefore(DateTime.now()),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
-            selectedDate: _selectedDate,
             onTap: () async {
               if (_isChecked == true) {
                 if (int.parse(selectedUnitPrice ?? "0") == 0) {
@@ -476,10 +475,10 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       context: context,
       builder: (BuildContext bottomSheetContext) {
         return Container(
-          decoration: const BoxDecoration(
+          decoration:  BoxDecoration(
               borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: booking_white),
+              color: Theme.of(context).cardTheme.color),
           height: 120,
           child: Center(
             child: Column(
@@ -685,14 +684,14 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
             padding: EdgeInsets.zero,
-            decoration: BoxDecoration(color: Colors.white),
+            decoration: BoxDecoration(color: Theme.of(context).dialogBackgroundColor,),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
@@ -744,13 +743,13 @@ void overBookingdialogBox(BuildContext context, String message) {
     context: context,
     builder: (BuildContext context) {
       return Dialog(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(
               0), // Set border radius to 0 for square edges
         ),
         child: Container(
-          decoration: BoxDecoration(color: Colors.white),
+          decoration: BoxDecoration(color: Theme.of(context).dialogBackgroundColor,),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

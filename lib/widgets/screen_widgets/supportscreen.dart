@@ -75,8 +75,7 @@ class _SupportScreenState extends State<SupportScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                  // AppLocalizations.of(context)!.support_Help,
-                            "Support & Help",
+                   AppLocalizations.of(context)!.support_Help,
                             textAlign: TextAlign.start,
                             style: TextStyle(fontFamily: "Monserrat-Regular",
                               color: booking_white,

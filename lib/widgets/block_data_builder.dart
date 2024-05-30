@@ -129,7 +129,7 @@ class ParkingSpaceList extends StatelessWidget {
                       print('im here in else');
                       context.pushNamed(RouterPath.orgDetails);
                       WidgetsBinding.instance?.addPostFrameCallback((_) {
-                        bookingdialogBox(context, onlyforEmployee);
+                        bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);
                       });
                     }
                   } else {
@@ -161,14 +161,14 @@ class ParkingSpaceList extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          backgroundColor: Theme.of(context).primaryColorDark,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
             decoration:
-                BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -203,8 +203,8 @@ class ParkingSpaceList extends StatelessWidget {
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child: const Text(
-                        'OK',
+                      child:  Text(
+                        AppLocalizations.of(context)!.ok,
                         textAlign: TextAlign.end,
                         style: TextStyle(color: booking_green),
                       ),
