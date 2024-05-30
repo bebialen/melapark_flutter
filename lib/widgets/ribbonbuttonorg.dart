@@ -22,7 +22,7 @@ class RibbonButtonOrg extends StatelessWidget {
           border: Border.all(color:booking_green ),
         ),
         child: Center(
-          child: Text("Verified Organization" ,style: TextStyle(color: booking_white,fontSize: 16),
+          child: Text(AppLocalizations.of(context)!.verOrg,style: TextStyle(color: booking_white,fontSize: 16),
             //      textAlign: TextAlign.right, // Align text to the right
           ),
         ),

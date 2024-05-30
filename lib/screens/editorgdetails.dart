@@ -77,35 +77,61 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     context: context,
                     builder: (BuildContext context) {
                       return AlertDialog(
-                        insetPadding: const EdgeInsets.symmetric(
-                          horizontal: 30,
-                        ),
+
+                        insetPadding: const EdgeInsets.all(30),
                         elevation: 0,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(0),
                         ),
-                        content: Text(
-                          AppLocalizations.of(context)!.dialog,
-                          style: const TextStyle(fontSize: 18),
+                        content: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                AppLocalizations.of(context)!.dialog,
+                                style: const TextStyle(
+                                  fontSize: 17,
+                                  fontFamily: "Segoe UI",
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         surfaceTintColor: booking_white,
+                        actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 5.0), // Adjust padding to reduce space
+
                         actions: <Widget>[
-                          TextButton(
-                            onPressed: () {
-                              context.pop();
-                            },
-                            child: Text(
-                              AppLocalizations.of(context)!.close,
-                              style: TextStyle(color: booking_green),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              context.pushNamed(RouterPath.supportScreen);
-                            },
-                            child: Text(
-                              AppLocalizations.of(context)!.help,
-                              style: TextStyle(color: booking_green),
+                          Container(
+                            height: 35,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () {
+                                    context.pop();
+                                  },
+                                  child: Text(
+                                    AppLocalizations.of(context)!.close,
+                                    style: TextStyle(
+                                      color: booking_green,
+                                      fontFamily: "Montserrat-Regular",
+                                    ),
+                                  ),
+                                ),
+                                 SizedBox(width: 10), // Add some space between the buttons
+                                TextButton(
+                                  onPressed: () {
+                                    context.pushNamed(RouterPath.supportScreen);
+                                  },
+                                  child: Text(
+                                    AppLocalizations.of(context)!.help,
+                                    style: TextStyle(
+                                      color: booking_green,
+                                      fontFamily: "Montserrat-Regular",
+                                    ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -260,8 +286,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          insetPadding: const EdgeInsets.symmetric(
-            horizontal: 30,
+          insetPadding: const EdgeInsets.all(30
           ),
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -269,29 +294,36 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
           ),
           content: Text(
             AppLocalizations.of(context)!.confirmDeleteMessage,
-            style: TextStyle(fontSize: 18),
+            style: TextStyle(fontSize: 16),
           ),
           surfaceTintColor: booking_white,
+          actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 5.0),
           actions: <Widget>[
-            TextButton(
-              onPressed: () {
-                context.pop();
-              },
-              child: Text(
-                AppLocalizations.of(context)!.no,
-                style: TextStyle(color: booking_green),
-              ),
-            ),
-            TextButton(
-              onPressed: () {
-                context.pop();
-                _context
-                    .read<RemoteDeleteOrgDetailsBloc>()
-                    .add(DeleteOrgDetailsEvent());
-              },
-              child: Text(
-                AppLocalizations.of(context)!.yes,
-                style: TextStyle(color: booking_green),
+            Container(
+              height: 35,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  TextButton(
+                    onPressed: () {
+                      context.pop();
+                    },
+                    child: Text(
+                      AppLocalizations.of(context)!.no,
+                      style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      context.pop();
+                      _context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
+                    },
+                    child: Text(
+                      AppLocalizations.of(context)!.yes,
+                      style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

@@ -14,19 +14,21 @@ class EmptyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          image,
-          SizedBox(height: 10),
-          Text(
-            title,
-            style: TextStyle(
-                fontSize: 16,
-                fontFamily: 'Montserrat-Regular'
+      child: Container(padding: EdgeInsets.fromLTRB(0, 0, 0, 40),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            image,
+            SizedBox(height: 10),
+            Text(
+              title,
+              style: TextStyle(
+                  fontSize: 16,
+                  fontFamily: 'Montserrat-Regular'
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

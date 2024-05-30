@@ -24,7 +24,7 @@ class NotificationPage extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.notifications,
-                      style: TextStyle(color: booking_white,fontSize: 15,),
+                      style: TextStyle(color: booking_white,fontSize: 16,fontFamily: "Segoe UI "),
                     ),
                   ],
                 ),

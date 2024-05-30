@@ -41,7 +41,7 @@ class _SearchBarAppState extends State<SearchBarApp> {
               },
               decoration: InputDecoration(
                 hintText: AppLocalizations.of(context)!.
-                searchHere,
+                searchHere,hintStyle: TextStyle(fontFamily: "Segoe UI",color: booking_grey500),
                 prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(0),
@@ -72,7 +72,7 @@ class _SearchBarAppState extends State<SearchBarApp> {
                         },
                         title: Text(_filteredOrganizations?[index].orgname ?? '',
                         ),
-                        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor),
+                        titleTextStyle: TextStyle(color: Theme.of(context).primaryColor,fontFamily: "Segoe UI",),
                       );
                     },
                   );

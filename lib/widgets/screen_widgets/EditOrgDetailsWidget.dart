@@ -118,6 +118,12 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                         });
                       },
                       text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
+                      textStyle: TextStyle(
+        color: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
+        ? booking_white
+            : booking_green,
+        fontFamily: 'Montserrat',
+        ),
                       shape: GFButtonShape.standard, // Change shape to standard
                       type: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
                           ? GFButtonType.solid

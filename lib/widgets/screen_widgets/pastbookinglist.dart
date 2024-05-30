@@ -23,7 +23,7 @@ class PastBookingListWidget extends StatelessWidget {
       // If bookingDetails is empty, show the EmptyWidget
       return EmptyWidget(
         title: AppLocalizations.of(context)!.nobookings,
-        image: Image.asset('assets/images/nobookingimg.png',), // Provide actual path
+        image: Image.asset('assets/images/nobookingimg.png',height: 90,), // Provide actual path
       );
     } else {
       return ListView.builder(
@@ -104,13 +104,13 @@ class PastBookingListWidget extends StatelessWidget {
                                 "") +
                                 (' - '),
                             style:
-                            const TextStyle(color: booking_green, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12,fontFamily: "Segoe UI")),
                         Text(
                             pastbookingDetailsApiResponse
                                 ?.bookings[index].endDate ??
                                 "",
                             style:
-                            const TextStyle(color: booking_green, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12,fontFamily: "Segoe UI")),
                       ],
                     ),
                   ),
@@ -118,7 +118,7 @@ class PastBookingListWidget extends StatelessWidget {
                       top: 25,
                       right: 30,
                       child: Text(
-                        AppLocalizations.of(context)!.slotNo,
+                        AppLocalizations.of(context)!.slotNo,style: TextStyle(fontFamily: "Segoe UI"),
                       )),
                 ],
               ),

@@ -26,7 +26,7 @@ class BookingListWidget extends StatelessWidget {
       return EmptyWidget(
         title: AppLocalizations.of(context)!.nobookings,
         image: Image.asset(
-          'assets/images/nobookingimg.png',), // Provide actual path
+          'assets/images/nobookingimg.png',height: 90,), // Provide actual path
       );
     } else {
       return ListView.builder(

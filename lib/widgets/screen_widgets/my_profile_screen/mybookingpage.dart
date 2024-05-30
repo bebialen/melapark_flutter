@@ -40,7 +40,7 @@ class MyBookinglist extends StatelessWidget {
           appBar: AppBar(
             surfaceTintColor: booking_white,
             leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: Colors.green,),
+              icon: Icon(Icons.arrow_back, color: booking_green,),
               onPressed: () {
                 Navigator.of(context).pop();
               },
