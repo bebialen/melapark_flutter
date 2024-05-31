@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../core/constants/text_constants.dart';
 
 class AboutPage extends StatelessWidget {
   @override
@@ -11,21 +10,26 @@ class AboutPage extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false, // Set to false to hide the debug banner
       home: Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,fontFamily: "Montserrat-Regular"),),
+          title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,
+                                                                                  color:Theme.of(context).appBarTheme.titleTextStyle?.color, 
+                                                                                  fontFamily: "Montserrat-Regular"),),
           leading: IconButton(
             icon: Icon(Icons.arrow_back,color: booking_green,),
             onPressed: () {
               Navigator.of(context).pop();
             },
+            color: Theme.of(context).appBarTheme.iconTheme?.color,
           ),
         ),
         body: SingleChildScrollView(
           child: Container(
+
             padding: EdgeInsets.all(16.0),
             margin: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: booking_white,
+              color: Theme.of(context).scaffoldBackgroundColor,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
@@ -47,7 +51,7 @@ class AboutPage extends StatelessWidget {
                       child: Text(AppLocalizations.of(context)!.aboutParaA,
                         style: TextStyle(
                           fontSize: 14.0,
-                          color:background_black,
+                          color:Theme.of(context).primaryColor,
                           fontFamily: 'Montserrat',
                         ),
                       ),
@@ -63,6 +67,7 @@ class AboutPage extends StatelessWidget {
                 ),
 
                 Container(
+                  color:Theme.of(context).scaffoldBackgroundColor ,
                   margin: EdgeInsets.fromLTRB(0, 16, 0, 0),
                   padding: EdgeInsets.zero,
                   child: Row(
@@ -82,7 +87,7 @@ class AboutPage extends StatelessWidget {
                           AppLocalizations.of(context)!.aboutParaB,
                           style: TextStyle(
                             fontSize: 14.0,
-                            color: background_black,
+                            color: Theme.of(context).primaryColor,
                             fontFamily: 'Montserrat',
                           ),
                         ),

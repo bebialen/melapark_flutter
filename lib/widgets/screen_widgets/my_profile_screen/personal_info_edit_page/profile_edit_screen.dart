@@ -57,10 +57,23 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     super.dispose();
   }
 
+  bool isValidEmail(String email) {
+    final emailRegex = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+    return emailRegex.hasMatch(email);
+  }
+
   void validateAndSave() async {
     setState(() {
       nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.nameVal : null;
-      emailError = emailController.text.isEmpty ? AppLocalizations.of(context)!.emailVal : null;
+      if (emailController.text.isEmpty) {
+        emailError = AppLocalizations.of(context)!.emailVal;
+      } else if (!isValidEmail(emailController.text)) {
+        emailError = AppLocalizations.of(context)!.invalidEmail;
+      } else {
+        emailError = null;
+      }
     });
 
     if (nameError != null || emailError != null) {
@@ -156,7 +169,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               child: Column(
                 children: [
                   ChangeProfilePicture(
-                    image: getProfileDetails?.imageUrl ?? '',
+                    image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
                     onImageChanged: (File imageFile, String image) {
                       setState(() {
                         pickedImageFile = imageFile;

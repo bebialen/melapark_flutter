@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/darkTheme_Colors.dart';
 
 class AppTheme {
@@ -10,8 +11,38 @@ class AppTheme {
       //background
 
       bottomAppBarTheme: BottomAppBarTheme(
-          color: backgroundLight
+        color: booking_white,
+        shadowColor: booking_grey,
       ),
+
+      //Drop down theme
+
+
+
+      //Gf button theme
+      buttonTheme: ButtonThemeData(
+        highlightColor: Colors.grey,
+
+
+        colorScheme: ColorScheme(
+          primary: Colors.grey, // Primary color
+          // primaryVariant: Colors.blueAccent, // A variant of the primary color
+          secondary: Colors.green, // Secondary color
+          // secondaryVariant: Colors.greenAccent, // A variant of the secondary color
+          surface: Colors.white, // Surface color
+          background: Colors.grey[500]!, // Background color
+          error: Colors.red, // Error color
+          onPrimary: Colors.black12, // Color on primary
+          onSecondary: Colors.black, // Color on secondary
+          onSurface: Colors.black, // Color on surface
+          onBackground: Colors.black, // Color on background
+          onError: Colors.white, // Color on error
+          brightness: Brightness.light, // Brightness (light or dark)
+        ),
+        splashColor: Colors.lightBlueAccent, // Border color
+      ),
+
+
       //primary colors
       primaryColorDark:primaryColorLight ,
       indicatorColor: secondaryColorLight,
@@ -28,6 +59,12 @@ class AppTheme {
       canvasColor: errorColorLight,
       highlightColor: successColorLight,
       disabledColor: warningColorLight,
+
+      dialogTheme: DialogTheme(
+          backgroundColor: backgroundLight,
+          titleTextStyle: TextStyle(color: primaryTextColorLight),
+          contentTextStyle: TextStyle(color: secondaryTextColorLight)
+      ),
 
       //card colors
       cardTheme: CardTheme(
@@ -64,17 +101,22 @@ class AppTheme {
       scaffoldBackgroundColor: backgroundBlack,
 
       bottomAppBarTheme: BottomAppBarTheme(
-        color: backgroundBlack
+        color: backgroundBlack,
+            shadowColor: Colors.blueGrey,
       ),
+
+
       //primary colors
       primaryColorDark:primaryColor ,
       indicatorColor: secondaryColor,
+
       //text colors
-      primaryColor: primaryTextColor,
-      secondaryHeaderColor: secondaryTextColor,
-      cardColor: listTrailingTextColor,
+      primaryColor: primaryTextColor, //black
+      secondaryHeaderColor: secondaryTextColor,//dimblack
+      cardColor: listTrailingTextColor, //
       hintColor: hintTextColor,
       dividerColor: buttonTextColor,
+
       //button colors
       splashColor: primaryButtonColor,
       shadowColor: secondaryButtonColor,
@@ -85,9 +127,24 @@ class AppTheme {
 
       //card colors
       cardTheme: CardTheme(
-          color: cardColor
+          color: cardColor,
+              // shadowColor:Colors.grey,
+        // elevation:
       ),
       //Button Colors
+
+      // buttonTheme: ButtonThemeData(
+      //   buttonColor:
+      //
+      //
+      //
+      // ),
+
+      dialogTheme: DialogTheme(
+        backgroundColor: backgroundBlack,
+        titleTextStyle: TextStyle(color: primaryTextColor),
+        contentTextStyle: TextStyle(color: secondaryTextColor)
+      ),
 
 
 
@@ -96,9 +153,7 @@ class AppTheme {
 
       ),
 
-      // drawerTheme: DrawerThemeData(
-      //   backgroundColor:
-      // )
+
 
 
 
