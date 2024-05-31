@@ -76,6 +76,7 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.cancelFee,
     required this.cancelTime,
     required this.isExtended,
+
   });
 
   @override
@@ -112,6 +113,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     super.initState();
     _initializeProperties();
     _calculateCancelFlagMenu();
+
 
   }
 
@@ -191,9 +193,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         oldWidget.cancelFee != widget.cancelFee ||
         oldWidget.isExtended != widget.isExtended) {
       _initializeProperties();
-      setState(() {
-              });
+
     }
+
+
+
   }
   @override
   Widget build(BuildContext context) {
@@ -203,7 +207,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                 padding: EdgeInsets.all(10),
                 child: Center(
                   child: ClipPath(
-                    clipper: DolDurmaClipper(holeRadius: 30, bottom: 165),
+                    clipper: DolDurmaClipper(holeRadius: 30, bottom: widget.isExtended == 1 ? 215 : 165),
                     child: Card(
                       child: Padding(
                         padding: const EdgeInsets.all(1),
@@ -909,5 +913,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       },
     );
   }
+
+
 }
 

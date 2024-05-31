@@ -7,9 +7,10 @@ import '../../notification.dart';
 
 class BottomAppBarWidget extends StatelessWidget {
   final String? selectedUnitPrice;
-  final Function onTap;
+  final Function? onTap;
+  final bool isDisabled;
 
-  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap});
+  BottomAppBarWidget({required this.selectedUnitPrice, required this.onTap, required this.isDisabled});
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +71,11 @@ class BottomAppBarWidget extends StatelessWidget {
               ),
               child: Center(
                 child: TextButton(
-                  onPressed: () {
-                    onTap();
+
+                  onPressed: isDisabled? null: () {
+                    if(!isDisabled && onTap != null){
+                      onTap!();
+                    }
                   },
                   child: Text(
                     AppLocalizations.of(context)!.confirmPay,

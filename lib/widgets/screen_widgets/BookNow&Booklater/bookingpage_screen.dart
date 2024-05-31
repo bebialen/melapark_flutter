@@ -55,6 +55,8 @@ class _BookingPageState extends State<BookingPage>
     with SingleTickerProviderStateMixin {
   bool isBookNowClicked = true;
   bool _isChecked = false;
+  bool _isButtonDisabled = false;
+  bool isAlertboxOpened=false;
   int index = 0;
   int selectedIndex = 0;
   Vehicle? _selectedVehicle;
@@ -102,6 +104,7 @@ class _BookingPageState extends State<BookingPage>
         booktime,
         durations! + durationType!,
         amount));
+
   }
 
   void onDurationChanged(String selectedUnitEnd, String unitType) {
@@ -238,11 +241,11 @@ class _BookingPageState extends State<BookingPage>
                           if (state.bookingStartedApiResponse
                                   ?.bookingStartedData !=
                               null) {
-                            bookingDialog(
-                                AppLocalizations.of(context)!.bookingStarted);
-                            await Future.delayed(
-                                const Duration(milliseconds: 200));
-                            Navigator.pop(context);
+
+                            bookingDialog(AppLocalizations.of(context)!.bookingStarted);
+                            // await Future.delayed(
+                            //     const Duration(milliseconds: 200));
+                            // context.pop();
                             int? paymentId = state.bookingStartedApiResponse
                                 ?.bookingStartedData?.paymentid;
                             String? bookingId = state.bookingStartedApiResponse
@@ -250,11 +253,12 @@ class _BookingPageState extends State<BookingPage>
                             paymentid = paymentId;
                             bookingid = bookingId;
                             handleStartedPayment(paymentid ?? 0, bookingid);
+
                           } else {
-                            bookingdialogBox(
-                                context,
-                                AppLocalizations.of(context)!
-                                    .bookingAlreadyExist);
+                            setState(() {
+                              _isButtonDisabled = false;
+                            });
+                            bookingdialogBox(context, AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -263,12 +267,12 @@ class _BookingPageState extends State<BookingPage>
                       listener: (context, state) {
                         if (state is BookingConfirmDone) {
                           print("navigate to ticket");
-                          context.pushNamed(RouterPath.ticketPage, queryParameters: {"bookingId": bookingid});
-                          WidgetsBinding.instance?.addPostFrameCallback((_) async {
-                            showBottomDialog2(context);
-                            parkingSlotdialogBox(context,   AppLocalizations.of(context)!.parkingSlot,   AppLocalizations.of(context)!.gate);
-                          });
 
+                          context.pushNamed(RouterPath.ticketPage, queryParameters: {"bookingId": bookingid},extra: {'showDialogText':true});
+                          // WidgetsBinding.instance?.addPostFrameCallback((_) async {
+                          //   showBottomDialog2(context);
+                          //   parkingSlotdialogBox(context,   AppLocalizations.of(context)!.parkingSlot,   AppLocalizations.of(context)!.gate);
+                          // });
 
                         } else {
                           if (state is BookingConfirmError) {}
@@ -450,17 +454,24 @@ class _BookingPageState extends State<BookingPage>
               .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
+            isDisabled:_isButtonDisabled,
             onTap: () async {
-              if (_isChecked == true) {
-                if (int.parse(selectedUnitPrice ?? "0") == 0) {
-                  paymentType = PaymentType.Free;
-                  confirmPay(context);
+              if (!_isButtonDisabled) {
+                setState(() {
+                  _isButtonDisabled = true;
+                });
+                if (_isChecked == true) {
+                  if (int.parse(selectedUnitPrice ?? "0") == 0) {
+                    paymentType = PaymentType.Free;
+                    confirmPay(context);
+                  } else {
+                    Map<String, String> val =
+                    await showBottomSheet(context, handleStartedPayment);
+                  }
                 } else {
-                  Map<String, String> val =
-                      await showBottomSheet(context, handleStartedPayment);
+                  showBottomDialog(context);
+
                 }
-              } else {
-                showBottomDialog(context);
               }
             },
           ),
@@ -470,6 +481,9 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void showBottomDialog(BuildContext context) {
+    setState(() {
+      isAlertboxOpened=true;
+    });
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -487,6 +501,10 @@ class _BookingPageState extends State<BookingPage>
           TextButton(
             onPressed: () {
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              setState(() {
+                _isButtonDisabled = false;
+                isAlertboxOpened=false;
+              });
             },
             child: Text(
               AppLocalizations.of(context)!.close,
@@ -507,42 +525,7 @@ class _BookingPageState extends State<BookingPage>
   }
 
 
-  void showBottomDialog2(BuildContext context) {
-    final snackBar = SnackBar(
-      content: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              AppLocalizations.of(context)!.parkingSuccess,
-              style: TextStyle(
-                color: Theme.of(context).dialogBackgroundColor,
-                fontSize: 13,
-              ),
-              textAlign: TextAlign.start,
-            ),
-          ),
-          TextButton(
-            onPressed: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            },
-            child: Text(
-              AppLocalizations.of(context)!.close,
-              style: const TextStyle(color: green_light, fontSize: 12),
-            ),
-          ),
-        ],
-      ),
-      backgroundColor: booking_grey500,
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(4),
-      ),
-      margin: EdgeInsets.only(left: 10, right: 10),
-    );
 
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
 
   void confirmPay(BuildContext context) {
     onBooking(context);
@@ -550,6 +533,7 @@ class _BookingPageState extends State<BookingPage>
 
   Future showBottomSheet(BuildContext context,
       void Function(int paymentid, String? bookingid) handleStartedPayment) {
+
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext bottomSheetContext) {
@@ -754,8 +738,12 @@ class _BookingPageState extends State<BookingPage>
 
   void bookingDialog(String message) {
     showDialog(
+
       context: context,
       builder: (BuildContext context) {
+        Future.delayed(Duration(milliseconds: 200), () {
+          //Navigator.of(context).pop();
+        });
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
@@ -813,6 +801,9 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void bookingdialogBox(BuildContext context, String message) {
+    setState(() {
+      isAlertboxOpened=true;
+    });
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -857,6 +848,9 @@ class _BookingPageState extends State<BookingPage>
                     // Add space between text and button
                     TextButton(
                       onPressed: () {
+                        setState(() {
+                          isAlertboxOpened=false;
+                        });
                         Navigator.of(context).pop(); // Close the dialog
                       },
                       child:  Text(
@@ -876,71 +870,9 @@ class _BookingPageState extends State<BookingPage>
     );
   }
 
-  void parkingSlotdialogBox(
-      BuildContext context, String message, String message2) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Theme.of(context).dialogBackgroundColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-                0), // Set border radius to 0 for square edges
-          ),
-          child: Container(
-            decoration:
-                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                      top: 20.0, left: 20, right: 20, bottom: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          message + ' ' + widget.parkingSpaceName + message2,
-                          textAlign: TextAlign.start,
-                          style: const TextStyle(
-                              color: booking_grey500,
-                              fontFamily: 'Segoe UI',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500),
-                          maxLines: 3, // Set the maximum number of lines
-                          softWrap: true, // Allow text to wrap
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    // Add space between text and button
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(); // Close the dialog
-                      },
-                      child:  Text(
-                        AppLocalizations.of(context)!.
-                        ok,
-                        textAlign: TextAlign.end,
-                        style: TextStyle(color: booking_green),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
+
 }
+
 
 class UnitData {
   final String unitEnd;
