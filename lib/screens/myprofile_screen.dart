@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -55,146 +56,164 @@ class ProfilePage extends StatelessWidget {
                   children: [
                     Text(
                       AppLocalizations.of(context)!.myProfile,
-                      style: const TextStyle(color: booking_white,fontFamily: "Segoe UI",fontSize: 16),
+                      style: const TextStyle(
+                          color: booking_white,
+                          fontFamily: "Segoe UI",
+                          fontSize: 16),
                     ),
                   ],
                 ),
                 child: _buildBody(context)))
       ]),
-      drawer: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        width: MediaQuery.of(context).size.width *
-            0.8, // Adjust the width as needed
-        child: Drawer(
-          backgroundColor: Theme.of(context).scaffoldBackgroundColor,surfaceTintColor: booking_white,
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
-            children: [
-              ListTile(
-                leading: Image.asset(
-                  'assets/images/invite_frnd_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                  width: 24, // Adjust the width as needed
-                  height: 24,
-                  color: Theme.of(context)
-                      .primaryColorDark, // Adjust the height as needed
-                ),
-                title: Text(
-                  AppLocalizations.of(context)!.inviteFriends,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,fontWeight: FontWeight.w500,
-                    // fontWeight: FontWeight.bold,
-                  ),
-                ),
-                onTap: () {
-                  // Define the text to be shared
-                  final String text = AppLocalizations.of(context)!.appLink;
-                  // Optionally, define a subject for sharing via email
-                  final String subject = AppLocalizations.of(context)!.subjects;
-                  // Use the share_plus plugin to share the text
-                  Share.share(text, subject: subject);
-                },
-              ),
-              const Divider(), // Add a divider
-              ListTile(
-                leading: Image.asset(
-                    'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+      drawer: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle(
+          statusBarColor: Theme.of(context).splashColor, // Set your desired status bar color here
+          statusBarIconBrightness:
+              Brightness.dark, // Adjust based on your app's background
+        ),
+        child: Container(
+          color: Theme.of(context).scaffoldBackgroundColor,
+          width: MediaQuery.of(context).size.width *
+              0.8, // Adjust the width as needed
+          child: Drawer(
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            surfaceTintColor: booking_white,
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
+              children: [
+                ListTile(
+                  leading: Image.asset(
+                    'assets/images/invite_frnd_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                     width: 24, // Adjust the width as needed
                     height: 24,
                     color: Theme.of(context)
-                        .primaryColorDark // Adjust the height as needed
+                        .primaryColorDark, // Adjust the height as needed
+                  ),
+                  title: Text(
+                    AppLocalizations.of(context)!.inviteFriends,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily:
+                          'Montserrat-Regular', // Specify Montserrat font
+                      fontSize: 14, fontWeight: FontWeight.w500,
+                      // fontWeight: FontWeight.bold,
                     ),
-                title: Text(
-                  AppLocalizations.of(context)!.myBooking,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,fontWeight: FontWeight.w500,
-                    //     fontWeight: FontWeight.bold,
+                  ),
+                  onTap: () {
+                    // Define the text to be shared
+                    final String text = AppLocalizations.of(context)!.appLink;
+                    // Optionally, define a subject for sharing via email
+                    final String subject =
+                        AppLocalizations.of(context)!.subjects;
+                    // Use the share_plus plugin to share the text
+                    Share.share(text, subject: subject);
+                  },
+                ),
+                const Divider(), // Add a divider
+                ListTile(
+                  leading: Image.asset(
+                      'assets/images/order_history_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                      width: 24, // Adjust the width as needed
+                      height: 24,
+                      color: Theme.of(context)
+                          .primaryColorDark // Adjust the height as needed
+                      ),
+                  title: Text(
+                    AppLocalizations.of(context)!.myBooking,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily:
+                          'Montserrat-Regular', // Specify Montserrat font
+                      fontSize: 14, fontWeight: FontWeight.w500,
+                      //     fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  onTap: () {
+                    // Navigate to the MyBookingPag
+                    context.pushNamed(RouterPath.myBookingList);
+                  },
+                ),
+                const Divider(), // Add a divider
+                ListTile(
+                  leading: Image.asset(
+                      'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                      width: 24, // Adjust the width as needed
+                      height: 24, // Adjust the height as needed
+                      color: Theme.of(context).primaryColorDark),
+                  title: Text(
+                    AppLocalizations.of(context)!.feedback,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily:
+                          'Montserrat-Regular', // Specify Montserrat font
+                      fontSize: 14, fontWeight: FontWeight.w500,
+                      //    fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
-                onTap: () {
-                  // Navigate to the MyBookingPag
-                  context.pushNamed(RouterPath.myBookingList);
-                },
-              ),
-              const Divider(), // Add a divider
-              ListTile(
-                leading: Image.asset(
-                    'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                    width: 24, // Adjust the width as needed
-                    height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark),
-                title: Text(
-                  AppLocalizations.of(context)!.feedback,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,fontWeight: FontWeight.w500,
-                    //    fontWeight: FontWeight.bold,
+                const Divider(), // Add a divider
+                ListTile(
+                  leading: Image.asset(
+                      'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
+                      width: 24, // Adjust the width as needed
+                      height: 24, // Adjust the height as needed
+                      color: Theme.of(context).primaryColorDark),
+                  title: Text(
+                    AppLocalizations.of(context)!.supportCall,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily: 'Montserrat-Regular',
+                      fontWeight: FontWeight.w500, // Specify Montserrat font
+                      fontSize: 14,
+                    ),
                   ),
+                  onTap: () {
+                    _launchPhoneDialer(context, '9895333466');
+                  },
                 ),
-              ),
-              const Divider(), // Add a divider
-              ListTile(
-                leading: Image.asset(
-                    'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
-                    width: 24, // Adjust the width as needed
-                    height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark),
-                title: Text(
-                  AppLocalizations.of(context)!.supportCall,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular',fontWeight: FontWeight.w500,// Specify Montserrat font
-                    fontSize: 14,
+                const Divider(), // Add a divider
+                ListTile(
+                  leading: Image.asset('assets/images/info_icon.png',
+                      width: 24, // Adjust the width as needed
+                      height: 24, // Adjust the height as needed
+                      color: Theme.of(context).primaryColorDark),
+                  title: Text(
+                    AppLocalizations.of(context)!.aboutWinpark,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily:
+                          'Montserrat-Regular', // Specify Montserrat font
+                      fontSize: 14, fontWeight: FontWeight.w500,
+                      //    fontWeight: FontWeight.bold,
+                    ),
                   ),
+                  onTap: () {
+                    // Navigate to the MyBookingPag
+                    context.pushNamed(RouterPath.aboutPage);
+                  },
                 ),
-                onTap: () {
-                  _launchPhoneDialer(context, '9895333466');
-                },
-              ),
-              const Divider(), // Add a divider
-              ListTile(
-                leading: Image.asset('assets/images/info_icon.png',
-                    width: 24, // Adjust the width as needed
-                    height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark),
-                title: Text(
-                  AppLocalizations.of(context)!.aboutWinpark,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,fontWeight: FontWeight.w500,
-                    //    fontWeight: FontWeight.bold,
+                const Divider(), // Add a divider
+                ListTile(
+                  leading: Image.asset('assets/images/logout_icon.png',
+                      width: 24, // Adjust the width as needed
+                      height: 24, // Adjust the height as needed
+                      color: Theme.of(context).primaryColorDark),
+                  title: Text(
+                    AppLocalizations.of(context)!.logout,
+                    style: TextStyle(
+                      color: Theme.of(context).primaryColor,
+                      fontFamily:
+                          'Montserrat-Regular', // Specify Montserrat font
+                      fontSize: 14, fontWeight: FontWeight.w500,
+                      //    fontWeight: FontWeight.bold,
+                    ),
                   ),
+                  onTap: () {
+                    showLogoutDialog(context, authBloc);
+                  },
                 ),
-                onTap: () {
-                  // Navigate to the MyBookingPag
-                  context.pushNamed(RouterPath.aboutPage);
-                },
-              ),
-              const Divider(), // Add a divider
-              ListTile(
-                leading: Image.asset('assets/images/logout_icon.png',
-                    width: 24, // Adjust the width as needed
-                    height: 24, // Adjust the height as needed
-                    color: Theme.of(context).primaryColorDark),
-                title: Text(
-                  AppLocalizations.of(context)!.logout,
-                  style: TextStyle(
-                    color: Theme.of(context).primaryColor,
-                    fontFamily: 'Montserrat-Regular', // Specify Montserrat font
-                    fontSize: 14,fontWeight: FontWeight.w500,
-                    //    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                onTap: () {
-                  showLogoutDialog(context, authBloc);
-                },
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -224,11 +243,9 @@ class ProfilePage extends StatelessWidget {
               fontFamily: 'Sergoe UI',
             ),
           ),
-          actionsPadding: EdgeInsets.symmetric(horizontal: 20,vertical: 5),
+          actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
           actions: <Widget>[
-            Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
+            Row(mainAxisAlignment: MainAxisAlignment.end, children: [
               TextButton(
                 onPressed: () {
                   context.pop(); // Close the dialog
