@@ -52,7 +52,9 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                         },
                         selectedColor: booking_white,
                         fillColor: booking_green,
+                        color: Theme.of(context).primaryColor,
                         isSelected: _selectedBooking,
+
                         children: [
                           Text(
                             AppLocalizations.of(context)!.bookNow,
