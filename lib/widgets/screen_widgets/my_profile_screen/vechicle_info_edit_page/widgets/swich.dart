@@ -42,7 +42,7 @@ class _SwitchExampleState extends State<SwitchExample> {
         setState(() {
           switchValue = value; // Update the switch value when it's toggled
         });
-        // widget.onChanged(value); // Pass the new value to the callback
+        widget.onChanged(value); // Pass the new value to the callback
       },
     );
   }

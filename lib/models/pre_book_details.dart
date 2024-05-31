@@ -43,7 +43,6 @@ class PreBookDetailsApiResponse {
     final dynamic curAvailjson = response[6][0];
     return CurAvail.fromJson(curAvailjson);
   }
-
 }
 
 class Tariff {
@@ -51,18 +50,21 @@ class Tariff {
   final String tariffunit;
   final TariffDetail details;
 
-  Tariff(
-      {required this.parkingspaceid,
-      required this.tariffunit,
-      required this.details});
+  Tariff({
+    required this.parkingspaceid,
+    required this.tariffunit,
+    required this.details,
+  });
+
   factory Tariff.fromJson(Map<String, dynamic> json) {
     Map<String, dynamic> jsonMap = jsonDecode(json['details']);
 
     TariffDetail tariffDetails = TariffDetail.fromJson(jsonMap);
     return Tariff(
-        parkingspaceid: json['parkingspaceid'],
-        tariffunit: json['tariffunit'],
-        details: tariffDetails);
+      parkingspaceid: json['parkingspaceid'],
+      tariffunit: json['tariffunit'],
+      details: tariffDetails,
+    );
   }
 }
 
@@ -174,6 +176,16 @@ class TariffDetail {
       schemeName: json['SchemeName'],
       tariffName: json['TariffName'],
     );
+  }
+
+  String? getUnitPrice(String unitEnd, String vehType) {
+    try {
+      Typedef typeDef = typeDefByVehType(vehType);
+      Unit unit = typeDef.getPriceForDuration(unitEnd);
+      return unit.price;
+    } catch (e) {
+      return null;
+    }
   }
 }
 

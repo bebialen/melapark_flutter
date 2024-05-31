@@ -254,9 +254,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             });
                         WidgetsBinding.instance
                             ?.addPostFrameCallback((_) async {
-                          showBottomDialog(context, parkingSuccess);
-                          await Future.delayed(Duration(seconds: 1));
-                          Navigator.pop(context);
+                          showBottomDialog(context, AppLocalizations.of(context)!.parkingSuccess);
+                          // await Future.delayed(Duration(seconds: 1));
+                          // Navigator.pop(context);
                         });
                       } else {
                         if (state is BookingConfirmError) {}
@@ -416,54 +416,42 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     );
   }
 
-  void showBottomDialog(BuildContext context, message) {
-    showModalBottomSheet(
-      context: context,
-      barrierColor:
-          Colors.transparent, // Use a transparent background for the sheet
-      builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context)
-                    .viewInsets
-                    .bottom), // Adjust for any keyboard
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              color: booking_grey500,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      message,
-                      style: TextStyle(color: booking_white, fontSize: 13),
-                      textAlign: TextAlign.start,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.close,
-                      style: TextStyle(color: green_light, fontSize: 12),
-                    ),
-                  ),
-                ],
-              ),
+  void showBottomDialog(BuildContext context, String message) {
+    final snackBar = SnackBar(
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(color: booking_white, fontSize: 13),
+              textAlign: TextAlign.start,
             ),
           ),
-        );
-      },
-      isScrollControlled:
-          true, // Allows the bottom sheet to adjust to the keyboard height
+          TextButton(
+            onPressed: () {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            },
+            child: Text(
+              AppLocalizations.of(context)!.close,
+              style: TextStyle(color: green_light, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: booking_grey500,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
+      margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
     );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
   }
+
+
+
 
   void confirmPay(BuildContext context) {
     onBooking(context);
@@ -722,6 +710,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       Text(
+                        style: TextStyle(color: booking_grey500),
                         BookingMessage,
                         textAlign: TextAlign.center,
                       ),

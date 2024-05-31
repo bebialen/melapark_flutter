@@ -144,7 +144,7 @@ const employeeId= "EmployeeId";
 
 //EditOrgDetailsWidget
 const selectOrg= "Select an Organization to edit";
-const clickAddOrg= "Click here to add Organization";
+const clickAddOrg= "Click here to add new Organization";
 
 //PastBookingList
 const Nobookings= "No Bookings !!!";
@@ -197,9 +197,7 @@ const personalInfo= "Personal Info";
 const vehicleInfo= "Vehicle Info";
 
 //----------------------------------------------------------------------------------------------------------------------------------------//
-//Login Screen
-// const noCon= "No Internet Connection";
-// const conCheck= "Please check your internet connection.";
+
 const conCheck="No internet or poor connection.Please try again";
 
 const ok= "OK";
@@ -307,12 +305,15 @@ const nameVal= "Name cannot be empty";
 const emailVal="Email cannot be empty";
 const addVeh='Click here to add new vehicle';
 
-
-
-
-
+//supportpage
+const support_Help='Support & Help';
+//editorgdetails
+const help="HELP";
+const dialog="Organization details updated successfully.Your organization email domain didn't match with our data";
 //update phone number page
 
-const send_otp = "Send OTP";
-const Enter_otp = "Enter the verification code send to";
-
+const send_Otp = "Send OTP";
+const phoneUpdate ='Phone number updated successfully';
+const upload="'Uploading...'";
+//ribbonbuttonOrg
+const verOrg="Verified Organization";

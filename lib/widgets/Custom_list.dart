@@ -26,7 +26,7 @@ class BookingListWidget extends StatelessWidget {
       return EmptyWidget(
         title: AppLocalizations.of(context)!.nobookings,
         image: Image.asset(
-          'assets/images/nobookingimg.png',), // Provide actual path
+          'assets/images/nobookingimg.png',height: 90,), // Provide actual path
       );
     } else {
       return ListView.builder(
@@ -34,89 +34,104 @@ class BookingListWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           return Container(
             // decoration: BoxDecoration(color: Theme.of(context).cardTheme.color),
-            margin: const EdgeInsets.all(12.0),
+           // margin: const EdgeInsets.all(12.0),
+          margin: const EdgeInsets.all(11.0),
+          decoration: BoxDecoration(
+          shape: BoxShape.rectangle,
+          borderRadius: BorderRadius.circular(12),
+          // Example: 12 as the radius value
+          color: Theme.of(context).cardTheme.color,
+            boxShadow: [
+              BoxShadow(
+                color: Color.fromRGBO(0, 0, 0, 0.23),
+                // Set shadow color to RGBA(0,0,0,0.23)
+                offset: Offset(0, 0),
+                // Set the offset of the shadow
+                blurRadius: 2.0,
+                // Set the blur radius of the shadow
+                spreadRadius: 0, // Set the spread radius of the shadow
+              ),
+            ],
+          ),
             child: Center(
-              child: Card(
-                color: Theme.of(context).cardTheme.color,
-                child: Stack(
-                  children: <Widget>[
-                    Column(
-                      mainAxisSize: MainAxisSize.max,
-                      children: <Widget>[
-                        ListTile(
-                          onTap: (){
-                            String? bookingid=bookingDetailsApiResponse
-                                ?.bookingDetails[index].bookingId;
-                            context.pushNamed(RouterPath.ticketPage,
-                                queryParameters: {"bookingId": bookingid});
-                          },
-                          // tileColor: Colors.white,
-                          contentPadding: const EdgeInsets.fromLTRB(10, 5, 5,
-                              11),
-                          title: Text(bookingDetailsApiResponse
-                              ?.bookingDetails[index].parkingLotName ?? "",
-                            style:  TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).primaryColor,
-                            ),
-                          ),
-                          subtitle: Text(bookingDetailsApiResponse
-                              ?.bookingDetails[index].locationName ??
-                              "",style: TextStyle(
-                            color: Theme.of(context).secondaryHeaderColor
-                          ),
+              child: Stack(
+                children: <Widget>[
+                  Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: <Widget>[
+                      ListTile(
+                        onTap: (){
+                          String? bookingid=bookingDetailsApiResponse
+                              ?.bookingDetails[index].bookingId;
+                          context.pushNamed(RouterPath.ticketPage,
+                              queryParameters: {"bookingId": bookingid});
+                        },
+                        // tileColor: Colors.white,
+                        contentPadding: const EdgeInsets.fromLTRB(10, 5, 5,
+                            11),
+                        title: Text(bookingDetailsApiResponse
+                            ?.bookingDetails[index].parkingLotName ?? "",
+                          style:  TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).primaryColor,
                           ),
                         ),
-                        space_md,
+                        subtitle: Text(bookingDetailsApiResponse
+                            ?.bookingDetails[index].locationName ??
+                            "",style: TextStyle(
+                          color: Theme.of(context).secondaryHeaderColor
+                        ),
+                        ),
+                      ),
+                      space_md,
+                    ],
+                  ),
+                  Positioned(
+                    bottom: 10,
+                    left: 12,
+                    child: Row(
+                      children: [
+                        const Icon(Icons.access_time_filled,
+                            size: 12, color: booking_green),
+                        const SizedBox(width: 4),
+                        Text(
+                            (bookingDetailsApiResponse?.bookingDetails[index].startDate ?? "") + (' - '),
+                            style:
+                            const TextStyle(color: booking_green, fontSize: 12)),
+                        Text(
+                            bookingDetailsApiResponse?.bookingDetails[index].endDate ?? "",
+                            style:
+                            const TextStyle(color: booking_green, fontSize: 12)),
                       ],
                     ),
-                    Positioned(
-                      bottom: 10,
-                      left: 12,
-                      child: Row(
-                        children: [
-                          const Icon(Icons.access_time_filled,
-                              size: 12, color: booking_green),
-                          const SizedBox(width: 4),
-                          Text(
-                              (bookingDetailsApiResponse?.bookingDetails[index].startDate ?? "") + (' - '),
-                              style:
-                              const TextStyle(color: booking_green, fontSize: 12)),
-                          Text(
-                              bookingDetailsApiResponse?.bookingDetails[index].endDate ?? "",
-                              style:
-                              const TextStyle(color: booking_green, fontSize: 12)),
-                        ],
-                      ),
-                    ),
-                     Positioned(
-                        top: 25,
-                        right: 130,
-                        child: Text(
-                          AppLocalizations.of(context)!.slotNo,
-                        )),
-                    Positioned(
-                      bottom: 7,
-                      right: 12,
-                      child: SizedBox(
-                        width: 90, // Set the width of the container
-                        height: 90, // Set the height of the container
-                        child: Center(
-                          child: IconButton(
-                            icon: Image.asset(
-                              "assets/images/bb_btn_icon.png",
-                              width: 90,
-                              height: 90,
-                            ),
-                            onPressed: () {
-
-                            },
+                  ),
+                   Positioned(
+                      top: 42.5,
+                      right: 130,
+                      child: Text(
+                        AppLocalizations.of(context)!.slotNo,
+                      )),
+                  Positioned(
+                    bottom: 7,
+                    right: 12,
+                    child: SizedBox(
+                      width: 90, // Set the width of the container
+                      height: 90, // Set the height of the container
+                      child: Center(
+                        child: IconButton(
+                          icon: Image.asset(
+                            "assets/images/bb_btn_icon.png",
+                            width: 90,
+                            height: 90,
                           ),
+                          onPressed: () {
+
+                          },
                         ),
                       ),
-                    )
-                  ],
-                ),
+                    ),
+                  )
+                ],
               ),
             ),
           );

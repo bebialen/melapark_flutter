@@ -59,11 +59,12 @@ class _ChangeVehicleDetailsWidgetState
                     widget.vehicleDetailsApiResponse!.vehicles[index];
                 return Padding(
                   padding: const EdgeInsets.only(
-                      right: 8.0,
-                      left: 2), // Adjust the right padding as needed
+                      right: 0,
+                      left: 14), // Adjust the right padding as needed
                   child: Column(
                     children: [
                       const SizedBox(height: 5),
+
                       GFButton(
                         onPressed: () {
                           widget.onSelectVehicle();
@@ -99,9 +100,7 @@ class _ChangeVehicleDetailsWidgetState
                                   vehicle.vehicleNo?.substring(4, 5)));
                           context.read<RemoteSaveVehicleDetailsBloc>().add(
                               OnChangeVehNo3(vehicle.vehicleNo?.substring(5)));
-                          context
-                              .read<RemoteSaveVehicleDetailsBloc>()
-                              .add(OnChangeSaveId(vehicle.id));
+                          context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(vehicle.id));
 
                           setState(() {
                             showBottomWidget = true;
@@ -117,15 +116,17 @@ class _ChangeVehicleDetailsWidgetState
                           });
                         },
                         text: vehicle.vehicleNo ?? '',
-                        textColor:
-                            Theme.of(context as BuildContext).primaryColor,
-                        shape: GFButtonShape.pills,
-                        type: GFButtonType.solid,
-                        borderShape: StadiumBorder(side: BorderSide(color: Theme.of(context).splashColor)),
+                        textColor: selectedVehicleIndex==index? Colors.white:Colors.green,
 
-                        color: selectedVehicleIndex == index
-                            ? green
-                            : Theme.of(context).scaffoldBackgroundColor, // Change color based on selection
+                        shape: GFButtonShape.pills,
+                        type: selectedVehicleIndex==index? GFButtonType.solid
+                            : GFButtonType.outline,
+                        borderShape: StadiumBorder(side: BorderSide(color: selectedVehicleIndex==index?Colors.green: Theme.of(context).buttonTheme.colorScheme?.background as Color )),
+
+                        padding: EdgeInsets.symmetric(horizontal: 20),
+
+
+                        color:  selectedVehicleIndex==index?Colors.green:Theme.of(context).scaffoldBackgroundColor, // Change color based on selection
                       ),
                     ],
                   ),
@@ -192,7 +193,7 @@ class _ChangeVehicleDetailsWidgetState
             children: [
               Container(
                 color: Theme.of(context).scaffoldBackgroundColor,
-                padding: EdgeInsets.fromLTRB(15, 50, 15, 10),
+                padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
                 child: RoundedDropdownField(
                     items: vehicleType,
                     value: saveVehDetailsBloc.vehtype ?? vehicleType[0],
@@ -204,16 +205,14 @@ class _ChangeVehicleDetailsWidgetState
                           .add(OnChangeVehType(newValue));
                     },
                     validator: (value) {
-                      if (value == null ||
-                          value.isEmpty ||
-                          value == AppLocalizations.of(context)!.vehSelType) {
+                      if (value == null || value.isEmpty || value == AppLocalizations.of(context)!.vehSelType) {
                         return AppLocalizations.of(context)!.vehSelType; //
                       }
                       return null;
                     }),
               ),
               Container(
-                padding: EdgeInsets.fromLTRB(15, 50, 15, 10),
+                padding: EdgeInsets.fromLTRB(15, 10, 15, 5),
                 child: RoundedDropdownField(
                   items: vehicleSegment,
                   value: saveVehDetailsBloc.segment ?? vehicleSegment[0],
@@ -234,7 +233,7 @@ class _ChangeVehicleDetailsWidgetState
                   },
                 ),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
               Column(
                 children: [
                   Container(
@@ -271,6 +270,7 @@ class _ChangeVehicleDetailsWidgetState
             children: [
               Text(AppLocalizations.of(context)!.setDef), //
               const SizedBox(width: 185),
+
 
               SwitchExample(
                   defaultValue: (selectedVehicleIndex != -1 &&

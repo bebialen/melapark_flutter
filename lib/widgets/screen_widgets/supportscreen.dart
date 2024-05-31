@@ -3,8 +3,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:webview_flutter/webview_flutter.dart';
+import '../../core/constants/text_constants.dart';
 
 class SupportScreen extends StatefulWidget {
   const SupportScreen({Key? key}) : super(key: key);
@@ -21,9 +24,6 @@ class _SupportScreenState extends State<SupportScreen> {
     super.initState();
     _controller = WebViewController();
     _controller.loadFlutterAsset('assets/html/support.html');
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-    ));
   }
 
   @override
@@ -32,15 +32,15 @@ class _SupportScreenState extends State<SupportScreen> {
       backgroundColor: booking_white,
       body: CustomScrollView(
         slivers: [
-          SliverAppBar(
+          SliverAppBar(toolbarHeight: 40,
             pinned: true,
             backgroundColor: Theme.of(context).primaryColorDark,
-            expandedHeight: 200,
+            expandedHeight: 180,
             leading: Container(
-              padding: EdgeInsets.fromLTRB(0, 10, 0, 0), // Adjust the top padding as needed Center(
+              padding: EdgeInsets.fromLTRB(0, 0, 0, 0), // Adjust the top padding as needed Center(
               child: IconButton(
                 onPressed: () {
-                  Navigator.of(context).pop();
+                  context.pop();
                 },
                 icon: Icon(
                   Icons.arrow_back,
@@ -73,9 +73,9 @@ class _SupportScreenState extends State<SupportScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Support & Help',
+                   AppLocalizations.of(context)!.support_Help,
                             textAlign: TextAlign.start,
-                            style: TextStyle(
+                            style: TextStyle(fontFamily: "Monserrat-Regular",
                               color: booking_white,
                               fontSize: 22 * scale,
                             ),
@@ -87,7 +87,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 },
               ),
               background: Container(
-                padding: const EdgeInsets.fromLTRB(0, 35, 0, 0),
+                padding: const EdgeInsets.fromLTRB(0, 0, 0, 0),
                 child: Image.asset(
                   'assets/images/support_bg.jpg',
                   fit: BoxFit.fill,
@@ -103,13 +103,8 @@ class _SupportScreenState extends State<SupportScreen> {
             child: Container(
               height: MediaQuery.of(context).size.height, // Set a finite height
               child: Center(
-                child: GestureDetector(
-                  onVerticalDragUpdate: (details) {
-                    // Do nothing to prevent the default vertical scrolling
-                  },
-                  child: WebViewWidget(
-                    controller: _controller,
-                  ),
+                child: WebViewWidget(
+                  controller: _controller,
                 ),
               ),
             ),
@@ -119,11 +114,4 @@ class _SupportScreenState extends State<SupportScreen> {
     );
   }
 
-  @override
-  void dispose() {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-    ));
-    super.dispose();
-  }
 }

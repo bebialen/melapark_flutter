@@ -71,7 +71,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.message),
+                content: Text(state.message),//api message
                 duration:
                 const Duration(seconds: 2), // Adjust duration as needed
               ),

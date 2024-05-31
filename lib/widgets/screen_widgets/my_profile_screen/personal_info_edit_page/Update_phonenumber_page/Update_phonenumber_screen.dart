@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_event.dart';
 import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
@@ -16,6 +15,7 @@ import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
 import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 
 
@@ -69,7 +69,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(
-          phoneHeading,
+          AppLocalizations.of(context)!.phoneHeading,/////////////////////////
           style: TextStyle(color: Theme.of(context).primaryColor),
         ),
         centerTitle: false,
@@ -92,6 +92,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               }
             },
             child: Text(
+              AppLocalizations.of(context)!.
               save,
               style: TextStyle(color: Theme.of(context).shadowColor),
             ),
@@ -105,7 +106,9 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
               GoRouter.of(context).go('/profileScreen');
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Phone number updated successfully')),
+                SnackBar(content: Text(
+                    AppLocalizations.of(context)!.
+                    phoneUpdate)),
               );
             }
             if (state is RemoteUpdatePhoneNumberValidation) {
@@ -143,7 +146,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     textAlignVertical: TextAlignVertical.center,
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
-                      labelText: phonenumber,
+                      labelText: AppLocalizations.of(context)!.phonenumber,
                       labelStyle: TextStyle(color: Theme.of(context).hintColor),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -159,6 +162,38 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                             Text(
                               "+91",
                               style: TextStyle(
+// =======
+//                             keyboardType: TextInputType.phone,
+//                             textAlign: TextAlign.start,
+//                             textAlignVertical: TextAlignVertical.center,
+//                             decoration: InputDecoration(
+//                               floatingLabelBehavior: FloatingLabelBehavior.always,
+//                               labelText: AppLocalizations.of(context)!.phonenumber,
+//                               labelStyle: TextStyle(color: Theme.of(context).hintColor),
+//                               prefixIcon: Padding(
+//                                 padding: const EdgeInsets.symmetric(horizontal: 10),
+//                                 child: Row(
+//                                   mainAxisSize: MainAxisSize.min,
+//                                   children: [
+//                                     SizedBox(
+//                                       width: 24,
+//                                       height: 24,
+//                                       child: Image.asset(AssetsConstants.indian_flag),
+//                                     ),
+//                                     const SizedBox(width: 10),
+//                                     Text(
+//                                       "+91",
+//                                       style: TextStyle(
+//                                         fontSize: 15,
+//                                         fontWeight: FontWeight.w500,
+//                                         color: Theme.of(context).primaryColor,
+//                                       ),
+//                                     )
+//                                   ],
+//                                 ),
+//                               ),
+//                               prefixStyle: TextStyle(
+// >>>>>>> 8616edf8a5a9aad3422de181a94d317f453e75a1
                                 fontSize: 15,
                                 fontWeight: FontWeight.w500,
                                 color: Theme.of(context).primaryColor,
@@ -166,6 +201,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                             )
                           ],
                         ),
+// <<<<<<< HEAD
                       ),
                       prefixStyle: TextStyle(
                         fontSize: 15,
@@ -184,6 +220,32 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                         borderRadius: BorderRadius.circular(10.0),
                         borderSide: BorderSide(color: booking_grey, width: 2.0),
                       ),
+// =======
+//                         SizedBox(height: 16.0),
+//                         CustomButton(
+//                           shape: ButtonShape.semiRounded,
+//                           color: Theme.of(context).shadowColor,
+//                           text: AppLocalizations.of(context)!.
+//                           send_Otp,
+//                           onPressed: () {
+//                             if (_formKey.currentState!.validate()) {
+//                               String phoneNumber = _phoneController.text;
+//
+//                               print('the text 2 is ${phoneNumber}');
+//                               context.read<RemoteSendOtpBloc>().add(OnChangePhone(phoneNumber));
+//                               context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
+//                               setState(() {
+//                                 _isOtpVisible = true;
+//                               });
+//                             }
+//                           },
+//                           height: 44,
+//                           textColor: booking_white,
+//                         ),
+//                         SizedBox(height: 16.0),
+//                         if (_isOtpVisible) buildContent(),
+//                       ],
+// >>>>>>> 8616edf8a5a9aad3422de181a94d317f453e75a1
                     ),
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
@@ -206,7 +268,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                 CustomButton(
                   shape: ButtonShape.semiRounded,
                   color: _buttonColor,
-                  text: send_otp,
+                  text: AppLocalizations.of(context)!.send_Otp,
                   onPressed: _buttonColor == Colors.grey
                       ? null
                       : () {
@@ -242,7 +304,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           Column(
             children: [
               Text(
-                enterOtp,
+                AppLocalizations.of(context)!.
+                verificationCodeSent,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -265,11 +328,17 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       LengthLimitingTextInputFormatter(4),
                     ],
                     validator: (value) {
-                      if (_isInvalidOtp) {
-                        return 'The OTP you entered is incorrect.';
+// <<<<<<< HEAD
+//                       if (_isInvalidOtp) {
+//                         return 'The OTP you entered is incorrect.';
+// =======
+                      if(_isInvalidOtp) {
+                        return   AppLocalizations.of(context)!.
+                        inOtp;
                       }
                       if (value == null || value.isEmpty || value.length != 4) {
-                        return 'Please enter OTP correctly';
+                        return AppLocalizations.of(context)!.
+                        entOtp;
                       }
                       return null;
                     },
@@ -280,7 +349,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     ),
                     keyboardType: TextInputType.number,
                     decoration: InputDecoration(
-                      labelText: enterOtp,
+                      labelText: AppLocalizations.of(context)!.enterOtp,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
                       ),

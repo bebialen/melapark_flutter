@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datetime_widget.dart';
@@ -117,6 +118,16 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   @override
   Widget build(BuildContext context) {
     onBuild();
+    print('timeduration widget-=-=-=-=-=-${_unitEndPriceMap.toString()}');
+    print('unitDataList-=-=-=-=-=-=${widget.unitDataList.first.unitPrice.toString()}');
+    print('price-=-=-=-=${widget.unitDataList.map((unitData) => unitData.unitEnd).toList()}');
+    setState(() {
+      _unitEndPriceMap = {
+        for (var unitData in widget.unitDataList)
+          unitData.unitEnd: unitData.unitPrice
+      };
+      _unitEnds = widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
+    });
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
@@ -203,6 +214,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                             ),
                             DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
+                                dropdownColor: Theme.of(context).cardTheme.color,
                                 value: _selectedUnitEnd,
                                 onChanged: (newValue) {
                                   setState(() {

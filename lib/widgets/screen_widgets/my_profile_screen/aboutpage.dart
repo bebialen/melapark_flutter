@@ -17,7 +17,7 @@ class AboutPage extends StatelessWidget {
           title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,
           color:Theme.of(context).appBarTheme.titleTextStyle?.color ),),
           leading: IconButton(
-            icon: Icon(Icons.arrow_back),
+            icon: Icon(Icons.arrow_back,color: booking_green,),
             onPressed: () {
               Navigator.of(context).pop();
             },
