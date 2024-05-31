@@ -14,7 +14,7 @@ class RibbonButtonOrg extends StatelessWidget {
       return Container(
        // padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
         //height: 22,
-        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: EdgeInsets.symmetric(horizontal: 24, vertical: 6),
 
         decoration: BoxDecoration(
           color: booking_green,
@@ -22,7 +22,7 @@ class RibbonButtonOrg extends StatelessWidget {
           border: Border.all(color:booking_green ),
         ),
         child: Center(
-          child: Text(AppLocalizations.of(context)!.verOrg,style: TextStyle(color: booking_white,fontSize: 16),
+          child: Text(AppLocalizations.of(context)!.verOrg,style: TextStyle(color: booking_white,fontSize: 16,fontFamily: "Segoe UI"),
             //      textAlign: TextAlign.right, // Align text to the right
           ),
         ),

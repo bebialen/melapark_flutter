@@ -12,10 +12,9 @@ class AboutPage extends StatelessWidget {
       home: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-
-          backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
           title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,
-          color:Theme.of(context).appBarTheme.titleTextStyle?.color ),),
+                                                                                  color:Theme.of(context).appBarTheme.titleTextStyle?.color, 
+                                                                                  fontFamily: "Montserrat-Regular"),),
           leading: IconButton(
             icon: Icon(Icons.arrow_back,color: booking_green,),
             onPressed: () {

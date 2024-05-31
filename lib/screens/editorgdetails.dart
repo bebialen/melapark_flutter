@@ -34,6 +34,7 @@ class EditOrgDetailsPage extends StatefulWidget {
 class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _showDelete = false;
+  bool _showSave = false;
 
   void hideDelete() {
     setState(() {
@@ -44,6 +45,10 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
   void showDelete() {
     setState(() {
       _showDelete = true;
+    });
+  } void showSave() {
+    setState(() {
+      _showSave = true;
     });
   }
 
@@ -77,7 +82,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   showDialog(
                     context: context,
                     builder: (BuildContext context) {
-                      return AlertDialog(
+                      return AlertDialog(contentPadding: EdgeInsets.fromLTRB(15, 10, 15, 20),
 
                         insetPadding: const EdgeInsets.all(30),
                         elevation: 0,
@@ -99,7 +104,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           ],
                         ),
                         surfaceTintColor: booking_white,
-                        actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 5.0), // Adjust padding to reduce space
+                        actionsPadding: EdgeInsets.symmetric(horizontal: 25.0, vertical: 5.0), // Adjust padding to reduce space
 
                         actions: <Widget>[
                           Container(
@@ -225,7 +230,8 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                         },
                         icon:  Icon(Icons.delete,color: Theme.of(context).indicatorColor,),
                       ),
-                    TextButton(
+                    if (_showSave)
+                      TextButton(
                       onPressed: () {
                         if (_formKey.currentState!.validate()) {
                           context
@@ -238,7 +244,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                         style: TextStyle(
                             color: booking_green,
                             fontFamily: 'Segoe UI',
-                            fontSize: 18),
+                            fontSize: 20),
                       ),
                     ),
                   ],
@@ -271,6 +277,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
             formKey: _formKey,
             onSelectOrg: () {
               showDelete();
+              showSave();
             },
             onDeSelectOrg: () {
               hideDelete();
@@ -286,7 +293,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
+        return AlertDialog(contentPadding: EdgeInsets.fromLTRB(30, 15, 40, 0),
           insetPadding: const EdgeInsets.all(30
           ),
           elevation: 0,
@@ -295,37 +302,36 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
           ),
           content: Text(
             AppLocalizations.of(context)!.confirmDeleteMessage,
-            style: TextStyle(fontSize: 16),
+            style: TextStyle(fontSize: 16,fontFamily: "Segoe UI"),
           ),
           surfaceTintColor: booking_white,
           actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 5.0),
           actions: <Widget>[
-            Container(
-              height: 35,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  TextButton(
-                    onPressed: () {
-                      context.pop();
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.no,
-                      style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
-                    ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                TextButton(
+                  onPressed: () {
+                    context.pop();
+                  },
+                  child: Text(
+                    AppLocalizations.of(context)!.no,
+                    style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      context.pop();
-                      _context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
-                    },
+                ),
+                TextButton(
+                  onPressed: () {
+                    context.pop();
+                    _context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
+                  },
+                  child: Container(width: 30,
                     child: Text(
                       AppLocalizations.of(context)!.yes,
                       style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         );

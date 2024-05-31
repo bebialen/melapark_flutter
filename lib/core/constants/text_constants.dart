@@ -316,4 +316,4 @@ const send_Otp = "Send OTP";
 const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
 //ribbonbuttonOrg
-const verOrg="Verified Organization";
+const verOrg="Verified organization!";
