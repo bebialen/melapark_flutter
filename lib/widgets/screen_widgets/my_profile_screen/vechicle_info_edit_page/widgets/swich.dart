@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../../core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -7,34 +6,43 @@ class SwitchExample extends StatefulWidget {
   final bool defaultValue;
   final Function(bool) onChanged;
 
-  const SwitchExample(
-      {Key? key, required this.defaultValue, required this.onChanged})
-      : super(key: key);
+  const SwitchExample({Key? key, required this.defaultValue, required this.onChanged}) : super(key: key);
+
   @override
   State<SwitchExample> createState() => _SwitchExampleState();
 }
 
 class _SwitchExampleState extends State<SwitchExample> {
-  late bool _switchValue;
+  late bool switchValue;
 
   @override
   void initState() {
     super.initState();
-    // Initialize the switch value with the default value
+    switchValue = widget.defaultValue; // Initialize the switch value with the default value
   }
 
   @override
+  void didUpdateWidget(covariant SwitchExample oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.defaultValue != oldWidget.defaultValue) {
+      switchValue = widget.defaultValue; // Update switchValue if defaultValue has changed
+    }
+  }
+
+
+  @override
   Widget build(BuildContext context) {
+
     return Switch(
 
-      value: widget.defaultValue,
-      activeColor: green,
+      value: switchValue,
+      activeColor: green, // You need to define green in your Ui_Colors.dart file
       onChanged: (bool value) {
-        widget.onChanged(value); // Pass the new value to the callback
+        print(value);
         setState(() {
-          // Update the switch value when it's toggled
-          _switchValue = value;
+          switchValue = value; // Update the switch value when it's toggled
         });
+        widget.onChanged(value); // Pass the new value to the callback
       },
     );
   }
