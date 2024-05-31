@@ -79,7 +79,7 @@ class ProfilePage extends StatelessWidget {
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             surfaceTintColor: booking_white,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(0, 25, 0, 0),
+              padding: const EdgeInsets.fromLTRB(0, 30, 0, 0),
               children: [
                 ListTile(
                   leading: Image.asset(

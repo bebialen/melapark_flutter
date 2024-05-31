@@ -211,7 +211,7 @@
 "send_Otp" :"Send OTP",
 "phoneUpdate" :"Phone number updated successfully",
 "upload":"Uploading..",
-"verOrg":"Verified Organization",
+"verOrg":"Verified Organization!",
 "parkingSlot":"Parkingslot will be assigned at",
 "gate":"gate",
 "vehicleNotApplicable":"This vehicle type is not allowed to park",
