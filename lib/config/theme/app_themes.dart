@@ -10,7 +10,8 @@ class AppTheme {
       //background
 
       bottomAppBarTheme: BottomAppBarTheme(
-          color: backgroundLight
+        color: backgroundBlack,
+        shadowColor: Colors.white,
       ),
       //primary colors
       primaryColorDark:primaryColorLight ,
@@ -70,17 +71,22 @@ class AppTheme {
       scaffoldBackgroundColor: backgroundBlack,
 
       bottomAppBarTheme: BottomAppBarTheme(
-        color: backgroundBlack
+        color: backgroundBlack,
+            shadowColor: Colors.white,
       ),
+
+
       //primary colors
       primaryColorDark:primaryColor ,
       indicatorColor: secondaryColor,
+
       //text colors
       primaryColor: primaryTextColor,
       secondaryHeaderColor: secondaryTextColor,
       cardColor: listTrailingTextColor,
       hintColor: hintTextColor,
       dividerColor: buttonTextColor,
+
       //button colors
       splashColor: primaryButtonColor,
       shadowColor: secondaryButtonColor,
@@ -108,9 +114,7 @@ class AppTheme {
 
       ),
 
-      // drawerTheme: DrawerThemeData(
-      //   backgroundColor:
-      // )
+
 
 
 

@@ -120,10 +120,12 @@ class _ChangeVehicleDetailsWidgetState
                         textColor:
                             Theme.of(context as BuildContext).primaryColor,
                         shape: GFButtonShape.pills,
-                        type: GFButtonType.outline,
+                        type: GFButtonType.solid,
+                        borderShape: StadiumBorder(side: BorderSide(color: Theme.of(context).splashColor)),
+
                         color: selectedVehicleIndex == index
                             ? green
-                            : booking_grey, // Change color based on selection
+                            : Theme.of(context).scaffoldBackgroundColor, // Change color based on selection
                       ),
                     ],
                   ),
