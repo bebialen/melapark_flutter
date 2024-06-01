@@ -244,13 +244,16 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         } else
                         if (state.bookingExtendStartedApiResponse?.logCode ==
                             5062) {
-                          bookingExtendStartedDialog(
-                              AppLocalizations.of(context)!.bookingDuplicate);
+                          bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingDuplicate);
+                          setState(() {
+                            isAlertboxOpened=false;
+                          });
                         } else
-                        if (state.bookingExtendStartedApiResponse?.logCode ==
-                            5063) {
-                          bookingExtendStartedDialog(
-                              AppLocalizations.of(context)!.parkingFull);
+                        if (state.bookingExtendStartedApiResponse?.logCode == 5063) {
+                          bookingExtendStartedDialog(AppLocalizations.of(context)!.parkingFull);
+                          setState(() {
+                            isAlertboxOpened=false;
+                          });
                         }
                       }
                     },
@@ -260,12 +263,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                     listener: (context, state) {
                       if (state is BookingExtendConfirmDone) {
                         print("navigate to ticket");
-                        context.pushNamed(RouterPath.ticketPage,
-                            queryParameters: {"bookingId": widget.bookingId});
-                        WidgetsBinding.instance?.addPostFrameCallback((
-                            _) async {
-                          showBottomDialog(context,
-                              AppLocalizations.of(context)!.parkingSuccess);
+                        context.pushNamed(RouterPath.ticketPage, queryParameters: {"bookingId": widget.bookingId});
+                        WidgetsBinding.instance?.addPostFrameCallback((_) async {
+                          showBottomDialog(context, AppLocalizations.of(context)!.parkingSuccess);
                         });
                       } else {
                         if (state is BookingConfirmError) {}
@@ -457,7 +457,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
             onPressed: () {
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
               setState(() {
-                _isButtonDisabled = false;
                 isAlertboxOpened = false;
               });
               print(
@@ -706,9 +705,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   }
 
   void bookingExtendStartedDialog(String BookingMessage) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -771,11 +768,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
           ),
         );
       },
-    ).then((_) {
-      setState(() {
-        isAlertboxOpened = false;
-      });
-    });
+    );
   }
 }
 
