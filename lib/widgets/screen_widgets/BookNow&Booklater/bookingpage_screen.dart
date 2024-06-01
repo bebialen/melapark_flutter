@@ -231,8 +231,7 @@ class _BookingPageState extends State<BookingPage>
                     BlocListener<BookingStartedBloc, BookingStartedState>(
                       listener: (context, state) async {
                         if (state is BookingStartedError) {
-                          print(
-                              'in BookingStartedError --------------${state.bookingStartedApiResponse?.bookingStartedData}');
+                          bookingDialog(AppLocalizations.of(context)!.conCheck);
                         }
                         if (state is BookingStartedLoading) {
                           Icons.refresh;
@@ -269,10 +268,10 @@ class _BookingPageState extends State<BookingPage>
                           print("navigate to ticket");
 
                           context.pushNamed(RouterPath.ticketPage, queryParameters: {"bookingId": bookingid},extra: {'showDialogText':true});
-                          // WidgetsBinding.instance?.addPostFrameCallback((_) async {
-                          //   showBottomDialog2(context);
-                          //   parkingSlotdialogBox(context,   AppLocalizations.of(context)!.parkingSlot,   AppLocalizations.of(context)!.gate);
-                          // });
+                          WidgetsBinding.instance?.addPostFrameCallback((_) async {
+                            showBottomDialog2(context);
+                            parkingSlotdialogBox(context,   AppLocalizations.of(context)!.parkingSlot, widget.parkingSpaceName  ,AppLocalizations.of(context)!.gate);
+                          });
 
                         } else {
                           if (state is BookingConfirmError) {}
@@ -533,7 +532,6 @@ class _BookingPageState extends State<BookingPage>
 
   Future showBottomSheet(BuildContext context,
       void Function(int paymentid, String? bookingid) handleStartedPayment) {
-
     return showModalBottomSheet(
       context: context,
       builder: (BuildContext bottomSheetContext) {
@@ -738,7 +736,6 @@ class _BookingPageState extends State<BookingPage>
 
   void bookingDialog(String message) {
     showDialog(
-
       context: context,
       builder: (BuildContext context) {
         Future.delayed(Duration(milliseconds: 200), () {
@@ -870,6 +867,117 @@ class _BookingPageState extends State<BookingPage>
     );
   }
 
+  void parkingSlotdialogBox(BuildContext context, String message,parkingSpaceName ,String message2) {
+    setState(() {
+      isAlertboxOpened=true;
+    });
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Theme.of(context).dialogBackgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          message + ' ' + parkingSpaceName+" "+message2,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                        setState(() {
+                          isAlertboxOpened=false;
+                        });
+                      },
+                      child:  Text(
+                        AppLocalizations.of(context)!.
+                        ok,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+  void showBottomDialog2(BuildContext context) {
+    setState(() {
+      isAlertboxOpened=true;
+    });
+    final snackBar = SnackBar(
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context)!.parkingSuccess,
+              style: TextStyle(
+                color: Theme.of(context).dialogBackgroundColor,
+                fontSize: 13,
+              ),
+              textAlign: TextAlign.start,
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              setState(() {
+                isAlertboxOpened=false;
+              });
+            },
+            child: Text(
+              AppLocalizations.of(context)!.close,
+              style: const TextStyle(color: green_light, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: booking_grey500,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
+      margin: EdgeInsets.only(left: 10, right: 10),
+    );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  }
 
 }
 

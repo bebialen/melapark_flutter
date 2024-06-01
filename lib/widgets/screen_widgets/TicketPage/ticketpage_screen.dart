@@ -19,15 +19,12 @@ class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
   final bool isExtend;
-  final bool showDialogText;
-
 
   const TicketPageScreen({
     Key? key,
     required this.bookingId,
     required this.isCancelled,
     required this.isExtend,
-    required this.showDialogText,
   }) : super(key: key);
 
   @override
@@ -36,7 +33,6 @@ class TicketPageScreen extends StatefulWidget {
 
 class _TicketPageScreenState extends State<TicketPageScreen> {
   late MyBookingDetailBloc _bookingDetailBloc;
-  bool showTicket=false;
 
   @override
   void initState() {
@@ -71,7 +67,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: PopScope(
           canPop: false,
           onPopInvoked: (bool didPop) async {
-              context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+            context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
           },
           child: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
             listener: (context, state) {
@@ -83,11 +79,12 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               }
               if (state is MyBookingDetailDone) {
                 print(_bookingDetailBloc.state.getMyBookingDetailApiResponse
-                        ?.myBookingDetails[0].bookingStatus ==
+                    ?.myBookingDetails[0].bookingStatus ==
                     'Reserved');
                 return FutureBuilder<Widget>(
                   future: showTicketWidget(context, state),
-                  builder: (BuildContext context, AsyncSnapshot<Widget> snapshot) {
+                  builder:
+                      (BuildContext context, AsyncSnapshot<Widget> snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
                     } else if (snapshot.hasError) {
@@ -106,7 +103,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           ),
         ),
         bottomNavigationBar:
-            BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
+        BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
           builder: (context, state) {
             if (state is MyBookingDetailDone) {
               final bookingStatus = state.getMyBookingDetailApiResponse
@@ -131,8 +128,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
         : null;
 
-    // Create the TicketLayoutWidget
-    Widget ticketLayoutWidget = TicketLayoutWidget(
+    return TicketLayoutWidget(
       isActive: bookingDetail!.isActive ?? 0,
       cancel: bookingDetail.cancel ?? 0,
       cancelFee: bookingDetail.cancelFee ?? 0,
@@ -156,119 +152,5 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
       extendedAmount: bookingDetail?.extendAmount ?? 0,
     );
-
-    // Show the parkingSlotdialogBox after TicketLayoutWidget is rendered
-
-    print('widget.showDialogText-----${widget.showDialogText}');
-    if (widget.showDialogText == true) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        parkingSlotdialogBox(context, AppLocalizations.of(context)!.parkingSlot, bookingDetail.parkingLotName.toString(), AppLocalizations.of(context)!.gate,);
-        showBottomDialog2(context);
-      });
-    }
-
-    return ticketLayoutWidget;
   }
-
-
-  void parkingSlotdialogBox(BuildContext context, String message,parkingSpaceName ,String message2) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          backgroundColor: Theme.of(context).dialogBackgroundColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-                0), // Set border radius to 0 for square edges
-          ),
-          child: Container(
-            decoration:
-            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(
-                      top: 20.0, left: 20, right: 20, bottom: 5),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: Text(
-                          message + ' ' + parkingSpaceName+" "+message2,
-                          textAlign: TextAlign.start,
-                          style: const TextStyle(
-                              color: booking_grey500,
-                              fontFamily: 'Segoe UI',
-                              fontSize: 14,
-                              fontWeight: FontWeight.w500),
-                          maxLines: 3, // Set the maximum number of lines
-                          softWrap: true, // Allow text to wrap
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    // Add space between text and button
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop(); // Close the dialog
-                      },
-                      child:  Text(
-                        AppLocalizations.of(context)!.
-                        ok,
-                        textAlign: TextAlign.end,
-                        style: TextStyle(color: booking_green),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
-  void showBottomDialog2(BuildContext context) {
-    final snackBar = SnackBar(
-      content: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              AppLocalizations.of(context)!.parkingSuccess,
-              style: TextStyle(
-                color: Theme.of(context).dialogBackgroundColor,
-                fontSize: 13,
-              ),
-              textAlign: TextAlign.start,
-            ),
-          ),
-          TextButton(
-            onPressed: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            },
-            child: Text(
-              AppLocalizations.of(context)!.close,
-              style: const TextStyle(color: green_light, fontSize: 12),
-            ),
-          ),
-        ],
-      ),
-      backgroundColor: booking_grey500,
-      behavior: SnackBarBehavior.floating,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(4),
-      ),
-      margin: EdgeInsets.only(left: 10, right: 10),
-    );
-
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  }
-
 }

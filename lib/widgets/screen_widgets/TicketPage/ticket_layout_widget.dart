@@ -137,7 +137,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
     dateString = "$dateString, $currentYear";
-    DateFormat format = DateFormat("MMMM d, hh:mm a, y");
+    DateFormat format = DateFormat("MMM d, hh:mm a, y");
     DateTime dateTime = format.parse(dateString);
     return dateTime;
   }
