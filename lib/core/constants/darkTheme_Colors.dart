@@ -62,6 +62,6 @@ Color successColor = Color(0xFF388E3C);
 Color warningColor = Color(0xFFFFA000);
 
 // Card color
-const Color cardColor = Color(0xFF283946);
+const Color? cardColor = Color(0xFF283946);
 
 

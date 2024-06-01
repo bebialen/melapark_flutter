@@ -58,14 +58,7 @@ class PersonalInfoCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.perInfo),
-// =======
-//                 mainAxisAlignment:
-//                     MainAxisAlignment.spaceBetween, //Adjust alignment as needed
-//                 children: <Widget>[
-//                   Text(
-//                     AppLocalizations.of(context)!.perInfo,
-//                   ),
-// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
+
                 ],
               ),
             ),
@@ -81,7 +74,8 @@ class PersonalInfoCard extends StatelessWidget {
                 ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    backgroundImage: NetworkImage(profileImage),
+                    foregroundImage:NetworkImage(profileImage) ,
+                    backgroundImage:AssetImage('assets/images/user_propic.png') ,
                     backgroundColor: avt, // Load image from network
                   ),
                   title: Text(

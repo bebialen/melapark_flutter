@@ -39,7 +39,10 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         CircleAvatar(
-          backgroundImage: image.contains("http")
+          backgroundImage:AssetImage('assets/images/user_propic.png'),
+          // foregroundImage: image.contains("http") ? NetworkImage(image) : FileImage(File(image)) as ImageProvider,
+          // backgroundImage: AssetImage('assets/images/user_propic.png') , // Use NetworkImage to load the image from a URL
+          foregroundImage: image.contains("http")
               ? NetworkImage(image)
               : FileImage(File(image))
                   as ImageProvider, // Use NetworkImage to load the image from a URL
