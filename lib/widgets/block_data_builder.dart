@@ -112,11 +112,8 @@ class ParkingSpaceList extends StatelessWidget {
                   if (organizations?[index].displaytag == 'Employee only') {
                     print(orgState
                         .getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
-                    if (orgState.getOrgDetailsApiResponse?.orgDetails
-                                .firstOrNull?.orgid ==
-                            organizations?[index].id &&
-                        orgState
-                            .getOrgDetailsApiResponse!.orgDetails.isNotEmpty) {
+                    if (orgState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid == organizations?[index].id &&
+                        orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty && orgState.getOrgDetailsApiResponse?.orgDetails.first.status==1) {
                       print('im here in if');
                       navigateToInsideParkingSpaceScreen(
                         context,

@@ -76,6 +76,7 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.cancelFee,
     required this.cancelTime,
     required this.isExtended,
+
   });
 
   @override
@@ -113,6 +114,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     _initializeProperties();
     _calculateCancelFlagMenu();
 
+
   }
 
 
@@ -135,7 +137,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   DateTime stringToDateTime(String dateString) {
     int currentYear = DateTime.now().year;
     dateString = "$dateString, $currentYear";
-    DateFormat format = DateFormat("MMMM d, hh:mm a, y");
+    DateFormat format = DateFormat("MMM d, hh:mm a, y");
     DateTime dateTime = format.parse(dateString);
     return dateTime;
   }
@@ -191,9 +193,11 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         oldWidget.cancelFee != widget.cancelFee ||
         oldWidget.isExtended != widget.isExtended) {
       _initializeProperties();
-      setState(() {
-              });
+
     }
+
+
+
   }
   @override
   Widget build(BuildContext context) {
@@ -203,7 +207,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                 padding: EdgeInsets.all(10),
                 child: Center(
                   child: ClipPath(
-                    clipper: DolDurmaClipper(holeRadius: 30, bottom: 165),
+                    clipper: DolDurmaClipper(holeRadius: 30, bottom: widget.isExtended == 1 ? 215 : 165),
                     child: Card(
                       child: Padding(
                         padding: const EdgeInsets.all(1),
@@ -909,5 +913,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       },
     );
   }
+
+
 }
 
