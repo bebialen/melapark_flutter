@@ -29,11 +29,13 @@ import '../blocks/parkingspace/remote_parkingspace_state.dart';
 import '../core/constants/Ui_Colors.dart';
 import '../core/constants/text_constants.dart';
 import '../injection_container.dart';
+import '../screens/google_map_screen.dart';
 import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BlockDataBuilder extends StatefulWidget {
-  const BlockDataBuilder({Key? key}) : super(key: key);
+  final bool showMap;
+  const BlockDataBuilder({Key? key, required this.showMap}) : super(key: key);
 
   @override
   _BlockDataBuilderState createState() => _BlockDataBuilderState();
@@ -65,10 +67,16 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               if (state is RemoteParkingspaceDone) {
                 return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                   builder: (context, locationState) {
-                    return ParkingSpaceList(
-                        organizations: state.parkingspaces?.organizations,
-                        latitude: locationState.latitude.toString(),
-                        longitude: locationState.longitude.toString());
+
+                    if(widget.showMap == true){
+                      return MapScreen();
+                    }else{
+                      return ParkingSpaceList(
+                          organizations: state.parkingspaces?.organizations,
+                          latitude: locationState.latitude.toString(),
+                          longitude: locationState.longitude.toString());
+                    }
+
                   },
                 );
               }

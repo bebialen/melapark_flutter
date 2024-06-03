@@ -11,6 +11,8 @@ import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/location/location_services_state.dart';
 import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
+import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
+import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
@@ -22,6 +24,8 @@ import 'package:http/http.dart' as http;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+
+import '../blocks/parkingspace/remote_parkingspace_event.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({Key? key}) : super(key: key);
@@ -236,9 +240,8 @@ class _MapScreenState extends State<MapScreen> {
                 listener: (context, state) {
               if (state is LocationLoaded) {
                 _currentLocation = LatLng(state.latitude!, state.longitude!);
-                context.read<RemoteGetParkingsListMapBloc>().add(
-                    GetParkingsListMap(state.latitude.toString(),
-                        state.longitude.toString(), 'map'));
+                context.read<RemoteGetParkingsListMapBloc>().add(GetParkingsListMap(state.latitude.toString(), state.longitude.toString(), 'map'));
+                context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(state.latitude.toString(), state.longitude.toString()));
               }
             }),
             BlocListener<RemoteGetParkingsListMapBloc,
@@ -252,7 +255,8 @@ class _MapScreenState extends State<MapScreen> {
                       .getParkingsListApiResponse!.parkingSpaces);
                 }
               }
-            })
+            }),
+
           ],
           child: Scaffold(
             body: (state is LocationLoaded)
@@ -279,27 +283,29 @@ class _MapScreenState extends State<MapScreen> {
                           markers: _markers,
                         ),
                       ),
-                      BlocBuilder<MapSwitchBloc, bool>(
-                        builder: (context, isMapVisible) {
-                          return Positioned(
-                            top: 40,
-                            right: 4,
-                            child: Row(
-                              children: [
-                                 Text(AppLocalizations.of(context)!.list),
-                                SwitchExample(
-                                  defaultValue: isMapVisible,
-                                  onChanged: (value) {
-                                    context
-                                        .read<MapSwitchBloc>()
-                                        .add(SwitchEvent.Toggle);
-                                  },
-                                )
-                              ],
-                            ),
-                          );
-                        },
-                      ),
+                      // BlocBuilder<MapSwitchBloc, bool>(
+                      //   builder: (context, isMapVisible) {
+                      //     return Positioned(
+                      //       top: 40,
+                      //       right: 4,
+                      //       child: Row(
+                      //         children: [
+                      //            Text(AppLocalizations.of(context)!.list),
+                      //           SwitchExample(
+                      //             defaultValue: isMapVisible,
+                      //             onChanged: (value) {
+                      //               context
+                      //                   .read<MapSwitchBloc>()
+                      //                   .add(SwitchEvent.Toggle);
+                      //             },
+                      //           )
+                      //         ],
+                      //       ),
+                      //     );
+                      //   },
+                      // ),
+
+
                       if (_isCarouselVisible && _places.isNotEmpty)
                         Positioned(
                           bottom: 16,
@@ -321,18 +327,15 @@ class _MapScreenState extends State<MapScreen> {
                               var place = _places[index];
                               print("###########");
                               print(place.image);
+                              
                               return SizedBox(
                                 width: MediaQuery.of(context).size.width - 32,
                                 child: Card(
                                   child: Row(
                                     children: [
-                                      if (place.image
-                                          .isNotEmpty) // Only show if image URL is available
+                                      if (place.image.isNotEmpty) // Only show if image URL is available
                                         Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.4, // Adjust as needed
+                                          width: MediaQuery.of(context).size.width * 0.4, // Adjust as needed
                                           height: double.infinity,
                                           decoration: BoxDecoration(
                                             borderRadius:
@@ -409,18 +412,8 @@ class _MapScreenState extends State<MapScreen> {
                                               ),
                                               onPressed: () {
                                                 final parkingSpace = place;
-                                                if (parkingSpace.availability !=
-                                                    0) {
-                                                  context.pushNamed(
-                                                      RouterPath.bookingPage,
-                                                      queryParameters: {
-                                                        "parkingSpaceId":
-                                                            place.id,
-                                                        "parkingSpaceName":
-                                                            place.name,
-                                                        "vehicleType":
-                                                            place.vehicleType
-                                                      });
+                                                if (parkingSpace.availability != 0) {
+                                                  context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType});
                                                 } else {
                                                   showBottomDialog(context);
                                                 }

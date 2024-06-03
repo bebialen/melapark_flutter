@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -71,6 +73,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   int? paymentid;
   final Razorpay _razorpay = Razorpay();
   late AnimationController _controller;
+  late ScaffoldMessengerState _scaffoldMessengerState;
+  late Timer _timer;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -84,6 +88,12 @@ class _BookingExtendPageState extends State<BookingExtendPage>
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scaffoldMessengerState = ScaffoldMessenger.of(context);
   }
 
   void onBooking(BuildContext context) async {
@@ -256,8 +266,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             queryParameters: {"bookingId": widget.bookingId});
                         WidgetsBinding.instance
                             ?.addPostFrameCallback((_) async {
-                          showBottomDialog(context,
-                              AppLocalizations.of(context)!.parkingSuccess);
+                          showBottomDialog(context, AppLocalizations.of(context)!.parkingSuccess);
                         });
                       } else {
                         if (state is BookingConfirmError) {}
@@ -427,10 +436,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     );
   }
 
-  void showBottomDialog(BuildContext context, String message) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
+  void showBottomDialog(BuildContext context,String message) {
+
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -438,18 +445,16 @@ class _BookingExtendPageState extends State<BookingExtendPage>
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: booking_white, fontSize: 13),
-              textAlign: TextAlign.start,
+              style: TextStyle(
+                color: Theme.of(context).dialogBackgroundColor,
+                fontSize: 13,
+              ),
+              textAlign: TextAlign.center,
             ),
           ),
           TextButton(
             onPressed: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              setState(() {
-                isAlertboxOpened = false;
-              });
-              print(
-                  '_isButtonDisabled in showbottomdialog------${_isButtonDisabled}');
+              _scaffoldMessengerState.hideCurrentSnackBar();
             },
             child: Text(
               AppLocalizations.of(context)!.close,
@@ -463,10 +468,15 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
-      margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      margin: EdgeInsets.only(left: 6, right: 6),
     );
 
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    _scaffoldMessengerState.showSnackBar(snackBar);
+
+    // Set a timer to hide the SnackBar after a specified duration
+    _timer = Timer(Duration(seconds: 3), () {
+      _scaffoldMessengerState.hideCurrentSnackBar();
+    });
   }
 
   void confirmPay(BuildContext context) {
