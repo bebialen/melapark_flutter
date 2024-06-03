@@ -14,7 +14,6 @@ import 'customBottom_TicketPageBar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
@@ -67,7 +66,11 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: PopScope(
           canPop: false,
           onPopInvoked: (bool didPop) async {
-            context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+            while (context.canPop()) {
+              context.pop();
+            }
+            context.pushReplacementNamed(RouterPath.home,
+                extra: {"initialScreenIndex": 1});
           },
           child: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
             listener: (context, state) {
@@ -79,7 +82,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
               }
               if (state is MyBookingDetailDone) {
                 print(_bookingDetailBloc.state.getMyBookingDetailApiResponse
-                    ?.myBookingDetails[0].bookingStatus ==
+                        ?.myBookingDetails[0].bookingStatus ==
                     'Reserved');
                 return FutureBuilder<Widget>(
                   future: showTicketWidget(context, state),
@@ -103,7 +106,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           ),
         ),
         bottomNavigationBar:
-        BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
+            BlocBuilder<MyBookingDetailBloc, MyBookingDetailState>(
           builder: (context, state) {
             if (state is MyBookingDetailDone) {
               final bookingStatus = state.getMyBookingDetailApiResponse
@@ -124,9 +127,9 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
   Future<Widget> showTicketWidget(
       BuildContext context, MyBookingDetailState state) async {
     final bookingDetail =
-    state.getMyBookingDetailApiResponse!.myBookingDetails.isNotEmpty
-        ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
-        : null;
+        state.getMyBookingDetailApiResponse!.myBookingDetails.isNotEmpty
+            ? state.getMyBookingDetailApiResponse!.myBookingDetails[0]
+            : null;
 
     return TicketLayoutWidget(
       isActive: bookingDetail!.isActive ?? 0,
