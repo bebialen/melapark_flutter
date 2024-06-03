@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -73,6 +75,8 @@ class _BookingPageState extends State<BookingPage>
   bool isExtend = false;
   List<String> satisfiedVehicleTypes = [];
   List<String> vehicleType = [];
+  late ScaffoldMessengerState _scaffoldMessengerState;
+  late Timer _timer;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -86,6 +90,12 @@ class _BookingPageState extends State<BookingPage>
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scaffoldMessengerState = ScaffoldMessenger.of(context);
   }
 
   void onBooking(BuildContext context) async {
@@ -962,9 +972,7 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void showBottomDialog2(BuildContext context) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
+
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -976,19 +984,16 @@ class _BookingPageState extends State<BookingPage>
                 color: Theme.of(context).dialogBackgroundColor,
                 fontSize: 13,
               ),
-              textAlign: TextAlign.start,
+              textAlign: TextAlign.center,
             ),
           ),
           TextButton(
             onPressed: () {
-              ScaffoldMessenger.of(context).hideCurrentSnackBar();
-              setState(() {
-                isAlertboxOpened = false;
-              });
+              _scaffoldMessengerState.hideCurrentSnackBar();
             },
             child: Text(
               AppLocalizations.of(context)!.close,
-              style: const TextStyle(color: green_light, fontSize: 12),
+              style: TextStyle(color: green_light, fontSize: 12),
             ),
           ),
         ],
@@ -998,10 +1003,15 @@ class _BookingPageState extends State<BookingPage>
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
-      margin: EdgeInsets.only(left: 10, right: 10),
+      margin: EdgeInsets.only(left: 6, right: 6),
     );
 
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    _scaffoldMessengerState.showSnackBar(snackBar);
+
+    // Set a timer to hide the SnackBar after a specified duration
+    _timer = Timer(Duration(seconds: 3), () {
+      _scaffoldMessengerState.hideCurrentSnackBar();
+    });
   }
 }
 

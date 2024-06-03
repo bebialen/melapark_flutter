@@ -112,6 +112,40 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         ],
       ),
 
+      // GoRoute(
+      //   path: RouterPath.home,
+      //   name: RouterPath.home,
+      //   builder: (context, state) => BlocBuilder<MapSwitchBloc, bool>(
+      //     builder: (context, showmap) {
+      //       final extraData = state.extra as Map<String, dynamic>?;
+      //       final initialScreenIndex = extraData?['initialScreenIndex'] ?? 0;
+      //       print("########${initialScreenIndex}");
+      //       return BlocProvider(
+      //           create: (_) => LocationServiceBloc()
+      //             ..add(RequestLocationPermission())
+      //             ..add(EnableLocationService()),
+      //           child: showmap
+      //               ? const MapScreen()
+      //               : DefaultTabController(
+      //             length: 4,
+      //             child: Home(
+      //               initialIndex: initialScreenIndex,
+      //             ),
+      //             initialIndex: initialScreenIndex,
+      //           ));
+      //       // if (showmap) {
+      //       //   return MapScreen();
+      //       // } else {
+      //       //   return const DefaultTabController(
+      //       //     length: 4, // The number of tabs
+      //       //     child: Home(),
+      //       //   );
+      //       // }
+      //     },
+      //   ),
+      // ),
+
+
       GoRoute(
         path: RouterPath.home,
         name: RouterPath.home,
@@ -124,11 +158,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
                 create: (_) => LocationServiceBloc()
                   ..add(RequestLocationPermission())
                   ..add(EnableLocationService()),
-                child: showmap
-                    ? const MapScreen()
-                    : DefaultTabController(
+                child: DefaultTabController(
                   length: 4,
                   child: Home(
+                    showMap: showmap,
                     initialIndex: initialScreenIndex,
                   ),
                   initialIndex: initialScreenIndex,
@@ -144,6 +177,7 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           },
         ),
       ),
+
       GoRoute(
           path: RouterPath.editProfile,
           name: RouterPath.editProfile,
