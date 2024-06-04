@@ -9,15 +9,12 @@ import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/getparkingslist_model.dart' as ParkingsListResponse;
 import 'package:winpark/models/booking_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
-import '../../blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import '../../core/constants/router_constants.dart';
 
-// int selectedIndex = 0;
 
 CarouselController carouselController = CarouselController();
 
@@ -199,7 +196,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   Text(
                                     AppLocalizations.of(context)!.vat,
                                     overflow: TextOverflow.clip,
-                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                    style: const TextStyle(fontWeight: FontWeight.bold,fontFamily: "Segoe UI" ),
                                   ),
                                 ],
                               ),
@@ -437,6 +434,15 @@ print(xOffset);
                   child: Text(AppLocalizations.of(context)!.noProfile));
             },
           ),
+          // SliverToBoxAdapter(child: SizedBox(height: 10,),),
+
+          SliverToBoxAdapter(child:Center(
+
+              child: Container(
+                padding: EdgeInsets.fromLTRB(0, 10, 0,0),
+
+                  child: Text("Select parking space for parking your vehicle",
+                    style: TextStyle(color:Theme.of(context).secondaryHeaderColor,fontFamily: "Montserrat-Regular", fontSize: 13),))),),
           BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
             builder: (_, state) {
               if (state is RemoteGetParkingsListLoading) {
@@ -520,15 +526,19 @@ print(xOffset);
                                     SizedBox(width: 10,),
 
 
+
+
                                     Expanded(
                                       child: Text(
                                         parkingSpace.parkingSpaceName ?? "",
+
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         textAlign: TextAlign.start,
                                         style: TextStyle(
                                           color: Theme.of(context).primaryColor,
                                           fontWeight: FontWeight.bold,
+                                          fontFamily: "Segoe UI",
                                           fontSize: 12,
                                         ),
                                       ),

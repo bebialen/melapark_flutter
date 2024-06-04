@@ -159,9 +159,7 @@ class _ChangeVehicleDetailsWidgetState
                 widget.onDeselectVehicle();
                 widget.onSelectVehicleSave();
 
-                context
-                    .read<RemoteSaveVehicleDetailsBloc>()
-                    .add(OnChangeSaveId(0));
+                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
                 setState(() {
                   initialControllerText1 = '';
                   initialControllerText2 = '';
@@ -172,10 +170,7 @@ class _ChangeVehicleDetailsWidgetState
               },
               icon: const Icon(Icons.add),
             ),
-            Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI',
-                fontSize: 14),)
-
-            ///
+            Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14),)
           ],
         ),
         if (showBottomWidget) buildBottomWidget(saveVehDetailsBloc),

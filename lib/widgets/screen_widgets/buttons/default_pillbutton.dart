@@ -20,7 +20,7 @@ class DefaultPillButton extends StatelessWidget {
       ),
       child: Text(
         AppLocalizations.of(context)!.defaultpill,
-        style: TextStyle(color: booking_white),
+        style: TextStyle(color: booking_white,fontFamily: "Segoe UI"),
       ),
     );
     onTap:

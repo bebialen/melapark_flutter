@@ -245,7 +245,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           ),
           content: Text('Are you sure you want to delete this vehicle?', style: TextStyle(fontSize: 17,
             fontFamily: "Segoe UI",),),
-          surfaceTintColor: booking_white,
+          surfaceTintColor: Theme.of(context).unselectedWidgetColor,
           actions: <Widget>[
             TextButton(
               onPressed: () {

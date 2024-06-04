@@ -24,37 +24,29 @@ class PersonalInfoCard extends StatelessWidget {
     required this.email,
     required this.phone,
   }) : super(key: key);
-// =======
-//   const PersonalInfoCard(
-//       {Key? key,
-//       required this.profileImage,
-//       required this.profileName,
-//       required this.email,
-//       required this.phone})
-//       : super(key: key);
-// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
+
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: Card(
+        surfaceTintColor: Theme.of(context).cardTheme.color,
         elevation: 2,
         color: Theme.of(context).cardTheme.color,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15), // Adjust the radius here
-        ),
+        // shape: RoundedRectangleBorder(
+        //   borderRadius: BorderRadius.circular(15), // Adjust the radius here
+        // ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(15), // Match the radius here
-                ),
-              ),
+              // decoration: BoxDecoration(
+              //   borderRadius: BorderRadius.vertical(
+              //     top: Radius.circular(15), // Match the radius here
+              //   ),
+              // ),
               child: Row(
-// <<<<<<< HEAD
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.perInfo),
@@ -97,27 +89,7 @@ class PersonalInfoCard extends StatelessWidget {
                         phone,
                         style: TextStyle(color: Theme.of(context).secondaryHeaderColor),
                       ),
-// =======
-//                   ),
-//                   title: Text(
-//                     profileName,
-//                     style: TextStyle(
-//                         fontWeight: FontWeight.bold,
-//                         color: Theme.of(context).primaryColor),
-//                   ),
-//                   subtitle: Column(
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: [
-//                       Text(email,
-//                           style: TextStyle(
-//                               color: Theme.of(context).secondaryHeaderColor)),
-//                       SizedBox(
-//                         height: 3,
-//                       ),
-//                       Text(phone,
-//                           style: TextStyle(
-//                               color: Theme.of(context).secondaryHeaderColor))
-// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
+
                     ],
                   ),
                   trailing: Padding(
@@ -141,6 +113,8 @@ class PersonalInfoCard extends StatelessWidget {
 
                         },
                         style: ElevatedButton.styleFrom(
+                          surfaceTintColor:Theme.of(context).cardTheme.color,
+
                           backgroundColor: Theme.of(context).cardTheme.color,
                           padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                           shape: RoundedRectangleBorder(

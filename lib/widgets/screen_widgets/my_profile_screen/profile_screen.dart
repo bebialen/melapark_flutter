@@ -23,6 +23,8 @@ class ProfileWidget extends StatelessWidget {
     }
 
     return Container(
+      color: Theme.of(context).scaffoldBackgroundColor,
+
       padding: EdgeInsets.zero,
       margin: EdgeInsets.only(top: 20),
       child: SingleChildScrollView(

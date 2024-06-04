@@ -6,6 +6,7 @@ class AppTheme {
   ThemeData theme() {
     return ThemeData.light().copyWith(
       scaffoldBackgroundColor: Colors.white,
+      unselectedWidgetColor: background_grey,
       textTheme: Typography().black.apply(fontFamily: 'Muli'),
       appBarTheme: appBarTheme(),
       //background
@@ -109,6 +110,8 @@ class AppTheme {
       appBarTheme: appBarThemeDark(),
       //background
       scaffoldBackgroundColor: backgroundBlack,
+      //background secondary
+      unselectedWidgetColor: backgroundBlack,
 
       bottomAppBarTheme: BottomAppBarTheme(
         color: backgroundBlack,

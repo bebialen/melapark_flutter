@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
@@ -27,7 +26,6 @@ class VehicleNumberTextField extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.end,
-
               children: [
                 Text(AppLocalizations.of(context)!.vehNum, style: TextStyle(fontFamily: 'Montserrat'),),
               ],
@@ -92,7 +90,7 @@ class VehicleNumberTextField extends StatelessWidget {
                     return null;
                   },
                   onChanged: (val) {
-                    if (val.length == 2 ) {
+                    if (val.length == 2 || val.length == 1) {
                       if (_validateAlpha(val)) {
                         FocusScope.of(context).nextFocus();
                       }
@@ -178,8 +176,8 @@ class VehicleNumberTextField extends StatelessWidget {
   }
 
   bool _validateAlpha(String value) {
-    // Example: "X" - must be a single alphabet character
-    return RegExp(r'^[a-zA-Z]{2}$').hasMatch(value);
+    // Allow either 1 or 2 alphabet characters
+    return RegExp(r'^[a-zA-Z]{1,2}$').hasMatch(value);
   }
 
   bool _validateNumber(String value) {
