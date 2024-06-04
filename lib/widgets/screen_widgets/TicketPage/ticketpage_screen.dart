@@ -14,7 +14,6 @@ import 'customBottom_TicketPageBar.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
-
 class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
@@ -67,7 +66,11 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: PopScope(
           canPop: false,
           onPopInvoked: (bool didPop) async {
-              context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+            while (context.canPop()) {
+              context.pop();
+            }
+            context.pushReplacementNamed(RouterPath.home,
+                extra: {"initialScreenIndex": 1});
           },
           child: BlocConsumer<MyBookingDetailBloc, MyBookingDetailState>(
             listener: (context, state) {

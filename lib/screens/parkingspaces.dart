@@ -13,7 +13,8 @@ import '../blocks/location/location_services_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class Parkingspaces extends StatelessWidget {
-  const Parkingspaces({Key? key}) : super(key: key);
+  final bool showMap;
+  const Parkingspaces({Key? key, required this.showMap}) : super(key: key);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -23,7 +24,7 @@ class Parkingspaces extends StatelessWidget {
             child: ScreenBuilderWidget(
               pageTitle: _buildLocationTitle(context),
               showMap: true,
-              child: const BlockDataBuilder(),
+              child:  BlockDataBuilder(showMap: showMap),
 
             ))
       ]),

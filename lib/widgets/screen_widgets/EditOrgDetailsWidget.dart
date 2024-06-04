@@ -32,7 +32,9 @@ class EditOrgDetailsWidget extends StatefulWidget {
       this.bookingDetailsApiResponse,
       this.getOrgDetailsApiResponse,
       this.getEnterpriseDetailsResponse,
-      required this.formKey, required this.onSelectOrg, required this.onDeSelectOrg})
+      required this.formKey,
+      required this.onSelectOrg,
+      required this.onDeSelectOrg})
       : super(key: key);
 
   @override
@@ -62,12 +64,12 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         return Column(
           children: [
             const SizedBox(height: 10),
-             Text(
+            Text(
               AppLocalizations.of(context)!.selectOrg, // Add your text here
               style: TextStyle(
                 fontSize: 12,
                 color: Theme.of(context).secondaryHeaderColor,
-                fontFamily:'Segoe UI',
+                fontFamily: 'Segoe UI',
               ),
             ),
             const SizedBox(height: 10),
@@ -77,14 +79,14 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: List.generate(
                   (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-                      (index) => Padding(
+                  (index) => Padding(
                     padding: const EdgeInsets.only(right: 8.0, left: 2.0),
                     child: GFButton(
                       onPressed: () {
-                      widget.onSelectOrg();
-                      //  showActions=true;
+                        widget.onSelectOrg();
+                        //  showActions=true;
                         GetOrgDetailsModel org =
-                        widget.getOrgDetailsApiResponse!.orgDetails[index];
+                            widget.getOrgDetailsApiResponse!.orgDetails[index];
                         // Set all save block data
                         context
                             .read<RemoteSaveOrgDetailsBloc>()
@@ -106,9 +108,11 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                             .add(OnChangeEmpid(org.empid));
 
                         context.read<RemoteDeleteOrgDetailsBloc>().add(
-                            OnChangeIds(widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+                            OnChangeIds(widget.getOrgDetailsApiResponse
+                                ?.orgDetails[index].id));
                         context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(
-                            widget.getOrgDetailsApiResponse?.orgDetails[index].id));
+                            widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                .id));
 
                         setState(() {
                           selectedOrgIndex = index;
@@ -117,18 +121,34 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           showVerifiedPillButton = (org.status == 1);
                         });
                       },
-                      text: widget.getOrgDetailsApiResponse?.orgDetails[index].orgname?.split(' ')[0] ?? '',
+                      text: widget.getOrgDetailsApiResponse?.orgDetails[index]
+                              .orgname
+                              ?.split(' ')[0] ??
+                          '',
                       textStyle: TextStyle(
-        color: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
-        ? booking_white
-            : booking_green,
-        fontFamily: 'Montserrat',
-        ),
+                        color: saveOrgDetailsBloc.id ==
+                                widget.getOrgDetailsApiResponse
+                                    ?.orgDetails[index].id
+                            ? booking_white
+                            : booking_green,
+                        fontFamily: 'Montserrat',
+                      ),
                       shape: GFButtonShape.standard, // Change shape to standard
-                      type: saveOrgDetailsBloc.id == widget.getOrgDetailsApiResponse?.orgDetails[index].id
+                      type: saveOrgDetailsBloc.id ==
+                              widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                  .id
                           ? GFButtonType.solid
                           : GFButtonType.outline,
-                      color: booking_green,
+                      color: saveOrgDetailsBloc.id ==
+                              widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                  .id
+                          ? booking_green // Color for the solid button
+                          : Colors.grey.shade300,
+                      boxShadow: BoxShadow(
+                        color: Color.fromRGBO(0, 0, 0, 0.23),
+                        offset: Offset(0, 0),
+                        blurRadius: 3,
+                      ),
                     ),
                   ),
                 ),
@@ -147,23 +167,22 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                         showAdditionalWidget = true;
                         enableFields =
                             true; // Enable fields when + icon is pressed
-                        isEditing =
-                            false;
+                        isEditing = false;
                         // When + icon is pressed, set to add mode
                         showVerifiedPillButton = false;
                       });
                     },
                     icon: const Icon(Icons.add),
                   ),
-                   Text((AppLocalizations.of(context)!.clickAddOrg),
-                      style: TextStyle(
+                  Text(
+                    (AppLocalizations.of(context)!.clickAddOrg),
+                    style: TextStyle(
                         color: booking_green,
                         fontFamily: 'Segoe UI',
-                        fontSize: 14
-                      ),
-                     maxLines: 1, // Limit to 1 line
-                     overflow: TextOverflow.ellipsis,
-                   )
+                        fontSize: 14),
+                    maxLines: 1, // Limit to 1 line
+                    overflow: TextOverflow.ellipsis,
+                  )
                 ],
               ),
             ),
@@ -176,8 +195,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 formKey: widget.formKey,
                 isEditable: saveOrgDetailsBloc.id == null,
               ),
-            if (showVerifiedPillButton)
-              RibbonButtonOrg(),
+            if (showVerifiedPillButton) RibbonButtonOrg(),
           ],
         );
       },

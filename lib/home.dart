@@ -14,7 +14,8 @@ import 'core/constants/Ui_Colors.dart';
 
 class Home extends StatefulWidget {
   final int initialIndex;
-  const Home({Key? key, required this.initialIndex}) : super(key: key);
+  final bool showMap;
+  const Home({Key? key, required this.initialIndex, required this.showMap}) : super(key: key);
 
   @override
   _HomeState createState() => _HomeState();
@@ -47,6 +48,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    print('show map in home--${widget.showMap}');
     return BlocProvider(
       create: (_) => LocationServiceBloc()
         ..add(RequestLocationPermission())
@@ -60,7 +62,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
             index: _currentIndex,
             key: ValueKey<int>(_currentIndex),
             children: [
-              const Parkingspaces(),
+               Parkingspaces(showMap:widget.showMap),
               const DailyBookings(),
               const NotificationPage(),
               ProfilePage(),
