@@ -21,7 +21,7 @@ class VerifiedPillButton extends StatelessWidget {
       ),
       child: Text(
         AppLocalizations.of(context)!.verified,
-        style: TextStyle(color: booking_white),
+        style: TextStyle(color: booking_white,fontFamily: "Segoe UI"),
       ),
     );
     onTap: () {

@@ -28,6 +28,19 @@ class ChangeVehicleDetailsPage extends StatefulWidget {
 class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool showDeleteButton = false;
+  bool showSaveButton = false;
+
+
+  void showSave(){
+    setState(() {
+      showSaveButton = true;
+    });
+  }
+  void hideSave(){
+    setState(() {
+      showSaveButton = false;
+    });
+  }
 
 
   void showDelete(){
@@ -116,10 +129,18 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               resizeToAvoidBottomInset:
               false, //to avoid overflow while using keyboard
               appBar: AppBar(
+                surfaceTintColor:Theme.of(context as BuildContext).scaffoldBackgroundColor ,
+                // foregroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
+                // foregroundColor: Colors.pink,
                 backgroundColor: Theme.of(context as BuildContext).appBarTheme.backgroundColor,
-                title:  Text(AppLocalizations.of(context)!.veh),
+
+                // foregroundColor:Theme.of(context as BuildContext).scaffoldBackgroundColor ,
+
+                title:  Text(AppLocalizations.of(context)!.veh,style: TextStyle(fontFamily: 'Segoe UI', fontWeight: FontWeight.w500),),
                 centerTitle: false,
-                titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,fontSize:20),
+                titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,fontSize:20,
+                  fontFamily: "Montserrat-Regular",
+                ),
                 actions: [
                   if(showDeleteButton)IconButton(
                     onPressed: () {
@@ -129,16 +150,18 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                     },
                     icon:  Icon(Icons.delete,color: Theme.of(context).shadowColor, ),
                   ),
+                  if(showSaveButton)
                   TextButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
                         context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
                       }
+                      print('save button pressed');
                     },
                     child:  Text(
                       AppLocalizations.of(context)!.
                       save,
-                      style: TextStyle(color:Theme.of(context).splashColor),
+                      style: TextStyle(color:Theme.of(context).splashColor,fontFamily: "Montserrat-Regular",),
                     ),
 
                   ),
@@ -182,10 +205,21 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                 vehicleDetailsApiResponse: state.getVehicleDetails,
                 onSelectVehicle:(){
                   showDelete();
+
                 },
                 onDeselectVehicle:(){
                   hideDelete();
+
+
                 },
+                onSelectVehicleSave:(){
+                  showSave();
+
+                },
+                onDeselectVehicleSave:(){
+              hideSave();
+
+            },
                 formKey: _formKey);
           } else {
             return  SizedBox(
@@ -209,8 +243,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
           ),
-          content: Text('Are you sure you want to delete this vehicle?', style: TextStyle(fontSize: 18),),
-          surfaceTintColor: booking_white,
+          content: Text('Are you sure you want to delete this vehicle?', style: TextStyle(fontSize: 17,
+            fontFamily: "Segoe UI",),),
+          surfaceTintColor: Theme.of(context).unselectedWidgetColor,
           actions: <Widget>[
             TextButton(
               onPressed: () {

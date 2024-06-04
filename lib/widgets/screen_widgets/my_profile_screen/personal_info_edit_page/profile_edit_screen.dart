@@ -124,6 +124,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       appBar: AppBar(
         centerTitle: false,
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
+        surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(AppLocalizations.of(context)!.changeProfile),
         titleTextStyle: TextStyle(
           color: Theme.of(context).appBarTheme.titleTextStyle?.color,

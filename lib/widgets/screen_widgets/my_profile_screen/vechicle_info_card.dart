@@ -24,6 +24,7 @@ class VehicleInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
+          surfaceTintColor: Theme.of(context).cardTheme.color,
         color: Theme.of(context).cardTheme.color,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -32,7 +33,7 @@ class VehicleInfoCard extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
               child: Row(
                 children: <Widget>[
-                  Text(AppLocalizations.of(context)!.vehicleInfo),
+                  Text(AppLocalizations.of(context)!.vehicleInfo, style: TextStyle(fontFamily: 'Segoe UI',),),
                 ],
               ),
             ),
@@ -46,10 +47,10 @@ class VehicleInfoCard extends StatelessWidget {
                     width: 40,
                     height: 40,
                     child: ElevatedButton(
+
                       onPressed: () async {
                         // Navigate to the ProfileEditWidget page
-                        final bool? result =
-                            await context.pushNamed(RouterPath.editVehicle);
+                        final bool? result = await context.pushNamed(RouterPath.editVehicle);
                         if (result ?? false) {
                           context
                               .read<RemoteGetProfileDetailsBloc>()
@@ -57,6 +58,7 @@ class VehicleInfoCard extends StatelessWidget {
                         }
                       },
                       style: ElevatedButton.styleFrom(
+                        surfaceTintColor:Theme.of(context).cardTheme.color,
                         backgroundColor: Theme.of(context).cardTheme.color,
                         padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
@@ -100,10 +102,12 @@ class VehicleInfoCard extends StatelessWidget {
                     ),
                   ),
                   title: Text(
-                    vehicle.vehicleNo ?? "",
+                    vehicle.vehicleNo?.toUpperCase() ?? "",
                     style: TextStyle(
+                        fontFamily:
+                        'Montserrat-Regular',
                         color: Theme.of(context).primaryColor,
-                        fontWeight: FontWeight.bold),
+                        fontWeight: FontWeight.w500),
                   ),
                   trailing: vehicle.isPrimary == 1 ? DefaultPillButton() : null,
                 );

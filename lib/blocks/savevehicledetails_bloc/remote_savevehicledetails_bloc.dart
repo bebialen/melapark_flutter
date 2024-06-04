@@ -97,10 +97,7 @@ class RemoteSaveVehicleDetailsBloc
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
     isedit = event.isEdit;
   }
-  // void onChangeIsId(OnChangeisId event,
-  //     Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   isId = event.id;
-  // }
+
 
 
   void onSaveVehicleDetails(SaveVehicleDetailsEvent event,
