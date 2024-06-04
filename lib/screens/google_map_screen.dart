@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/core/constants/text_constants.dart';
+import 'package:winpark/models/booking_model.dart' as book;
 import 'package:winpark/models/getparkingslist_model.dart';
 import 'package:winpark/models/map_item.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
@@ -25,21 +27,31 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
+import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
+import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
+import '../widgets/screen_widgets/screen_parkingspace_tile.dart';
 
 class MapScreen extends StatefulWidget {
-  const MapScreen({Key? key}) : super(key: key);
+  final List<book.Organization>? org;
+  const MapScreen({Key? key,this.org,}) : super(key: key);
 
   @override
   _MapScreenState createState() => _MapScreenState();
 }
 
 class _MapScreenState extends State<MapScreen> {
+  late ScaffoldMessengerState _scaffoldMessengerState;
+  late Timer _timer;
+  bool _isButtonDisabled = false;
+  bool isAlertboxOpened = false;
   GoogleMapController? mapController;
   final CarouselController _controller = CarouselController();
   int _selectedIndex = 0;
   Set<Marker> _markers = {};
   List<MapItem> _places = [];
+  List<String?> orgIdList = [];
   int _currentCarouselIndex = 0;
   bool _isCarouselVisible = false;
   LatLng? _currentLocation;
@@ -50,6 +62,12 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     context.read<LocationServiceBloc>().add(GetLocation());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _scaffoldMessengerState = ScaffoldMessenger.of(context);
   }
 
   void _onItemTapped(int index, String latitude, String longitude) {
@@ -203,6 +221,7 @@ class _MapScreenState extends State<MapScreen> {
     return markers;
   }
 
+
   void _addCurrentLocationMarker() {
     if (_currentLocation != null) {
       _markers.add(Marker(
@@ -251,11 +270,25 @@ class _MapScreenState extends State<MapScreen> {
                 bool done = false;
                 while (mapController != null && !done) {
                   done = true;
-                  mapOrganizationsToMarkers(parkingSpaceState
-                      .getParkingsListApiResponse!.parkingSpaces);
+                  mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
                 }
+                context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
               }
             }),
+            BlocListener<RemoteGetOrgDetailsBloc,RemoteGetOrgDetailsState>(
+              listener: (context,parkState){
+                if(parkState is RemoteGetOrgDetailsDone){
+                  parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
+                  print('parkState-----${parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid}');
+                  var orgId = parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
+                  if (orgId != null) {
+                    orgIdList.add(orgId);
+                    print('orgIdList: $orgIdList'); // This will print the list with the added orgid
+                  }
+                }
+              },
+            )
+
 
           ],
           child: Scaffold(
@@ -327,7 +360,8 @@ class _MapScreenState extends State<MapScreen> {
                               var place = _places[index];
                               print("###########");
                               print(place.image);
-                              
+
+
                               return SizedBox(
                                 width: MediaQuery.of(context).size.width - 32,
                                 child: Card(
@@ -355,25 +389,60 @@ class _MapScreenState extends State<MapScreen> {
                                           padding:
                                               const EdgeInsets.only(left: 8),
                                           child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.center,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
+                                              Row(
+                                                children: [
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:4.0),
+                                                    child: Container(
+                                                      padding: EdgeInsets.only(left: 2.0,right: 1.0),
+                                                      color: deeporange,
+                                                      child: Visibility(
+                                                        visible: widget.org![index].displaytag != 'Public',
+                                                        child: Text(
+                                                          widget.org![index].displaytag,
+                                                          style: const TextStyle(
+                                                            fontSize: 10,
+                                                            fontWeight: FontWeight.w400,
+                                                            fontStyle: FontStyle.italic,
+                                                            color:
+                                                            booking_white, // Customize text color as needed
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  Visibility(
+                                                    visible: widget.org![index].displaytag != 'Public',
+                                                    child: Padding(
+                                                      padding: const EdgeInsets.only(top:4.0),
+                                                      child: Image.asset(
+                                                        'assets/images/bookmark-2.png',
+                                                        width:
+                                                        20, // Customize image width as needed
+                                                        height:
+                                                        20, // Customize image height as needed
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
                                               Text(
                                                 softWrap: true,
                                                 maxLines: 2,
                                                 place.name,
-                                                style: const TextStyle(
-                                                  fontSize: 16,
+                                                style:  TextStyle(
+                                                  fontSize: 14,
+                                                  color: Theme.of(context).highlightColor,
                                                   fontWeight: FontWeight.bold,
                                                 ),
                                               ),
                                               const SizedBox(height: 4),
                                               Text(
                                                 place.location,
-                                                style: const TextStyle(
-                                                  color: booking_grey500,
+                                                style:  TextStyle(
                                                     fontSize: 14),
                                               ),
                                               const SizedBox(height: 4),
@@ -382,14 +451,15 @@ class _MapScreenState extends State<MapScreen> {
                                                 maxLines: 2,
                                                 place.distance,
                                                 style: const TextStyle(
-                                                  color: booking_grey500,
-                                                    fontSize: 14),
+                                                    fontSize: 12),
                                               ),
+                                              const SizedBox(height: 4),
                                             ],
                                           ),
                                         ),
                                       ),
                                       Column(
+
                                         children: [
                                           IconButton(
                                             icon: Icon(Icons.directions,color: booking_greenlight,),
@@ -405,20 +475,37 @@ class _MapScreenState extends State<MapScreen> {
                                           ),
                                           Spacer(), // Add a spacer to push the book now button to the bottom
                                           if (place.availability > 0)
-                                            ElevatedButton(
-                                              style: ElevatedButton.styleFrom(
-                                                foregroundColor: Colors.white, backgroundColor: booking_green, // Button text color
-                                                padding: EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+                                            Padding(
+                                              padding: const EdgeInsets.only(right: 4.0),
+                                              child: ElevatedButton(
+                                                style: ElevatedButton.styleFrom(
+                                                  foregroundColor: Colors.white, backgroundColor: booking_green, // Button text color
+                                                  padding: EdgeInsets.only(left: 5.0, right: 5.0),
+                                                ),
+                                                onPressed: () {
+                                                  if(_isButtonDisabled){
+                                                    setState(() {
+                                                      _isButtonDisabled = true;
+                                                    });
+                                                  }
+                                                  final parkingSpace = place;
+                                                  if (parkingSpace.availability != 0) {
+                                                    if(orgIdList.contains(widget.org?[index].id)){
+                                                      context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType});
+                                                    }else{
+                                                      context.pushNamed(RouterPath.orgDetails);
+                                                      WidgetsBinding.instance?.addPostFrameCallback((_) {
+                                                        bookingdialogBox(context,AppLocalizations.of(context)!.onlyforEmployee);
+                                                      });
+
+                                                    }
+
+                                                  } else {
+                                                    showBottomDialog(context,AppLocalizations.of(context)!.noParkAv);
+                                                  }
+                                                },
+                                                child: Text(AppLocalizations.of(context)!.bookNow),
                                               ),
-                                              onPressed: () {
-                                                final parkingSpace = place;
-                                                if (parkingSpace.availability != 0) {
-                                                  context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType});
-                                                } else {
-                                                  showBottomDialog(context);
-                                                }
-                                              },
-                                              child: Text(AppLocalizations.of(context)!.bookNow),
                                             ),
                                         ],
                                       )
@@ -481,62 +568,121 @@ class _MapScreenState extends State<MapScreen> {
       },
     );
   }
-
-  void showBottomDialog(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      barrierColor:
-          Colors.transparent, // Use a transparent background for the sheet
-      builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context)
-                    .viewInsets
-                    .bottom), // Adjust for any keyboard
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              color: booking_grey500,
+  void showBottomDialog(BuildContext context,message) {
+    setState(() {
+      isAlertboxOpened = true;
+    });
+    final snackBar = SnackBar(
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                color: Theme.of(context).dialogBackgroundColor,
+                fontSize: 13,
+              ),
+              textAlign: TextAlign.start,
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Text(
-                        AppLocalizations.of(context)!.noParkAv,
-                        style: const TextStyle(
-                            color: booking_white,
-                            fontSize: 14,
-                            fontFamily: 'Segoe UI'),
-                        textAlign: TextAlign.start,
+          ),
+          TextButton(
+            onPressed: () {
+              _scaffoldMessengerState.hideCurrentSnackBar();
+              setState(() {
+                _isButtonDisabled = false;
+                isAlertboxOpened = false;
+              });
+            },
+
+            child: Text(
+              AppLocalizations.of(context)!.close,
+              style: TextStyle(color: green_light, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: booking_grey500,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
+      margin: EdgeInsets.only(left: 6, right: 6),
+    );
+
+    _scaffoldMessengerState.showSnackBar(snackBar);
+
+    // Set a timer to hide the SnackBar after a specified duration
+    _timer = Timer(Duration(seconds: 3), () {
+      _scaffoldMessengerState.hideCurrentSnackBar();
+      setState(() {
+        _isButtonDisabled = false;
+        isAlertboxOpened = false;
+      });
+    });
+  }
+
+  void bookingdialogBox(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Theme.of(context).primaryColorDark,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          message,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                      },
+                      child:  Text(
+                        AppLocalizations.of(context)!.ok,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
                       ),
                     ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.close,
-                      style: const TextStyle(
-                          color: green_light,
-                          fontSize: 14,
-                          fontFamily: 'Segoe UI'),
-                    ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
           ),
         );
       },
-      isScrollControlled:
-          true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
+
 }
