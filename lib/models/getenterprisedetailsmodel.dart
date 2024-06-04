@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'post/log_code_model.dart';
+
 class GetEnterpriseDetailsResponse {
   bool status;
   List<dynamic> response;
@@ -13,12 +15,20 @@ class GetEnterpriseDetailsResponse {
     );
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 
   List<Organization> get organizations {
     final List<dynamic> orgJson = response[1];
     return orgJson.map((json) => Organization.fromJson(json)).toList();
   }
 }
+
 class Organization {
   String? orgid;
   String? orgname;
@@ -33,10 +43,7 @@ class Organization {
       orgid: json['orgid'],
       orgname: json['orgname'],
     );
-
-
   }
   @override
   List<Object?> get props => [orgid, orgname];
 }
-

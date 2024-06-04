@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
@@ -152,14 +154,64 @@ Future<void> initializeDependencies() async {
 
   sl.registerFactory<RemoteArticlesBloc>(() => RemoteArticlesBloc(sl()));
 */
-  sl.registerSingleton<Dio>(Dio());
-  sl.registerSingleton<AuthenticationService>(AuthenticationService(sl()));
+  Dio dio = new Dio();
+  sl.registerSingleton<AuthenticationService>(AuthenticationService(dio));
 
   sl.registerSingleton<AuthenticationRepository>(
       AuthenticationRepositoryImpl(sl()));
   sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
+  AuthenticationBloc authBloc = AuthenticationBloc(sl());
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onResponse: (Response response, ResponseInterceptorHandler handler) {
+        print("################RESPONSE###############");
+        if (response.data is String) {
+          var responseBody = jsonDecode(response.data);
+          if (responseBody['Response'] is List &&
+              responseBody['Response'].isNotEmpty) {
+            var firstElement = responseBody['Response'][0];
+            if (firstElement is List &&
+                firstElement.isNotEmpty &&
+                firstElement[0]['_logcode'] != null) {
+              int logcode = firstElement[0]['_logcode'];
+              print("Logcodestring: $logcode");
+              if (logcode.toString().endsWith('1')) {
+                authBloc.add(LogoutEvent());
+              }
+            }
+          }
+        } else if (response.data is Map) {
+          var responseBody = response.data;
+          if (responseBody['Response'] is List &&
+              responseBody['Response'].isNotEmpty) {
+            var firstElement = responseBody['Response'][0];
+            if (firstElement is List &&
+                firstElement.isNotEmpty &&
+                firstElement[0]['_logcode'] != null) {
+              int logcode = firstElement[0]['_logcode'];
+              print("Logcodemap: $logcode");
+              if (logcode.toString().endsWith('1')) {
+                authBloc.add(LogoutEvent());
+              }
+            }
+          }
+        }
+        print("################RESPONSE###############");
+        return handler.next(response); // continue
+      },
+      onError: (DioException e, ErrorInterceptorHandler handler) {
+        if (e.response?.statusCode == 401) {
+          // Handle unauthorized response here
+          authBloc.add(LogoutEvent());
+        }
+        return handler.next(e); // continue
+      },
+    ),
+  );
 
-  sl.registerSingleton<AuthenticationBloc>(AuthenticationBloc(sl()));
+  sl.registerSingleton<Dio>(dio);
+
+  sl.registerSingleton<AuthenticationBloc>(authBloc);
   sl.registerSingleton<VerifyOtpBloc>(VerifyOtpBloc(sl()));
   sl.registerSingleton<RegistrationBloc>(RegistrationBloc(sl()));
   sl.registerSingleton<GoogleRegistrationBloc>(GoogleRegistrationBloc(sl()));

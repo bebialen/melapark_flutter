@@ -25,7 +25,10 @@ class BookingsRepositoryImpl implements BookingsRepository {
       print('$token');
       print('$token');
       debugPrint('$httpResponse');
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
+      if (httpResponse.response.statusCode == HttpStatus.ok &&
+          httpResponse.data.logCode.toString().endsWith('0') &&
+          httpResponse.data.response[0][0]['_logmsg'] !=
+              "Invalid entry in usr_getbookingdetails") {
         debugPrint('${DataSuccess(httpResponse.data)}');
         return DataSuccess(httpResponse.data);
       } else {

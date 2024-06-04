@@ -24,7 +24,7 @@ class MyBookingDetailRepositoryImpl implements MyBookingDetailRepository {
         token: token,
         bookingid: bookingId,
       );
-      debugPrint('$httpResponse');
+
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         debugPrint('${DataSuccess(httpResponse.data)}');
         return DataSuccess(httpResponse.data);

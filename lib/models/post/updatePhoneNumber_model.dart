@@ -13,6 +13,14 @@ class UpdatePhoneNumberResponse {
     );
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   List<LogCode> get logCodes {
     final List<dynamic> logCodesJson = response[0];
     return logCodesJson.map((json) => LogCode.fromJson(json)).toList();
@@ -72,7 +80,3 @@ class ServerStatus {
     );
   }
 }
-
-
-
-

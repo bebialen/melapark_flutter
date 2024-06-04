@@ -1,3 +1,5 @@
+import 'post/log_code_model.dart';
+
 class BookingDetails {
   final int paymentId;
   final String bookingId;
@@ -63,6 +65,14 @@ class BookingDetailsApiResponse {
     required this.response,
   });
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   factory BookingDetailsApiResponse.fromJson(Map<String, dynamic> json) {
     return BookingDetailsApiResponse(
       status: json['Status'],
@@ -71,7 +81,10 @@ class BookingDetailsApiResponse {
   }
 
   List<BookingDetails> get bookingDetails {
-    final List<dynamic> detailsJson = response[1];
-    return detailsJson.map((json) => BookingDetails.fromJson(json)).toList();
+    if (response[0][0]['_logcode'].toString().endsWith('0')) {
+      final List<dynamic> detailsJson = response[1];
+      return detailsJson.map((json) => BookingDetails.fromJson(json)).toList();
+    }
+    return [];
   }
 }

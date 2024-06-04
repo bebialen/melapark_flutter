@@ -1,12 +1,14 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:winpark/core/resources/data_state.dart';
 import 'package:winpark/features/auth/domain/usecases/auth_usecase.dart';
+import 'package:winpark/injection_container.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
-import 'package:winpark/models/post/VerifyOtpModel.dart';
 import 'package:winpark/models/verify_otp_response.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 
@@ -28,7 +30,9 @@ class AuthenticationBloc
     on<CheckAuth>((event, emit) {});
 
     on<LogoutEvent>((event, emit) async {
+      emit(const AuthStateInit());
       await SharedPreferencesHelper.clearLoginToken();
+      print('emiting auth state not first time');
       emit(const NotFirstTimeAppOpened());
     });
   }
@@ -99,5 +103,9 @@ class AuthenticationBloc
           requestOptions: RequestOptions(path: ''),
           error: 'An error occurred during app register.')));
     }
+  }
+
+  void handleUnauthorized() {
+    add(LogoutEvent());
   }
 }

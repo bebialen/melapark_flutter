@@ -1,5 +1,7 @@
 //Save Vehicle details
 
+import 'package:winpark/models/post/log_code_model.dart';
+
 class SaveVehicleDetailsResponse {
   final bool status;
   final List<dynamic> response;
@@ -18,23 +20,17 @@ class SaveVehicleDetailsResponse {
     return logCodesJson.map((json) => LogCode.fromJson(json)).toList();
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   ServerStatus get serverStatus {
     final dynamic serverStatusJson = response[1];
     return ServerStatus.fromJson(serverStatusJson);
-  }
-}
-
-class LogCode {
-  final int logCode;
-  final String logMsg;
-
-  LogCode({required this.logCode, required this.logMsg});
-
-  factory LogCode.fromJson(Map<String, dynamic> json) {
-    return LogCode(
-      logCode: json['_logcode'],
-      logMsg: json['_logmsg'],
-    );
   }
 }
 
@@ -96,11 +92,7 @@ class ServerStatus {
 //   }
 // }
 
-
-
 //delete vehicle details
-
-
 
 class DeleteVehicleDetailsResponse {
   final bool status;
@@ -125,5 +117,3 @@ class DeleteVehicleDetailsResponse {
     return response[0];
   }
 }
-
-

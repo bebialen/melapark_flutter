@@ -1,3 +1,5 @@
+import 'log_code_model.dart';
+
 class BookingStartedModel {
   final int? paymentid;
   final String? bookingid;
@@ -40,6 +42,14 @@ class BookingStartedApiResponse {
     );
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   BookingStartedModel? get bookingStartedData {
     final dynamic value = response[1][0];
     print('value in model ${value}');
@@ -49,5 +59,4 @@ class BookingStartedApiResponse {
       return BookingStartedModel.fromJson(value);
     }
   }
-
 }

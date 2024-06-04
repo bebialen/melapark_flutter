@@ -1,3 +1,4 @@
+import 'log_code_model.dart';
 
 class BookingExtendConfirmApiResponse {
   final bool status;
@@ -14,5 +15,11 @@ class BookingExtendConfirmApiResponse {
       response: List<dynamic>.from(json['Response']),
     );
   }
-
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 }
