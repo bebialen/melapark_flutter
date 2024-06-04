@@ -69,7 +69,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                   builder: (context, locationState) {
 
                     if(widget.showMap == true){
-                      return MapScreen();
+                      return MapScreen(org:state.parkingspaces!.organizations);
                     }else{
                       return ParkingSpaceList(
                           organizations: state.parkingspaces?.organizations,
@@ -118,8 +118,7 @@ class ParkingSpaceList extends StatelessWidget {
               onTap: () {
                 if (orgState is RemoteGetOrgDetailsDone) {
                   if (organizations?[index].displaytag == 'Employee only') {
-                    print(orgState
-                        .getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
+                    print(orgState.getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
                     if (orgState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid == organizations?[index].id &&
                         orgState.getOrgDetailsApiResponse!.orgDetails.isNotEmpty && orgState.getOrgDetailsApiResponse?.orgDetails.first.status==1) {
                       print('im here in if');

@@ -45,7 +45,7 @@ class ProfilePage extends StatelessWidget {
     return Scaffold(
       key: _scaffoldKey,
       extendBody: true,
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+      // backgroundColor: Theme.of(context).unselectedWidgetColor,
       body: Column(children: [
         Expanded(
             flex: 1,

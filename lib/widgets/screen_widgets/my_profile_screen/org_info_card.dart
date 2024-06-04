@@ -21,6 +21,7 @@ class OrgInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
+          surfaceTintColor: Theme.of(context).cardTheme.color,
         color: Theme.of(context).cardTheme.color,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15), // Adjust the radius here
@@ -37,7 +38,9 @@ class OrgInfoCard extends StatelessWidget {
               ),
               child: Row(
                 children: <Widget>[
-                  Text(AppLocalizations.of(context)!.orgInfo),
+                  Text(AppLocalizations.of(context)!.orgInfo,style: TextStyle(
+                      fontFamily: "Segoe UI"
+                  ), ),
                 ],
               ),
             ),
@@ -56,6 +59,7 @@ class OrgInfoCard extends StatelessWidget {
                         context.pushNamed(RouterPath.orgDetails);
                       },
                       style: ElevatedButton.styleFrom(
+                        surfaceTintColor:Theme.of(context).cardTheme.color,
                         backgroundColor: Theme.of(context).cardTheme.color,
                         padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
@@ -96,14 +100,17 @@ class OrgInfoCard extends StatelessWidget {
                   title: Text(
                     organization.orgName ?? "",
                     style: TextStyle(
+
                       color: Theme.of(context).primaryColor,
-                      fontWeight: FontWeight.bold,
+                      fontWeight: FontWeight.w600,
+                        fontFamily: "Segoe UI"
                     ),
                   ),
                   subtitle: Text(
                     organization.email ?? "",
                     style: TextStyle(
                       color: Theme.of(context).secondaryHeaderColor,
+                        fontFamily: "Segoe UI"
                     ),
                   ),
                   trailing: organization.status == 1 ? const VerifiedPillButton() : null,

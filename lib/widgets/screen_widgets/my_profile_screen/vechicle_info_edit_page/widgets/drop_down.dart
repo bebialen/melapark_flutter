@@ -58,8 +58,8 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
           select,
       
           labelText: widget.labelText,
-          labelStyle: TextStyle(color: Theme.of(context).hintColor),
-          hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor),
+          labelStyle: TextStyle(color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
+          hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
           filled: true,
       
           fillColor: Theme.of(context).scaffoldBackgroundColor,
