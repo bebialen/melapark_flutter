@@ -17,7 +17,8 @@ class GetParkingsListRepositoryImpl implements GetParkingsListRepository {
       final token = await SharedPreferencesHelper.getLoginToken();
       final httpResponse = await _getParkingsListApiService.getParkingsList(
           token: token, lat: lat, lng: lng, orgId: orgId);
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
+      if (httpResponse.response.statusCode == HttpStatus.ok &&
+          httpResponse.data.logCode.toString().endsWith('0')) {
         return DataSuccess(httpResponse.data);
       } else {
         return DataFailed(DioException(

@@ -1,3 +1,4 @@
+import 'log_code_model.dart';
 
 class SaveOrgDetailsApiResponse {
   final bool status;
@@ -21,10 +22,17 @@ class SaveOrgDetailsApiResponse {
 
   int get isValid {
     final List<dynamic> j = response[1];
-    OrgResp resp =  OrgResp.fromJson(j[0]);
+    OrgResp resp = OrgResp.fromJson(j[0]);
     return resp.valid;
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 }
 
 class OrgResp {
@@ -37,8 +45,6 @@ class OrgResp {
     return OrgResp(
       id: json['_id'],
       valid: json['valid'],
-
     );
   }
 }
-

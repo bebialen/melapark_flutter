@@ -1,4 +1,4 @@
-
+import 'log_code_model.dart';
 
 class RefundRequestedApiResponse {
   final bool status;
@@ -16,4 +16,11 @@ class RefundRequestedApiResponse {
     );
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 }

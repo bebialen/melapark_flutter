@@ -1,3 +1,5 @@
+import 'post/log_code_model.dart';
+
 class VehicleResponse {
   bool status;
   List<dynamic> response;
@@ -9,6 +11,14 @@ class VehicleResponse {
       status: json['Status'],
       response: List<dynamic>.from(json['Response']),
     );
+  }
+
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
   }
 
   List<Map<String, dynamic>> get logCodes {
@@ -38,7 +48,18 @@ class Vehicle {
   int? isVerified;
   String? segment;
 
-  Vehicle({this.id, this.vehicleNo, this.vehicleType, this.vehMake, this.vehModel, this.vehColor, this.isPrimary, this.isOwner, this.ownerPhone, this.isVerified, this.segment});
+  Vehicle(
+      {this.id,
+      this.vehicleNo,
+      this.vehicleType,
+      this.vehMake,
+      this.vehModel,
+      this.vehColor,
+      this.isPrimary,
+      this.isOwner,
+      this.ownerPhone,
+      this.isVerified,
+      this.segment});
 
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
@@ -56,29 +77,3 @@ class Vehicle {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

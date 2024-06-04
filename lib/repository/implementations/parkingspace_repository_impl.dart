@@ -21,7 +21,8 @@ class ParkingspaceImpl implements ParkingspaceRepository {
       final httpResponse = await _parkingspaceAPIService.getParkingspace(
           token: token, lat: lat, lng: lng);
 
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
+      if (httpResponse.response.statusCode == HttpStatus.ok &&
+          httpResponse.data.logCode.toString().endsWith('0')) {
         return DataSuccess(httpResponse.data);
       } else {
         return DataFailed(DioException(

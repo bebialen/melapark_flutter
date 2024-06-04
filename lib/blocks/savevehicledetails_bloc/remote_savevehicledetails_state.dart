@@ -3,6 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
 
+import '../../models/post/log_code_model.dart';
 import '../../models/post/savevehicledetails_response_model.dart';
 
 abstract class RemoteSaveVehicleDetailsState {
@@ -10,7 +11,8 @@ abstract class RemoteSaveVehicleDetailsState {
   final LogCode? logCodes;
   final DioException? error;
 
-  const RemoteSaveVehicleDetailsState({this.saveVehicleDetails, this.error,this.logCodes});
+  const RemoteSaveVehicleDetailsState(
+      {this.saveVehicleDetails, this.error, this.logCodes});
 }
 
 class RemoteSaveVehicleDetailsLoading extends RemoteSaveVehicleDetailsState {
@@ -18,45 +20,37 @@ class RemoteSaveVehicleDetailsLoading extends RemoteSaveVehicleDetailsState {
 }
 
 class RemoteSaveVehicleDetailsDone extends RemoteSaveVehicleDetailsState {
-  const RemoteSaveVehicleDetailsDone(SaveVehicleDetailsResponse saveVehicleDetails) : super(saveVehicleDetails: saveVehicleDetails);
-
-
+  const RemoteSaveVehicleDetailsDone(
+      SaveVehicleDetailsResponse saveVehicleDetails)
+      : super(saveVehicleDetails: saveVehicleDetails);
 }
 
 class RemoteSaveVehicleDetailsError extends RemoteSaveVehicleDetailsState {
   const RemoteSaveVehicleDetailsError(DioException error) : super(error: error);
 }
 
-
-
-
 class VehTypeChanged extends RemoteSaveVehicleDetailsState {
   const VehTypeChanged(String vehType) : super();
 }
 
-
-
-
 class SubmittingVehicleForm extends RemoteSaveVehicleDetailsState {
   const SubmittingVehicleForm() : super();
-
-
 }
 
-class SaveVehicleDetailsNullError extends RemoteSaveVehicleDetailsState{
+class SaveVehicleDetailsNullError extends RemoteSaveVehicleDetailsState {
   final String errorMessage;
 
-  const SaveVehicleDetailsNullError(this.errorMessage): super();
+  const SaveVehicleDetailsNullError(this.errorMessage) : super();
 }
 
-class SaveVehicleDetailsValidation extends RemoteSaveVehicleDetailsState{
+class SaveVehicleDetailsValidation extends RemoteSaveVehicleDetailsState {
   final String message;
 
-  const SaveVehicleDetailsValidation(this.message): super();
+  const SaveVehicleDetailsValidation(this.message) : super();
 }
 
-class SaveVehicleDetailsFormValidation extends RemoteSaveVehicleDetailsState{
+class SaveVehicleDetailsFormValidation extends RemoteSaveVehicleDetailsState {
   final String message;
 
-  const SaveVehicleDetailsFormValidation(this.message): super();
+  const SaveVehicleDetailsFormValidation(this.message) : super();
 }

@@ -1,5 +1,7 @@
 import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_event.dart';
 
+import 'post/log_code_model.dart';
+
 class GetCompanyDetailsApiResponse {
   bool status;
   List<dynamic> response;
@@ -11,6 +13,14 @@ class GetCompanyDetailsApiResponse {
       status: json['Status'],
       response: List<dynamic>.from(json['Response']),
     );
+  }
+
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
   }
 
   List<Map<String, dynamic>> get logCodes {
