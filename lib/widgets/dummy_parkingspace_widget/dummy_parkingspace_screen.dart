@@ -115,8 +115,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               Container(
                                 padding: EdgeInsets.fromLTRB(7, 0, 0, 0),
                                 child: Text(
-                                  parking.about.length > 50 ? parking.about.substring(0, 15) + '...' : parking.about,
+                                  parking.about.length > 30 ? parking.about.substring(0, 20) + '...' : parking.about,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
+                                      // maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       color: Theme.of(context).secondaryHeaderColor,
                                       fontWeight: FontWeight.w200,
                                       fontSize: 15,
@@ -195,8 +199,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   Text(
                                     AppLocalizations.of(context)!.vat,
                                     overflow: TextOverflow.clip,
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold),
+                                    style: const TextStyle(fontWeight: FontWeight.bold),
                                   ),
                                 ],
                               ),
@@ -205,28 +208,29 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   const SizedBox(width: 10),
-                                  SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: Row(
-                                      children: List.generate(
-                                        vasList.length,
-                                        (index) {
-                                          return Padding(
-                                              padding:
-                                                  const EdgeInsets.fromLTRB(
-                                                      0, 0, 5, 0),
-                                              child: PillTag(
-                                                  text: vasList[index]));
-                                        },
+                                  Expanded(
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: List.generate(
+                                          vasList.length,
+                                              (index) {
+                                            return Padding(
+                                              padding: const EdgeInsets.fromLTRB(0, 0, 5, 0),
+                                              child: PillTag(text: vasList[index]),
+                                            );
+                                          },
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ],
-                              )
+                              ),
                             ],
                           ),
                         ),
-                      ),
+                      )
+
                     ],
                   ),
                 ),

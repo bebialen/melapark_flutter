@@ -1,12 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:winpark/core/constants/text_constants.dart';
-
-import '../../../../../blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 
 class VehicleNumberTextField extends StatelessWidget {
   final TextEditingController controller1;
@@ -22,17 +19,21 @@ class VehicleNumberTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    RemoteSaveVehicleDetailsBloc _saveVehicleDetailsBloc =
-    BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
-    final _formKey = GlobalKey<FormState>();
-
     return Container(
       child: Column(
         children: [
           Container(
-            padding: EdgeInsets.fromLTRB(0, 0, 165, 10),
-            child: Text(AppLocalizations.of(context)!.vehNum),
+            padding: EdgeInsets.fromLTRB(0, 0, 150, 0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.end,
+
+              children: [
+                Text(AppLocalizations.of(context)!.vehNum, style: TextStyle(fontFamily: 'Montserrat'),),
+              ],
+            ),
           ),
+          SizedBox(height: 20,),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -91,7 +92,7 @@ class VehicleNumberTextField extends StatelessWidget {
                     return null;
                   },
                   onChanged: (val) {
-                    if (val.length == 1) {
+                    if (val.length == 2 ) {
                       if (_validateAlpha(val)) {
                         FocusScope.of(context).nextFocus();
                       }
@@ -99,7 +100,7 @@ class VehicleNumberTextField extends StatelessWidget {
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
                   },
                   controller: controller2,
-                  maxLength: 1,
+                  maxLength: 2,
                   decoration: InputDecoration(
                     counterText: '',
                     filled: true,
@@ -178,7 +179,7 @@ class VehicleNumberTextField extends StatelessWidget {
 
   bool _validateAlpha(String value) {
     // Example: "X" - must be a single alphabet character
-    return RegExp(r'^[a-zA-Z]$').hasMatch(value);
+    return RegExp(r'^[a-zA-Z]{2}$').hasMatch(value);
   }
 
   bool _validateNumber(String value) {

@@ -15,7 +15,16 @@ class AppTheme {
         shadowColor: booking_grey,
       ),
 
+      //switch theme
+
+      switchTheme: SwitchThemeData(
+        // overlayColor: Color
+
+      ),
+
       //Drop down theme
+
+
 
 
 
@@ -25,8 +34,8 @@ class AppTheme {
 
 
         colorScheme: ColorScheme(
-          primary: Colors.grey, // Primary color
-          // primaryVariant: Colors.blueAccent, // A variant of the primary color
+          primary: secondaryButtonColorLight, // Primary color
+
           secondary: Colors.green, // Secondary color
           // secondaryVariant: Colors.greenAccent, // A variant of the secondary color
           surface: Colors.white, // Surface color
@@ -82,11 +91,12 @@ class AppTheme {
   }
   AppBarTheme appBarTheme() {
     return  AppBarTheme(
-      color: Colors.white,
+      // color: Colors.white,
+      backgroundColor: Colors.white,
       elevation: 5,
       centerTitle: true,
-      iconTheme: IconThemeData(color: Colors.grey),
-      titleTextStyle: TextStyle(color: Colors.blueGrey, fontSize: 18),
+      // iconTheme: IconThemeData(color: Colors.grey),
+      titleTextStyle: TextStyle(color: Colors.black, fontSize: 18),
     );
   }
   //============================//
@@ -104,6 +114,53 @@ class AppTheme {
         color: backgroundBlack,
             shadowColor: Colors.blueGrey,
       ),
+
+      //GF button Theme
+
+      buttonTheme: ButtonThemeData(
+        highlightColor: Colors.grey,
+
+
+        colorScheme: ColorScheme(
+          primary: secondaryButtonColor, // Primary color
+
+          secondary: Colors.green, // Secondary color
+          // secondaryVariant: Colors.greenAccent, // A variant of the secondary color
+          surface: Colors.white, // Surface color
+          background: Colors.grey[500]!, // Background color
+          error: Colors.red, // Error color
+          onPrimary: Colors.black12, // Color on primary
+          onSecondary: Colors.black, // Color on secondary
+          onSurface: Colors.black, // Color on surface
+          onBackground: Colors.black, // Color on background
+          onError: Colors.white, // Color on error
+          brightness: Brightness.light, // Brightness (light or dark)
+        ),
+        splashColor: Colors.lightBlueAccent, // Border color
+      ),
+
+      // //Bottom App
+      // buttonTheme: ButtonThemeData(
+      //   highlightColor: Colors.grey,
+      //
+      //
+      //   colorScheme: ColorScheme(
+      //     primary: secondaryButtonColorLight, // Primary color
+      //
+      //     secondary: Colors.green, // Secondary color
+      //     // secondaryVariant: Colors.greenAccent, // A variant of the secondary color
+      //     surface: Colors.white, // Surface color
+      //     background: Colors.grey[500]!, // Background color
+      //     error: Colors.red, // Error color
+      //     onPrimary: Colors.black12, // Color on primary
+      //     onSecondary: Colors.black, // Color on secondary
+      //     onSurface: Colors.black, // Color on surface
+      //     onBackground: Colors.black, // Color on background
+      //     onError: Colors.white, // Color on error
+      //     brightness: Brightness.light, // Brightness (light or dark)
+      //   ),
+      //   splashColor: Colors.lightBlueAccent, // Border color
+      // ),
 
 
       //primary colors

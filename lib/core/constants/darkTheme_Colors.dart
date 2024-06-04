@@ -20,6 +20,7 @@ Color buttonTextColorLight = Color(0xFFFFFFFF);
 // Button Colors
 Color primaryButtonColorLight = Color(0xFF3E8701);
 Color secondaryButtonColorLight = Color(0xFF3E7C0F);
+Color borderButtonColorLight = Color(0xFF61A038);
 
 
 // Other UI Colors
@@ -54,6 +55,7 @@ Color buttonTextColor = Color(0xFFFFFFFF);
 // Button Colors
  Color primaryButtonColor = Color(0xFF3E7C0F);
  Color secondaryButtonColor = Color(0xFF3B8B01);
+
 
 
 // Other UI Colors

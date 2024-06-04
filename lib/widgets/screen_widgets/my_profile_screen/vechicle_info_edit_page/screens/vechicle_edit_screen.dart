@@ -24,8 +24,10 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
   final GlobalKey<FormState> formKey;
   final Function onSelectVehicle;
   final Function onDeselectVehicle;
+  final Function onSelectVehicleSave;
+  final Function onDeselectVehicleSave;
   ChangeVehicleDetailsWidget(
-      {Key? key, this.vehicleDetailsApiResponse, required this.formKey, required this.onSelectVehicle, required this.onDeselectVehicle})
+      {Key? key, this.vehicleDetailsApiResponse, required this.formKey, required this.onSelectVehicle, required this.onDeselectVehicle, required this.onSelectVehicleSave, required this.onDeselectVehicleSave})
       : super(key: key);
 
   @override
@@ -48,99 +50,114 @@ class _ChangeVehicleDetailsWidgetState
       children: [
         const SizedBox(height: 10),
         if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
-          Center(child: Text(AppLocalizations.of(context)!.vehSel)),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: List.generate(
-              widget.vehicleDetailsApiResponse!.vehicles.length,
-              (index) {
-                final vehicle =
-                    widget.vehicleDetailsApiResponse!.vehicles[index];
-                return Padding(
-                  padding: const EdgeInsets.only(
-                      right: 0,
-                      left: 14), // Adjust the right padding as needed
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 5),
-
-                      GFButton(
-                        onPressed: () {
-                          widget.onSelectVehicle();
-                          context
-                              .read<RemoteSaveVehicleDetailsBloc>()
-                              .add(OnChangeisEdit(1));
-                          context
-                              .read<RemoteDeleteVehicleDetailsBloc>()
-                              .add(OnChangeId(vehicle.id));
-                          context
-                              .read<RemoteGetVehicleDetailsBloc>()
-                              .add(const getVehicleDetails());
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeVehType(widget.vehicleDetailsApiResponse!
-                                  .vehicles[index].vehicleType));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeSegment(widget.vehicleDetailsApiResponse!
-                                  .vehicles[index].segment));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeIsPrimary(widget
-                                  .vehicleDetailsApiResponse!
-                                  .vehicles[index]
-                                  .isPrimary));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeisOwner(widget.vehicleDetailsApiResponse!
-                                  .vehicles[index].isOwner));
-
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeVehNo(
-                                  vehicle.vehicleNo?.substring(0, 4)));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeVehNo2(
-                                  vehicle.vehicleNo?.substring(4, 5)));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(
-                              OnChangeVehNo3(vehicle.vehicleNo?.substring(5)));
-                          context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(vehicle.id));
-
-                          setState(() {
-                            showBottomWidget = true;
-
-                            initialControllerText1 =
-                                vehicle.vehicleNo?.substring(0, 4);
-                            initialControllerText2 =
-                                vehicle.vehicleNo?.substring(4, 5);
-                            initialControllerText3 =
-                                vehicle.vehicleNo?.substring(5);
-
-                            selectedVehicleIndex = index;
-                          });
-                        },
-                        text: vehicle.vehicleNo ?? '',
-                        textColor: selectedVehicleIndex==index? Colors.white:Colors.green,
-
-                        shape: GFButtonShape.pills,
-                        type: selectedVehicleIndex==index? GFButtonType.solid
-                            : GFButtonType.outline,
-                        borderShape: StadiumBorder(side: BorderSide(color: selectedVehicleIndex==index?Colors.green: Theme.of(context).buttonTheme.colorScheme?.background as Color )),
-
-                        padding: EdgeInsets.symmetric(horizontal: 20),
+          Center(child: Text(AppLocalizations.of(context)!.vehSel,style: TextStyle( fontFamily: 'Segoe UI'),)),
+        RawScrollbar(
+          minThumbLength: 0.5,
+          mainAxisMargin: 4,
+          thumbColor: Colors.grey,
+          radius: Radius.circular(4),
+          // thumbVisibility: true,
+          thickness: 3,
+          // Makes the scrollbar thumb always visible
 
 
-                        color:  selectedVehicleIndex==index?Colors.green:Theme.of(context).scaffoldBackgroundColor, // Change color based on selection
-                      ),
-                    ],
-                  ),
-                );
-              },
+          controller: ScrollController(),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+
+              children: List.generate(
+                widget.vehicleDetailsApiResponse!.vehicles.length,
+
+                    (index) {
+                  final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 0, left: 14),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 5),
+                        GFButton(
+                          // boxShadow: BoxShadow(color: Colors.black),
+                          onPressed: () {
+                            widget.onSelectVehicle();
+                            widget.onSelectVehicleSave();
+                            context
+                                .read<RemoteSaveVehicleDetailsBloc>()
+                                .add(OnChangeisEdit(1));
+                            context
+                                .read<RemoteDeleteVehicleDetailsBloc>()
+                                .add(OnChangeId(vehicle.id));
+                            context
+                                .read<RemoteGetVehicleDetailsBloc>()
+                                .add(const getVehicleDetails());
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeVehType(widget.vehicleDetailsApiResponse!
+                                    .vehicles[index].vehicleType));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeSegment(widget.vehicleDetailsApiResponse!
+                                    .vehicles[index].segment));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeIsPrimary(widget
+                                    .vehicleDetailsApiResponse!
+                                    .vehicles[index]
+                                    .isPrimary));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeisOwner(widget.vehicleDetailsApiResponse!
+                                    .vehicles[index].isOwner));
+
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeVehNo(
+                                    vehicle.vehicleNo?.substring(0, 4)));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeVehNo2(
+                                    vehicle.vehicleNo?.substring(4, 6)));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(
+                                OnChangeVehNo3(vehicle.vehicleNo?.substring(6)));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(vehicle.id));
+
+                            setState(() {
+                              showBottomWidget = true;
+
+                              initialControllerText1 =
+                                  vehicle.vehicleNo?.substring(0, 4);
+                              initialControllerText2 =
+                                  vehicle.vehicleNo?.substring(4, 5);
+                              initialControllerText3 =
+                                  vehicle.vehicleNo?.substring(5);
+
+                              selectedVehicleIndex = index;
+                            });
+                          },
+                          text: vehicle.vehicleNo?.toUpperCase() ?? '',
+                          textStyle: TextStyle(fontFamily: 'Montserrat', color:selectedVehicleIndex == index ? Colors.white : Theme.of(context).buttonTheme.colorScheme!.primary ),
+                          shape: GFButtonShape.pills,
+                          type: selectedVehicleIndex == index ? GFButtonType.solid : GFButtonType.outline,
+                          borderShape: StadiumBorder(
+                            side: BorderSide(
+                              color: selectedVehicleIndex == index
+                                  ? Theme.of(context).buttonTheme.colorScheme!.primary
+                                  : Theme.of(context).buttonTheme.colorScheme?.background as Color,
+                            ),
+                          ),
+                          padding: EdgeInsets.symmetric(horizontal: 20),
+                          color: selectedVehicleIndex == index ? Theme.of(context).buttonTheme.colorScheme!.primary : Theme.of(context).scaffoldBackgroundColor,
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ),
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
               onPressed: () {
                 widget.onDeselectVehicle();
+                widget.onSelectVehicleSave();
 
                 context
                     .read<RemoteSaveVehicleDetailsBloc>()
@@ -155,7 +172,8 @@ class _ChangeVehicleDetailsWidgetState
               },
               icon: const Icon(Icons.add),
             ),
-            Text(AppLocalizations.of(context)!.addVehicle)
+            Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI',
+                fontSize: 14),)
 
             ///
           ],
@@ -217,6 +235,7 @@ class _ChangeVehicleDetailsWidgetState
                   items: vehicleSegment,
                   value: saveVehDetailsBloc.segment ?? vehicleSegment[0],
                   labelText: AppLocalizations.of(context)!.seg,
+
                   hintText: AppLocalizations.of(context)!.select,
                   validator: (value) {
                     if (value == null ||
@@ -268,8 +287,8 @@ class _ChangeVehicleDetailsWidgetState
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(AppLocalizations.of(context)!.setDef), //
-              const SizedBox(width: 185),
+              Text(AppLocalizations.of(context)!.setDef,style: TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w500),), //
+              const SizedBox(width: 175),
 
 
               SwitchExample(
@@ -286,15 +305,17 @@ class _ChangeVehicleDetailsWidgetState
           Column(
             children: [
               const SizedBox(height: 10),
-              Text(AppLocalizations.of(context)!.own), //
+              Text(AppLocalizations.of(context)!.own, style: TextStyle(fontFamily: 'Montserrat'),), //
               const SizedBox(height: 10),
               ToggleSwitch(
+                customTextStyles: [TextStyle(fontFamily: 'Montserrat'),TextStyle(fontFamily: 'Montserrat')],
                 initialLabelIndex: saveVehDetailsBloc.isowner,
                 minWidth: 90.0,
                 cornerRadius: 20.0,
-                activeBgColors: const [
-                  [green],
-                  [green]
+                activeBgColors:  [
+                  [Theme.of(context).buttonTheme.colorScheme!.primary],
+                  [Theme.of(context).buttonTheme.colorScheme!.primary]
+
                 ],
                 activeFgColor: booking_white,
                 inactiveBgColor: booking_grey,
@@ -304,6 +325,7 @@ class _ChangeVehicleDetailsWidgetState
                   AppLocalizations.of(context)!.smallNo,
                   AppLocalizations.of(context)!.smallYes
                 ], //
+
                 radiusStyle: true,
                 onToggle: (index) {
                   context
