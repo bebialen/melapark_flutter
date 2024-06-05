@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-class VehicleNumberTextField extends StatelessWidget {
+
+
+class VehicleNumberTextField extends StatefulWidget {
   final TextEditingController controller1;
   final TextEditingController controller2;
   final TextEditingController controller3;
@@ -17,6 +20,13 @@ class VehicleNumberTextField extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  _VehicleNumberTextFieldState createState() => _VehicleNumberTextFieldState();
+}
+
+class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
+  String _validation = '';
+
+  @override
   Widget build(BuildContext context) {
     return Container(
       child: Column(
@@ -27,11 +37,14 @@ class VehicleNumberTextField extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(AppLocalizations.of(context)!.vehNum, style: TextStyle(fontFamily: 'Montserrat'),),
+                Text(
+                  AppLocalizations.of(context)!.vehNum,
+                  style: TextStyle(fontFamily: 'Montserrat'),
+                ),
               ],
             ),
           ),
-          SizedBox(height: 20,),
+          SizedBox(height: 20),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -48,14 +61,24 @@ class VehicleNumberTextField extends StatelessWidget {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppLocalizations.of(context)!.valNum;
+                      setState(() {
+                        _validation =AppLocalizations.of(context)!.valNum;
+                      });
+                      return '';
+                      // return AppLocalizations.of(context)!.valNum;
                     }
                     if (!_validateStateCode(value)) {
-                      return 'Invalid state code';
+                      setState(() {
+                        _validation = "Enter correct state code";
+                      });
+                      return '';
                     }
+                    setState(() {
+                      _validation = ''; // Clear error message when valid
+                    });
                     return null;
                   },
-                  controller: controller1,
+                  controller: widget.controller1,
                   maxLength: 4,
                   decoration: InputDecoration(
                     counterText: '',
@@ -63,15 +86,15 @@ class VehicleNumberTextField extends StatelessWidget {
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
@@ -82,10 +105,18 @@ class VehicleNumberTextField extends StatelessWidget {
                 child: TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppLocalizations.of(context)!.valNum;
+                      setState(() {
+                        _validation=AppLocalizations.of(context)!.valNum;
+                      });
+                      return '';
+                      // return AppLocalizations.of(context)!.valNum;
                     }
                     if (!_validateAlpha(value)) {
-                      return 'Invalid alpha character';
+                      setState(() {
+                        _validation="Invalid alpha character";
+                      });
+                      return '';
+                      // return 'Invalid alpha character';
                     }
                     return null;
                   },
@@ -97,7 +128,7 @@ class VehicleNumberTextField extends StatelessWidget {
                     }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
                   },
-                  controller: controller2,
+                  controller: widget.controller2,
                   maxLength: 2,
                   decoration: InputDecoration(
                     counterText: '',
@@ -105,15 +136,15 @@ class VehicleNumberTextField extends StatelessWidget {
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 5),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
@@ -125,22 +156,29 @@ class VehicleNumberTextField extends StatelessWidget {
                 child: TextFormField(
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return AppLocalizations.of(context)!.valNum;
+                      setState(() {
+                        _validation=AppLocalizations.of(context)!.valNum;
+                      });
+                      return '';
+                      // return AppLocalizations.of(context)!.valNum;
                     }
                     if (!_validateNumber(value)) {
-                      return 'Invalid number';
+                      setState(() {
+                        _validation= 'Invalid Number';
+                      });
+                      return '';
                     }
                     return null;
                   },
                   onChanged: (val) {
                     if (val.length == 4) {
                       if (_validateNumber(val)) {
-                        FocusScope.of(context).unfocus(); // Remove focus after completing entry
+                        FocusScope.of(context).unfocus();
                       }
                     }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
                   },
-                  controller: controller3,
+                  controller: widget.controller3,
                   keyboardType: TextInputType.number,
                   maxLength: 4,
                   decoration: InputDecoration(
@@ -149,24 +187,36 @@ class VehicleNumberTextField extends StatelessWidget {
                     fillColor: Theme.of(context).scaffoldBackgroundColor,
                     contentPadding: const EdgeInsets.symmetric(horizontal: 10),
                     enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                     border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15), // Adjusted radius
+                      borderRadius: BorderRadius.circular(15),
                       borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
                     ),
                   ),
                 ),
               ),
+
+            ],
+          ),
+
+          Row(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(_validation, style: TextStyle(color: Colors.red, fontSize: 10),),
             ],
           ),
         ],
+
+
       ),
+
     );
   }
 
@@ -181,7 +231,8 @@ class VehicleNumberTextField extends StatelessWidget {
   }
 
   bool _validateNumber(String value) {
-    // Example: "1000" - must be 4 digits
-    return RegExp(r'^\d{4}$').hasMatch(value);
+    // Example: "1000" - must be 1 to 4 digits
+    return RegExp(r'^\d{1,4}$').hasMatch(value);
   }
+
 }
