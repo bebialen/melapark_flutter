@@ -436,13 +436,7 @@ print(xOffset);
           ),
           // SliverToBoxAdapter(child: SizedBox(height: 10,),),
 
-          SliverToBoxAdapter(child:Center(
 
-              child: Container(
-                padding: EdgeInsets.fromLTRB(0, 10, 0,0),
-
-                  child: Text("Select parking space for parking your vehicle",
-                    style: TextStyle(color:Theme.of(context).secondaryHeaderColor,fontFamily: "Montserrat-Regular", fontSize: 13),))),),
           BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
             builder: (_, state) {
               if (state is RemoteGetParkingsListLoading) {
@@ -455,163 +449,178 @@ print(xOffset);
               if (state is RemoteGetParkingsListDone) {
                 final parkingSpaces =
                     state.getParkingsListApiResponse!.parkingSpaces;
-                return SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) {
-                      final parkingSpace = parkingSpaces[index];
-                      print(
-                          'parkingSpace-------${parkingSpace.vehicleType.toString()}');
-                      return Card(
-                        color: Theme.of(context).cardTheme.color,
-                        margin: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 10),
-                        elevation: 10,
-
-                        // shadowColor: Theme.of(context).cardTheme.shadowColor,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        clipBehavior: Clip.hardEdge,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border(
-                              left: BorderSide(
-                                width: 12,
-                                color: _selectedIndex == index
-                                    ? Colors.green
-                                    : (Theme.of(context).cardTheme.color ??
-                                        Colors.transparent),
+                return SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      Center(
+                  
+                          child: Container(
+                              padding: EdgeInsets.fromLTRB(0, 10, 0,0),
+                  
+                              child: Text("Select parking space for parking your vehicle",
+                                style: TextStyle(color:Theme.of(context).secondaryHeaderColor,fontFamily: "Montserrat-Regular", fontSize: 13),
+                              )
+                          )
+                      ),
+                      SliverList(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                            final parkingSpace = parkingSpaces[index];
+                            print(
+                                'parkingSpace-------${parkingSpace.vehicleType.toString()}');
+                            return Card(
+                              color: Theme.of(context).cardTheme.color,
+                              margin: const EdgeInsets.symmetric(
+                                  vertical: 10, horizontal: 10),
+                              elevation: 10,
+                  
+                              // shadowColor: Theme.of(context).cardTheme.shadowColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                            ),
-                          ),
-                          child: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                // context.read<RemoteGetParkingsListBloc>().add(GetParkingsList());
-                                _selectedIndex = index;
-                                _selectedIndex = index;
-                                carouselController.animateToPage(index);
-                              });
-                            },
-                            child: ListTile(
-                              tileColor: Theme.of(context).cardTheme.color,
-                              title: Container(
-                                padding: EdgeInsets.only(top: 10),
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      // decoration:BoxDecoration(color:Colors.green),
-                                      width: 25,
-                                      height: 30,
-                                      padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
-                                      child: IconButton(
-                                        onPressed: () {
-                                          double lat = parkingSpace.latitude ?? 0.0;
-                                          double lng = parkingSpace.longitude ?? 0.0;
-                                          MapsLauncher.launchCoordinates(
-                                            lat,
-                                            lng,
-                                            AppLocalizations.of(context)!.destination,
-                                          );
-                                        },
-                                        constraints:BoxConstraints(),
-                                        padding: EdgeInsets.zero,
-                                        icon: Icon(
-
-                                          Icons.location_on,
-                                          color: Theme.of(context).primaryColor,
-                                        ),
+                              clipBehavior: Clip.hardEdge,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    left: BorderSide(
+                                      width: 12,
+                                      color: _selectedIndex == index
+                                          ? Colors.green
+                                          : (Theme.of(context).cardTheme.color ??
+                                              Colors.transparent),
+                                    ),
+                                  ),
+                                ),
+                                child: GestureDetector(
+                                  onTap: () {
+                                    setState(() {
+                                      _selectedIndex = index;
+                                      _selectedIndex = index;
+                                      carouselController.animateToPage(index);
+                                    });
+                                  },
+                                  child: ListTile(
+                                    tileColor: Theme.of(context).cardTheme.color,
+                                    title: Container(
+                                      padding: EdgeInsets.only(top: 10),
+                                      child: Row(
+                                        children: [
+                                          Container(
+                                            // decoration:BoxDecoration(color:Colors.green),
+                                            width: 25,
+                                            height: 30,
+                                            padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
+                                            child: IconButton(
+                                              onPressed: () {
+                                                double lat = parkingSpace.latitude ?? 0.0;
+                                                double lng = parkingSpace.longitude ?? 0.0;
+                                                MapsLauncher.launchCoordinates(
+                                                  lat,
+                                                  lng,
+                                                  AppLocalizations.of(context)!.destination,
+                                                );
+                                              },
+                                              constraints:BoxConstraints(),
+                                              padding: EdgeInsets.zero,
+                                              icon: Icon(
+                  
+                                                Icons.location_on,
+                                                color: Theme.of(context).primaryColor,
+                                              ),
+                                            ),
+                                          ),
+                                          SizedBox(width: 10,),
+                  
+                  
+                  
+                  
+                                          Expanded(
+                                            child: Text(
+                                              parkingSpace.parkingSpaceName ?? "",
+                  
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              textAlign: TextAlign.start,
+                                              style: TextStyle(
+                                                color: Theme.of(context).primaryColor,
+                                                fontWeight: FontWeight.bold,
+                                                fontFamily: "Segoe UI",
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                    SizedBox(width: 10,),
-
-
-
-
-                                    Expanded(
-                                      child: Text(
-                                        parkingSpace.parkingSpaceName ?? "",
-
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        textAlign: TextAlign.start,
-                                        style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.bold,
-                                          fontFamily: "Segoe UI",
-                                          fontSize: 12,
-                                        ),
-                                      ),
+                                    subtitle: Row(
+                                      children: [
+                                        const SizedBox(width: 5),
+                                        if (parkingSpace.vehicleType
+                                            .contains('"Bike"')) ...[
+                                          Image.asset(
+                                            'assets/images/icon_bike_new.png',
+                                            height: 15,
+                                            width: 20,
+                                            color: Theme.of(context).primaryColorDark,
+                                          ),
+                                          const SizedBox(width: 5),
+                                        ],
+                                        if (parkingSpace.vehicleType
+                                            .contains('"Auto"')) ...[
+                                          Image.asset(
+                                            'assets/images/rickshaw_icon.png',
+                                            height: 20,
+                                            width: 20,
+                                            color: Theme.of(context).primaryColorDark,
+                                          ),
+                                          const SizedBox(width: 5),
+                                        ],
+                                        if (parkingSpace.vehicleType
+                                            .contains('"Car"')) ...[
+                                          Image.asset(
+                                            'assets/images/car.png',
+                                            height: 25,
+                                            width: 25,
+                                            color: Theme.of(context).primaryColorDark,
+                                          ),
+                                          const SizedBox(width: 5),
+                                        ],
+                                      ],
                                     ),
-                                  ],
+                                    trailing: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          parkingSpace.availability != 0
+                                              ? AppLocalizations.of(context)!
+                                                  .available
+                                              : AppLocalizations.of(context)!.full,
+                                          style: TextStyle(
+                                            fontStyle: FontStyle.italic,
+                                            color: parkingSpace.availability != 0
+                                                ? booking_green
+                                                : red,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 14),
+                                        Text(
+                                          parkingSpace.distanceInKm,
+                                          style: TextStyle(
+                                              color: Theme.of(context).cardColor),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
                                 ),
                               ),
-                              subtitle: Row(
-                                children: [
-                                  const SizedBox(width: 5),
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Bike"')) ...[
-                                    Image.asset(
-                                      'assets/images/icon_bike_new.png',
-                                      height: 15,
-                                      width: 20,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Auto"')) ...[
-                                    Image.asset(
-                                      'assets/images/rickshaw_icon.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Car"')) ...[
-                                    Image.asset(
-                                      'assets/images/car.png',
-                                      height: 25,
-                                      width: 25,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                ],
-                              ),
-                              trailing: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    parkingSpace.availability != 0
-                                        ? AppLocalizations.of(context)!
-                                            .available
-                                        : AppLocalizations.of(context)!.full,
-                                    style: TextStyle(
-                                      fontStyle: FontStyle.italic,
-                                      color: parkingSpace.availability != 0
-                                          ? booking_green
-                                          : red,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 14),
-                                  Text(
-                                    parkingSpace.distanceInKm,
-                                    style: TextStyle(
-                                        color: Theme.of(context).cardColor),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                            );
+                          },
+                          childCount: parkingSpaces.length,
                         ),
-                      );
-                    },
-                    childCount: parkingSpaces.length,
+                      ),
+                    ],
                   ),
                 );
 

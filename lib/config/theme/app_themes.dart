@@ -51,8 +51,6 @@ class AppTheme {
         ),
         splashColor: Colors.lightBlueAccent, // Border color
       ),
-
-
       //primary colors
       primaryColorDark:primaryColorLight ,
       indicatorColor: secondaryColorLight,
