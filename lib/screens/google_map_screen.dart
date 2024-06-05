@@ -55,6 +55,7 @@ class _MapScreenState extends State<MapScreen> {
   Set<Marker> _markers = {};
   List<MapItem> _places = [];
   List<String?> orgIdList = [];
+  List<Map<String, dynamic>> orgDetailsList = [];
   int _currentCarouselIndex = 0;
   bool _isCarouselVisible = false;
   LatLng? _currentLocation;
@@ -285,16 +286,12 @@ class _MapScreenState extends State<MapScreen> {
             BlocListener<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
               listener: (context, parkState) {
                 if (parkState is RemoteGetOrgDetailsDone) {
-                  parkState
-                      .getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
-                  print(
-                      'parkState-----${parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid}');
-                  var orgId = parkState
-                      .getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
+                  // orgDetailsList = parkState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {'orgid': orgDetail.orgid, 'status': orgDetail.status,}).toList() ?? [];
+                  // print('orgDetailsList---------${orgDetailsList.toString()}');
+                  parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
+                  var orgId = parkState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid;
                   if (orgId != null) {
                     orgIdList.add(orgId);
-                    print(
-                        'orgIdList: $orgIdList'); // This will print the list with the added orgid
                   }
                 }
               },
@@ -502,48 +499,31 @@ class _MapScreenState extends State<MapScreen> {
                                                     });
                                                   }
                                                   final parkingSpace = place;
-                                                  if (parkingSpace
-                                                          .availability !=
-                                                      0) {
-                                                    if (orgIdList.contains(
-                                                        widget
-                                                            .org?[index].id)) {
-                                                      context.pushNamed(
-                                                          RouterPath
-                                                              .bookingPage,
-                                                          queryParameters: {
-                                                            "parkingSpaceId":
-                                                                place.id,
-                                                            "parkingSpaceName":
-                                                                place.name,
-                                                            "vehicleType": place
-                                                                .vehicleType
-                                                          });
-                                                    } else {
-                                                      context.pushNamed(
-                                                          RouterPath
-                                                              .orgDetails);
-                                                      WidgetsBinding.instance
-                                                          ?.addPostFrameCallback(
-                                                              (_) {
-                                                        bookingdialogBox(
-                                                            context,
-                                                            AppLocalizations.of(
-                                                                    context)!
-                                                                .onlyforEmployee);
-                                                      });
-                                                    }
+                                                  if (parkingSpace.availability != 0) {
+                                                 if (orgIdList.contains(widget.org?[index].id)){
+                                                   context.pushNamed(RouterPath.bookingPage,queryParameters: {"parkingSpaceId":place.id,"parkingSpaceName":place.name,"vehicleType": place.vehicleType});
+                                                 } else {
+                                                   context.pushNamed(RouterPath.orgDetails);
+                                                   WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context,AppLocalizations.of(context)!.onlyforEmployee);});}
                                                   } else {
-                                                    showBottomDialog(
-                                                        context,
-                                                        AppLocalizations.of(
-                                                                context)!
-                                                            .noParkAv);
+                                                    showBottomDialog(context,AppLocalizations.of(context)!.noParkAv);
                                                   }
+                                                  //   if (widget.org?[index].displaytag == 'Employee Only') {
+                                                  //     if (orgDetailsList.any((orgDetail) => orgDetail['orgid'] == widget.org?[index].id && orgDetail['status'] == 1)) {
+                                                  //       context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                  //     } else {
+                                                  //       context.pushNamed(RouterPath.orgDetails);
+                                                  //       WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
+                                                  //     }
+                                                  //   } else {
+                                                  //     print('im here');
+                                                  //     context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                  //   }
+                                                  // } else {
+                                                  //   showBottomDialog(context, AppLocalizations.of(context)!.noParkAv);
+                                                  // }
                                                 },
-                                                child: Text(AppLocalizations.of(
-                                                        context)!
-                                                    .bookNow),
+                                                child: Text(AppLocalizations.of(context)!.bookNow),
                                               ),
                                             ),
                                         ],

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
@@ -16,6 +17,7 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/pre_book_details.dart';
+import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
 import '../../../core/common_utils.dart';
@@ -85,12 +87,21 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
+    print('paymenterror------------${response.error.toString()}');
+    Navigator.of(context).pop();
+    cancelBooking();
     // Do something when payment fails
   }
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
   }
+
+  void cancelBooking() {
+      context.read<BookingCancelBloc>().add(PostBookingCancel(bookingid!, paymentid.toString()!, paymentType.toString()));
+      bookingDialog(AppLocalizations.of(context)!.bookingCancel);
+  }
+
 
   @override
   void didChangeDependencies() {
@@ -248,14 +259,8 @@ class _BookingPageState extends State<BookingPage>
                           Icons.refresh;
                         }
                         if (state is BookingStartedDone) {
-                          if (state.bookingStartedApiResponse
-                                  ?.bookingStartedData !=
-                              null) {
-                            bookingDialog(
-                                AppLocalizations.of(context)!.bookingStarted);
-                            // await Future.delayed(
-                            //     const Duration(milliseconds: 200));
-                            // context.pop();
+                          if (state.bookingStartedApiResponse?.bookingStartedData != null) {
+                            bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                             int? paymentId = state.bookingStartedApiResponse
                                 ?.bookingStartedData?.paymentid;
                             String? bookingId = state.bookingStartedApiResponse
@@ -267,10 +272,7 @@ class _BookingPageState extends State<BookingPage>
                             setState(() {
                               _isButtonDisabled = false;
                             });
-                            bookingdialogBox(
-                                context,
-                                AppLocalizations.of(context)!
-                                    .bookingAlreadyExist);
+                            bookingdialogBox(context, AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -567,15 +569,18 @@ class _BookingPageState extends State<BookingPage>
   }
 
   Future showBottomSheet(BuildContext context,
-      void Function(int paymentid, String? bookingid) handleStartedPayment) {
-    return showModalBottomSheet(
+      void Function(int paymentid, String? bookingid) handleStartedPayment) async {
+    await showModalBottomSheet(
       context: context,
       builder: (BuildContext bottomSheetContext) {
         return Container(
           decoration: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(16), topRight: Radius.circular(16)),
-              color: Theme.of(context).cardTheme.color),
+            borderRadius: const BorderRadius.only(
+              topLeft: Radius.circular(16),
+              topRight: Radius.circular(16),
+            ),
+            color: Theme.of(context).cardTheme.color,
+          ),
           height: 120,
           child: Center(
             child: Column(
@@ -592,8 +597,7 @@ class _BookingPageState extends State<BookingPage>
                             return TextButton(
                               onPressed: () {
                                 // onBooking(context);
-                                Navigator.of(context, rootNavigator: true)
-                                    .pop();
+                                Navigator.of(context, rootNavigator: true).pop();
                                 paymentType = PaymentType.UPI;
                                 confirmPay(context);
                               },
@@ -608,8 +612,7 @@ class _BookingPageState extends State<BookingPage>
                               ),
                             );
                           },
-                          listener: (BuildContext context,
-                              BookingStartedState state) {},
+                          listener: (BuildContext context, BookingStartedState state) {},
                         ),
                       ],
                     ),
@@ -651,7 +654,7 @@ class _BookingPageState extends State<BookingPage>
                           ),
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ],
@@ -660,6 +663,10 @@ class _BookingPageState extends State<BookingPage>
         );
       },
     );
+
+    setState(() {
+      _isButtonDisabled=false;
+    });
   }
 
   Widget buildConditionalWidget(int index, PrebookDetailsState state) {
