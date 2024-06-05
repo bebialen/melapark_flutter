@@ -15,6 +15,8 @@ import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/extend_book_details.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_event.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_state.dart';
+import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
+import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/payment/extend_cancel/paymentextend_cancel_bloc.dart';
 import '../../../blocks/payment/extend_confirm/paymentextend_confirm_bloc.dart';
@@ -83,11 +85,19 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
+    print('paymenterror------------${response.error.toString()}');
+    Navigator.of(context).pop();
+    cancelBooking();
     // Do something when payment fails
   }
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
+  }
+
+  void cancelBooking() {
+    context.read<BookingCancelBloc>().add(PostBookingCancel(widget.bookingId!, paymentid.toString()!, paymentType.toString()));
+    bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingCancel);
   }
 
   @override

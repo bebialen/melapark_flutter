@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
-import '../../../core/constants/text_constants.dart';
 import 'package:winpark/models/GetProfileDetails.dart';
 import 'package:winpark/widgets/screen_widgets/buttons/pill_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

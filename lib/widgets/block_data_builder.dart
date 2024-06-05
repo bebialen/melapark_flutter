@@ -117,6 +117,57 @@ class ParkingSpaceList extends StatelessWidget {
             return InkWell(
               onTap: () {
                 if (orgState is RemoteGetOrgDetailsDone) {
+
+                  // if (organizations?[index].displaytag == 'Employee only') {
+                  //
+                  //   List<Map<String, dynamic>> orgDetailsList = orgState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {
+                  //     'orgid': orgDetail.orgid,
+                  //     'status': orgDetail.status,
+                  //   }).toList() ?? [];
+                  //   print(orgDetailsList.toString());
+                  //   if (organizations != null) {
+                  //     for (int index = 0; index < organizations!.length; index++) {
+                  //       String? orgId = organizations?[index].id;
+                  //       if (orgId == null) {
+                  //         print('Organization ID is null');
+                  //         continue;
+                  //       }
+                  //       // Check if orgDetailsList is not empty before using firstWhere
+                  //       if (orgDetailsList.isNotEmpty) {
+                  //         var orgDetail = orgDetailsList.firstWhere((element) => element['orgid'] == orgId && element['status'] == 1,); // Use orElse to handle the case where no element matches the condition
+                  //         print('orgDetail---------${orgDetail.toString()}');
+                  //         if (orgDetail != null && orgId == organization?.id) {
+                  //           print(orgDetail.toString());
+                  //           navigateToInsideParkingSpaceScreen(
+                  //             context,
+                  //             index,
+                  //             organization,
+                  //             latitude,
+                  //             longitude,
+                  //           );
+                  //         } else {
+                  //           context.pushNamed(RouterPath.orgDetails);
+                  //           WidgetsBinding.instance?.addPostFrameCallback((_) {
+                  //             bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);
+                  //           });
+                  //         }
+                  //       } else {
+                  //         // Handle the case where orgDetailsList is empty
+                  //         print('orgDetailsList is empty');
+                  //       }
+                  //     }
+                  //   } else {
+                  //     print('Organizations list is null');
+                  //   }
+                  // } else {
+                  //   navigateToInsideParkingSpaceScreen(
+                  //     context,
+                  //     index,
+                  //     organization,
+                  //     latitude,
+                  //     longitude,
+                  //   );
+                  // }
                   if (organizations?[index].displaytag == 'Employee only') {
                     print(orgState.getOrgDetailsApiResponse?.orgDetails.isNotEmpty);
                     if (orgState.getOrgDetailsApiResponse?.orgDetails.firstOrNull?.orgid == organizations?[index].id &&

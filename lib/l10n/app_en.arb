@@ -180,6 +180,7 @@
     "confirmam": "Are you sure you want to cancel the booking? The amount of ",
     "confirmEnd": " will be refunded.",
     "bookCancel": "Booking cancelled successfully and refund amount will be credited within 5-10 working days",
+    "bookingCancel":"Booking Cancelled",
     "dur": "Duration:",
     "hrs": "hrs",
     "bookDet": "Booking Details",

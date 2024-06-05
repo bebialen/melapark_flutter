@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:getwidget/components/button/gf_button.dart';
@@ -42,6 +43,20 @@ class _ChangeVehicleDetailsWidgetState
   String? initialControllerText1;
   String? initialControllerText2;
   String? initialControllerText3;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.vehicleDetailsApiResponse?.vehicles.isEmpty ?? true) {
+        setState(() {
+          widget.onDeselectVehicle();
+          widget.onSelectVehicleSave();
+          showBottomWidget = true;
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,33 +165,115 @@ class _ChangeVehicleDetailsWidgetState
             ),
           ),
         ),
+        // if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
+        //   Center(child: Text(AppLocalizations.of(context)!.vehSel,style: TextStyle( fontFamily: 'Segoe UI'),)),
 
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {
-                widget.onDeselectVehicle();
-                widget.onSelectVehicleSave();
+        if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
+          InkWell(
+            highlightColor: Colors.grey,
+            splashColor: Colors.grey,
+            onTap: (){
+              widget.onDeselectVehicle();
+              widget.onSelectVehicleSave();
 
-                context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
-                setState(() {
-                  initialControllerText1 = '';
-                  initialControllerText2 = '';
-                  initialControllerText3 = '';
-                  selectedVehicleIndex = -1;
-                  showBottomWidget = true;
-                });
-              },
-              icon: const Icon(Icons.add),
+              context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
+              context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+              context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+              setState(() {
+                initialControllerText1 = '';
+                initialControllerText2 = '';
+                initialControllerText3 = '';
+                selectedVehicleIndex = -1;
+                showBottomWidget = true;
+
+              });
+            },
+            child: Container(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    color: Theme.of(context).splashColor,
+                    onPressed: () {
+
+
+                      widget.onDeselectVehicle();
+                      widget.onSelectVehicleSave();
+
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+                      setState(() {
+                        initialControllerText1 = '';
+                        initialControllerText2 = '';
+                        initialControllerText3 = '';
+                        selectedVehicleIndex = -1;
+                        showBottomWidget = true;
+                      });
+                    },
+                    icon: const Icon(Icons.add),
+                  ),
+                  Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14, color: Theme.of(context).indicatorColor),)
+                ],
+              ),
             ),
-            Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14),)
-          ],
-        ),
+          ),
+
+
+        // InkWell(
+        //   highlightColor: Colors.grey,
+        //   splashColor: Colors.grey,
+        //   onTap: (){
+        //     widget.onDeselectVehicle();
+        //     widget.onSelectVehicleSave();
+        //
+        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
+        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+        //     setState(() {
+        //       initialControllerText1 = '';
+        //       initialControllerText2 = '';
+        //       initialControllerText3 = '';
+        //       selectedVehicleIndex = -1;
+        //       showBottomWidget = true;
+        //
+        //     });
+        //   },
+        //   child: Container(
+        //     child: Row(
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //       children: [
+        //         IconButton(
+        //           color: Theme.of(context).splashColor,
+        //           onPressed: () {
+        //
+        //
+        //             widget.onDeselectVehicle();
+        //             widget.onSelectVehicleSave();
+        //
+        //             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
+        //             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+        //                 context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+        //             setState(() {
+        //               initialControllerText1 = '';
+        //               initialControllerText2 = '';
+        //               initialControllerText3 = '';
+        //               selectedVehicleIndex = -1;
+        //               showBottomWidget = true;
+        //             });
+        //           },
+        //           icon: const Icon(Icons.add),
+        //         ),
+        //         Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14, color: Theme.of(context).indicatorColor),)
+        //       ],
+        //     ),
+        //   ),
+        // ),
         if (showBottomWidget) buildBottomWidget(saveVehDetailsBloc),
       ],
     );
   }
+
 
   Widget buildBottomWidget(RemoteSaveVehicleDetailsBloc saveVehDetailsBloc) {
 
