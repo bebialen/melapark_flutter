@@ -171,7 +171,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   }
                                 },
                                 child:
-                                    Text(AppLocalizations.of(context)!.bookNow),
+                                    Text(AppLocalizations.of(context)!.book),
                               ),
                             ),
                           ),
@@ -441,7 +441,7 @@ print(xOffset);
               child: Container(
                 padding: EdgeInsets.fromLTRB(0, 10, 0,0),
 
-                  child: Text("Select parking space for parking your vehicle",
+                  child: Text(AppLocalizations.of(context)!.selectParking,
                     style: TextStyle(color:Theme.of(context).secondaryHeaderColor,fontFamily: "Montserrat-Regular", fontSize: 13),))),),
           BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
             builder: (_, state) {

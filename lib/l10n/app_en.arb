@@ -217,7 +217,9 @@
 "gate":"gate",
 "vehicleNotApplicable":"This vehicle type is not allowed to park",
 "phoneHeading":"phone",
-"onlyforEmployee":"Please add your organization in order to park here"
+"onlyforEmployee":"Please add your organization in order to park here",
+"book":"Book Now",
+"selectParking":"Select parking space to park your vehicle"
 
   }
   
