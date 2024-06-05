@@ -1,4 +1,4 @@
-
+import 'package:winpark/models/post/log_code_model.dart';
 
 class BookingCancelApiResponse {
   final bool status;
@@ -15,5 +15,11 @@ class BookingCancelApiResponse {
       response: List<dynamic>.from(json['Response']),
     );
   }
-
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 }

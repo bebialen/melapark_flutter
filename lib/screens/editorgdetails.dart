@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:getwidget/colors/gf_color.dart';
+import 'package:getwidget/components/list_tile/gf_list_tile.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/bookings/remote_booking_event.dart';
 import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
@@ -68,6 +71,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   ),
                 );
               } else if (state is RemoteSaveOrgDetailsDone) {
+                context.read<RemoteGetOrgDetailsBloc>().add(const getOrgDetails());
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(AppLocalizations.of(context)!.saveOrg),
@@ -124,7 +128,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                                     ),
                                   ),
                                 ),
-                                 SizedBox(width: 10), // Add some space between the buttons
+                                SizedBox(width: 10), // Add some space between the buttons
                                 TextButton(
                                   onPressed: () {
                                     context.pushNamed(RouterPath.supportScreen);
@@ -147,16 +151,36 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                 }
               } else if (state is RemoteSaveOrgExist) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(AppLocalizations.of(context)!.orgExist),
-                    duration: Duration(seconds: 2),
+                  SnackBar(margin: EdgeInsets.fromLTRB(15, 0, 15, 0),
+                    content:  Text(AppLocalizations.of(context)!.orgExist),
+                    action: SnackBarAction(
+                      label: AppLocalizations.of(context)!.close,
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                      },
+                    ),
+                    duration: const Duration(milliseconds: 2000),
+                    behavior: SnackBarBehavior.floating, // Make the SnackBar floating
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0, // Inner padding for SnackBar content.
+                    ),
                   ),
                 );
               } else if (state is RemoteSaveOrgEmailexist) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(AppLocalizations.of(context)!.orgEmailExist),
-                    duration: Duration(seconds: 2),
+                  SnackBar(margin: EdgeInsets.fromLTRB(15, 0, 15, 0),
+                    content:  Text(AppLocalizations.of(context)!.orgEmailExist),
+                    action: SnackBarAction(
+                      label: AppLocalizations.of(context)!.close,
+                      onPressed: () {
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                      },
+                    ),
+                    duration: const Duration(milliseconds: 2000),
+                    behavior: SnackBarBehavior.floating, // Make the SnackBar floating
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8.0, // Inner padding for SnackBar content.
+                    ),
                   ),
                 );
               }
@@ -165,6 +189,8 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
           BlocListener<RemoteDeleteOrgDetailsBloc, RemoteDeleteOrgDetailsState>(
             listener: (context, state) {
               if (state is RemoteDeleteOrgDetailsDone) {
+                context.read<RemoteGetOrgDetailsBloc>().add(const getOrgDetails());
+
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(AppLocalizations.of(context)!.orgDel),
@@ -211,7 +237,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     AppLocalizations.of(context)!.organization,
                     style: TextStyle(
                         color:
-                            Theme.of(context).appBarTheme.titleTextStyle?.color,
+                        Theme.of(context).appBarTheme.titleTextStyle?.color,
                         fontFamily: 'Segoe UI'),
                   ),
                   leading: IconButton(
@@ -232,21 +258,21 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                       ),
                     if (_showSave)
                       TextButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          context
-                              .read<RemoteSaveOrgDetailsBloc>()
-                              .add(saveOrgDetails());
-                        }
-                      },
-                      child: Text(
-                        AppLocalizations.of(context)!.save,
-                        style: TextStyle(
-                            color: booking_green,
-                            fontFamily: 'Segoe UI',
-                            fontSize: 20),
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            context
+                                .read<RemoteSaveOrgDetailsBloc>()
+                                .add(saveOrgDetails());
+                          }
+                        },
+                        child: Text(
+                          AppLocalizations.of(context)!.save,
+                          style: TextStyle(
+                              color: booking_green,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 20),
+                        ),
                       ),
-                    ),
                   ],
                 ),
                 body: _buildBody(),
@@ -277,11 +303,14 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
             formKey: _formKey,
             onSelectOrg: () {
               showDelete();
-              showSave();
             },
             onDeSelectOrg: () {
               hideDelete();
-            },
+              //showSave();
+
+            }, onSelectSave: () {
+            showSave();
+          },
           );
         }
         return const SizedBox();

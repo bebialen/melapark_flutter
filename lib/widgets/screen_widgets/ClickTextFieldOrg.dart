@@ -12,8 +12,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../ribbonbuttonorg.dart';
 
-
-class ClickTextFieldOrg extends StatelessWidget {
+class ClickTextFieldOrg extends StatefulWidget {
   final String EnterpriseName;
   final String OrganizationName;
   final String OrganizationEmail;
@@ -32,14 +31,65 @@ class ClickTextFieldOrg extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  _ClickTextFieldOrgState createState() => _ClickTextFieldOrgState();
+}
+
+class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
+  late TextEditingController enterpriseNameController;
+  late TextEditingController organizationNameController;
+  late TextEditingController organizationEmailController;
+  late TextEditingController employeeIdController;
+
+  @override
+  void initState() {
+    super.initState();
+    enterpriseNameController = TextEditingController(text: widget.EnterpriseName?? '');
+    organizationNameController = TextEditingController(text: widget.OrganizationName?? '');
+    organizationEmailController = TextEditingController(text: widget.OrganizationEmail?? '');
+    employeeIdController = TextEditingController(text: widget.EmployeeId?? '');
+
+    print('widget.EnterpriseName----${enterpriseNameController}');
+    print('widget.employeeIdController----${employeeIdController}');
+    print('widget.organizationEmailController----${organizationEmailController}');
+  }
+
+  @override
+  void dispose() {
+    enterpriseNameController.dispose();
+    organizationNameController.dispose();
+    organizationEmailController.dispose();
+    employeeIdController.dispose();
+    super.dispose();
+  }
+
+
+  @override
+  void didUpdateWidget(covariant ClickTextFieldOrg oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.EnterpriseName != oldWidget.EnterpriseName) {
+      enterpriseNameController.text = widget.EnterpriseName;
+    }
+    if (widget.OrganizationName != oldWidget.OrganizationName) {
+      organizationNameController.text = widget.OrganizationName;
+    }
+    if (widget.OrganizationEmail != oldWidget.OrganizationEmail) {
+      organizationEmailController.text = widget.OrganizationEmail;
+    }
+    if (widget.EmployeeId != oldWidget.EmployeeId) {
+      employeeIdController.text = widget.EmployeeId;
+    }
+  }
+
+
+  @override
   Widget build(BuildContext context) {
-    final enterpriseNameController =
-    TextEditingController(text: EnterpriseName ?? '');
-    final organizationNameController =
-    TextEditingController(text: OrganizationName ?? '');
+    // final enterpriseNameController =
+    // TextEditingController(text: widget.EnterpriseName ?? '');
+    // final organizationNameController =
+    // TextEditingController(text:widget.OrganizationName ?? '');
 
     return Form(
-      key: formKey,
+      key: widget.formKey,
       child: Expanded(
         child: Column(
           children: [
@@ -47,23 +97,16 @@ class ClickTextFieldOrg extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20,10, 20, 0),
               child: TextFormField(
                 onTap: () async {
-                  if (isEditable) {
-                    Organization? organization = await context
-                        .pushNamed<Organization>(RouterPath.searchpage);
+                  if (widget.isEditable) {
+                    Organization? organization = await context.pushNamed<Organization>(RouterPath.searchpage);
                     if (organization != null && context.mounted) {
-                      enterpriseNameController.text =
-                          organization.orgname ?? "";
-                      organizationNameController.text = "";
-                      context
-                          .read<RemoteSaveOrgDetailsBloc>()
-                          .add(OnChangeCompid(null));
 
-                      context
-                          .read<RemoteGetCompanyDetailsBloc>()
-                          .add(getCompanyDetails(organization.orgid ?? ""));
-                      context
-                          .read<RemoteSaveOrgDetailsBloc>()
-                          .add(OnChangeOrgid(organization.orgid ?? ""));
+                      enterpriseNameController.text = organization.orgname ?? "";
+                      organizationNameController.text = "";
+                      context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(null));
+
+                      context.read<RemoteGetCompanyDetailsBloc>().add(getCompanyDetails(organization.orgid ?? ""));
+                      context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgid(organization.orgid ?? ""));
                     }
                   }
                 },
@@ -71,7 +114,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                 readOnly: true,
                 controller: enterpriseNameController,
                 decoration: InputDecoration(
-                  hintText: EnterpriseName ?? '',
+                  hintText: widget.EnterpriseName ?? '',
                   labelText: AppLocalizations.of(context)!.enterpriseName,
                   hintStyle: const TextStyle(fontSize: 14),
                   contentPadding: EdgeInsets.symmetric(horizontal: 20),
@@ -102,7 +145,7 @@ class ClickTextFieldOrg extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               child: TextFormField(
                 onTap: () async {
-                  if (isEditable) {
+                  if (widget.isEditable) {
                     CompanyDetails? company = await context
                         .pushNamed<CompanyDetails>(RouterPath.searchpageb);
                     if (company != null) {
@@ -115,6 +158,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                     }
                   }
                 },
+
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return AppLocalizations.of(context)!.orgEmpty;
@@ -125,7 +169,7 @@ class ClickTextFieldOrg extends StatelessWidget {
                 readOnly: true,
                 controller: organizationNameController,
                 decoration: InputDecoration(
-                  hintText: OrganizationName ?? '',
+                  hintText: widget.OrganizationName ?? '',
                   labelText: AppLocalizations.of(context)!.organizationName,
                   hintStyle: const TextStyle(fontSize: 14),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -148,13 +192,11 @@ class ClickTextFieldOrg extends StatelessWidget {
             const SizedBox(height: 20),
             _buildTextFormField(
               context: context,
-              hintText: OrganizationEmail ?? '',
+              hintText: widget.OrganizationEmail ?? '',
               labelText: AppLocalizations.of(context)!.organizationEmail,
-              controller: TextEditingController(text: OrganizationEmail ?? ''),
+              controller: TextEditingController(text: widget.OrganizationEmail ?? ''),
               onChanged: (String text) {
-                context
-                    .read<RemoteSaveOrgDetailsBloc>()
-                    .add(OnChangeEmail(text));
+                context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(text));
               },
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -174,7 +216,7 @@ class ClickTextFieldOrg extends StatelessWidget {
               context: context,
               hintText: AppLocalizations.of(context)!.employeeId ?? '',
               labelText: AppLocalizations.of(context)!.employeeIdLabel,
-              controller: TextEditingController(text: EmployeeId ?? ''),
+              controller: TextEditingController(text: widget.EmployeeId ?? ''),
               onChanged: (String text) {
                 context
                     .read<RemoteSaveOrgDetailsBloc>()

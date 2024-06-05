@@ -1,3 +1,5 @@
+import 'log_code_model.dart';
+
 class RegisterModel {
   RegisterModel({
     required this.status,
@@ -12,4 +14,12 @@ class RegisterModel {
   }
   final bool status;
   final List<dynamic> response;
+
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 }

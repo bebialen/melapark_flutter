@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:intl/intl.dart';
 
+import 'post/log_code_model.dart';
+
 class ExtendBookDetailsApiResponse {
   final bool status;
   final List<dynamic> response;
@@ -10,6 +12,14 @@ class ExtendBookDetailsApiResponse {
     required this.status,
     required this.response,
   });
+
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
 
   factory ExtendBookDetailsApiResponse.fromJson(Map<String, dynamic> json) {
     return ExtendBookDetailsApiResponse(
@@ -59,8 +69,8 @@ class Tariff {
 
   Tariff(
       {required this.parkingspaceid,
-        required this.tariffunit,
-        required this.details});
+      required this.tariffunit,
+      required this.details});
   factory Tariff.fromJson(Map<String, dynamic> json) {
     Map<String, dynamic> jsonMap = jsonDecode(json['details']);
 
@@ -165,8 +175,6 @@ class TariffDetail {
   Typedef typeDefByVehType(String type) {
     return this.typeDefs.firstWhere((element) => element.vehType == type);
   }
-
-
 
   factory TariffDetail.fromJson(Map<String, dynamic> json) {
     List<Typedef> typeDefs = (json['typedef'] as List)

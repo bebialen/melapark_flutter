@@ -1,3 +1,5 @@
+import 'post/log_code_model.dart';
+
 class MyBookingDetailModel {
   final int? paymentId;
   final String? fullName;
@@ -55,7 +57,6 @@ class MyBookingDetailModel {
     this.parkingSpaceId,
   });
 
-
   factory MyBookingDetailModel.fromJson(Map<String, dynamic> json) {
     return MyBookingDetailModel(
       paymentId: json['paymentid'] as int?,
@@ -84,7 +85,6 @@ class MyBookingDetailModel {
       isExtended: json['isextended'] as int?,
       extendAmount: (json['extendamount'] as num?)?.toDouble(),
       parkingSpaceId: json['parkingspaceid'] as String?,
-
     );
   }
 }
@@ -105,14 +105,25 @@ class MyBookingDetailApiResponse {
     );
   }
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   List<MyBookingDetailModel> get myBookingDetails {
     final bookingDetailsJson = response.length > 1 ? response[1] : [];
 
     return bookingDetailsJson is List<dynamic>
-        ? bookingDetailsJson.map((json) => MyBookingDetailModel.fromJson(json)).toList()
+        ? bookingDetailsJson
+            .map((json) => MyBookingDetailModel.fromJson(json))
+            .toList()
         : [];
   }
 }
+
 class MyBookingDetails {
   final bool status;
   final List<MyBookingDetailModel> myBookingDetails;
@@ -126,8 +137,8 @@ class MyBookingDetails {
     return MyBookingDetails(
       status: json['Status'] ?? false,
       myBookingDetails: (json['Response'] as List<dynamic>?)
-          ?.map((bookingJson) => MyBookingDetailModel.fromJson(bookingJson))
-          .toList() ??
+              ?.map((bookingJson) => MyBookingDetailModel.fromJson(bookingJson))
+              .toList() ??
           [],
     );
   }

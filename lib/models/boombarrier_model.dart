@@ -1,3 +1,5 @@
+import 'post/log_code_model.dart';
+
 class BoomBarrierModel {
   String token;
   String bookingId;
@@ -24,6 +26,14 @@ class BoomBarrierApiResponse {
     required this.response,
   });
 
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
+  }
+
   factory BoomBarrierApiResponse.fromJson(Map<String, dynamic> json) {
     return BoomBarrierApiResponse(
       status: json['status'], // Corrected key
@@ -31,7 +41,8 @@ class BoomBarrierApiResponse {
     );
   }
 
-  List<BoomBarrierModel> getBoomBarrierModels() { // Renamed method to avoid conflicts
+  List<BoomBarrierModel> getBoomBarrierModels() {
+    // Renamed method to avoid conflicts
     final List<dynamic> detailsJson = response;
     return detailsJson.map((json) => BoomBarrierModel.fromJson(json)).toList();
   }

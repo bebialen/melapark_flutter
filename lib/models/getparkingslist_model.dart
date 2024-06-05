@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'post/log_code_model.dart';
+
 class ParkingsListResponse {
   final bool status;
   final List<dynamic> response;
@@ -11,6 +13,14 @@ class ParkingsListResponse {
       status: json['Status'],
       response: List<dynamic>.from(json['Response']),
     );
+  }
+
+  int get logCode {
+    final List<dynamic> logCodesJson = response[0];
+    return logCodesJson
+        .map((json) => LogCode.fromJson(json))
+        .toList()[0]
+        .logCode;
   }
 
   Organization get organization {
@@ -103,16 +113,18 @@ class ParkingsList {
     return ParkingsList(
       parkingSpaceName: json['parkingspacename'] ?? "",
       imageUrl: json['imageurl'] != null
-          ? List<String>.from(jsonDecode(json['imageurl']).map((url) => url.toString()).toList())
+          ? List<String>.from(jsonDecode(json['imageurl'])
+              .map((url) => url.toString())
+              .toList())
           : [],
       parkingSpaceId: json['parkingspaceid'] ?? "",
       distanceInKm: json['distanceinkm'] ?? 0,
       vehicleType: json['vehicletype'] != null
           ? List<String>.from((json['vehicletype'] ?? "")
-          .replaceAll(RegExp(r'[\[\]]'), '')
-          .split(',')
-          .map((e) => e.trim())
-          .toList())
+              .replaceAll(RegExp(r'[\[\]]'), '')
+              .split(',')
+              .map((e) => e.trim())
+              .toList())
           : [],
       vas: json['vas'] ?? "",
       location: json['location'] ?? "",

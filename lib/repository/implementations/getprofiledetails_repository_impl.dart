@@ -17,7 +17,8 @@ class GetProfileDetailsRepositoryImpl implements GetProfileDetailsRepository {
 
       final httpResponse =
           await _GetProfileDetailsApiService.getProfileDetails(token: token);
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
+      if (httpResponse.response.statusCode == HttpStatus.ok &&
+          httpResponse.data.logCode.toString().endsWith('0')) {
         return DataSuccess(httpResponse.data);
       } else {
         return DataFailed(DioException(

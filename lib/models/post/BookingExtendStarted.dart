@@ -35,8 +35,7 @@ class BookingExtendStartedApiResponse {
     return BookingExtendStartedApiResponse(
       status: json['Status'],
       logCode: (json['Response'][0][0]['_logcode']),
-      response: List<dynamic>.from(json['Response']
-      ),
+      response: List<dynamic>.from(json['Response']),
     );
   }
 
@@ -49,5 +48,4 @@ class BookingExtendStartedApiResponse {
       return BookingExtendStartedModel.fromJson(value);
     }
   }
-
 }
