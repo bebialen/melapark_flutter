@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:getwidget/components/button/gf_button.dart';
@@ -36,8 +35,7 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
       _ChangeVehicleDetailsWidgetState();
 }
 
-class _ChangeVehicleDetailsWidgetState
-    extends State<ChangeVehicleDetailsWidget> {
+class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget> {
   int selectedVehicleIndex = -1; // Initialize with -1 to indicate no selection
   bool showBottomWidget = false;
   String? initialControllerText1;
@@ -57,7 +55,6 @@ class _ChangeVehicleDetailsWidgetState
       }
     });
   }
-
   @override
   Widget build(BuildContext context) {
     RemoteSaveVehicleDetailsBloc saveVehDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
@@ -74,8 +71,6 @@ class _ChangeVehicleDetailsWidgetState
           // thumbVisibility: true,
           thickness: 3,
           // Makes the scrollbar thumb always visible
-
-
           controller: ScrollController(),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -83,7 +78,6 @@ class _ChangeVehicleDetailsWidgetState
 
               children: List.generate(
                 widget.vehicleDetailsApiResponse!.vehicles.length,
-
                     (index) {
                   final vehicle = widget.vehicleDetailsApiResponse!.vehicles[index];
                   return Padding(
@@ -92,7 +86,6 @@ class _ChangeVehicleDetailsWidgetState
                       children: [
                         const SizedBox(height: 5),
                         GFButton(
-                          // boxShadow: BoxShadow(color: Colors.black),
                           onPressed: () {
                             widget.onSelectVehicle();
                             widget.onSelectVehicleSave();
@@ -310,10 +303,9 @@ class _ChangeVehicleDetailsWidgetState
                     labelText: AppLocalizations.of(context)!.vehSelType, //
                     hintText: AppLocalizations.of(context)!.select, //
                     onChanged: (newValue) {
-                      context
-                          .read<RemoteSaveVehicleDetailsBloc>()
-                          .add(OnChangeVehType(newValue));
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(newValue));
                     },
+
                     validator: (value) {
                       if (value == null || value.isEmpty || value == AppLocalizations.of(context)!.vehSelType) {
                         return AppLocalizations.of(context)!.vehSelType; //

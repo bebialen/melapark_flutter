@@ -55,6 +55,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   }
   @override
   Widget build(BuildContext context) {
+    context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
     return MultiBlocListener(
       listeners: [
@@ -128,7 +129,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
                 // foregroundColor:Theme.of(context as BuildContext).scaffoldBackgroundColor ,
 
-                title:  Text(AppLocalizations.of(context)!.veh,style: TextStyle(fontFamily: 'Segoe UI', fontWeight: FontWeight.w500),),
+                title:  Text(AppLocalizations.of(context)!.veh,style: TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w500),),
                 centerTitle: false,
                 titleTextStyle: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,fontSize:20,
                   fontFamily: "Montserrat-Regular",
@@ -153,7 +154,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                     child:  Text(
                       AppLocalizations.of(context)!.
                       save,
-                      style: TextStyle(color:Theme.of(context).splashColor,fontFamily: "Montserrat-Regular",),
+                      style: TextStyle(color:Theme.of(context).splashColor,fontFamily: "Montserrat", fontSize: 20,),
                     ),
 
                   ),

@@ -45,7 +45,7 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
             value: item,
       
       
-            child: Text(item),
+            child: Text(item, style: TextStyle(fontSize: 14), ),
       
           );
         }).toList(),

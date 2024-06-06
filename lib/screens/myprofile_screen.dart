@@ -89,7 +89,7 @@ class ProfilePage extends StatelessWidget {
                     width: 24, // Adjust the width as needed
                     height: 24,
                     color: Theme.of(context)
-                        .primaryColorDark, // Adjust the height as needed
+                        .primaryColor, // Adjust the height as needed
                   ),
                   title: Text(
                     AppLocalizations.of(context)!.inviteFriends,
@@ -118,7 +118,7 @@ class ProfilePage extends StatelessWidget {
                       width: 24, // Adjust the width as needed
                       height: 24,
                       color: Theme.of(context)
-                          .primaryColorDark // Adjust the height as needed
+                          .primaryColor // Adjust the height as needed
                       ),
                   title: Text(
                     AppLocalizations.of(context)!.myBooking,
@@ -141,7 +141,7 @@ class ProfilePage extends StatelessWidget {
                       'assets/images/feedback.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                       width: 24, // Adjust the width as needed
                       height: 24, // Adjust the height as needed
-                      color: Theme.of(context).primaryColorDark),
+                      color: Theme.of(context).primaryColor),
                   title: Text(
                     AppLocalizations.of(context)!.feedback,
                     style: TextStyle(
@@ -159,7 +159,7 @@ class ProfilePage extends StatelessWidget {
                       'assets/images/support_icon.png', // Replace 'assets/invite_friend.png' with the correct path to your image
                       width: 24, // Adjust the width as needed
                       height: 24, // Adjust the height as needed
-                      color: Theme.of(context).primaryColorDark),
+                      color: Theme.of(context).primaryColor),
                   title: Text(
                     AppLocalizations.of(context)!.supportCall,
                     style: TextStyle(
@@ -178,7 +178,7 @@ class ProfilePage extends StatelessWidget {
                   leading: Image.asset('assets/images/info_icon.png',
                       width: 24, // Adjust the width as needed
                       height: 24, // Adjust the height as needed
-                      color: Theme.of(context).primaryColorDark),
+                      color: Theme.of(context).primaryColor),
                   title: Text(
                     AppLocalizations.of(context)!.aboutWinpark,
                     style: TextStyle(
@@ -199,7 +199,7 @@ class ProfilePage extends StatelessWidget {
                   leading: Image.asset('assets/images/logout_icon.png',
                       width: 24, // Adjust the width as needed
                       height: 24, // Adjust the height as needed
-                      color: Theme.of(context).primaryColorDark),
+                      color: Theme.of(context).primaryColor),
                   title: Text(
                     AppLocalizations.of(context)!.logout,
                     style: TextStyle(
@@ -264,6 +264,7 @@ class ProfilePage extends StatelessWidget {
                 onPressed: () {
 
 
+
                   authenticationBloc.add(LogoutEvent());
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
@@ -289,7 +290,14 @@ class ProfilePage extends StatelessWidget {
         return const Center(child: CupertinoActivityIndicator());
       }
       if (state is RemoteGetProfileDetailsError) {
-        return const Center(child: Icon(Icons.refresh));
+        return  Center(child: IconButton(
+          onPressed: (){
+            context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+
+          },
+
+          icon: Icon(Icons.refresh),
+        ));
       }
       if (state is RemoteGetProfileDetailsDone) {
         return ProfileWidget(
