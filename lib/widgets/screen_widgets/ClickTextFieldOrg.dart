@@ -111,8 +111,13 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
                   }
                 },
                 enableInteractiveSelection: false,
-                readOnly: true,
+             //   readOnly: true,
+                readOnly: !widget.isEditable, // Changed to match the isEditable flag
+
                 controller: enterpriseNameController,
+                style: TextStyle(
+                  color: widget.isEditable ? Theme.of(context).textTheme.bodyText1?.color : Colors.grey,
+                ),
                 decoration: InputDecoration(
                   hintText: widget.EnterpriseName ?? '',
                   labelText: AppLocalizations.of(context)!.enterpriseName,
@@ -166,8 +171,12 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
                   return null;
                 },
                 enableInteractiveSelection: false,
-                readOnly: true,
+                readOnly: !widget.isEditable, // Changed to match the isEditable flag
+                //readOnly: true,
                 controller: organizationNameController,
+                style: TextStyle(
+                  color: widget.isEditable ? Theme.of(context).textTheme.bodyText1?.color : Colors.grey
+                ),
                 decoration: InputDecoration(
                   hintText: widget.OrganizationName ?? '',
                   labelText: AppLocalizations.of(context)!.organizationName,
@@ -192,9 +201,12 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
             const SizedBox(height: 20),
             _buildTextFormField(
               context: context,
-              hintText: widget.OrganizationEmail ?? '',
+             // hintText: widget.OrganizationEmail ?? '',
+              hintText:  '',
               labelText: AppLocalizations.of(context)!.organizationEmail,
-              controller: TextEditingController(text: widget.OrganizationEmail ?? ''),
+            //  controller: TextEditingController(text: widget.OrganizationEmail ?? ''),
+
+                controller: organizationEmailController,
               onChanged: (String text) {
                 context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(text));
               },
@@ -216,11 +228,27 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
               context: context,
               hintText: AppLocalizations.of(context)!.employeeId ?? '',
               labelText: AppLocalizations.of(context)!.employeeIdLabel,
-              controller: TextEditingController(text: widget.EmployeeId ?? ''),
+            //  controller: TextEditingController(text: widget.EmployeeId ?? ''),
+              controller: employeeIdController,
               onChanged: (String text) {
                 context
                     .read<RemoteSaveOrgDetailsBloc>()
                     .add(OnChangeEmpid(text));
+              },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return null; // Allow null values
+                }
+                if (RegExp(r'^0+$').hasMatch(value)) {
+                  return AppLocalizations.of(context)!.invalidEmployeeId; // Assume you have this in your localization file
+                }
+                final employeeIdRegex = RegExp(
+                  r'^[a-zA-Z0-9]{2,10}$',
+                );
+                if (!employeeIdRegex.hasMatch(value)) {
+                  return AppLocalizations.of(context)!.invalidEmployeeId; // Assume you have this in your localization file
+                }
+                return null;
               },
             ),
           ],
@@ -249,8 +277,8 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
           labelText: labelText,
           // filled: false,
           // fillColor: Colors.white, // Assuming you have a booking_white variable
-          labelStyle: const TextStyle(fontSize: 14),
-          hintStyle: const TextStyle(fontSize: 14),
+          labelStyle: const TextStyle(fontSize: 15),
+          hintStyle: const TextStyle(fontSize: 15),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
