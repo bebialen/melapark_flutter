@@ -129,6 +129,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         titleTextStyle: TextStyle(
           color: Theme.of(context).appBarTheme.titleTextStyle?.color,
           fontSize: 20,
+            fontFamily: 'Montserrat'
         ),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -143,73 +144,76 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             onPressed: validateAndSave,
             child: Text(
               AppLocalizations.of(context)!.save,
-              style: TextStyle(color: Theme.of(context).splashColor),
+              style: TextStyle(color: Theme.of(context).splashColor,fontFamily: 'Segoe UI',  fontSize: 20),
             ),
           ),
         ],
       ),
-      body: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
-        builder: (context, state) {
-          if (state is RemoteGetProfileDetailsLoading) {
-            return CircularProgressIndicator();
-          } else if (state is RemoteGetProfileDetailsDone) {
-            final getProfileDetails = state.getProfileDetails?.userProfiles[0];
-
-            if (nameController.text.isEmpty) {
-              nameController.text = getProfileDetails?.fullName ?? '';
+      body: SingleChildScrollView(
+        child: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
+          builder: (context, state) {
+            context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+            if (state is RemoteGetProfileDetailsLoading) {
+              return CircularProgressIndicator();
+            } else if (state is RemoteGetProfileDetailsDone) {
+              final getProfileDetails = state.getProfileDetails?.userProfiles[0];
+        
+              if (nameController.text.isEmpty) {
+                nameController.text = getProfileDetails?.fullName ?? '';
+              }
+              if (emailController.text.isEmpty) {
+                emailController.text = getProfileDetails?.email ?? '';
+              }
+              if (phoneController.text.isEmpty) {
+                phoneController.text = getProfileDetails?.phone ?? '';
+              }
+        
+              return Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  children: [
+                    ChangeProfilePicture(
+                      image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
+                      onImageChanged: (File imageFile, String image) {
+                        setState(() {
+                          pickedImageFile = imageFile;
+                          imageUrl = image;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: 50),
+                    CircularTextField(
+                      controller: nameController,
+                      hintText: AppLocalizations.of(context)!.name,
+                      labelText: AppLocalizations.of(context)!.name,
+                      errorText: nameError,
+                    ),
+                    const SizedBox(height: 10),
+                    CircularTextField(
+                      controller: emailController,
+                      hintText: AppLocalizations.of(context)!.email,
+                      labelText: AppLocalizations.of(context)!.email,
+                      errorText: emailError,
+                    ),
+                    const SizedBox(height: 10),
+                    PhoneNumberTextField(
+                      controller: phoneController,
+                      labelText: AppLocalizations.of(context)!.phone,
+                      prefixText: '+91',
+                      errorText: phoneError,
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ),
+              );
+            } else if (state is RemoteGetProfileDetailsError) {
+              return Center(
+                child: Text(AppLocalizations.of(context)!.profileFailed),
+              );
             }
-            if (emailController.text.isEmpty) {
-              emailController.text = getProfileDetails?.email ?? '';
-            }
-            if (phoneController.text.isEmpty) {
-              phoneController.text = getProfileDetails?.phone ?? '';
-            }
-
-            return Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                children: [
-                  ChangeProfilePicture(
-                    image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
-                    onImageChanged: (File imageFile, String image) {
-                      setState(() {
-                        pickedImageFile = imageFile;
-                        imageUrl = image;
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 50),
-                  CircularTextField(
-                    controller: nameController,
-                    hintText: AppLocalizations.of(context)!.name,
-                    labelText: AppLocalizations.of(context)!.name,
-                    errorText: nameError,
-                  ),
-                  const SizedBox(height: 10),
-                  CircularTextField(
-                    controller: emailController,
-                    hintText: AppLocalizations.of(context)!.email,
-                    labelText: AppLocalizations.of(context)!.email,
-                    errorText: emailError,
-                  ),
-                  const SizedBox(height: 10),
-                  PhoneNumberTextField(
-                    controller: phoneController,
-                    labelText: AppLocalizations.of(context)!.phone,
-                    prefixText: '+91',
-                    errorText: phoneError,
-                  ),
-                  const SizedBox(height: 10),
-                ],
-              ),
-            );
-          } else if (state is RemoteGetProfileDetailsError) {
-            return Center(
-              child: Text(AppLocalizations.of(context)!.profileFailed),
-            );
-          }
-          return Container();
-        },
+            return Container();
+          },
+        ),
       ),
     );
   }

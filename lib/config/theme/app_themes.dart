@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/darkTheme_Colors.dart';
@@ -140,34 +141,9 @@ class AppTheme {
         splashColor: Colors.lightBlueAccent, // Border color
       ),
 
-      // //Bottom App
-      // buttonTheme: ButtonThemeData(
-      //   highlightColor: Colors.grey,
-      //
-      //
-      //   colorScheme: ColorScheme(
-      //     primary: secondaryButtonColorLight, // Primary color
-      //
-      //     secondary: Colors.green, // Secondary color
-      //     // secondaryVariant: Colors.greenAccent, // A variant of the secondary color
-      //     surface: Colors.white, // Surface color
-      //     background: Colors.grey[500]!, // Background color
-      //     error: Colors.red, // Error color
-      //     onPrimary: Colors.black12, // Color on primary
-      //     onSecondary: Colors.black, // Color on secondary
-      //     onSurface: Colors.black, // Color on surface
-      //     onBackground: Colors.black, // Color on background
-      //     onError: Colors.white, // Color on error
-      //     brightness: Brightness.light, // Brightness (light or dark)
-      //   ),
-      //   splashColor: Colors.lightBlueAccent, // Border color
-      // ),
-
-
       //primary colors
       primaryColorDark:primaryColor ,
       indicatorColor: secondaryColor,
-
       //text colors
       primaryColor: primaryTextColor, //black
       secondaryHeaderColor: secondaryTextColor,//dimblack
@@ -182,6 +158,7 @@ class AppTheme {
       canvasColor: errorColor,
       highlightColor: successColor,
       disabledColor: warningColor,
+
 
       //card colors
       cardTheme: CardTheme(
@@ -217,6 +194,8 @@ class AppTheme {
 
     );
   }
+
+
 
 
   // static CardDarkTheme cardDarkTheme() {

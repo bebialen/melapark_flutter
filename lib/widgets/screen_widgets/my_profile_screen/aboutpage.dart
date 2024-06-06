@@ -11,7 +11,8 @@ class AboutPage extends StatelessWidget {
       debugShowCheckedModeBanner: false, // Set to false to hide the debug banner
       home: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        appBar: AppBar(surfaceTintColor: booking_white,
+        appBar: AppBar(surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
+          backgroundColor:Theme.of(context).appBarTheme.backgroundColor ,
           title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,
               color:Theme.of(context).appBarTheme.titleTextStyle?.color,
               fontFamily: "Montserrat-Regular"),),
