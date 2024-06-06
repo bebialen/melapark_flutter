@@ -13,8 +13,7 @@ import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../core/constants/router_constants.dart';
-import '../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
-import '../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
+
 
 class ProfilePage extends StatelessWidget {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();

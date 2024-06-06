@@ -353,7 +353,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     context.pop();
                     _context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
                   },
-                  child: Container(width: 30,
+                  child: Container(width: 35,
                     child: Text(
                       AppLocalizations.of(context)!.yes,
                       style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),

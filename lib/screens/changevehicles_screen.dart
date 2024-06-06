@@ -80,16 +80,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
         ),
         BlocListener<RemoteSaveVehicleDetailsBloc,
             RemoteSaveVehicleDetailsState>(listener: (context, state) {
-          // if (state is SaveVehicleDetailsValidation) {
-          //   context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
-          //   ScaffoldMessenger.of(context).showSnackBar(
-          //     SnackBar(
-          //       content: Text(state.message),//api message
-          //       duration:
-          //       const Duration(seconds: 2), // Adjust duration as needed
-          //     ),
-          //   );
-          // }
+
           if (state is RemoteSaveVehicleDetailsDone) {
             context
                 .read<RemoteGetProfileDetailsBloc>()
