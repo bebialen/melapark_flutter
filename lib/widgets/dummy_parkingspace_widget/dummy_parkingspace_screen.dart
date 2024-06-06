@@ -447,10 +447,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               if (state is RemoteGetParkingsListDone) {
                 final parkingSpaces =
                     state.getParkingsListApiResponse!.parkingSpaces;
-// <<<<<<< HEAD
                 return SliverList(
                   delegate: SliverChildBuilderDelegate(
-                    (context, index) {
+                        (context, index) {
                       final parkingSpace = parkingSpaces[index];
                       print(
                           'parkingSpace-------${parkingSpace.vehicleType.toString()}');
@@ -473,7 +472,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 color: _selectedIndex == index
                                     ? Colors.green
                                     : (Theme.of(context).cardTheme.color ??
-                                        Colors.transparent),
+                                    Colors.transparent),
+
                               ),
                             ),
                           ),
@@ -731,15 +731,12 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 ],
                               ),
                               trailing: Column(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:MainAxisAlignment.spaceBetween,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
                                     parkingSpace.availability != 0
-                                        ? AppLocalizations.of(context)!
-                                            .available
-                                        : AppLocalizations.of(context)!.full,
+                                        ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
                                     style: TextStyle(
                                       fontStyle: FontStyle.italic,
                                       color: parkingSpace.availability != 0
