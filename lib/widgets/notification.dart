@@ -21,8 +21,8 @@ class NotificationWidget extends StatelessWidget {
       return EmptyWidget(
         title: AppLocalizations.of(context)!.noNotification,
         image: Image.asset(
-          'assets/images/no_notification.png',
-          height: 90,),
+          'assets/images/alerting.png',
+          height: 80,),
       );
     } else {
       return ListView.builder(

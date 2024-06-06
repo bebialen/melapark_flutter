@@ -161,11 +161,6 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                                   .id
                           ? booking_green // Color for the solid button
                           : Colors.grey.shade300,
-                      // boxShadow: BoxShadow(
-                      //   color: Color.fromRGBO(0, 0, 0, 0.23),
-                      //   offset: Offset(0, 0),
-                      //   blurRadius: 3,
-                      // ),
                     ),
                   ),
                 ),
@@ -179,6 +174,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                   widget.onDeSelectOrg();
                   clearBlockData(context);
                   setState(() {
+                    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgName(null));
+                    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompName(null));
                     showAdditionalWidget = true;
                     enableFields = true; // Enable fields when + icon is pressed
                     isEditing =
