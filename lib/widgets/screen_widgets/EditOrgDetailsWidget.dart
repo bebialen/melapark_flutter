@@ -30,13 +30,13 @@ class EditOrgDetailsWidget extends StatefulWidget {
 
   const EditOrgDetailsWidget(
       {Key? key,
-        this.bookingDetailsApiResponse,
-        this.getOrgDetailsApiResponse,
-        this.getEnterpriseDetailsResponse,
-        required this.formKey,
-        required this.onSelectOrg,
-        required this.onSelectSave,
-        required this.onDeSelectOrg})
+      this.bookingDetailsApiResponse,
+      this.getOrgDetailsApiResponse,
+      this.getEnterpriseDetailsResponse,
+      required this.formKey,
+      required this.onSelectOrg,
+      required this.onSelectSave,
+      required this.onDeSelectOrg})
       : super(key: key);
 
   @override
@@ -49,12 +49,24 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
   bool showVerifiedPillButton = false;
-
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (widget.getOrgDetailsApiResponse?.orgDetails.isEmpty ?? true) {
+        setState(() {
+          widget.onDeSelectOrg();
+          widget.onSelectSave();
+          showAdditionalWidget = true;
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     RemoteSaveOrgDetailsBloc saveOrgDetailsBloc =
-    BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
+        BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
     return BlocBuilder<RemoteSaveOrgDetailsBloc, RemoteSaveOrgDetailsState>(
       builder: (context, saveOrgDetailState) {
         print(saveOrgDetailsBloc.id);
@@ -65,14 +77,15 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         return Column(
           children: [
             const SizedBox(height: 10),
-            Text(
-              AppLocalizations.of(context)!.selectOrg, // Add your text here
-              style: TextStyle(
-                fontSize: 12,
-                color: Theme.of(context).secondaryHeaderColor,
-                fontFamily: 'Segoe UI',
+            if (widget.getOrgDetailsApiResponse?.orgDetails.isNotEmpty ?? false)
+              Text(
+                AppLocalizations.of(context)!.selectOrg, // Add your text here
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Theme.of(context).secondaryHeaderColor,
+                  fontFamily: 'Segoe UI',
+                ),
               ),
-            ),
             const SizedBox(height: 10),
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
@@ -80,22 +93,36 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: List.generate(
                   (widget.getOrgDetailsApiResponse?.orgDetails ?? []).length,
-                      (index) => Padding(
+                  (index) => Padding(
                     padding: const EdgeInsets.only(right: 8.0, left: 2.0),
                     child: GFButton(
                       onPressed: () {
                         widget.onSelectOrg();
                         widget.onSelectSave();
                         //  showActions=true;
-                        GetOrgDetailsModel org = widget.getOrgDetailsApiResponse!.orgDetails[index];
+                        GetOrgDetailsModel org =
+                            widget.getOrgDetailsApiResponse!.orgDetails[index];
                         // Set all save block data
-                        print('org details---------entpname: ${org.entpname}-------orgname: ${org.orgname}');
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgid(org.orgid));
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgName(org.orgname ?? ""));
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(org.compid ?? 0));
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompName(org.entpname));
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(org.email));
-                        context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(org.empid));
+                        print(
+                            'org details---------entpname: ${org.entpname}-------orgname: ${org.orgname}');
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeOrgid(org.orgid));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeOrgName(org.orgname ?? ""));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeCompid(org.compid ?? 0));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeCompName(org.entpname));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeEmail(org.email));
+                        context
+                            .read<RemoteSaveOrgDetailsBloc>()
+                            .add(OnChangeEmpid(org.empid));
 
                         context.read<RemoteDeleteOrgDetailsBloc>().add(
                             OnChangeIds(widget.getOrgDetailsApiResponse
@@ -112,26 +139,26 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                         });
                       },
                       text: widget.getOrgDetailsApiResponse?.orgDetails[index]
-                          .orgname
-                          ?.split(' ')[0] ??
+                              .orgname
+                              ?.split(' ')[0] ??
                           '',
                       textStyle: TextStyle(
                         color: saveOrgDetailsBloc.id ==
-                            widget.getOrgDetailsApiResponse
-                                ?.orgDetails[index].id
+                                widget.getOrgDetailsApiResponse
+                                    ?.orgDetails[index].id
                             ? booking_white
                             : booking_green,
                         fontFamily: 'Montserrat',
                       ),
                       shape: GFButtonShape.standard, // Change shape to standard
                       type: saveOrgDetailsBloc.id ==
-                          widget.getOrgDetailsApiResponse?.orgDetails[index]
-                              .id
+                              widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                  .id
                           ? GFButtonType.solid
                           : GFButtonType.outline,
                       color: saveOrgDetailsBloc.id ==
-                          widget.getOrgDetailsApiResponse?.orgDetails[index]
-                              .id
+                              widget.getOrgDetailsApiResponse?.orgDetails[index]
+                                  .id
                           ? booking_green // Color for the solid button
                           : Colors.grey.shade300,
                       // boxShadow: BoxShadow(
@@ -144,40 +171,57 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 ),
               ),
             ),
-            Container(
-              // padding:  const EdgeInsets.fromLTRB(15, 50, 15, 40),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      widget.onDeSelectOrg();
-                      clearBlockData(context);
-                      setState(() {
-                        showAdditionalWidget = true;
-                        enableFields =
-                        true; // Enable fields when + icon is pressed
-                        isEditing = false;
-                        // When + icon is pressed, set to add mode
-                        showVerifiedPillButton = false;
-                        widget.onSelectSave();
-
-                      });
-                    },
-                    icon: const Icon(Icons.add),
+            if (widget.getOrgDetailsApiResponse?.orgDetails.isNotEmpty ?? false)
+              InkWell(
+                highlightColor: Colors.grey,
+                splashColor: Colors.grey,
+                onTap: () {
+                  widget.onDeSelectOrg();
+                  clearBlockData(context);
+                  setState(() {
+                    showAdditionalWidget = true;
+                    enableFields = true; // Enable fields when + icon is pressed
+                    isEditing =
+                        false; // When + icon is pressed, set to add mode
+                    showVerifiedPillButton = false;
+                    widget.onSelectSave();
+                  });
+                },
+                child: Container(
+                  height: 40,
+                  padding: const EdgeInsets.fromLTRB(0, 0, 0,
+                      10), // Optional: Add some padding for better touch target
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      IconButton(
+                        onPressed: () {
+                          widget.onDeSelectOrg();
+                          clearBlockData(context);
+                          setState(() {
+                            showAdditionalWidget = true;
+                            enableFields =
+                                true; // Enable fields when + icon is pressed
+                            isEditing =
+                                false; // When + icon is pressed, set to add mode
+                            showVerifiedPillButton = false;
+                            widget.onSelectSave();
+                          });
+                        },
+                        icon: const Icon(Icons.add),
+                      ),
+                      Text(
+                        AppLocalizations.of(context)!.clickAddOrg,
+                        style: TextStyle(
+                          color: booking_green,
+                          fontFamily: 'Segoe UI',
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    (AppLocalizations.of(context)!.clickAddOrg),
-                    style: TextStyle(
-                        color: booking_green,
-                        fontFamily: 'Segoe UI',
-                        fontSize: 14),
-                    maxLines: 1, // Limit to 1 line
-                    overflow: TextOverflow.ellipsis,
-                  )
-                ],
+                ),
               ),
-            ),
             if (showAdditionalWidget)
               ClickTextFieldOrg(
                 EnterpriseName: saveOrgDetailsBloc.compName ?? "",
@@ -203,6 +247,5 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
     context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(null));
     context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeIds(null));
     context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(null));
-
   }
 }
