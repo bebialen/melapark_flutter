@@ -1,3 +1,4 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -5,15 +6,20 @@ import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/widgets/notification.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import '../blocks/notification/remote_notification_bloc.dart';
+import '../blocks/notification/remote_notification_event.dart';
 import '../blocks/notification/remote_notification_state.dart';
 import '../core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../injection_container.dart';
 
 class NotificationPage extends StatelessWidget {
   const NotificationPage({Key? key}) : super(key: key);
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return BlocProvider<RemoteNotificationBloc>(
+    create: (context) => sl()..add(const GetNotification()),
+      child: Column(
         // decoration:
         //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
         children: [
@@ -30,7 +36,7 @@ class NotificationPage extends StatelessWidget {
                 ),
                 child: _buildBody(),
               ))
-        ]);
+        ]));
   }
 
   _buildBody() {

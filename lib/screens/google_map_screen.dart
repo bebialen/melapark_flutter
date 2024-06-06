@@ -497,7 +497,6 @@ class _MapScreenState extends State<MapScreen> {
                                                     });
                                                   }
                                                    final parkingSpace = place;
-                                                  print('widget.org?[index].id----------${widget.org?[index].id}-------${_places[index].id}-------}');
                                                   if(parkingSpace.availability != 0){
                                                     if(widget.org?[index].displaytag == 'Employee only'){
                                                       if(_places!= null && index >= 0 && index < _places.length){

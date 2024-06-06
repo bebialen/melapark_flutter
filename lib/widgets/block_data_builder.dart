@@ -50,6 +50,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
   @override
   Widget build(BuildContext context) {
     context.read<LocationServiceBloc>().add(GetLocation());
+
     return BlocBuilder<LocationServiceBloc, LocationServiceState>(
       builder: (context, state) {
         if (state is LocationLoaded) {

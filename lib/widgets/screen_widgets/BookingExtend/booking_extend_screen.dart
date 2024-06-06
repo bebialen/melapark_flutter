@@ -436,7 +436,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                   }
                 } else {
                   print('_isButtonDisabled in else------${_isButtonDisabled}');
-                  showBottomDialog(context, accTnC);
+                  showBottomDialog(context, AppLocalizations.of(context)!.accTnC);
                 }
               }
             },
