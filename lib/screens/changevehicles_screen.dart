@@ -80,16 +80,16 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
         ),
         BlocListener<RemoteSaveVehicleDetailsBloc,
             RemoteSaveVehicleDetailsState>(listener: (context, state) {
-          if (state is SaveVehicleDetailsValidation) {
-            context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),//api message
-                duration:
-                const Duration(seconds: 2), // Adjust duration as needed
-              ),
-            );
-          }
+          // if (state is SaveVehicleDetailsValidation) {
+          //   context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
+          //   ScaffoldMessenger.of(context).showSnackBar(
+          //     SnackBar(
+          //       content: Text(state.message),//api message
+          //       duration:
+          //       const Duration(seconds: 2), // Adjust duration as needed
+          //     ),
+          //   );
+          // }
           if (state is RemoteSaveVehicleDetailsDone) {
             context
                 .read<RemoteGetProfileDetailsBloc>()
@@ -106,9 +106,9 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               ),
             );
           }
-          if (state is SaveVehicleDetailsValidation) {
-            print('the message from logcode ${state.message}');
-          } else {
+          // if (state is SaveVehicleDetailsValidation) {
+          //   print('the message from logcode ${state.message}');
+          else {
             print('an error occured');
           }
         }),
