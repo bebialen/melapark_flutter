@@ -12,7 +12,9 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/screen_builder.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
+import '../widgets/shared_pref_helper.dart';
 
 
 class ProfilePage extends StatelessWidget {
@@ -41,6 +43,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authBloc = BlocProvider.of<AuthenticationBloc>(context);
+    context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     return Scaffold(
       key: _scaffoldKey,
       extendBody: true,
@@ -219,8 +222,7 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  void showLogoutDialog(
-      BuildContext context, AuthenticationBloc authenticationBloc) {
+  void showLogoutDialog(BuildContext context, AuthenticationBloc authenticationBloc) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -260,6 +262,8 @@ class ProfilePage extends StatelessWidget {
               //     SizedBox(width: 8), // Add some space between buttons
               TextButton(
                 onPressed: () {
+
+
                   authenticationBloc.add(LogoutEvent());
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
@@ -271,9 +275,12 @@ class ProfilePage extends StatelessWidget {
             ])
           ],
         );
+
+
       },
     );
   }
+
 
   _buildBody(BuildContext context) {
     return BlocBuilder<RemoteGetProfileDetailsBloc,
@@ -290,8 +297,10 @@ class ProfilePage extends StatelessWidget {
         );
       }
       return SizedBox(
-        child: Text(AppLocalizations.of(context)!.noProfile),
+        child: Text(AppLocalizations.of(context)!.noProfile, style: TextStyle(color:Colors.red),),
       );
     });
   }
 }
+
+
