@@ -86,7 +86,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                   showDialog(
                     context: context,
                     builder: (BuildContext context) {
-                      return AlertDialog(contentPadding: EdgeInsets.fromLTRB(15, 10, 15, 20),
+                      return AlertDialog(contentPadding: EdgeInsets.fromLTRB(17, 20, 17, 20),
 
                         insetPadding: const EdgeInsets.all(30),
                         elevation: 0,
@@ -270,7 +270,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           style: TextStyle(
                               color: booking_green,
                               fontFamily: 'Segoe UI',
-                              fontSize: 20),
+                              fontSize: 18),
                         ),
                       ),
                   ],

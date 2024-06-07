@@ -89,7 +89,7 @@
     "slotNo": "Slot No",
     "failedLaunch": "Could not launch the phone dialer for:",
     "searchHere": "Search here",
-    "noNotification": "'No Notifications !!!'",
+    "noNotification":"No Notifications !!!",
     "home": "Home",
     "booking": "Booking",
     "profile": "Profile",
@@ -220,7 +220,7 @@
 "phoneHeading":"phone",
 "onlyforEmployee":"Please add your organization in order to park here",
 "book":"Book Now",
-"selectParking":"Select parking space to park your vehicle"
-
+"selectParking":"Select parking space to park your vehicle",
+"invalidEmployeeId":"Please enter a valid EmployeeId"
   }
   
