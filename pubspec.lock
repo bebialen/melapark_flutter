@@ -301,10 +301,10 @@ packages:
     dependency: transitive
     description:
       name: dev_build
-      sha256: f93005b7842004fc87bf435dcb6f4ef8c2438cc6578ac3d4d1430b137914a918
+      sha256: "5a92b42e7e1fdd65d497ec79cc3beaad038db0d7222717817349c747bff63831"
       url: "https://pub.dev"
     source: hosted
-    version: "0.16.7+1"
+    version: "0.16.7+2"
   dio:
     dependency: "direct main"
     description:
