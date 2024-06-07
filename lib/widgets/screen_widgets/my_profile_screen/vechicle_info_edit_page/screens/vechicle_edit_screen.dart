@@ -62,7 +62,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
       children: [
         const SizedBox(height: 10),
         if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
-          Center(child: Text(AppLocalizations.of(context)!.vehSel,style: TextStyle( fontFamily: 'Segoe UI'),)),
+          Center(child: Text(AppLocalizations.of(context)!.vehSel,style: TextStyle( fontFamily: 'Segoe UI' , color: Theme.of(context).secondaryHeaderColor),)),
         RawScrollbar(
           minThumbLength: 0.5,
           mainAxisMargin: 4,

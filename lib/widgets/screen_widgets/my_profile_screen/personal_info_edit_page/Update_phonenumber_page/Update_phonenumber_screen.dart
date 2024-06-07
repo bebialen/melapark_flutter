@@ -69,7 +69,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(
-          AppLocalizations.of(context)!.phoneHeading,/////////////////////////
+          AppLocalizations.of(context)!.phoneHeading,
           style: TextStyle(color: Theme.of(context).primaryColor),
         ),
         centerTitle: false,

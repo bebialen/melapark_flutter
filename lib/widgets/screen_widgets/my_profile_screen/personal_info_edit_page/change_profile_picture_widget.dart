@@ -17,6 +17,7 @@ class ChangeProfilePicture extends StatefulWidget {
       onImageChanged; // Callback function to notify the parent widget of the new image
 
   const ChangeProfilePicture(
+
       {Key? key, required this.image, required this.onImageChanged})
       : super(key: key);
 
@@ -32,7 +33,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
     super.initState();
     image = widget.image; // Initialize the image path
   }
-
   @override
   Widget build(BuildContext context) {
     return Column(
