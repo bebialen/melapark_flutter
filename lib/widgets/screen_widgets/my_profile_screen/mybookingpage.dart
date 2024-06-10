@@ -77,7 +77,8 @@ class MyBookinglist extends StatelessWidget {
                     return Center(child: Icon(Icons.refresh));
                   }
                   if (state is RemoteBookingsDone) {
-                    return BookingListWidget(
+                    String allowpopup='true';
+                    return BookingListWidget(allowPopup:allowpopup,
                       bookingDetailsApiResponse: state.bookingDetailsApiResponse!,
                     );
                   }
