@@ -61,7 +61,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   bool isBookNowClicked = false;
   bool _isChecked = false;
   bool _isButtonDisabled = false;
-  bool isAlertboxOpened = false;
   int index = 1;
   int selectedIndex = 1;
   bool isExtend = true;
@@ -246,17 +245,11 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 .bookingExtendStartedApiResponse?.logCode ==
                             5062) {
                           bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingDuplicate);
-                          setState(() {
-                            isAlertboxOpened = false;
-                          });
                         } else if (state
                                 .bookingExtendStartedApiResponse?.logCode ==
                             5063) {
                           bookingExtendStartedDialog(
                               AppLocalizations.of(context)!.parkingFull);
-                          setState(() {
-                            isAlertboxOpened = false;
-                          });
                         }
                       }
                     },

@@ -63,7 +63,6 @@ class _BookingPageState extends State<BookingPage>
   bool isBookNowClicked = true;
   bool _isChecked = false;
   bool _isButtonDisabled = false;
-  bool isAlertboxOpened = false;
   int index = 0;
   int selectedIndex = 0;
   Vehicle? _selectedVehicle;
@@ -537,9 +536,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void showBottomDialog(BuildContext context) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -559,7 +555,6 @@ class _BookingPageState extends State<BookingPage>
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
               setState(() {
                 _isButtonDisabled = false;
-                isAlertboxOpened = false;
               });
             },
             child: Text(
@@ -799,9 +794,6 @@ class _BookingPageState extends State<BookingPage>
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        Future.delayed(Duration(milliseconds: 500), () {
-          Navigator.of(context).pop();
-        });
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
@@ -859,9 +851,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void bookingdialogBox(BuildContext context, String message) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -906,9 +895,6 @@ class _BookingPageState extends State<BookingPage>
                     // Add space between text and button
                     TextButton(
                       onPressed: () {
-                        setState(() {
-                          isAlertboxOpened = false;
-                        });
                         Navigator.of(context).pop(); // Close the dialog
                       },
                       child: Text(
@@ -929,9 +915,6 @@ class _BookingPageState extends State<BookingPage>
 
   void parkingSlotdialogBox(
       BuildContext context, String message, parkingSpaceName, String message2) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -977,9 +960,6 @@ class _BookingPageState extends State<BookingPage>
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
-                        setState(() {
-                          isAlertboxOpened = false;
-                        });
                       },
                       child: Text(
                         AppLocalizations.of(context)!.ok,
