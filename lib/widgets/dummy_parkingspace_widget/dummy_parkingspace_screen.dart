@@ -169,7 +169,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   }
                                 },
                                 child:
-                                Text(AppLocalizations.of(context)!.bookNow),
+                                Text(AppLocalizations.of(context)!.book),
                               ),
                             ),
                           ),
