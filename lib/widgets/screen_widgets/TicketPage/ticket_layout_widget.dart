@@ -297,11 +297,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 // Trigger the booking cancel dialog
                                                 bookingCancelDialog(context);
                                               }
-                                              if (value ==
-                                                  AppLocalizations.of(context)!
-                                                      .extend) {
-                                                navigateToBookingExtend(
-                                                    widget.bookingId, true);
+                                              if (value == AppLocalizations.of(context)!.extend) {
+                                                navigateToBookingExtend(widget.bookingId, true);
                                               }
                                               // Handle other actions if needed
                                             },
@@ -324,23 +321,16 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                         context)!
                                                     .support),
                                               ),
-                                              if (cancelFlagBool == true)
+                                              if (cancelFlagBool == true && widget.isExtended != 1)
                                                 PopupMenuItem<String>(
                                                   value: AppLocalizations.of(
-                                                          context)!
-                                                      .cancel,
+                                                      context)!.cancel,
                                                   child: Text(
-                                                      AppLocalizations.of(
-                                                              context)!
-                                                          .cancel),
+                                                      AppLocalizations.of(context)!.cancel),
                                                 ),
                                               PopupMenuItem<String>(
-                                                value: AppLocalizations.of(
-                                                        context)!
-                                                    .extend,
-                                                child: Text(AppLocalizations.of(
-                                                        context)!
-                                                    .extend),
+                                                value: AppLocalizations.of(context)!.extend,
+                                                child: Text(AppLocalizations.of(context)!.extend),
                                               ),
                                             ],
                                           ),

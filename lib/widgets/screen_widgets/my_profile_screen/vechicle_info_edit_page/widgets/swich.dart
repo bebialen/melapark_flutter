@@ -36,7 +36,10 @@ class _SwitchExampleState extends State<SwitchExample> {
     return Switch(
 
       value: switchValue,
-      activeColor: Theme.of(context).buttonTheme.colorScheme!.primary, // You need to define green in your Ui_Colors.dart file
+      inactiveThumbColor: Colors.white,
+      activeTrackColor: booking_greenlight,
+      inactiveTrackColor:  booking_offgrey,
+      activeColor: Theme.of(context).unselectedWidgetColor, // You need to define green in your Ui_Colors.dart file
       onChanged: (bool value) {
         print(value);
         setState(() {

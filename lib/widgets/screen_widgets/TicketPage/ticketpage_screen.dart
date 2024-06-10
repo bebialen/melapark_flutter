@@ -18,12 +18,14 @@ class TicketPageScreen extends StatefulWidget {
   final String bookingId;
   final bool isCancelled;
   final bool isExtend;
+  final String allowPopup;
 
   const TicketPageScreen({
     Key? key,
     required this.bookingId,
     required this.isCancelled,
     required this.isExtend,
+    required this.allowPopup,
   }) : super(key: key);
 
   @override
@@ -54,17 +56,20 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           leading: IconButton(
             icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
             onPressed: () {
-              // context.pushNamed(RouterPath.DailyBookings);
-              while (context.canPop()) {
+              if (shouldAllowPop()==false) {
+                while (context.canPop()) {
+                  context.pop();
+                }
+                context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+              } else {
+                print('Pop operation is not allowed.');
                 context.pop();
               }
-              context.pushReplacementNamed(RouterPath.home,
-                  extra: {"initialScreenIndex": 1});
             },
           ),
         ),
         body: PopScope(
-          canPop: false,
+          canPop: shouldAllowPop(),
           onPopInvoked: (bool didPop) async {
             while (context.canPop()) {
               context.pop();
@@ -155,5 +160,15 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       parkingNumber: bookingDetail?.parkingNumber?.toString() ?? '',
       extendedAmount: bookingDetail?.extendAmount ?? 0,
     );
+  }
+  bool shouldAllowPop() {
+
+    if(widget.allowPopup == 'true'){
+      print('widget.allowPopup true*********${widget.allowPopup}');
+      return true;
+    }else
+      print('widget.allowPopup false*********${widget.allowPopup}');
+      return false;
+
   }
 }

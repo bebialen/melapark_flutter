@@ -185,6 +185,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Set<Marker> mapOrganizationsToMarkers(List<ParkingsList> organizations) {
+
     List<MapItem> items = organizations
         .where((org) => org.latitude != null && org.longitude != null)
         .map((org) => MapItem.fromOrganization(org))
@@ -498,20 +499,24 @@ class _MapScreenState extends State<MapScreen> {
                                                   }
                                                    final parkingSpace = place;
                                                   if(parkingSpace.availability != 0){
-                                                    if(widget.org?[index].displaytag == 'Employee only'){
-                                                      if(_places!= null && index >= 0 && index < _places.length){
-                                                        bool isInList = orgIdsWithStatusOne.contains(widget.org?[index].id);
-                                                        if(isInList){
-                                                          context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                        }else{
-                                                          context.pushNamed(RouterPath.orgDetails);
-                                                          WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
-                                                        }
-                                                      }
-                                                    }else{
-                                                      context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                    }
+                                                    context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                    // if(widget.org?[index].displaytag == 'Employee only'){
+                                                    //   if(_places!= null && index >= 0 && index < _places.length){
+                                                    //     bool isInList = orgIdsWithStatusOne.contains(widget.org?[index].id);
+                                                    //     if(isInList){
+                                                    //       context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                    //     }else{
+                                                    //       print('parking not available in first else');
+                                                    //       context.pushNamed(RouterPath.orgDetails);
+                                                    //       WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
+                                                    //     }
+                                                    //   }
+                                                    // }else{
+                                                    //   print('parking not available in second else');
+                                                    //   context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                    // }
                                                   }else {
+                                                    print('parking not available in third else');
                                                     showBottomDialog(context, AppLocalizations.of(context)!.noParkAv);
                                                   }
                                                 },child: Text(AppLocalizations.of(context)!.bookNow),

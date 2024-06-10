@@ -127,13 +127,17 @@ class _TimeSelectorState extends State<TimeSelector> {
         width: 52,
         height: 54,
         padding: const EdgeInsets.only(top: 8, bottom: 2, left: 4, right: 4),
-        decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+        decoration: BoxDecoration(color: isSelected ? booking_green : Theme.of(context).scaffoldBackgroundColor),
         child: Column(
           children: [
             Container(
               width: 2,
               height: 16,
-              decoration: BoxDecoration(color: contentColor),
+              decoration: BoxDecoration(color: isSelected
+                  ? booking_white
+                  : isFutureTime
+                  ? booking_green
+                  : booking_grey),
             ),
             Container(
               margin: const EdgeInsets.only(top: 8),
@@ -142,7 +146,11 @@ class _TimeSelectorState extends State<TimeSelector> {
                   style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: contentColor)),
+                      color:  isSelected
+                          ? booking_white
+                          : isFutureTime
+                          ? booking_green
+                          : booking_grey)),
             ),
           ],
         ),

@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
@@ -17,6 +18,8 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/pre_book_details.dart';
+import '../../../blocks/bookings/remote_booking_event.dart';
+import '../../../blocks/bookings/remote_bookings_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
@@ -117,8 +120,7 @@ class _BookingPageState extends State<BookingPage>
     final durations = _selectedUnitEnd;
     final durationType = _unitType;
 
-    print(
-        'bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
+    print('bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
     context.read<BookingStartedBloc>().add(PostBookingStarted(
         widget.parkingSpaceId,
         vehid.toString(),
@@ -178,13 +180,11 @@ class _BookingPageState extends State<BookingPage>
 
   @override
   Widget build(BuildContext context) {
-    PrebookDetailsBloc prebookDetailBloc =
-        BlocProvider.of<PrebookDetailsBloc>(context);
+    PrebookDetailsBloc prebookDetailBloc = BlocProvider.of<PrebookDetailsBloc>(context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider<PrebookDetailsBloc>(
-            create: (context) => sl()
-              ..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
+        BlocProvider<PrebookDetailsBloc>(create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
+        BlocProvider<RemoteBookingsBloc>(create: (context) => sl()..add(GetBookings())),
       ],
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -250,6 +250,25 @@ class _BookingPageState extends State<BookingPage>
               return SingleChildScrollView(
                 child: MultiBlocListener(
                   listeners: [
+                    BlocListener<RemoteBookingsBloc, RemoteBookingsState>(
+                      listener: (context, state) {
+                        // Handle states for RemoteBookingsBloc
+                        if (state is RemoteBookingsError) {
+                          // Handle error state for RemoteBookingsBloc
+                          // Add your error handling logic here
+                        }
+                        if (state is RemoteBookingsLoading) {
+                          // Handle loading state for RemoteBookingsBloc
+                          // Add your loading logic here
+                        }
+                        if (state is RemoteBookingsDone) {
+                          state.bookingDetailsApiResponse?.bookingDetails.toString();
+                          print('remotebookingsdone------${ state.bookingDetailsApiResponse?.bookingDetails.first.toString()}');
+                          // Handle done state for RemoteBookingsBloc
+                          // Add your done logic here
+                        }
+                      },
+                    ),
                     BlocListener<BookingStartedBloc, BookingStartedState>(
                       listener: (context, state) async {
                         if (state is BookingStartedError) {
@@ -261,10 +280,8 @@ class _BookingPageState extends State<BookingPage>
                         if (state is BookingStartedDone) {
                           if (state.bookingStartedApiResponse?.bookingStartedData != null) {
                             bookingDialog(AppLocalizations.of(context)!.bookingStarted);
-                            int? paymentId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.paymentid;
-                            String? bookingId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.bookingid;
+                            int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                            String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                             paymentid = paymentId;
                             bookingid = bookingId;
                             handleStartedPayment(paymentid ?? 0, bookingid);
@@ -272,7 +289,7 @@ class _BookingPageState extends State<BookingPage>
                             setState(() {
                               _isButtonDisabled = false;
                             });
-                            bookingdialogBox(context, AppLocalizations.of(context)!.bookingAlreadyExist);
+                            bookingdialogBox(context,AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -285,8 +302,7 @@ class _BookingPageState extends State<BookingPage>
                           context.pushReplacementNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid},
                               extra: {'showDialogText': true});
-                          WidgetsBinding.instance
-                              ?.addPostFrameCallback((_) async {
+                          WidgetsBinding.instance?.addPostFrameCallback((_) async {
                             showBottomDialog2(context);
                             parkingSlotdialogBox(
                                 context,
@@ -295,7 +311,10 @@ class _BookingPageState extends State<BookingPage>
                                 AppLocalizations.of(context)!.gate);
                           });
                         } else {
-                          if (state is BookingConfirmError) {}
+                          if (state is BookingConfirmError) {
+                            // Handle error state for BookingConfirmBloc
+                            // Add your error handling logic here
+                          }
                         }
                       },
                     ),
@@ -780,8 +799,8 @@ class _BookingPageState extends State<BookingPage>
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        Future.delayed(Duration(milliseconds: 200), () {
-          //Navigator.of(context).pop();
+        Future.delayed(Duration(milliseconds: 500), () {
+          Navigator.of(context).pop();
         });
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
