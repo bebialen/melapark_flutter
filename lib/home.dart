@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
@@ -15,7 +17,8 @@ import 'core/constants/Ui_Colors.dart';
 class Home extends StatefulWidget {
   final int initialIndex;
   final bool showMap;
-  const Home({Key? key, required this.initialIndex, required this.showMap}) : super(key: key);
+  const Home({Key? key, required this.initialIndex, required this.showMap})
+      : super(key: key);
 
   @override
   _HomeState createState() => _HomeState();
@@ -46,6 +49,19 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     _currentIndex = widget.initialIndex;
   }
 
+  static DateTime? currentBackPressTime;
+
+  static Future<void> handlePop() async {
+    DateTime now = DateTime.now();
+    if (currentBackPressTime == null ||
+        now.difference(currentBackPressTime!) > Duration(seconds: 2)) {
+      currentBackPressTime = now;
+      Fluttertoast.showToast(msg: "Press back again to exit");
+    } else {
+      SystemNavigator.pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     print('show map in home--${widget.showMap}');
@@ -54,26 +70,36 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
         ..add(RequestLocationPermission())
         ..add(EnableLocationService()),
       child: Scaffold(
-        body: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 10),
-          switchInCurve: Curves.linear,
-          switchOutCurve: Curves.linear,
-          child: IndexedStack(
-            index: _currentIndex,
-            key: ValueKey<int>(_currentIndex),
-            children: [
-               Parkingspaces(showMap:widget.showMap),
-              const DailyBookings(),
-              const NotificationPage(),
-              ProfilePage(),
-            ],
+        body: PopScope(
+          canPop: false,
+          onPopInvoked: (bool didPop) async {
+            print("####################");
+            print("########POPINVOKED############");
+            if (didPop) return;
+            await handlePop();
+          },
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 10),
+            switchInCurve: Curves.linear,
+            switchOutCurve: Curves.linear,
+            child: IndexedStack(
+              index: _currentIndex,
+              key: ValueKey<int>(_currentIndex),
+              children: [
+                Parkingspaces(showMap: widget.showMap),
+                const DailyBookings(),
+                const NotificationPage(),
+                ProfilePage(),
+              ],
+            ),
           ),
         ),
         bottomNavigationBar: Material(
           elevation: 8.0,
           child: Container(
             height: 60, // Adjust height as desired
-            color: Theme.of(context).scaffoldBackgroundColor, // Set a background color for the container
+            color: Theme.of(context)
+                .scaffoldBackgroundColor, // Set a background color for the container
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -137,7 +163,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           padding: EdgeInsets.zero, // Remove padding around the icon
           onPressed: () {
             setState(() {
-
               _currentIndex = index;
             });
           },

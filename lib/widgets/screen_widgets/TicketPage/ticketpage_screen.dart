@@ -56,11 +56,12 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           leading: IconButton(
             icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
             onPressed: () {
-              if (shouldAllowPop()==false) {
+              if (shouldAllowPop() == false) {
                 while (context.canPop()) {
                   context.pop();
                 }
-                context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+                context.pushReplacementNamed(RouterPath.home,
+                    extra: {"initialScreenIndex": 1});
               } else {
                 print('Pop operation is not allowed.');
                 context.pop();
@@ -161,14 +162,13 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
       extendedAmount: bookingDetail?.extendAmount ?? 0,
     );
   }
-  bool shouldAllowPop() {
 
-    if(widget.allowPopup == 'true'){
+  bool shouldAllowPop() {
+    if (widget.allowPopup == 'true') {
       print('widget.allowPopup true*********${widget.allowPopup}');
       return true;
-    }else
+    } else
       print('widget.allowPopup false*********${widget.allowPopup}');
-      return false;
-
+    return false;
   }
 }
