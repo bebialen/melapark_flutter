@@ -22,29 +22,15 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
       String? vehno,
       int? isprimary,
       int? isowner,
-// <<<<<<< HEAD
-//       int? edit,
-//       int?id
-// =======
+
       int? edit,
       int? id,
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
       ) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
+      print("++++++++the token is | ${token}| +++++++++++");
 
-// <<<<<<< HEAD
-//       final httpResponse = await _SaveVehicleDetailsApiService.saveVehicleDetails(
-//         token: token,
-//         vehtype: vehtype,
-//         segment: segment,
-//         vehno: vehno,
-//         isprimary: isprimary,
-//         isowner: isowner,
-//         edit:edit,
-//         id:id
-//       );
-// =======
+
       final httpResponse =
       await _SaveVehicleDetailsApiService.saveVehicleDetails(
           token: token,

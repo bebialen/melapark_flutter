@@ -18,12 +18,7 @@ class OnChangeVehNo extends RemoteSaveVehicleDetailsEvent {
   String? vehno;
   OnChangeVehNo(this.vehno);
 
-// <<<<<<< HEAD
-//   // // Validation logic for vehno
-//   // bool isValid() {
-//   //   return vehno != null && vehno!='';
-//   // }
-// =======
+
   // Validation logic for vehno
   bool isValid() {
     return vehno != null && vehno != '';
@@ -35,12 +30,7 @@ class OnChangeVehNo2 extends RemoteSaveVehicleDetailsEvent {
   String? vehno2;
   OnChangeVehNo2(this.vehno2);
 //
-// <<<<<<< HEAD
-//   // // Validation logic for vehno2
-//   // bool isValid() {
-//   //   return vehno2!='';
-//   // }
-// =======
+
   // Validation logic for vehno2
   bool isValid() {
     return vehno2 != '';

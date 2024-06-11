@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -246,6 +245,7 @@ class _BookingPageState extends State<BookingPage>
                 orElse: () =>
                     state.preBookDetailsApiResponse!.vehicleDetails.first,
               );
+              // var currentLocale = Localizations.localeOf(context);
 
               return SingleChildScrollView(
                 child: MultiBlocListener(
@@ -311,11 +311,8 @@ class _BookingPageState extends State<BookingPage>
                             onIndexChanged: (index) {
                               setState(() {
                                 selectedIndex = index;
-                                _selectedTime =
-                                    getNearestFutureMultipleOfFifteen(
-                                        DateTime.now());
+                                _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
                               });
-                              print('selectedTime--------${_selectedTime}');
                             },
                           ),
                         ),
@@ -356,8 +353,7 @@ class _BookingPageState extends State<BookingPage>
 
                                         Vehicle? primaryVehicle = vehicleDetail;
                                         String defaultVehicleType =
-                                            primaryVehicle?.vehicleType ??
-                                                'Car';
+                                            primaryVehicle?.vehicleType ?? 'Car';
                                         String? vehicleTypeToUse =
                                             satisfiedVehicleTypes.contains(
                                                     defaultVehicleType)

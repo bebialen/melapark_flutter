@@ -24,10 +24,15 @@ class VehicleNumberTextField extends StatefulWidget {
 }
 
 class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
+
+
   String _validation = '';
+  String valueNum = '';
+
 
   @override
   Widget build(BuildContext context) {
+    print('================the value of number is  ${valueNum} ===========');
     return Container(
       child: Column(
         children: [
@@ -45,6 +50,8 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
             ),
           ),
           SizedBox(height: 20),
+
+
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -61,11 +68,11 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                   },
                   validator: (value) {
                     if (value == null || value.isEmpty) {
+
                       setState(() {
-                        _validation =AppLocalizations.of(context)!.valNum;
+                        _validation = AppLocalizations.of(context)!.valNum;
                       });
                       return '';
-                      // return AppLocalizations.of(context)!.valNum;
                     }
                     if (!_validateStateCode(value)) {
                       setState(() {
@@ -104,29 +111,29 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
               Expanded(
                 child: TextFormField(
                   validator: (value) {
-                    if (value == null || value.isEmpty) {
+                    if (value != null && value.isNotEmpty && !_validateAlpha(value)) {
                       setState(() {
-                        _validation=AppLocalizations.of(context)!.valNum;
+                        _validation = "Invalid alpha character";
                       });
                       return '';
-                      // return AppLocalizations.of(context)!.valNum;
-                    }
-                    if (!_validateAlpha(value)) {
-                      setState(() {
-                        _validation="Invalid alpha character";
-                      });
-                      return '';
-                      // return 'Invalid alpha character';
                     }
                     return null;
                   },
+
+
                   onChanged: (val) {
-                    if (val.length == 2 || val.length == 1) {
+                    setState(() {
+                      val = valueNum;
+
+                    });
+
+                    if (val.length == 2) {
                       if (_validateAlpha(val)) {
                         FocusScope.of(context).nextFocus();
                       }
                     }
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
+
                   },
                   controller: widget.controller2,
                   maxLength: 2,
@@ -157,14 +164,13 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       setState(() {
-                        _validation=AppLocalizations.of(context)!.valNum;
+                        _validation = AppLocalizations.of(context)!.valNum;
                       });
                       return '';
-                      // return AppLocalizations.of(context)!.valNum;
                     }
                     if (!_validateNumber(value)) {
                       setState(() {
-                        _validation= 'Invalid Number';
+                        _validation = 'Invalid Number';
                       });
                       return '';
                     }
@@ -201,22 +207,20 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                   ),
                 ),
               ),
-
             ],
           ),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(_validation, style: TextStyle(color: Colors.red, fontSize: 10),),
+              Text(
+                _validation,
+                style: TextStyle(color: Colors.red, fontSize: 10),
+              ),
             ],
           ),
         ],
-
-
       ),
-
     );
   }
 
@@ -225,14 +229,19 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
     return RegExp(r'^[a-zA-Z]{2}[a-zA-Z0-9]{2,4}$').hasMatch(value);
   }
 
-  bool _validateAlpha(String value) {
+  bool _validateAlpha(String? value) {
+    // Allow null values
+    if (value == null) {
+      return true;
+    }
+
     // Allow either 1 or 2 alphabet characters
     return RegExp(r'^[a-zA-Z]{1,2}$').hasMatch(value);
   }
+
 
   bool _validateNumber(String value) {
     // Example: "1000" - must be 1 to 4 digits
     return RegExp(r'^\d{1,4}$').hasMatch(value);
   }
-
 }

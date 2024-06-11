@@ -119,8 +119,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                             context.read<RemoteSaveVehicleDetailsBloc>().add(
                                 OnChangeVehNo2(
                                     vehicle.vehicleNo?.substring(4, 6)));
-                            context.read<RemoteSaveVehicleDetailsBloc>().add(
-                                OnChangeVehNo3(vehicle.vehicleNo?.substring(6)));
+                            context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(vehicle.vehicleNo?.substring(6)));
                             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(vehicle.id));
 
                             setState(() {
@@ -172,9 +171,10 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
               context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
               context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+              //
               setState(() {
                 initialControllerText1 = '';
-                initialControllerText2 = '';
+                initialControllerText2 = ' ';
                 initialControllerText3 = '';
                 selectedVehicleIndex = -1;
                 showBottomWidget = true;
@@ -196,6 +196,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
                       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
                       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+
                       setState(() {
                         initialControllerText1 = '';
                         initialControllerText2 = '';
@@ -213,55 +214,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
           ),
 
 
-        // InkWell(
-        //   highlightColor: Colors.grey,
-        //   splashColor: Colors.grey,
-        //   onTap: (){
-        //     widget.onDeselectVehicle();
-        //     widget.onSelectVehicleSave();
-        //
-        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
-        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
-        //     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
-        //     setState(() {
-        //       initialControllerText1 = '';
-        //       initialControllerText2 = '';
-        //       initialControllerText3 = '';
-        //       selectedVehicleIndex = -1;
-        //       showBottomWidget = true;
-        //
-        //     });
-        //   },
-        //   child: Container(
-        //     child: Row(
-        //       mainAxisAlignment: MainAxisAlignment.center,
-        //       children: [
-        //         IconButton(
-        //           color: Theme.of(context).splashColor,
-        //           onPressed: () {
-        //
-        //
-        //             widget.onDeselectVehicle();
-        //             widget.onSelectVehicleSave();
-        //
-        //             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
-        //             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
-        //                 context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
-        //             setState(() {
-        //               initialControllerText1 = '';
-        //               initialControllerText2 = '';
-        //               initialControllerText3 = '';
-        //               selectedVehicleIndex = -1;
-        //               showBottomWidget = true;
-        //             });
-        //           },
-        //           icon: const Icon(Icons.add),
-        //         ),
-        //         Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14, color: Theme.of(context).indicatorColor),)
-        //       ],
-        //     ),
-        //   ),
-        // ),
+
         if (showBottomWidget) buildBottomWidget(saveVehDetailsBloc),
       ],
     );
@@ -347,22 +300,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                       controller3: controller3,
                     ),
                   ),
-                  BlocBuilder<RemoteSaveVehicleDetailsBloc,
-                      RemoteSaveVehicleDetailsState>(
-                    builder: (context, state) {
-                      if (state is SaveVehicleDetailsValidation) {
-                        context
-                            .read<RemoteGetVehicleDetailsBloc>()
-                            .add(const getVehicleDetails());
-                        context
-                            .read<RemoteSaveVehicleDetailsBloc>()
-                            .add(SaveVehicleDetailsEvent());
-                        return Text(state.message);
-                      } else {
-                        return const SizedBox.shrink();
-                      }
-                    },
-                  ),
+
                 ],
               ),
             ],
@@ -376,9 +314,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
 
               SwitchExample(
-                  defaultValue: (selectedVehicleIndex != -1 &&
-                          widget.vehicleDetailsApiResponse
-                                  ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
+                  defaultValue: (selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
                   onChanged: (value) {
                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
                   }),
@@ -412,9 +348,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
                 radiusStyle: true,
                 onToggle: (index) {
-                  context
-                      .read<RemoteSaveVehicleDetailsBloc>()
-                      .add(OnChangeisOwner(index == 0 ? 1 : 0));
+                  context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeisOwner(index == 0 ? 1 : 0));
                 },
               ),
               const SizedBox(height: 10),
