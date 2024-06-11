@@ -34,7 +34,7 @@ class TimeAndDurationWidget extends StatefulWidget {
   final Function(DateTime?) onTimeChanged;
   final DateTime? selectedTime;
   bool showTimePicker = false;
-  bool isExtend=false;
+  bool isExtend = false;
 
   @override
   _TimeAndDurationWidgetState createState() => _TimeAndDurationWidgetState();
@@ -52,13 +52,14 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   Map<String, String> _unitEndPriceMap = {};
   String _selectedUnitEnd = '';
   bool hideChildren = false;
-   bool isExtend=false;
+  bool isExtend = false;
 
   @override
   void initState() {
     super.initState();
 
-    _unitEnds = widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
+    _unitEnds =
+        widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
 
     _unitEndPriceMap = {
       for (var unitData in widget.unitDataList)
@@ -80,7 +81,8 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     super.didUpdateWidget(oldWidget);
     if (widget.selectedTime != oldWidget.selectedTime) {
       setState(() {
-        formattedDate = DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+        formattedDate = DateFormat('dd-MM-yyyy')
+            .format(widget.selectedTime ?? DateTime.now());
       });
     }
   }
@@ -108,32 +110,40 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
 
   onBuild() {
     widget.showTimePicker = widget.status == 'booklater' && !widget.isExtend;
-    formattedTime = DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
-    formattedDate = DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+    formattedTime =
+        DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
+    formattedDate =
+        DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
     print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
-    _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
+    _futureTime =
+        calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
   }
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(
+        context); //Adjusted fontsize according to the language
     onBuild();
     print('timeduration widget-=-=-=-=-=-${_unitEndPriceMap.toString()}');
-    print('unitDataList-=-=-=-=-=-=${widget.unitDataList.first.unitPrice.toString()}');
-    print('price-=-=-=-=${widget.unitDataList.map((unitData) => unitData.unitEnd).toList()}');
+    print(
+        'unitDataList-=-=-=-=-=-=${widget.unitDataList.first.unitPrice.toString()}');
+    print(
+        'price-=-=-=-=${widget.unitDataList.map((unitData) => unitData.unitEnd).toList()}');
     setState(() {
       _unitEndPriceMap = {
         for (var unitData in widget.unitDataList)
           unitData.unitEnd: unitData.unitPrice
       };
-      _unitEnds = widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
+      _unitEnds =
+          widget.unitDataList.map((unitData) => unitData.unitEnd).toList();
     });
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: Column(
         children: [
-          DateTimeWidget (
-              isExtend:widget.isExtend,
+          DateTimeWidget(
+              isExtend: widget.isExtend,
               status: widget.status,
               onChanged: widget.onTimeChanged,
               selectedTime: widget.selectedTime,
@@ -155,18 +165,18 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                     padding: const EdgeInsets.only(left: 20),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child:  Text(AppLocalizations.of(context)!.selectDuration),
+                      child: Text(AppLocalizations.of(context)!.selectDuration),
                     ),
                   ),
                 ),
-
                 Visibility(
                   visible: widget.isExtend,
                   child: Padding(
                     padding: const EdgeInsets.only(left: 20),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child:  Text(AppLocalizations.of(context)!.bookingDuration),
+                      child:
+                          Text(AppLocalizations.of(context)!.bookingDuration),
                     ),
                   ),
                 ),
@@ -182,7 +192,18 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                               Text(AppLocalizations.of(context)!.startTime),
+                              Text(
+                                AppLocalizations.of(context)!.startTime,
+                                style: TextStyle(
+                                  fontSize: currentLocale.languageCode == 'ta'
+                                      ? 12
+                                      : currentLocale.languageCode == 'ml'
+                                          ? 12
+                                          : currentLocale.languageCode == 'hi'
+                                              ? 12.0
+                                              : 14.0,
+                                ),
+                              ),
                               const SizedBox(height: 2),
                               Text(
                                 formattedTime,
@@ -208,13 +229,15 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                             Padding(
+                            Padding(
                               padding: EdgeInsets.only(top: 5, bottom: 5),
-                              child:  Text(AppLocalizations.of(context)!.duration),
+                              child:
+                                  Text(AppLocalizations.of(context)!.duration),
                             ),
                             DropdownButtonHideUnderline(
                               child: DropdownButton<String>(
-                                dropdownColor: Theme.of(context).cardTheme.color,
+                                dropdownColor:
+                                    Theme.of(context).cardTheme.color,
                                 value: _selectedUnitEnd,
                                 onChanged: (newValue) {
                                   setState(() {
@@ -229,7 +252,6 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                     String? unitPrice =
                                         _unitEndPriceMap[_selectedUnitEnd];
                                     widget.onUnitPriceSelected(unitPrice ?? '');
-
                                   });
                                   widget.onDurationChanged(
                                       _selectedUnitEnd, unitType);
@@ -260,17 +282,32 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Column(
                             children: [
-                               Text(AppLocalizations.of(context)!.endTime),
+                              Text(
+                                AppLocalizations.of(context)!.endTime,
+                                style: TextStyle(
+                                  fontSize: currentLocale.languageCode == 'ta'
+                                      ? 12
+                                      : currentLocale.languageCode == 'ml'
+                                          ? 12
+                                          : currentLocale.languageCode == 'hi'
+                                              ? 12.0
+                                              : 14.0,
+                                ),
+                              ),
                               const SizedBox(height: 2),
                               Text(
-                                DateFormat('h:mm a').format(_futureTime ?? DateTime.now()),
+                                DateFormat('h:mm a')
+                                    .format(_futureTime ?? DateTime.now()),
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
                               ),
                               const SizedBox(height: 2),
-                              Text( widget.isExtend
-                                  ? DateFormat('dd-MM-yyyy').format(_futureTime ?? selectedDate)
-                                  : formattedDate,),
+                              Text(
+                                widget.isExtend
+                                    ? DateFormat('dd-MM-yyyy')
+                                        .format(_futureTime ?? selectedDate)
+                                    : formattedDate,
+                              ),
                             ],
                           ),
                         ),

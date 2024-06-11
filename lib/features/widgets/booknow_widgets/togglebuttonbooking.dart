@@ -59,7 +59,7 @@ class _ToggleButtonsSampleState extends State<ToggleButtonsSample> {
                           Text(
                             AppLocalizations.of(context)!.bookNow,
                             style: TextStyle(fontSize: 15),
-                            softWrap: true,
+                            softWrap: true,textAlign: TextAlign.center,
                           ),
                           Text(
                             AppLocalizations.of(context)!.bookLater,

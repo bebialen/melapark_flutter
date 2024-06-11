@@ -15,6 +15,9 @@ class BottomAppBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     print('bottomappbarwidget---------${selectedUnitPrice}');
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
+
+
     return Material(
       elevation: 8.0,
       child: Container(
@@ -59,9 +62,16 @@ class BottomAppBarWidget extends StatelessWidget {
               ),
             ),
             Container(
+              padding: EdgeInsets.symmetric(horizontal: currentLocale.languageCode == 'ta'
+                  ? 2
+                  : currentLocale.languageCode == 'ml'
+                  ? 12
+                  : currentLocale.languageCode == 'hi'
+                  ? 25.0
+                  : 30.0,),   //Adjusted padding according to the fontsize
+
               alignment: Alignment.centerRight,
-              width: 220,
-              height: 50,
+
               decoration: BoxDecoration(
                 color: booking_green,
                 borderRadius: BorderRadius.circular(26),
@@ -81,7 +91,14 @@ class BottomAppBarWidget extends StatelessWidget {
                     AppLocalizations.of(context)!.confirmPay,
                     style: TextStyle(
                       color: booking_white,
-                      fontSize: 18,
+                      //Adjusted fontsize according to the language
+                      fontSize: currentLocale.languageCode == 'ta'
+                          ? 13
+                          : currentLocale.languageCode == 'ml'
+                          ? 13
+                          : currentLocale.languageCode == 'hi'
+                          ? 15.0
+                          : 18.0,
                       fontWeight: FontWeight.w300,
                     ),
                   ),

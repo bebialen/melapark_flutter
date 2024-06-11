@@ -319,6 +319,8 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
   }
 
   void _showDeleteConfirmationDialog(BuildContext _context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
+
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -334,10 +336,10 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
             style: TextStyle(fontSize: 16,fontFamily: "Segoe UI"),
           ),
           surfaceTintColor: booking_white,
-          actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 5.0),
+          actionsPadding: EdgeInsets.symmetric(horizontal: 30.0, vertical: 10.0),
           actions: <Widget>[
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.end,crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 TextButton(
                   onPressed: () {
@@ -353,10 +355,12 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                     context.pop();
                     _context.read<RemoteDeleteOrgDetailsBloc>().add(DeleteOrgDetailsEvent());
                   },
-                  child: Container(width: 35,
+                  child: Container(
+                    //width: 35,
                     child: Text(
                       AppLocalizations.of(context)!.yes,
-                      style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular"),
+                      style: TextStyle(color: booking_green, fontFamily: "Montserrat-Regular",
+                      ),
                     ),
                   ),
                 ),
