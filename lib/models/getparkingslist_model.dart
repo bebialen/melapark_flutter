@@ -50,7 +50,6 @@ class ParkingsListResponse {
 class Organization {
   final String orgName;
   final String location;
-  final String orgid;
   final double? longitude;
   final double? latitude;
   final String availability;
@@ -60,7 +59,6 @@ class Organization {
   Organization({
     required this.orgName,
     required this.location,
-    required this.orgid,
     this.longitude,
     this.latitude,
     required this.availability,
@@ -72,7 +70,6 @@ class Organization {
     return Organization(
       orgName: json['orgname'],
       location: json['location'],
-      orgid: json['orgid'],
       longitude: json['longitude']?.toDouble(),
       latitude: json['latitude']?.toDouble(),
       availability: json['availability'].replaceAll(r'\"', ''),
@@ -96,6 +93,9 @@ class ParkingsList {
   final dynamic about;
   final int carCount;
   final int bikeCount;
+  final String displaytag;
+  final int reservation;
+  final String orgid;
 
   ParkingsList({
     required this.parkingSpaceName,
@@ -111,6 +111,9 @@ class ParkingsList {
     required this.about,
     required this.carCount,
     required this.bikeCount,
+    required this.displaytag,
+    required this.reservation,
+    required this.orgid,
   });
 
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
@@ -138,6 +141,9 @@ class ParkingsList {
       about: json['about'] ?? "",
       carCount: json['carcount'] ?? 0,
       bikeCount: json['bikecount'] ?? 0,
+      displaytag: json['displaytag'] ?? "",
+      reservation: json['reservation'] ?? 0,
+      orgid: json['orgid'] ?? "",
     );
   }
 }

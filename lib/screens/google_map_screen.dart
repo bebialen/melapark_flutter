@@ -149,6 +149,7 @@ class _MapScreenState extends State<MapScreen> {
       Set<Marker> newMarkers = results.map((result) {
         return Marker(
           markerId: MarkerId(result['place_id']),
+
           position: LatLng(result['geometry']['location']['lat'],
               result['geometry']['location']['lng']),
           infoWindow: InfoWindow(
@@ -201,10 +202,9 @@ class _MapScreenState extends State<MapScreen> {
         ),
         onTap: () {
           setState(() {
-            _isCarouselVisible = true;
-            _controller.animateToPage(items.indexOf(item));
-                      _currentCarouselIndex =
-                _places.indexWhere((place) => place.id == item.id);
+              _isCarouselVisible = true;
+              _controller.animateToPage(items.indexOf(item));
+              _currentCarouselIndex = _places.indexWhere((place) => place.id == item.id);
           });
         },
       );
@@ -234,13 +234,14 @@ class _MapScreenState extends State<MapScreen> {
         position: _currentLocation!,
         icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
         infoWindow: InfoWindow(
-          // title: AppLocalizations.of(context)!.youAreHere,
-          title: "You are here",
+           title: AppLocalizations.of(context)!.youAreHere,
+          //title: "You are here",
         ),
       ));
       setState(() {});
     }
   }
+
 
   void _onCarouselItemChanged(int index) {
     setState(() {
@@ -274,7 +275,6 @@ class _MapScreenState extends State<MapScreen> {
                     RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
               if (parkingSpaceState is RemoteGetParkingsListMapDone) {
-                print('parkingspacelist   organisation details------${parkingSpaceState.getParkingsListApiResponse!.organization.toString()}');
                 bool done = false;
                 while (mapController != null && !done) {
                   done = true;
@@ -405,29 +405,29 @@ class _MapScreenState extends State<MapScreen> {
                                                         const EdgeInsets.only(
                                                             top: 4.0),
                                                     child: Container(
-                                                      padding: EdgeInsets.only(
-                                                          left: 2.0,
-                                                          right: 1.0),
+                                                      child: Visibility(
+                                                          visible: place.displaytag != 'Public',
+                                                          child: Text(place.displaytag,style: TextStyle(fontSize: 10,fontStyle: FontStyle.italic),)),
+                                                      padding: EdgeInsets.only(left: 2.0, right: 1.2),
                                                       color: deeporange,
                                                     ),
                                                   ),
-                                                  // Visibility(
-                                                  //   visible: widget.org![index]!
-                                                  //           .displaytag !=
-                                                  //       'Public',
-                                                  //   child: Padding(
-                                                  //     padding:
-                                                  //         const EdgeInsets.only(
-                                                  //             top: 4.0),
-                                                  //     child: Image.asset(
-                                                  //       'assets/images/bookmark-2.png',
-                                                  //       width:
-                                                  //           20, // Customize image width as needed
-                                                  //       height:
-                                                  //           20, // Customize image height as needed
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
+                                                  Visibility(
+                                                    visible: place.displaytag !=
+                                                        'Public',
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              top: 4.0),
+                                                      child: Image.asset(
+                                                        'assets/images/bookmark-2.png',
+                                                        width:
+                                                            20, // Customize image width as needed
+                                                        height:
+                                                            20, // Customize image height as needed
+                                                      ),
+                                                    ),
+                                                  ),
                                                 ],
                                               ),
                                               Text(
@@ -478,15 +478,14 @@ class _MapScreenState extends State<MapScreen> {
                                           Spacer(), // Add a spacer to push the book now button to the bottom
 
 
-                                          if (place.availability > 0 )
+                                          if (place.availability > 0 && place.reservation != 0)
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                   right: 4.0),
                                               child: ElevatedButton(
                                                 style: ElevatedButton.styleFrom(
                                                   foregroundColor: Colors.white,
-                                                  backgroundColor:
-                                                      booking_green, // Button text color
+                                                  backgroundColor: booking_green, // Button text color
                                                   padding: EdgeInsets.only(
                                                       left: 5.0, right: 5.0),
                                                 ),
@@ -496,24 +495,23 @@ class _MapScreenState extends State<MapScreen> {
                                                       _isButtonDisabled = true;
                                                     });
                                                   }
-                                                   final parkingSpace = place;
-                                                  if(parkingSpace.availability != 0){
+                                                  if(place.availability != 0 && place.reservation != 0){
                                                     context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                    // if(widget.org?[index].displaytag == 'Employee only'){
-                                                    //   if(_places!= null && index >= 0 && index < _places.length){
-                                                    //     bool isInList = orgIdsWithStatusOne.contains(widget.org?[index].id);
-                                                    //     if(isInList){
-                                                    //       context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                    //     }else{
-                                                    //       print('parking not available in first else');
-                                                    //       context.pushNamed(RouterPath.orgDetails);
-                                                    //       WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
-                                                    //     }
-                                                    //   }
-                                                    // }else{
-                                                    //   print('parking not available in second else');
-                                                    //   context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                    // }
+                                                    if(place.displaytag == 'Employee only'){
+                                                      if(_places!= null && index >= 0 && index < _places.length){
+                                                        bool isInList = orgIdsWithStatusOne.contains(place.orgid);
+                                                        if(isInList){
+                                                          context.pushReplacementNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                        }else{
+                                                          print('parking not available in first else');
+                                                          context.pushReplacementNamed(RouterPath.orgDetails);
+                                                          WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
+                                                        }
+                                                      }
+                                                    }else{
+                                                      print('parking not available in second else');
+                                                      context.pushReplacementNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                    }
                                                   }else {
                                                     print('parking not available in third else');
                                                     showBottomDialog(context, AppLocalizations.of(context)!.noParkAv);

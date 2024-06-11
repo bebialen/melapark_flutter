@@ -13,8 +13,9 @@ const space_md = SizedBox(height: 15);
 
 class PastBookingListWidget extends StatelessWidget {
   final PastBookingDetailsApiResponse? pastbookingDetailsApiResponse;
+  final String allowPopup;
 
-  const PastBookingListWidget({Key? key, this.pastbookingDetailsApiResponse})
+  const PastBookingListWidget({Key? key, required this.allowPopup, this.pastbookingDetailsApiResponse})
       : super(key: key);
 
   @override
@@ -63,7 +64,7 @@ class PastBookingListWidget extends StatelessWidget {
                           String? bookingid=pastbookingDetailsApiResponse
                               ?.bookings[index].bookingId;
                           context.pushNamed(RouterPath.ticketPage,
-                              queryParameters: {"bookingId": bookingid});
+                              queryParameters: {"bookingId": bookingid,"allowPopup":allowPopup});
                         },
                         // tileColor: Theme.of(context).cardTheme.color,
                         contentPadding: const EdgeInsets.fromLTRB(10, 5, 5, 11),
