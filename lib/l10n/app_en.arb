@@ -221,6 +221,7 @@
 "onlyforEmployee":"Please add your organization in order to park here",
 "book":"Book Now",
 "selectParking":"Select parking space to park your vehicle",
-"invalidEmployeeId":"Please enter a valid EmployeeId"
+"invalidEmployeeId":"Please enter a valid EmployeeId",
+"youAreHere":"you are here"
   }
   
