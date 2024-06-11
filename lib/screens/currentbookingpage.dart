@@ -42,7 +42,8 @@ class CurrentBookingList extends StatelessWidget {
         //   return const Center(child:Text('no data found'));
         // }
         if (state is RemoteBookingsDone) {
-          return BookingListWidget(
+          String allowpopup='true';
+          return BookingListWidget(allowPopup:allowpopup,
               bookingDetailsApiResponse: state
                   .bookingDetailsApiResponse!); // Pass the bookings data to ListWidget
         }

@@ -35,6 +35,8 @@ class DummyParkingspaceScreen extends StatefulWidget {
 
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
+  bool isAlertboxOpened = false;
+  bool _isButtonDisabled = false;
 
   double interpolate(double input, double inputStart, double inputEnd, double outputStart, double outputEnd) {
     if (input <= inputStart) {
@@ -669,6 +671,54 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
       true, // Allows the bottom sheet to adjust to the keyboard height
     );
   }
+
+  //
+  // void showBottomDialog(BuildContext context) {
+  //   setState(() {
+  //     isAlertboxOpened = true;
+  //   });
+  //   final snackBar = SnackBar(
+  //     content: Row(
+  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //       children: [
+  //         Expanded(
+  //           child: Text(
+  //             AppLocalizations.of(context)!.noParkAv,
+  //             style: TextStyle(
+  //               color: Theme.of(context).dialogBackgroundColor,
+  //               fontSize: 13,
+  //             ),
+  //             textAlign: TextAlign.start,
+  //           ),
+  //         ),
+  //         TextButton(
+  //           onPressed: () {
+  //             ScaffoldMessenger.of(context).hideCurrentSnackBar();
+  //             setState(() {
+  //               _isButtonDisabled = false;
+  //               isAlertboxOpened = false;
+  //             });
+  //           },
+  //           child: Text(
+  //             AppLocalizations.of(context)!.close,
+  //             style: const TextStyle(color: green_light, fontSize: 12),
+  //           ),
+  //         ),
+  //       ],
+  //     ),
+  //     backgroundColor: booking_grey500,
+  //     behavior: SnackBarBehavior.floating,
+  //     shape: RoundedRectangleBorder(
+  //       borderRadius: BorderRadius.circular(4),
+  //     ),
+  //     margin: EdgeInsets.only(
+  //       left: 10,
+  //       right: 10,
+  //     ),
+  //   );
+  //
+  //   ScaffoldMessenger.of(context).showSnackBar(snackBar);
+  // }
 
   void navigateToBookingPage(int index) {
     GoRouter.of(context).go('/booking-page');
