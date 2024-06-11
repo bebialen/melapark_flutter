@@ -202,10 +202,8 @@ class _MapScreenState extends State<MapScreen> {
         onTap: () {
           setState(() {
             _isCarouselVisible = true;
-            if (_controller != null) {
-              _controller.animateToPage(items.indexOf(item));
-            }
-            _currentCarouselIndex =
+            _controller.animateToPage(items.indexOf(item));
+                      _currentCarouselIndex =
                 _places.indexWhere((place) => place.id == item.id);
           });
         },
@@ -276,16 +274,15 @@ class _MapScreenState extends State<MapScreen> {
                     RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
               if (parkingSpaceState is RemoteGetParkingsListMapDone) {
-
-                // print('parkingspacelist-----${parkingSpaceState.getParkingsListApiResponse?.organization.orgid}');
+                print('parkingspacelist   organisation details------${parkingSpaceState.getParkingsListApiResponse!.organization.toString()}');
                 bool done = false;
                 while (mapController != null && !done) {
                   done = true;
-                  mapOrganizationsToMarkers(parkingSpaceState
-                      .getParkingsListApiResponse!.parkingSpaces);
+                  mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
                 }
                 context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
               }
+
             }),
             BlocListener<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
               listener: (context, parkState) {
