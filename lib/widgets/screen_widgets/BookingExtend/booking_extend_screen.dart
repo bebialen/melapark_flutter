@@ -61,7 +61,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   bool isBookNowClicked = false;
   bool _isChecked = false;
   bool _isButtonDisabled = false;
-  bool isAlertboxOpened = false;
   int index = 1;
   int selectedIndex = 1;
   bool isExtend = true;
@@ -114,14 +113,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
     print('on booking method');
-    print(
-        'on booking method:  bookingId: ${widget.bookingId} -----duration -${duration}'
-        '${durationType} ----amount: ${amount}  ');
+    print('on booking method:  bookingId: ${widget.bookingId} -----duration -${duration}''${durationType} ----amount: ${amount}  ');
 
-    context
-        .read<BookingExtendStartedBloc>()
-        .add(PostBookingExtendStarted(widget.bookingId!, duration!, amount));
-  }
+    context.read<BookingExtendStartedBloc>().add(PostBookingExtendStarted(widget.bookingId!, duration!, amount));}
 
   void onDurationChanged(String selectedUnitEnd, String unitType) {
     setState(() {
@@ -250,19 +244,12 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         } else if (state
                                 .bookingExtendStartedApiResponse?.logCode ==
                             5062) {
-                          bookingExtendStartedDialog(
-                              AppLocalizations.of(context)!.bookingDuplicate);
-                          setState(() {
-                            isAlertboxOpened = false;
-                          });
+                          bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingDuplicate);
                         } else if (state
                                 .bookingExtendStartedApiResponse?.logCode ==
                             5063) {
                           bookingExtendStartedDialog(
                               AppLocalizations.of(context)!.parkingFull);
-                          setState(() {
-                            isAlertboxOpened = false;
-                          });
                         }
                       }
                     },
@@ -706,15 +693,17 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   void bookingExtendStartedDialog(String BookingMessage) {
     showDialog(
       context: context,
-      builder: (BuildContext context) {
-        Future.delayed(Duration(milliseconds: 200), () {
-          // context.pop();
+      builder: (BuildContext dialogContext) {
+        Future.delayed(Duration(milliseconds: 500), () {
+          Navigator.of(dialogContext).pop();
+          setState(() {
+            _isButtonDisabled = false;
+          });
         });
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(
-                0), // Set border radius to 0 for square edges
+            borderRadius: BorderRadius.circular(0), // Set border radius to 0 for square edges
           ),
           child: Container(
             padding: EdgeInsets.zero,
@@ -746,18 +735,20 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                     ],
                   ),
                   SizedBox(width: 12),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Text(
-                        style: TextStyle(color: booking_grey500),
-                        BookingMessage,
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  )
-                  // Add some space between the icon and text
+                  Expanded(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          BookingMessage,
+                          style: TextStyle(color: booking_grey500),
+                          softWrap: true,
+                          maxLines: 3,
+                          textAlign: TextAlign.start,
+                        ),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),

@@ -313,7 +313,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
             return TicketPageScreen(
               bookingId: state.uri.queryParameters['bookingId'] ?? "",
               isCancelled: state.uri.queryParameters['isCancelled'] == 'true',
-              isExtend: state.uri.queryParameters['isExtend'] == 'true', // corrected from 'false' to 'true'
+              isExtend: state.uri.queryParameters['isExtend'] == 'true',
+              allowPopup: state.uri.queryParameters['allowPopup'] ?? 'false',
             );
           }
       ),

@@ -301,10 +301,10 @@ packages:
     dependency: transitive
     description:
       name: dev_build
-      sha256: f93005b7842004fc87bf435dcb6f4ef8c2438cc6578ac3d4d1430b137914a918
+      sha256: "5a92b42e7e1fdd65d497ec79cc3beaad038db0d7222717817349c747bff63831"
       url: "https://pub.dev"
     source: hosted
-    version: "0.16.7+1"
+    version: "0.16.7+2"
   dio:
     dependency: "direct main"
     description:
@@ -654,7 +654,7 @@ packages:
     source: sdk
     version: "0.0.0"
   fluttertoast:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: fluttertoast
       sha256: "7eae679e596a44fdf761853a706f74979f8dd3cd92cf4e23cae161fda091b847"
@@ -785,10 +785,10 @@ packages:
     dependency: "direct main"
     description:
       name: go_router
-      sha256: b465e99ce64ba75e61c8c0ce3d87b66d8ac07f0b35d0a7e0263fcfc10f99e836
+      sha256: c5fa45fa502ee880839e3b2152d987c44abae26d064a2376d4aad434cf0f7b15
       url: "https://pub.dev"
     source: hosted
-    version: "13.2.5"
+    version: "12.1.3"
   google_identity_services_web:
     dependency: transitive
     description:

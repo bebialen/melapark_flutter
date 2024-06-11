@@ -15,8 +15,9 @@ const space_md = SizedBox(height: 15);
 
 class BookingListWidget extends StatelessWidget {
   final BookingDetailsApiResponse? bookingDetailsApiResponse;
+  final String allowPopup;
 
-  const BookingListWidget({Key? key, this.bookingDetailsApiResponse})
+  const BookingListWidget({Key? key,  required this.allowPopup,this.bookingDetailsApiResponse,})
       : super(key: key);
 
   @override
@@ -61,10 +62,11 @@ class BookingListWidget extends StatelessWidget {
                     children: <Widget>[
                       ListTile(
                         onTap: (){
+                          print('allowPopup--------in customList ${allowPopup}');
                           String? bookingid=bookingDetailsApiResponse
                               ?.bookingDetails[index].bookingId;
                           context.pushNamed(RouterPath.ticketPage,
-                              queryParameters: {"bookingId": bookingid});
+                              queryParameters: {"bookingId": bookingid,"allowPopup":allowPopup});
                         },
                         // tileColor: Colors.white,
                         contentPadding: const EdgeInsets.fromLTRB(10, 5, 5,

@@ -59,7 +59,6 @@ class _BookingPageState extends State<BookingPage>
   bool isBookNowClicked = true;
   bool _isChecked = false;
   bool _isButtonDisabled = false;
-  bool isAlertboxOpened = false;
   int index = 0;
   int selectedIndex = 0;
   Vehicle? _selectedVehicle;
@@ -116,8 +115,7 @@ class _BookingPageState extends State<BookingPage>
     final durations = _selectedUnitEnd;
     final durationType = _unitType;
 
-    print(
-        'bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
+    print('bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
     context.read<BookingStartedBloc>().add(PostBookingStarted(
         widget.parkingSpaceId,
         vehid.toString(),
@@ -177,13 +175,10 @@ class _BookingPageState extends State<BookingPage>
 
   @override
   Widget build(BuildContext context) {
-    PrebookDetailsBloc prebookDetailBloc =
-        BlocProvider.of<PrebookDetailsBloc>(context);
+    PrebookDetailsBloc prebookDetailBloc = BlocProvider.of<PrebookDetailsBloc>(context);
     return MultiBlocProvider(
       providers: [
-        BlocProvider<PrebookDetailsBloc>(
-            create: (context) => sl()
-              ..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
+        BlocProvider<PrebookDetailsBloc>(create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
       ],
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -261,10 +256,8 @@ class _BookingPageState extends State<BookingPage>
                         if (state is BookingStartedDone) {
                           if (state.bookingStartedApiResponse?.bookingStartedData != null) {
                             bookingDialog(AppLocalizations.of(context)!.bookingStarted);
-                            int? paymentId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.paymentid;
-                            String? bookingId = state.bookingStartedApiResponse
-                                ?.bookingStartedData?.bookingid;
+                            int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
+                            String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                             paymentid = paymentId;
                             bookingid = bookingId;
                             handleStartedPayment(paymentid ?? 0, bookingid);
@@ -272,7 +265,7 @@ class _BookingPageState extends State<BookingPage>
                             setState(() {
                               _isButtonDisabled = false;
                             });
-                            bookingdialogBox(context, AppLocalizations.of(context)!.bookingAlreadyExist);
+                            bookingdialogBox(context,AppLocalizations.of(context)!.bookingAlreadyExist);
                           }
                         }
                       },
@@ -285,8 +278,7 @@ class _BookingPageState extends State<BookingPage>
                           context.pushReplacementNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid},
                               extra: {'showDialogText': true});
-                          WidgetsBinding.instance
-                              ?.addPostFrameCallback((_) async {
+                          WidgetsBinding.instance?.addPostFrameCallback((_) async {
                             showBottomDialog2(context);
                             parkingSlotdialogBox(
                                 context,
@@ -295,7 +287,10 @@ class _BookingPageState extends State<BookingPage>
                                 AppLocalizations.of(context)!.gate);
                           });
                         } else {
-                          if (state is BookingConfirmError) {}
+                          if (state is BookingConfirmError) {
+                            // Handle error state for BookingConfirmBloc
+                            // Add your error handling logic here
+                          }
                         }
                       },
                     ),
@@ -514,9 +509,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void showBottomDialog(BuildContext context) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -536,7 +528,6 @@ class _BookingPageState extends State<BookingPage>
               ScaffoldMessenger.of(context).hideCurrentSnackBar();
               setState(() {
                 _isButtonDisabled = false;
-                isAlertboxOpened = false;
               });
             },
             child: Text(
@@ -776,9 +767,6 @@ class _BookingPageState extends State<BookingPage>
     showDialog(
       context: context,
       builder: (BuildContext context) {
-        Future.delayed(Duration(milliseconds: 200), () {
-          //Navigator.of(context).pop();
-        });
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
@@ -836,9 +824,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void bookingdialogBox(BuildContext context, String message) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -883,9 +868,6 @@ class _BookingPageState extends State<BookingPage>
                     // Add space between text and button
                     TextButton(
                       onPressed: () {
-                        setState(() {
-                          isAlertboxOpened = false;
-                        });
                         Navigator.of(context).pop(); // Close the dialog
                       },
                       child: Text(
@@ -906,9 +888,6 @@ class _BookingPageState extends State<BookingPage>
 
   void parkingSlotdialogBox(
       BuildContext context, String message, parkingSpaceName, String message2) {
-    setState(() {
-      isAlertboxOpened = true;
-    });
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -954,9 +933,6 @@ class _BookingPageState extends State<BookingPage>
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
-                        setState(() {
-                          isAlertboxOpened = false;
-                        });
                       },
                       child: Text(
                         AppLocalizations.of(context)!.ok,

@@ -28,6 +28,7 @@ class ParkingsListResponse {
     return Organization.fromJson(json);
   }
 
+
   List<ParkingsList> get parkingSpaces {
     final List<dynamic> parkingsJson = response[2];
     return parkingsJson.map((json) => ParkingsList.fromJson(json)).toList();
@@ -49,6 +50,7 @@ class ParkingsListResponse {
 class Organization {
   final String orgName;
   final String location;
+  final String orgid;
   final double? longitude;
   final double? latitude;
   final String availability;
@@ -58,6 +60,7 @@ class Organization {
   Organization({
     required this.orgName,
     required this.location,
+    required this.orgid,
     this.longitude,
     this.latitude,
     required this.availability,
@@ -69,6 +72,7 @@ class Organization {
     return Organization(
       orgName: json['orgname'],
       location: json['location'],
+      orgid: json['orgid'],
       longitude: json['longitude']?.toDouble(),
       latitude: json['latitude']?.toDouble(),
       availability: json['availability'].replaceAll(r'\"', ''),
