@@ -72,6 +72,9 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
         body: PopScope(
           canPop: shouldAllowPop(),
           onPopInvoked: (bool didPop) async {
+            if (didPop) {
+              return;
+            }
             while (context.canPop()) {
               context.pop();
             }
