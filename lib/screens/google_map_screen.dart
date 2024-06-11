@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 import 'dart:convert';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
@@ -32,6 +33,28 @@ import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
 import '../widgets/screen_widgets/screen_parkingspace_tile.dart';
+
+enum PlaceType {
+  CustomData,
+  ATM,
+  ChargingStation,
+  GasStation,
+}
+
+String getPlaceTypeString(PlaceType placeType) {
+  switch (placeType) {
+    case PlaceType.CustomData:
+      return "custom_data";
+    case PlaceType.ATM:
+      return "atm";
+    case PlaceType.ChargingStation:
+      return "charging_station";
+    case PlaceType.GasStation:
+      return "gas_station";
+    default:
+      return "custom_data"; // Default value if enum is not recognized
+  }
+}
 
 class MapScreen extends StatefulWidget {
   final List<book.Organization>? org;
@@ -81,22 +104,22 @@ class _MapScreenState extends State<MapScreen> {
       _isCarouselVisible = false;
     });
 
-    String placeType;
+    PlaceType placeType;
     switch (index) {
       case 0:
-        placeType = AppLocalizations.of(context)!.cusData;
+        placeType = PlaceType.CustomData;
         break;
       case 1:
-        placeType = AppLocalizations.of(context)!.atm;
+        placeType = PlaceType.ATM;
         break;
       case 2:
-        placeType = AppLocalizations.of(context)!.chargingStation;
+        placeType = PlaceType.ChargingStation;
         break;
       case 3:
-        placeType = AppLocalizations.of(context)!.gasStation;
+        placeType = PlaceType.GasStation;
         break;
       default:
-        placeType = AppLocalizations.of(context)!.cusData;
+        placeType = PlaceType.CustomData;
     }
 
     if (index != 0) {
@@ -136,26 +159,71 @@ class _MapScreenState extends State<MapScreen> {
     setState(() {});
   }
 
+  Future<BitmapDescriptor> getBitmapDescriptorFromIconData(
+      IconData iconData, Color color) async {
+    final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(pictureRecorder);
+    final Paint paint = Paint()..color = color;
+    const double iconSize = 48.0;
+
+    final TextPainter textPainter =
+        TextPainter(textDirection: TextDirection.ltr);
+    textPainter.text = TextSpan(
+      text: String.fromCharCode(iconData.codePoint),
+      style: TextStyle(
+        letterSpacing: 0.0,
+        fontSize: iconSize,
+        fontFamily: iconData.fontFamily,
+        package: iconData.fontPackage,
+        color: color,
+      ),
+    );
+    textPainter.layout();
+    textPainter.paint(canvas, const Offset(0.0, 0.0));
+
+    final img = await pictureRecorder
+        .endRecording()
+        .toImage(iconSize.toInt(), iconSize.toInt());
+    final data = await img.toByteData(format: ui.ImageByteFormat.png);
+
+    return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
+  }
+
+  IconData getIcon(PlaceType type) {
+    switch (type) {
+      case PlaceType.ATM:
+        return Icons.local_atm;
+      case PlaceType.CustomData:
+        return Icons.local_atm;
+      case PlaceType.ChargingStation:
+        return Icons.electric_car;
+      case PlaceType.GasStation:
+        return Icons.local_gas_station;
+    }
+  }
+
   Future<void> getPlacesFromAPI(
-      String type, String latitude, String longitude) async {
+      PlaceType type, String latitude, String longitude) async {
     String url =
-        "https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=$latitude,$longitude&rankby=distance&type=$type&key=$mapApiKey";
+        "https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=$latitude,$longitude&rankby=distance&type=${getPlaceTypeString(type)}&key=$mapApiKey";
     final response = await http.get(Uri.parse(url));
 
     if (response.statusCode == 200) {
       Map<String, dynamic> data = jsonDecode(response.body);
       List<dynamic> results = data['results'];
+      var icon = await getBitmapDescriptorFromIconData(
+          Icon(getIcon(type), size: 100).icon ?? getIcon(type), Colors.blue);
 
       Set<Marker> newMarkers = results.map((result) {
         return Marker(
           markerId: MarkerId(result['place_id']),
-
           position: LatLng(result['geometry']['location']['lat'],
               result['geometry']['location']['lng']),
           infoWindow: InfoWindow(
             title: result['name'],
             snippet: result['vicinity'],
           ),
+          icon: icon,
           onTap: () {
             setState(() {
               _isCarouselVisible = true;
@@ -185,30 +253,51 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  Set<Marker> mapOrganizationsToMarkers(List<ParkingsList> organizations) {
+  void _addCurrentLocationMarker() async {
+    if (_currentLocation != null) {
+      final markerIcon = await _createCurrentLocationMarkerBitmap();
+      setState(() {
+        _markers.add(Marker(
+          markerId: const MarkerId('current_location'),
+          position: _currentLocation!,
+          icon: markerIcon,
+          infoWindow: InfoWindow(
+            title: AppLocalizations.of(context)!.youAreHere,
+          ),
+        ));
+      });
+    }
+  }
 
+  Future<Set<Marker>> mapOrganizationsToMarkers(
+      List<ParkingsList> organizations) async {
     List<MapItem> items = organizations
         .where((org) => org.latitude != null && org.longitude != null)
         .map((org) => MapItem.fromOrganization(org))
         .toList();
 
-    Set<Marker> markers = items.map((item) {
+    List<Future<Marker>> markerFutures = items.map((item) async {
+      final markerIcon = await _createCustomMarkerBitmap(item.availability);
       return Marker(
         markerId: MarkerId(item.id),
         position: LatLng(item.latitude, item.longitude),
+        icon: markerIcon,
         infoWindow: InfoWindow(
           title: item.name,
           snippet: item.location,
         ),
         onTap: () {
           setState(() {
-              _isCarouselVisible = true;
-              _controller.animateToPage(items.indexOf(item));
-              _currentCarouselIndex = _places.indexWhere((place) => place.id == item.id);
+            _isCarouselVisible = true;
+            _controller.animateToPage(items.indexOf(item));
+            _currentCarouselIndex =
+                _places.indexWhere((place) => place.id == item.id);
           });
         },
       );
-    }).toSet();
+    }).toList();
+
+    Set<Marker> markers = Set.from(await Future.wait(markerFutures));
 
     setState(() {
       _markers = markers;
@@ -227,21 +316,61 @@ class _MapScreenState extends State<MapScreen> {
     return markers;
   }
 
-  void _addCurrentLocationMarker() {
-    if (_currentLocation != null) {
-      _markers.add(Marker(
-        markerId: const MarkerId('current_location'),
-        position: _currentLocation!,
-        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
-        infoWindow: InfoWindow(
-           title: AppLocalizations.of(context)!.youAreHere,
-          //title: "You are here",
-        ),
-      ));
-      setState(() {});
-    }
+  Future<BitmapDescriptor> _createCustomMarkerBitmap(int parkingCount) async {
+    final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
+    final Canvas canvas = Canvas(pictureRecorder);
+    final Paint paint = Paint()..color = Colors.blue;
+
+    final double width = 100.0;
+    final double height = 120.0;
+    final double borderRadius = 20.0;
+    final double pointerHeight = 20.0;
+    final double pointerWidth = 20.0;
+
+    // Draw the rectangle with rounded corners
+    RRect bubble = RRect.fromRectAndCorners(
+      Rect.fromLTWH(0, 0, width, height - pointerHeight),
+      topLeft: Radius.circular(borderRadius),
+      topRight: Radius.circular(borderRadius),
+      bottomLeft: Radius.circular(borderRadius),
+      bottomRight: Radius.circular(borderRadius),
+    );
+
+    canvas.drawRRect(bubble, paint);
+
+    // Draw the pointer at the bottom
+    Path pointer = Path()
+      ..moveTo(width / 2 - pointerWidth / 2, height - pointerHeight)
+      ..lineTo(width / 2, height)
+      ..lineTo(width / 2 + pointerWidth / 2, height - pointerHeight)
+      ..close();
+
+    canvas.drawPath(pointer, paint);
+
+    // Draw the parking count
+    TextPainter painter = TextPainter(textDirection: TextDirection.ltr);
+    painter.text = TextSpan(
+      text: parkingCount.toString(),
+      style: TextStyle(fontSize: 40.0, color: Colors.white),
+    );
+
+    painter.layout();
+    painter.paint(
+      canvas,
+      Offset((width / 2) - (painter.width / 2),
+          (height / 2) - (painter.height / 2) - pointerHeight / 2),
+    );
+
+    final img = await pictureRecorder
+        .endRecording()
+        .toImage(width.toInt(), height.toInt());
+    final data = await img.toByteData(format: ui.ImageByteFormat.png);
+    return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
   }
 
+  Future<BitmapDescriptor> _createCurrentLocationMarkerBitmap() async {
+    return BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueBlue);
+  }
 
   void _onCarouselItemChanged(int index) {
     setState(() {
@@ -278,17 +407,27 @@ class _MapScreenState extends State<MapScreen> {
                 bool done = false;
                 while (mapController != null && !done) {
                   done = true;
-                  mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
+                  mapOrganizationsToMarkers(parkingSpaceState
+                      .getParkingsListApiResponse!.parkingSpaces);
                 }
                 context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
               }
-
             }),
             BlocListener<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
               listener: (context, parkState) {
                 if (parkState is RemoteGetOrgDetailsDone) {
-                  orgDetailsList = parkState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {'orgid': orgDetail.orgid, 'status': orgDetail.status,}).toList() ?? [];
-                  orgIdsWithStatusOne.addAll(orgDetailsList.where((element) => element['status'] == 1).map((element) => element['orgid'] as String).toList());
+                  orgDetailsList =
+                      parkState.getOrgDetailsApiResponse?.orgDetails
+                              ?.map((orgDetail) => {
+                                    'orgid': orgDetail.orgid,
+                                    'status': orgDetail.status,
+                                  })
+                              .toList() ??
+                          [];
+                  orgIdsWithStatusOne.addAll(orgDetailsList
+                      .where((element) => element['status'] == 1)
+                      .map((element) => element['orgid'] as String)
+                      .toList());
                   print('orgDetailsList-----${orgDetailsList}');
                 }
               },
@@ -406,9 +545,20 @@ class _MapScreenState extends State<MapScreen> {
                                                             top: 4.0),
                                                     child: Container(
                                                       child: Visibility(
-                                                          visible: place.displaytag != 'Public',
-                                                          child: Text(place.displaytag,style: TextStyle(fontSize: 10,fontStyle: FontStyle.italic),)),
-                                                      padding: EdgeInsets.only(left: 2.0, right: 1.2),
+                                                          visible: place
+                                                                  .displaytag !=
+                                                              'Public',
+                                                          child: Text(
+                                                            place.displaytag,
+                                                            style: TextStyle(
+                                                                fontSize: 10,
+                                                                fontStyle:
+                                                                    FontStyle
+                                                                        .italic),
+                                                          )),
+                                                      padding: EdgeInsets.only(
+                                                          left: 2.0,
+                                                          right: 1.2),
                                                       color: deeporange,
                                                     ),
                                                   ),
@@ -477,15 +627,16 @@ class _MapScreenState extends State<MapScreen> {
                                           ),
                                           Spacer(), // Add a spacer to push the book now button to the bottom
 
-
-                                          if (place.availability > 0 && place.reservation != 0)
+                                          if (place.availability > 0 &&
+                                              place.reservation != 0)
                                             Padding(
                                               padding: const EdgeInsets.only(
                                                   right: 4.0),
                                               child: ElevatedButton(
                                                 style: ElevatedButton.styleFrom(
                                                   foregroundColor: Colors.white,
-                                                  backgroundColor: booking_green, // Button text color
+                                                  backgroundColor:
+                                                      booking_green, // Button text color
                                                   padding: EdgeInsets.only(
                                                       left: 5.0, right: 5.0),
                                                 ),
@@ -495,28 +646,90 @@ class _MapScreenState extends State<MapScreen> {
                                                       _isButtonDisabled = true;
                                                     });
                                                   }
-                                                  if(place.availability != 0 && place.reservation != 0){
-                                                    context.pushNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                    if(place.displaytag == 'Employee only'){
-                                                      if(_places!= null && index >= 0 && index < _places.length){
-                                                        bool isInList = orgIdsWithStatusOne.contains(place.orgid);
-                                                        if(isInList){
-                                                          context.pushReplacementNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
-                                                        }else{
-                                                          print('parking not available in first else');
-                                                          context.pushReplacementNamed(RouterPath.orgDetails);
-                                                          WidgetsBinding.instance?.addPostFrameCallback((_) {bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);});
+                                                  if (place.availability != 0 &&
+                                                      place.reservation != 0) {
+                                                    context.pushNamed(
+                                                      RouterPath.bookingPage,
+                                                      queryParameters: {
+                                                        "parkingSpaceId":
+                                                            place.id,
+                                                        "parkingSpaceName":
+                                                            place.name,
+                                                        "vehicleType":
+                                                            place.vehicleType,
+                                                      },
+                                                    );
+                                                    if (place.displaytag ==
+                                                        'Employee only') {
+                                                      if (_places != null &&
+                                                          index >= 0 &&
+                                                          index <
+                                                              _places.length) {
+                                                        bool isInList =
+                                                            orgIdsWithStatusOne
+                                                                .contains(place
+                                                                    .orgid);
+                                                        if (isInList) {
+                                                          context
+                                                              .pushReplacementNamed(
+                                                            RouterPath
+                                                                .bookingPage,
+                                                            queryParameters: {
+                                                              "parkingSpaceId":
+                                                                  place.id,
+                                                              "parkingSpaceName":
+                                                                  place.name,
+                                                              "vehicleType": place
+                                                                  .vehicleType,
+                                                            },
+                                                          );
+                                                        } else {
+                                                          print(
+                                                              'parking not available in first else');
+                                                          context.pushReplacementNamed(
+                                                              RouterPath
+                                                                  .orgDetails);
+                                                          WidgetsBinding
+                                                              .instance
+                                                              ?.addPostFrameCallback(
+                                                                  (_) {
+                                                            bookingdialogBox(
+                                                                context,
+                                                                AppLocalizations.of(
+                                                                        context)!
+                                                                    .onlyforEmployee);
+                                                          });
                                                         }
                                                       }
-                                                    }else{
-                                                      print('parking not available in second else');
-                                                      context.pushReplacementNamed(RouterPath.bookingPage, queryParameters: {"parkingSpaceId": place.id, "parkingSpaceName": place.name, "vehicleType": place.vehicleType,},);
+                                                    } else {
+                                                      print(
+                                                          'parking not available in second else');
+                                                      context
+                                                          .pushReplacementNamed(
+                                                        RouterPath.bookingPage,
+                                                        queryParameters: {
+                                                          "parkingSpaceId":
+                                                              place.id,
+                                                          "parkingSpaceName":
+                                                              place.name,
+                                                          "vehicleType":
+                                                              place.vehicleType,
+                                                        },
+                                                      );
                                                     }
-                                                  }else {
-                                                    print('parking not available in third else');
-                                                    showBottomDialog(context, AppLocalizations.of(context)!.noParkAv);
+                                                  } else {
+                                                    print(
+                                                        'parking not available in third else');
+                                                    showBottomDialog(
+                                                        context,
+                                                        AppLocalizations.of(
+                                                                context)!
+                                                            .noParkAv);
                                                   }
-                                                },child: Text(AppLocalizations.of(context)!.bookNow),
+                                                },
+                                                child: Text(AppLocalizations.of(
+                                                        context)!
+                                                    .bookNow),
                                               ),
                                             ),
                                         ],
