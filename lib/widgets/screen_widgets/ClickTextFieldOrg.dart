@@ -116,7 +116,7 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
 
                 controller: enterpriseNameController,
                 style: TextStyle(
-                  color: widget.isEditable ? Theme.of(context).textTheme.bodyText1?.color : Colors.grey,
+                  color: widget.isEditable ? Theme.of(context).primaryColor : Colors.grey,
                 ),
                 decoration: InputDecoration(
                   hintText: widget.EnterpriseName ?? '',
@@ -175,7 +175,7 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
                 //readOnly: true,
                 controller: organizationNameController,
                 style: TextStyle(
-                  color: widget.isEditable ? Theme.of(context).textTheme.bodyText1?.color : Colors.grey
+                  color: widget.isEditable ? Theme.of(context).primaryColor : Colors.grey
                 ),
                 decoration: InputDecoration(
                   hintText: widget.OrganizationName ?? '',

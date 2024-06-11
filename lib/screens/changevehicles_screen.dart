@@ -238,7 +238,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(0),
           ),
-          content: Text('Are you sure you want to delete this vehicle?', style: TextStyle(fontSize: 17,
+          content: Text(AppLocalizations.of(context)!.delVeh, style: TextStyle(fontSize: 17,
             fontFamily: "Segoe UI",),),
           surfaceTintColor: Theme.of(context).unselectedWidgetColor,
           actions: <Widget>[

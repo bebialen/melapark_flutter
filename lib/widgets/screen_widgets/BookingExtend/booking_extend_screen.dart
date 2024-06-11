@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -172,6 +173,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return MultiBlocProvider(
       providers: [
         BlocProvider<ExtendbookDetailsBloc>(
@@ -380,24 +382,45 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                       });
                                     },
                                   ),
-                                  Text(
-                                    AppLocalizations.of(context)!.iAgree,
-                                    style: TextStyle(
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w500),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      context.pushNamed(
-                                          RouterPath.termsNConditions);
-                                    },
-                                    child: Text(
-                                      AppLocalizations.of(context)!.tnc,
-                                      style: TextStyle(
-                                        color: booking_green,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
+                                  Flexible(
+                                    child: RichText(
+                                      text: TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text: AppLocalizations.of(context)!.iAgree,
+                                            style: TextStyle(
+                                              fontSize: currentLocale.languageCode == 'ta'
+                                                  ? 12
+                                                  : currentLocale.languageCode == 'ml'
+                                                  ? 12
+                                                  : currentLocale.languageCode == 'hi'
+                                                  ? 12
+                                                  : 12.0,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: AppLocalizations.of(context)!.tnc,
+                                            style: TextStyle(
+                                              color: booking_green,
+                                              fontSize: currentLocale.languageCode == 'ta'
+                                                  ? 12
+                                                  : currentLocale.languageCode == 'ml'
+                                                  ? 12
+                                                  : currentLocale.languageCode == 'hi'
+                                                  ? 12
+                                                  : 12.0,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            recognizer: TapGestureRecognizer()
+                                              ..onTap = () {
+                                                context.pushNamed(RouterPath.termsNConditions);
+                                              },
+                                          ),
+                                        ],
                                       ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.clip,
                                     ),
                                   ),
                                 ],

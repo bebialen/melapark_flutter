@@ -213,7 +213,8 @@ const vehDel= "Vehicle details Deleted successfully";
 const veh= "Vehicle";
 const selSeg= "Select a segment";
 const emptyField= "Fields cannot be empty";//
-const vehSave="vehicle details saved sucessfully";
+const vehSave= "Vehicle details saved sucessfully";
+const delVeh= "Are you sure you want to delete this vehicle?";
 //Editorgdetatils
 const saveFail= "Failed to save organization details";
 const saveOrg= "Organization details saved successfully.";

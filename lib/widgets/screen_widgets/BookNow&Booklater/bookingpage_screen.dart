@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -178,6 +179,7 @@ class _BookingPageState extends State<BookingPage>
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
 
     PrebookDetailsBloc prebookDetailBloc =
     BlocProvider.of<PrebookDetailsBloc>(context);
@@ -456,40 +458,47 @@ class _BookingPageState extends State<BookingPage>
                                   });
                                 },
                               ),
-                              Text(
-                                AppLocalizations.of(context)!.iAgree,
-                                style:  TextStyle(
-                                  //Adjusted fontsize according to the language
-                                    fontSize: currentLocale.languageCode == 'ta'
-                                        ? 8
-                                        : currentLocale.languageCode == 'ml'
-                                        ? 9.5
-                                        : currentLocale.languageCode == 'hi'
-                                        ? 12.0
-                                        : 12.0,
-                                    fontWeight: FontWeight.w500),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  context.pushNamed(
-                                      RouterPath.termsNConditions);
-                                },
-                                child: Text(
-                                  AppLocalizations.of(context)!.tnc,
-                                  style:  TextStyle(
-                                    color: booking_green,
-                                    fontWeight: FontWeight.bold,
-                                    //Adjusted fontsize according to the language
-                                    fontSize: currentLocale.languageCode == 'ta'
-                                        ? 8
-                                        : currentLocale.languageCode == 'ml'
-                                        ? 9.5
-                                        : currentLocale.languageCode == 'hi'
-                                        ? 12.0
-                                        : 12.0,
+                              Flexible(
+                                child: RichText(
+                                  text: TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: AppLocalizations.of(context)!.iAgree,
+                                        style: TextStyle(
+                                          fontSize: currentLocale.languageCode == 'ta'
+                                              ? 12
+                                              : currentLocale.languageCode == 'ml'
+                                              ? 12
+                                              : currentLocale.languageCode == 'hi'
+                                              ? 12
+                                              : 12.0,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      TextSpan(
+                                        text: AppLocalizations.of(context)!.tnc,
+                                        style: TextStyle(
+                                          color: booking_green,
+                                          fontSize: currentLocale.languageCode == 'ta'
+                                              ? 12
+                                              : currentLocale.languageCode == 'ml'
+                                              ? 12
+                                              : currentLocale.languageCode == 'hi'
+                                              ? 12
+                                              : 12.0,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                        recognizer: TapGestureRecognizer()
+                                          ..onTap = () {
+                                            context.pushNamed(RouterPath.termsNConditions);
+                                          },
+                                      ),
+                                    ],
                                   ),
-                                  ),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.clip,
                                 ),
+                              ),
                             ],
                           ),
                         ),
@@ -856,6 +865,8 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void bookingdialogBox(BuildContext context, String message) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
+
     setState(() {
       isAlertboxOpened = true;
     });
@@ -885,12 +896,19 @@ class _BookingPageState extends State<BookingPage>
                         child: Text(
                           message,
                           textAlign: TextAlign.start,
-                          style: const TextStyle(
+                          style:  TextStyle(
                               color: booking_grey500,
                               fontFamily: 'Segoe UI',
-                              fontSize: 14,
+                             // fontSize: 14,
+                              fontSize: currentLocale.languageCode == 'ta'
+                                  ? 14
+                                  : currentLocale.languageCode == 'ml'
+                                  ? 14
+                                  : currentLocale.languageCode == 'hi'
+                                  ? 14.0
+                                  : 14.0,
                               fontWeight: FontWeight.w500),
-                          maxLines: 3, // Set the maximum number of lines
+                          maxLines: 12, // Set the maximum number of lines
                           softWrap: true, // Allow text to wrap
                         ),
                       ),
