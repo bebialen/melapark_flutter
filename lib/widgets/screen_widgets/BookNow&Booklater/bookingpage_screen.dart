@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
@@ -18,8 +17,6 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/pre_book_details.dart';
-import '../../../blocks/bookings/remote_booking_event.dart';
-import '../../../blocks/bookings/remote_bookings_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
@@ -183,7 +180,6 @@ class _BookingPageState extends State<BookingPage>
     return MultiBlocProvider(
       providers: [
         BlocProvider<PrebookDetailsBloc>(create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
-        BlocProvider<RemoteBookingsBloc>(create: (context) => sl()..add(GetBookings())),
       ],
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -249,25 +245,6 @@ class _BookingPageState extends State<BookingPage>
               return SingleChildScrollView(
                 child: MultiBlocListener(
                   listeners: [
-                    BlocListener<RemoteBookingsBloc, RemoteBookingsState>(
-                      listener: (context, state) {
-                        // Handle states for RemoteBookingsBloc
-                        if (state is RemoteBookingsError) {
-                          // Handle error state for RemoteBookingsBloc
-                          // Add your error handling logic here
-                        }
-                        if (state is RemoteBookingsLoading) {
-                          // Handle loading state for RemoteBookingsBloc
-                          // Add your loading logic here
-                        }
-                        if (state is RemoteBookingsDone) {
-                          state.bookingDetailsApiResponse?.bookingDetails.toString();
-                          print('remotebookingsdone------${ state.bookingDetailsApiResponse?.bookingDetails.first.toString()}');
-                          // Handle done state for RemoteBookingsBloc
-                          // Add your done logic here
-                        }
-                      },
-                    ),
                     BlocListener<BookingStartedBloc, BookingStartedState>(
                       listener: (context, state) async {
                         if (state is BookingStartedError) {

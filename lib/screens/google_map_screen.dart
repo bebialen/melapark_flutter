@@ -276,6 +276,8 @@ class _MapScreenState extends State<MapScreen> {
                     RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
               if (parkingSpaceState is RemoteGetParkingsListMapDone) {
+
+                // print('parkingspacelist-----${parkingSpaceState.getParkingsListApiResponse?.organization.orgid}');
                 bool done = false;
                 while (mapController != null && !done) {
                   done = true;
