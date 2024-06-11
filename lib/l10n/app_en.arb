@@ -222,7 +222,8 @@
 "book":"Book Now",
 "selectParking":"Select parking space to park your vehicle",
 "invalidEmployeeId":"Please enter a valid EmployeeId",
-"delVeh": "Are you sure you want to delete this vehicle?"
 
-}
+"delVeh": "Are you sure you want to delete this vehicle?",
+"youAreHere":"you are here"
+  }
   

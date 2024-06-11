@@ -35,7 +35,6 @@ class DummyParkingspaceScreen extends StatefulWidget {
 
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
-  bool isAlertboxOpened = false;
   bool _isButtonDisabled = false;
 
   double interpolate(double input, double inputStart, double inputEnd, double outputStart, double outputEnd) {
@@ -140,34 +139,40 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       horizontal: 12.0, vertical: 8.0),
                                 ),
                                 onPressed: () {
-                                  final parkingSpaces = state
-                                      .getParkingsListApiResponse!
-                                      .parkingSpaces;
-                                  final parkingSpace =
-                                  parkingSpaces[_selectedIndex];
+                                  if (!_isButtonDisabled) {
+                                    setState(() {
+                                      _isButtonDisabled = true;
+                                    });
+                                    final parkingSpaces = state
+                                        .getParkingsListApiResponse!
+                                        .parkingSpaces;
+                                    final parkingSpace =
+                                    parkingSpaces[_selectedIndex];
 
-                                  if (parkingSpace.availability != 0) {
-                                    context.pushNamed(
-                                      RouterPath.bookingPage,
-                                      extra: widget.organization,
-                                      queryParameters: {
-                                        "parkingSpaceId": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .parkingSpaceId,
-                                        "parkingSpaceName": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .parkingSpaceName,
-                                        "vehicleType": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .vehicleType,
-                                      },
-                                    );
-                                  } else {
-                                    showBottomDialog(context);
+                                    if (parkingSpace.availability != 0) {
+                                      context.pushNamed(
+                                        RouterPath.bookingPage,
+                                        extra: widget.organization,
+                                        queryParameters: {
+                                          "parkingSpaceId": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .parkingSpaceId,
+                                          "parkingSpaceName": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .parkingSpaceName,
+                                          "vehicleType": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .vehicleType,
+                                        },
+                                      );
+                                    } else {
+                                      showBottomDialog(context);
+                                    }
                                   }
+
                                 },
                                 child:
                                 Text(AppLocalizations.of(context)!.book),
@@ -327,11 +332,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
                                     Transform.translate(
                                       offset: Offset(xOffset, 0),
-                                      child: Text(
-                                        widget.organization!.orgname,
+                                      child: Text(widget.organization!.orgname,
                                         textAlign: TextAlign.start,
                                         style: TextStyle(
-
                                             color: Colors.white,
                                             fontSize: 15,
                                             fontFamily: 'Segoe UI'
@@ -617,59 +620,51 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   }
 
   void showBottomDialog(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      barrierColor:
-      Colors.transparent, // Use a transparent background for the sheet
-      builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom), // Adjust for any keyboard
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              color: booking_grey500,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Text(
-                        AppLocalizations.of(context)!.noParkAv,
-                        style: const TextStyle(
-                            color: booking_white,
-                            fontSize: 14,
-                            fontFamily: 'Segoe UI'),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.close,
-                      style: const TextStyle(
-                          color: green_light,
-                          fontSize: 14,
-                          fontFamily: 'Segoe UI'),
-                    ),
-                  ),
-                ],
+    final snackBar = SnackBar(
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context)!.noParkAv,
+              style: TextStyle(
+                color: Theme.of(context).dialogBackgroundColor,
+                fontSize: 13,
               ),
+              textAlign: TextAlign.start,
             ),
           ),
-        );
-      },
-      isScrollControlled:
-      true, // Allows the bottom sheet to adjust to the keyboard height
+          TextButton(
+            onPressed: () {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              setState(() {
+                _isButtonDisabled = false;
+              });
+            },
+            child: Text(
+              AppLocalizations.of(context)!.close,
+              style: const TextStyle(color: green_light, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: booking_grey500,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
+      margin: EdgeInsets.only(
+        left: 10,
+        right: 10,
+        bottom: 10,
+      ),
     );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar).closed.then((reason) {
+      setState(() {
+        _isButtonDisabled = false;
+      });
+    });
   }
 
   //

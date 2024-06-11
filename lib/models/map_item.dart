@@ -10,6 +10,9 @@ class MapItem {
   final String distance;
   final int availability;
   final List<String> vehicleType;
+  final String displaytag;
+  final int reservation;
+  final String orgid;
 
   MapItem(
       {required this.id,
@@ -20,7 +23,10 @@ class MapItem {
       required this.image,
       required this.distance,
       required this.availability,
-      required this.vehicleType});
+      required this.vehicleType,
+      required this.displaytag,
+      required this.reservation,
+      required this.orgid});
 
   factory MapItem.fromPlace(Map<String, dynamic> place) {
     return MapItem(
@@ -32,7 +38,10 @@ class MapItem {
         image: "",
         distance: "",
         availability: 0,
-        vehicleType: []);
+        vehicleType: [],
+        displaytag: "",
+        reservation: 0,
+        orgid: "");
   }
 
   factory MapItem.fromOrganization(ParkingsList org) {
@@ -45,6 +54,9 @@ class MapItem {
         image: org.imageUrl.isNotEmpty ? org.imageUrl.first : "",
         distance: org.distanceInKm,
         availability: org.availability,
-        vehicleType: org.vehicleType);
+        vehicleType: org.vehicleType,
+        displaytag: org.displaytag,
+        reservation: org.reservation,
+        orgid: org.orgid);
   }
 }

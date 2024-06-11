@@ -575,7 +575,11 @@ class _BookingPageState extends State<BookingPage>
       ),
     );
 
-    ScaffoldMessenger.of(context).showSnackBar(snackBar);
+    ScaffoldMessenger.of(context).showSnackBar(snackBar).closed.then((reason) {
+      setState(() {
+        _isButtonDisabled = false;
+      });
+    });
   }
 
   void confirmPay(BuildContext context) {

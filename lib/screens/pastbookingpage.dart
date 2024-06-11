@@ -43,7 +43,8 @@ class PastBookingList extends StatelessWidget {
           return const Center(child: Icon(Icons.refresh));
         }
         if (state is RemotePastBookingsDone) {
-          return PastBookingListWidget(
+          String allowpopup='true';
+          return PastBookingListWidget(allowPopup:allowpopup,
               pastbookingDetailsApiResponse: state
                   .pastbookingDetailsApiResponse!); // Pass the bookings data to ListWidget
         }

@@ -457,7 +457,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   }
 
   void showBottomDialog(BuildContext context,String message) {
-
     final snackBar = SnackBar(
       content: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -469,16 +468,19 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                 color: Theme.of(context).dialogBackgroundColor,
                 fontSize: 13,
               ),
-              textAlign: TextAlign.center,
+              textAlign: TextAlign.start,
             ),
           ),
           TextButton(
             onPressed: () {
-              _scaffoldMessengerState.hideCurrentSnackBar();
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              setState(() {
+                _isButtonDisabled = false;
+              });
             },
             child: Text(
               AppLocalizations.of(context)!.close,
-              style: TextStyle(color: green_light, fontSize: 12),
+              style: const TextStyle(color: green_light, fontSize: 12),
             ),
           ),
         ],
@@ -488,14 +490,16 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(4),
       ),
-      margin: EdgeInsets.only(left: 6, right: 6),
+      margin: EdgeInsets.only(
+        left: 10,
+        right: 10,
+      ),
     );
 
-    _scaffoldMessengerState.showSnackBar(snackBar);
-
-    // Set a timer to hide the SnackBar after a specified duration
-    _timer = Timer(Duration(seconds: 3), () {
-      _scaffoldMessengerState.hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(snackBar).closed.then((reason) {
+      setState(() {
+        _isButtonDisabled = false;
+      });
     });
   }
 
@@ -713,26 +717,20 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     _razorpay.open(options);
   }
 
-  void bookingExtendStartedDialog(String BookingMessage) {
+  void bookingExtendStartedDialog(String message) {
     showDialog(
       context: context,
-      builder: (BuildContext dialogContext) {
-        Future.delayed(Duration(milliseconds: 500), () {
-          Navigator.of(dialogContext).pop();
-          setState(() {
-            _isButtonDisabled = false;
-          });
-        });
+      builder: (BuildContext context) {
         return Dialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(0), // Set border radius to 0 for square edges
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
           ),
           child: Container(
             padding: EdgeInsets.zero,
-            decoration: BoxDecoration(
-              color: Theme.of(context).dialogBackgroundColor,
-            ),
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
@@ -747,7 +745,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                         builder: (BuildContext context, Widget? child) {
                           return RotationTransition(
                             turns: _controller,
-                            child: Icon(
+                            child: const Icon(
                               Icons.refresh, // Icon you want to display
                               color: booking_green, // Color of the icon
                               size: 24, // Size of the icon
@@ -757,21 +755,19 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       ),
                     ],
                   ),
-                  SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          BookingMessage,
-                          style: TextStyle(color: booking_grey500),
-                          softWrap: true,
-                          maxLines: 3,
-                          textAlign: TextAlign.start,
-                        ),
-                      ],
-                    ),
-                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        message,
+                        style: TextStyle(color: booking_grey500),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                  // Add some space between the icon and text
                 ],
               ),
             ),
