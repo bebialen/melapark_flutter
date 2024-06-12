@@ -856,8 +856,6 @@ class _BookingPageState extends State<BookingPage>
 
   void bookingdialogBox(BuildContext context, String message) {
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
-
-
     showDialog(
       context: context,
       builder: (BuildContext context) {
