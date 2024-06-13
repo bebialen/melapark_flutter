@@ -457,7 +457,9 @@ class _BookingPageState extends State<BookingPage>
                                     children: [
                                       TextSpan(
                                         text: AppLocalizations.of(context)!.iAgree,
+
                                         style: TextStyle(
+                                          color: Theme.of(context).cardColor,
                                           fontSize: currentLocale.languageCode == 'ta'
                                               ? 12
                                               : currentLocale.languageCode == 'ml'

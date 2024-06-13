@@ -415,19 +415,7 @@ class _MapScreenState extends State<MapScreen> {
       place.latitude,
       place.longitude,
     )));
-
-    Marker existingMarker = _markers.firstWhere((marker) => marker.markerId == MarkerId(place.id));
-    existingMarker = existingMarker.copyWith(
-      infoWindowParam: InfoWindow(
-        title: place.name,
-        snippet: place.location,
-      ),
-    );
-
-    setState(() {
-      _markers.remove(existingMarker);
-      _markers.add(existingMarker);
-    });
+     
   }
 
   @override
