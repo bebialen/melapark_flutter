@@ -10,7 +10,6 @@ import 'package:winpark/models/getenterprisedetailsmodel.dart';
 import '../../core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../ribbonbuttonorg.dart';
 
 class ClickTextFieldOrg extends StatefulWidget {
   final String EnterpriseName;
@@ -31,10 +30,10 @@ class ClickTextFieldOrg extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _ClickTextFieldOrgState createState() => _ClickTextFieldOrgState();
+  ClickTextFieldOrgState createState() => ClickTextFieldOrgState();
 }
 
-class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
+class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
   late TextEditingController enterpriseNameController;
   late TextEditingController organizationNameController;
   late TextEditingController organizationEmailController;
@@ -98,6 +97,8 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
               child: TextFormField(
                 onTap: () async {
                   if (widget.isEditable) {
+                    FocusScope.of(context).requestFocus(FocusNode());
+
                     Organization? organization = await context.pushNamed<Organization>(RouterPath.searchpage);
                     if (organization != null && context.mounted) {
 
@@ -151,6 +152,8 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
               child: TextFormField(
                 onTap: () async {
                   if (widget.isEditable) {
+                    FocusScope.of(context).requestFocus(FocusNode());
+
                     CompanyDetails? company = await context
                         .pushNamed<CompanyDetails>(RouterPath.searchpageb);
                     if (company != null) {
@@ -226,7 +229,8 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
             const SizedBox(height: 20),
             _buildTextFormField(
               context: context,
-              hintText: AppLocalizations.of(context)!.employeeId ?? '',
+              hintText:  '',
+             // hintText: AppLocalizations.of(context)!.employeeId ?? '',
               labelText: AppLocalizations.of(context)!.employeeIdLabel,
             //  controller: TextEditingController(text: widget.EmployeeId ?? ''),
               controller: employeeIdController,
@@ -296,4 +300,9 @@ class _ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
       ),
     );
   }
-}
+  void clearTextFields() {
+    enterpriseNameController.clear();
+    organizationNameController.clear();
+    organizationEmailController.clear();
+    employeeIdController.clear();
+  }}
