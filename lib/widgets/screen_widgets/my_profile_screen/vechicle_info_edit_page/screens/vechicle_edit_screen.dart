@@ -115,18 +115,15 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
                             context.read<RemoteSaveVehicleDetailsBloc>().add(
                                 OnChangeVehNo(
-                                    vehicle.vehicleNo?.substring(0, 4)));
-                            context.read<RemoteSaveVehicleDetailsBloc>().add(
-                                OnChangeVehNo2(
-                                    vehicle.vehicleNo?.substring(4, 6)));
-                            context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(vehicle.vehicleNo?.substring(6)));
+                                    vehicle.vehicleNo));
+
                             context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(vehicle.id));
 
                             setState(() {
                               showBottomWidget = true;
 
                               initialControllerText1 =
-                                  vehicle.vehicleNo?.substring(0, 4);
+                                  vehicle.vehicleNo;
                               initialControllerText2 =
                                   vehicle.vehicleNo?.substring(4, 5);
                               initialControllerText3 =
@@ -293,7 +290,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.fromLTRB(15, 0, 80, 0),
+                    padding: const EdgeInsets.fromLTRB(15, 0, 50, 0),
                     child: VehicleNumberTextField(
                       controller1: controller1,
                       controller2: controller2,

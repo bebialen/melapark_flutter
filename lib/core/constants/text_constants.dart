@@ -267,6 +267,8 @@ const setDef= "Set As Default";
 const own= "Are You the Owner?";
 //VehicleNumberTextfield
 const vehNum= "Vehicle Number";
+const forExample = "For Example";
+const licenseNum="KL01AN3400";
 //ProfileInfoCard
 const perInfo= "Personal Info";
 //CustomButtonTicketPageBar

@@ -26,33 +26,33 @@ class OnChangeVehNo extends RemoteSaveVehicleDetailsEvent {
 // >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
 }
 
-class OnChangeVehNo2 extends RemoteSaveVehicleDetailsEvent {
-  String? vehno2;
-  OnChangeVehNo2(this.vehno2);
+// class OnChangeVehNo2 extends RemoteSaveVehicleDetailsEvent {
+//   String? vehno2;
+//   OnChangeVehNo2(this.vehno2);
+// //
 //
-
-  // Validation logic for vehno2
-  bool isValid() {
-    return vehno2 != '';
-  }
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
-}
-
-class OnChangeVehNo3 extends RemoteSaveVehicleDetailsEvent {
-  String? vehno3;
-  OnChangeVehNo3(this.vehno3);
-
-//   // Validation logic for vehno3
-// <<<<<<< HEAD
-//   // bool isValid() {
-//   //   return  vehno3!='';
-//   // }
-// =======
-  bool isValid() {
-    return vehno3 != '';
-  }
-// >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
-}
+//   // Validation logic for vehno2
+//   bool isValid() {
+//     return vehno2 != '';
+//   }
+// // >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+// }
+//
+// class OnChangeVehNo3 extends RemoteSaveVehicleDetailsEvent {
+//   String? vehno3;
+//   OnChangeVehNo3(this.vehno3);
+//
+// //   // Validation logic for vehno3
+// // <<<<<<< HEAD
+// //   // bool isValid() {
+// //   //   return  vehno3!='';
+// //   // }
+// // =======
+//   bool isValid() {
+//     return vehno3 != '';
+//   }
+// // >>>>>>> f589b80c709336e77a683eae88b5b8cc8a88c558
+// }
 
 class OnChangeIsPrimary extends RemoteSaveVehicleDetailsEvent {
   int? isPrimary;

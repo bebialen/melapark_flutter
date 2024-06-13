@@ -21,6 +21,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         fit: StackFit.expand,
         children: [
