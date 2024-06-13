@@ -150,6 +150,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                     parkingSpaces[_selectedIndex];
 
                                     if (parkingSpace.availability != 0) {
+                                      setState(() {
+                                        _isButtonDisabled = false;
+                                      });
                                       context.pushNamed(
                                         RouterPath.bookingPage,
                                         extra: widget.organization,

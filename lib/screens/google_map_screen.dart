@@ -287,7 +287,18 @@ class _MapScreenState extends State<MapScreen> {
           snippet: item.location,
         ),
         onTap: () {
+
+          Marker existingMarker = _markers.firstWhere((marker) => marker.markerId == MarkerId(item.id));
+          existingMarker = existingMarker.copyWith(
+            infoWindowParam: InfoWindow(
+              title: item.name,
+              snippet: '${item.location}\nAvailability: ${item.availability}',
+            ),
+          );
+
           setState(() {
+            _markers.remove(existingMarker);
+            _markers.add(existingMarker);
             _isCarouselVisible = true;
             _controller.animateToPage(items.indexOf(item));
             _currentCarouselIndex =
@@ -319,16 +330,20 @@ class _MapScreenState extends State<MapScreen> {
   Future<BitmapDescriptor> _createCustomMarkerBitmap(int parkingCount) async {
     final ui.PictureRecorder pictureRecorder = ui.PictureRecorder();
     final Canvas canvas = Canvas(pictureRecorder);
-    final Paint paint = Paint()..color = Colors.blue;
+    final Paint paint = Paint()..color = booking_greenlight;
+    final Paint borderPaint = Paint()
+      ..color = Colors.white // Set the border color here
+      ..style = PaintingStyle.fill
+      ..strokeWidth = 4.0; // Set the border width here
 
     final double width = 100.0;
-    final double height = 120.0;
-    final double borderRadius = 20.0;
-    final double pointerHeight = 20.0;
-    final double pointerWidth = 20.0;
+    final double height = 100.0;
+    final double borderRadius = 16.0;
+    final double pointerHeight = 16.0;
+    final double pointerWidth = 16.0;
 
-    // Draw the rectangle with rounded corners
-    RRect bubble = RRect.fromRectAndCorners(
+    // Draw the border rectangle with rounded corners
+    RRect borderBubble = RRect.fromRectAndCorners(
       Rect.fromLTWH(0, 0, width, height - pointerHeight),
       topLeft: Radius.circular(borderRadius),
       topRight: Radius.circular(borderRadius),
@@ -336,13 +351,34 @@ class _MapScreenState extends State<MapScreen> {
       bottomRight: Radius.circular(borderRadius),
     );
 
+    canvas.drawRRect(borderBubble, borderPaint);
+
+    // Draw the filled rectangle with rounded corners
+    RRect bubble = RRect.fromRectAndCorners(
+      Rect.fromLTWH(borderPaint.strokeWidth / 2, borderPaint.strokeWidth / 2,
+          width - borderPaint.strokeWidth, height - pointerHeight - borderPaint.strokeWidth / 2),
+      topLeft: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
+      topRight: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
+      bottomLeft: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
+      bottomRight: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
+    );
+
     canvas.drawRRect(bubble, paint);
 
-    // Draw the pointer at the bottom
-    Path pointer = Path()
+    // Draw the pointer at the bottom with border
+    Path pointerBorder = Path()
       ..moveTo(width / 2 - pointerWidth / 2, height - pointerHeight)
       ..lineTo(width / 2, height)
       ..lineTo(width / 2 + pointerWidth / 2, height - pointerHeight)
+      ..close();
+
+    canvas.drawPath(pointerBorder, borderPaint);
+
+    // Draw the pointer at the bottom
+    Path pointer = Path()
+      ..moveTo(width / 2 - (pointerWidth - borderPaint.strokeWidth) / 2, height - pointerHeight)
+      ..lineTo(width / 2, height - borderPaint.strokeWidth / 2)
+      ..lineTo(width / 2 + (pointerWidth - borderPaint.strokeWidth) / 2, height - pointerHeight)
       ..close();
 
     canvas.drawPath(pointer, paint);
@@ -361,9 +397,7 @@ class _MapScreenState extends State<MapScreen> {
           (height / 2) - (painter.height / 2) - pointerHeight / 2),
     );
 
-    final img = await pictureRecorder
-        .endRecording()
-        .toImage(width.toInt(), height.toInt());
+    final img = await pictureRecorder.endRecording().toImage(width.toInt(), height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
     return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
   }
@@ -381,6 +415,7 @@ class _MapScreenState extends State<MapScreen> {
       place.latitude,
       place.longitude,
     )));
+     
   }
 
   @override
@@ -417,8 +452,7 @@ class _MapScreenState extends State<MapScreen> {
               listener: (context, parkState) {
                 if (parkState is RemoteGetOrgDetailsDone) {
                   orgDetailsList =
-                      parkState.getOrgDetailsApiResponse?.orgDetails
-                              ?.map((orgDetail) => {
+                      parkState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {
                                     'orgid': orgDetail.orgid,
                                     'status': orgDetail.status,
                                   })
