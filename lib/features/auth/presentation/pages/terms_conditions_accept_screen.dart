@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -5,8 +6,6 @@ import 'package:winpark/core/constants/asset_constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-
 
 class TermsConditonAcceptScreen extends StatefulWidget {
   const TermsConditonAcceptScreen({super.key});
@@ -18,8 +17,10 @@ class TermsConditonAcceptScreen extends StatefulWidget {
 
 class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
   bool _isChecked = false;
+
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
@@ -52,24 +53,46 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         });
                       },
                     ),
-                    Text(
-                      AppLocalizations.of(context)!.readAndAgree,
-                      style: TextStyle(
-                          color: Theme.of(context).secondaryHeaderColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        context.pushNamed(RouterPath.termsNConditions);
-                      },
-                      child:  Text(
-                        AppLocalizations.of(context)!.tnc,
-                        style: TextStyle(
-                          color: booking_green,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                    Flexible(
+                      child: RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: AppLocalizations.of(context)!.readAndAgree,
+                              style: TextStyle(
+                                color: Theme.of(context).secondaryHeaderColor,
+                                fontSize: currentLocale.languageCode == 'ta'
+                                    ? 12
+                                    : currentLocale.languageCode == 'ml'
+                                    ? 12
+                                    : currentLocale.languageCode == 'hi'
+                                    ? 12
+                                    : 12.0,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                            TextSpan(
+                              text: AppLocalizations.of(context)!.tnc,
+                              style: TextStyle(
+                                color: booking_green,
+                                fontSize: currentLocale.languageCode == 'ta'
+                                    ? 12
+                                    : currentLocale.languageCode == 'ml'
+                                    ? 12
+                                    : currentLocale.languageCode == 'hi'
+                                    ? 12
+                                    : 12.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              recognizer: TapGestureRecognizer()
+                                ..onTap = () {
+                                  context.pushNamed(RouterPath.termsNConditions);
+                                },
+                            ),
+                          ],
                         ),
+                        maxLines: 2,
+                        overflow: TextOverflow.clip,
                       ),
                     ),
                   ],
@@ -85,16 +108,16 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: ElevatedButton(
                     onPressed: _isChecked
                         ? () {
-                            SharedPreferencesHelper.saveTermsAccepted(true)
-                                .then((_) {
-                              context.pushNamed(RouterPath.intro);
-                            });
-                          }
+                      SharedPreferencesHelper.saveTermsAccepted(true)
+                          .then((_) {
+                        context.pushNamed(RouterPath.intro);
+                      });
+                    }
                         : null,
                     style: ButtonStyle(
                       backgroundColor:
-                          MaterialStateProperty.resolveWith<Color?>(
-                        (states) {
+                      MaterialStateProperty.resolveWith<Color?>(
+                            (states) {
                           if (states.contains(MaterialState.disabled)) {
                             return booking_grey200;
                           }
@@ -104,7 +127,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius:
-                              BorderRadius.circular(8.0), // rectangular shape
+                          BorderRadius.circular(8.0), // rectangular shape
                         ),
                       ),
                     ),

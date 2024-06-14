@@ -37,8 +37,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   final GlobalKey<FormState> _otpFormKey = GlobalKey<FormState>();
   bool _isOtpVisible = false;
   bool _isInvalidOtp = false;
-  bool _setOtp = true;
+  bool _isExistingNo = false;
+  // bool _setOtp = true;
   Color _buttonColor = Colors.grey; // Default to grey
+  bool _isSaveButtonVisible = false;
 
   @override
   void initState() {
@@ -53,6 +55,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
     setState(() {
       _buttonColor = (_phoneController.text == widget.phone) ? Colors.grey : Theme.of(context).shadowColor;
       _isOtpVisible = false;
+      _isSaveButtonVisible = false;
 
     });
   }
@@ -82,23 +85,24 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           },
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              if (_otpFormKey.currentState!.validate()) {
-                String otp = _otpController.text;
-                String phoneNumber = _phoneController.text;
-                context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangePhoneNumber(phoneNumber));
-                context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangeOtp(otp));
-                context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
-                context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
-              }
-            },
-            child: Text(
-              AppLocalizations.of(context)!.
-              save,
-              style: TextStyle(color: Theme.of(context).shadowColor),
+          if (_isSaveButtonVisible)
+            TextButton(
+              onPressed: () {
+                if (_otpFormKey.currentState!.validate()) {
+                  String otp = _otpController.text;
+                  String phoneNumber = _phoneController.text;
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangePhoneNumber(phoneNumber));
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangeOtp(otp));
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
+                  context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+                }
+              },
+              child: Text(
+                AppLocalizations.of(context)!.
+                save,
+                style: TextStyle(color: Theme.of(context).shadowColor),
+              ),
             ),
-          ),
         ],
       ),
       body: MultiBlocListener(
@@ -127,6 +131,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               setState(() {
                 _isInvalidOtp = false;
 
+
               });
             });
           }),
@@ -135,19 +140,34 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         BlocListener<RemoteSendOtpBloc, RemoteSendOtpState>(
           listener: (context, state) {
             if (state is RemoteSendOtpDone) {
-          if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
-                print("The OTP log code is ${state.sendOtpResponse?.logCodes[0].logCode}");
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Account with this phone number already exists'),
-                    duration: Duration(seconds: 2), // Adjust duration as needed
-                  ),
-                );
 
-                setState(() {
-                  _isOtpVisible = false;
-                });
-              }else{}
+          if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
+            setState(() {
+              _isOtpVisible = false;
+            });
+
+                print("The OTP log code is ${state.sendOtpResponse?.logCodes[0].logCode}");
+            showDialog(
+              context: context,
+              builder: (BuildContext context) {
+                return AlertDialog(
+                  // title: Text('Alert'),
+                  content: Text('Account with this phone number already exists'),
+                  actions: <Widget>[
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Text('OK'),
+                    ),
+                  ],
+                );
+              },
+            );
+
+
+
+          }else{}
             }
           },
         )
@@ -228,7 +248,9 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                         return 'Please enter your phone number';
                       } else if (value.length != 10) {
                         return 'Phone number must be 10 digits';
-                      } else if (value == widget.phone) {
+                      }
+
+                      else if (value == widget.phone) {
                         return 'Enter different Phone Number';
                       }
                       return null;
@@ -245,11 +267,14 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       : () {
                     if (_formKey.currentState!.validate()) {
                       String phoneNumber = _phoneController.text;
-                      print('the text 2 is $phoneNumber');
+                      // print('the text 2 is $phoneNumber');
                       context.read<RemoteSendOtpBloc>().add(OnChangePhone(phoneNumber));
                       context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
+                      context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
+                      context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
                       setState(() {
                         _isOtpVisible = true;
+                        _isSaveButtonVisible = true;
                       });
                     }
                   },

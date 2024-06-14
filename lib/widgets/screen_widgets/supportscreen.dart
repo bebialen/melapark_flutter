@@ -28,6 +28,7 @@ class _SupportScreenState extends State<SupportScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return Scaffold(
       backgroundColor: booking_white,
       body: CustomScrollView(
@@ -77,7 +78,14 @@ class _SupportScreenState extends State<SupportScreen> {
                             textAlign: TextAlign.start,
                             style: TextStyle(fontFamily: "Monserrat-Regular",
                               color: booking_white,
-                              fontSize: 22 * scale,
+                             // fontSize: 22 * scale,
+                              fontSize: currentLocale.languageCode == 'ta'
+                                  ? 18 * scale
+                                  : currentLocale.languageCode == 'ml'
+                                  ? 18 * scale
+                                  : currentLocale.languageCode == 'hi'
+                                  ? 18 * scale
+                                  : 22.0,
                             ),
                           ),
                         ],

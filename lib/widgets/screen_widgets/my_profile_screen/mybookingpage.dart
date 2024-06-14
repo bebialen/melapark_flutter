@@ -97,7 +97,8 @@ class MyBookinglist extends StatelessWidget {
                     if (state.pastbookingDetailsApiResponse!.bookings.isEmpty) {
                       return SizedBox();
                     } else {
-                      return PastBookingListWidget(
+                      String allowpopup='true';
+                      return PastBookingListWidget(allowPopup: allowpopup,
                         pastbookingDetailsApiResponse: state.pastbookingDetailsApiResponse!,
                       );
                     }

@@ -57,6 +57,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
   }
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     RemoteSaveVehicleDetailsBloc saveVehDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
     return Column(
       children: [
@@ -204,7 +205,15 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                     },
                     icon: const Icon(Icons.add),
                   ),
-                  Text(AppLocalizations.of(context)!.addVehicle, style: TextStyle(fontFamily: 'Segoe UI', fontSize: 14, color: Theme.of(context).indicatorColor),)
+                  Text(AppLocalizations.of(context)!.addVehicle,
+                    style: TextStyle(fontFamily: 'Segoe UI',
+                        fontSize: currentLocale.languageCode == 'ta'
+                            ? 11
+                            : currentLocale.languageCode == 'ml'
+                            ? 12
+                            : currentLocale.languageCode == 'hi'
+                            ? 14.0
+                            : 14.0,                        color: Theme.of(context).indicatorColor),)
                 ],
               ),
             ),
@@ -303,21 +312,41 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             ],
           ),
           const SizedBox(height: 30),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(AppLocalizations.of(context)!.setDef,style: TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w500),), //
-              const SizedBox(width: 175),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(left: 16.0),
+                  child:  Text(AppLocalizations.of(context)!.setDef,style: TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w500),), //
+                //  const SizedBox(width: 175),
+                ),
+                Spacer(), // Takes up remaining space
 
-
-              SwitchExample(
-                  defaultValue: (selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
-                  onChanged: (value) {
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
-                  }),
-
-            ],
-          ),
+// <<<<<<< HEAD
+//
+//               SwitchExample(
+//                   defaultValue: (selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
+//                   onChanged: (value) {
+//                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
+//                   }),
+//
+//             ],
+//           ),
+// =======
+                SwitchExample(
+                    defaultValue: (selectedVehicleIndex != -1 &&
+                            widget.vehicleDetailsApiResponse
+                                    ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
+                    onChanged: (value) {
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
+                    }),
+                Padding(
+                  padding: EdgeInsets.only(right: 16.0), // Adjust the padding value as needed
+                  child: SizedBox(), // Empty SizedBox to adjust right padding if needed
+                ),
+              ],
+            ),
+// >>>>>>> 3eef8d3504d4b012d34040246715c4c057d3e7ff
           const SizedBox(height: 10),
           Column(
             children: [

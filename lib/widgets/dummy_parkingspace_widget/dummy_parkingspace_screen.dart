@@ -35,7 +35,6 @@ class DummyParkingspaceScreen extends StatefulWidget {
 
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
-  bool isAlertboxOpened = false;
   bool _isButtonDisabled = false;
 
   double interpolate(double input, double inputStart, double inputEnd, double outputStart, double outputEnd) {
@@ -51,7 +50,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    // int maxLength = 20;
     return Scaffold(
       extendBody: false,
       bottomNavigationBar: Container(
@@ -141,37 +139,43 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       horizontal: 12.0, vertical: 8.0),
                                 ),
                                 onPressed: () {
-                                  final parkingSpaces = state
-                                      .getParkingsListApiResponse!
-                                      .parkingSpaces;
-                                  final parkingSpace =
-                                  parkingSpaces[_selectedIndex];
+                                  if (!_isButtonDisabled) {
+                                    setState(() {
+                                      _isButtonDisabled = true;
+                                    });
+                                    final parkingSpaces = state
+                                        .getParkingsListApiResponse!
+                                        .parkingSpaces;
+                                    final parkingSpace =
+                                    parkingSpaces[_selectedIndex];
 
-                                  if (parkingSpace.availability != 0) {
-                                    context.pushNamed(
-                                      RouterPath.bookingPage,
-                                      extra: widget.organization,
-                                      queryParameters: {
-                                        "parkingSpaceId": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .parkingSpaceId,
-                                        "parkingSpaceName": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .parkingSpaceName,
-                                        "vehicleType": state
-                                            .getParkingsListApiResponse
-                                            ?.parkingSpaces[_selectedIndex]
-                                            .vehicleType,
-                                      },
-                                    );
-                                  } else {
-                                    showBottomDialog(context);
+                                    if (parkingSpace.availability != 0) {
+                                      context.pushNamed(
+                                        RouterPath.bookingPage,
+                                        extra: widget.organization,
+                                        queryParameters: {
+                                          "parkingSpaceId": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .parkingSpaceId,
+                                          "parkingSpaceName": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .parkingSpaceName,
+                                          "vehicleType": state
+                                              .getParkingsListApiResponse
+                                              ?.parkingSpaces[_selectedIndex]
+                                              .vehicleType,
+                                        },
+                                      );
+                                    } else {
+                                      showBottomDialog(context);
+                                    }
                                   }
+
                                 },
                                 child:
-                                Text(AppLocalizations.of(context)!.bookNow),
+                                Text(AppLocalizations.of(context)!.book),
                               ),
                             ),
                           ),
@@ -328,11 +332,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
                                     Transform.translate(
                                       offset: Offset(xOffset, 0),
-                                      child: Text(
-                                        widget.organization!.orgname,
+                                      child: Text(widget.organization!.orgname,
                                         textAlign: TextAlign.start,
                                         style: TextStyle(
-
                                             color: Colors.white,
                                             fontSize: 15,
                                             fontFamily: 'Segoe UI'
@@ -534,163 +536,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                           fontWeight: FontWeight.bold,
                                           fontFamily: "Segoe UI",
                                           fontSize: 12,
-// =======
-//                 return SliverToBoxAdapter(
-//                   child: Column(
-//                     children: [
-//                       Center(
-//
-//                           child: Container(
-//                               padding: EdgeInsets.fromLTRB(0, 10, 0,0),
-//
-//                               child: Text(AppLocalizations.of(context)!
-//                                     .selectParking,
-//                                 style: TextStyle(color:Theme.of(context).secondaryHeaderColor,fontFamily: "Montserrat-Regular", fontSize: 13),
-//                               )
-//                           )
-//                       ),
-//                       SliverList(
-//                         delegate: SliverChildBuilderDelegate(
-//                               (context, index) {
-//                             final parkingSpace = parkingSpaces[index];
-//                             print(
-//                                 'parkingSpace-------${parkingSpace.vehicleType.toString()}');
-//                             return Card(
-//                               color: Theme.of(context).cardTheme.color,
-//                               margin: const EdgeInsets.symmetric(
-//                                   vertical: 10, horizontal: 10),
-//                               elevation: 10,
-//
-//                               // shadowColor: Theme.of(context).cardTheme.shadowColor,
-//                               shape: RoundedRectangleBorder(
-//                                 borderRadius: BorderRadius.circular(12),
-//                               ),
-//                               clipBehavior: Clip.hardEdge,
-//                               child: Container(
-//                                 decoration: BoxDecoration(
-//                                   border: Border(
-//                                     left: BorderSide(
-//                                       width: 12,
-//                                       color: _selectedIndex == index
-//                                           ? Colors.green
-//                                           : (Theme.of(context).cardTheme.color ??
-//                                           Colors.transparent),
-//                                     ),
-//                                   ),
-//                                 ),
-//                                 child: GestureDetector(
-//                                   onTap: () {
-//                                     setState(() {
-//                                       _selectedIndex = index;
-//                                       _selectedIndex = index;
-//                                       carouselController.animateToPage(index);
-//                                     });
-//                                   },
-//                                   child: ListTile(
-//                                     tileColor: Theme.of(context).cardTheme.color,
-//                                     title: Container(
-//                                       padding: EdgeInsets.only(top: 10),
-//                                       child: Row(
-//                                         children: [
-//                                           Container(
-//                                             // decoration:BoxDecoration(color:Colors.green),
-//                                             width: 25,
-//                                             height: 30,
-//                                             padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
-//                                             child: IconButton(
-//                                               onPressed: () {
-//                                                 double lat = parkingSpace.latitude ?? 0.0;
-//                                                 double lng = parkingSpace.longitude ?? 0.0;
-//                                                 MapsLauncher.launchCoordinates(
-//                                                   lat,
-//                                                   lng,
-//                                                   AppLocalizations.of(context)!.destination,
-//                                                 );
-//                                               },
-//                                               constraints:BoxConstraints(),
-//                                               padding: EdgeInsets.zero,
-//                                               icon: Icon(
-//
-//                                                 Icons.location_on,
-//                                                 color: Theme.of(context).primaryColor,
-//                                               ),
-//                                             ),
-//                                           ),
-//                                           SizedBox(width: 10,),
-//
-//
-//
-//
-//                                           Expanded(
-//                                             child: Text(
-//                                               parkingSpace.parkingSpaceName ?? "",
-//
-//                                               maxLines: 1,
-//                                               overflow: TextOverflow.ellipsis,
-//                                               textAlign: TextAlign.start,
-//                                               style: TextStyle(
-//                                                 color: Theme.of(context).primaryColor,
-//                                                 fontWeight: FontWeight.bold,
-//                                                 fontFamily: "Segoe UI",
-//                                                 fontSize: 12,
-//                                               ),
-//                                             ),
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     ),
-//                                     subtitle: Row(
-//                                       children: [
-//                                         const SizedBox(width: 5),
-//                                         if (parkingSpace.vehicleType
-//                                             .contains('"Bike"')) ...[
-//                                           Image.asset(
-//                                             'assets/images/icon_bike_new.png',
-//                                             height: 15,
-//                                             width: 20,
-//                                             color: Theme.of(context).primaryColorDark,
-//                                           ),
-//                                           const SizedBox(width: 5),
-//                                         ],
-//                                         if (parkingSpace.vehicleType
-//                                             .contains('"Auto"')) ...[
-//                                           Image.asset(
-//                                             'assets/images/rickshaw_icon.png',
-//                                             height: 20,
-//                                             width: 20,
-//                                             color: Theme.of(context).primaryColorDark,
-//                                           ),
-//                                           const SizedBox(width: 5),
-//                                         ],
-//                                         if (parkingSpace.vehicleType
-//                                             .contains('"Car"')) ...[
-//                                           Image.asset(
-//                                             'assets/images/car.png',
-//                                             height: 25,
-//                                             width: 25,
-//                                             color: Theme.of(context).primaryColorDark,
-//                                           ),
-//                                           const SizedBox(width: 5),
-//                                         ],
-//                                       ],
-//                                     ),
-//                                     trailing: Column(
-//                                       mainAxisAlignment:
-//                                       MainAxisAlignment.spaceBetween,
-//                                       crossAxisAlignment: CrossAxisAlignment.start,
-//                                       children: [
-//                                         Text(
-//                                           parkingSpace.availability != 0
-//                                               ? AppLocalizations.of(context)!
-//                                               .available
-//                                               : AppLocalizations.of(context)!.full,
-//                                           style: TextStyle(
-//                                             fontStyle: FontStyle.italic,
-//                                             color: parkingSpace.availability != 0
-//                                                 ? booking_green
-//                                                 : red,
-//                                           ),
-// >>>>>>> a95665aa8ab36b9a17c374a310cf6e1af4ce6c9b
                                         ),
                                       ),
                                     ),
@@ -775,59 +620,51 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   }
 
   void showBottomDialog(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      barrierColor:
-      Colors.transparent, // Use a transparent background for the sheet
-      builder: (context) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: Container(
-            padding: EdgeInsets.only(
-                bottom: MediaQuery.of(context).viewInsets.bottom), // Adjust for any keyboard
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(4)),
-              color: booking_grey500,
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Text(
-                        AppLocalizations.of(context)!.noParkAv,
-                        style: const TextStyle(
-                            color: booking_white,
-                            fontSize: 14,
-                            fontFamily: 'Segoe UI'),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: Text(
-                      AppLocalizations.of(context)!.close,
-                      style: const TextStyle(
-                          color: green_light,
-                          fontSize: 14,
-                          fontFamily: 'Segoe UI'),
-                    ),
-                  ),
-                ],
+    final snackBar = SnackBar(
+      content: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              AppLocalizations.of(context)!.noParkAv,
+              style: TextStyle(
+                color: Theme.of(context).dialogBackgroundColor,
+                fontSize: 13,
               ),
+              textAlign: TextAlign.start,
             ),
           ),
-        );
-      },
-      isScrollControlled:
-      true, // Allows the bottom sheet to adjust to the keyboard height
+          TextButton(
+            onPressed: () {
+              ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              setState(() {
+                _isButtonDisabled = false;
+              });
+            },
+            child: Text(
+              AppLocalizations.of(context)!.close,
+              style: const TextStyle(color: green_light, fontSize: 12),
+            ),
+          ),
+        ],
+      ),
+      backgroundColor: booking_grey500,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(4),
+      ),
+      margin: EdgeInsets.only(
+        left: 10,
+        right: 10,
+        bottom: 10,
+      ),
     );
+
+    ScaffoldMessenger.of(context).showSnackBar(snackBar).closed.then((reason) {
+      setState(() {
+        _isButtonDisabled = false;
+      });
+    });
   }
 
   //

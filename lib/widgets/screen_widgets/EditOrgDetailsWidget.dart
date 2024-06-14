@@ -65,6 +65,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
+
     RemoteSaveOrgDetailsBloc saveOrgDetailsBloc =
         BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
     return BlocBuilder<RemoteSaveOrgDetailsBloc, RemoteSaveOrgDetailsState>(
@@ -187,7 +189,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 child: Container(
                   height: 40,
                   padding: const EdgeInsets.fromLTRB(0, 0, 0,
-                      10), // Optional: Add some padding for better touch target
+                      0), // Optional: Add some padding for better touch target
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -205,14 +207,20 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                             widget.onSelectSave();
                           });
                         },
-                        icon: const Icon(Icons.add),
+                        icon: const Icon(Icons.add,color: booking_green,),
                       ),
                       Text(
                         AppLocalizations.of(context)!.clickAddOrg,
                         style: TextStyle(
                           color: booking_green,
                           fontFamily: 'Segoe UI',
-                          fontSize: 14,
+                          fontSize: currentLocale.languageCode == 'ta'
+                              ? 10.5
+                              : currentLocale.languageCode == 'ml'
+                              ? 11
+                              : currentLocale.languageCode == 'hi'
+                              ? 14.0
+                              : 14.0,
                         ),
                       ),
                     ],
