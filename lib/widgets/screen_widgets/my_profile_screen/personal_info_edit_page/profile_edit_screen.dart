@@ -66,7 +66,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   void validateAndSave() async {
     setState(() {
-      nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.nameVal : null;
+      nameError = nameController.text.isEmpty
+          ? AppLocalizations.of(context)!.nameVal
+          : null;
       if (emailController.text.isEmpty) {
         emailError = AppLocalizations.of(context)!.emailVal;
       } else if (!isValidEmail(emailController.text)) {
@@ -97,7 +99,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       await widget.bookingsService.editProfileDetails(requestBody);
       if (context.mounted) {
         context.pop();
-        context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+        context
+            .read<RemoteGetProfileDetailsBloc>()
+            .add(const getProfileDetails());
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -111,7 +115,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context)!.profileFailed} $error'),
+          content:
+              Text('${AppLocalizations.of(context)!.profileFailed} $error'),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -127,14 +132,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(AppLocalizations.of(context)!.changeProfile),
         titleTextStyle: TextStyle(
-          color: Theme.of(context).appBarTheme.titleTextStyle?.color,
-          fontSize: 20,
-            fontFamily: 'Montserrat'
-        ),
+            color: Theme.of(context).appBarTheme.titleTextStyle?.color,
+            fontSize: 20,
+            fontFamily: 'Montserrat'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () {
-            context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+            context
+                .read<RemoteGetProfileDetailsBloc>()
+                .add(const getProfileDetails());
             GoRouter.of(context).pop();
           },
           color: Theme.of(context).splashColor,
@@ -144,20 +150,24 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             onPressed: validateAndSave,
             child: Text(
               AppLocalizations.of(context)!.save,
-              style: TextStyle(color: Theme.of(context).splashColor,fontFamily: 'Segoe UI',  fontSize: 20),
+              style: TextStyle(
+                  color: Theme.of(context).splashColor,
+                  fontFamily: 'Segoe UI',
+                  fontSize: 20),
             ),
           ),
         ],
       ),
       body: SingleChildScrollView(
-        child: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
+        child: BlocBuilder<RemoteGetProfileDetailsBloc,
+            RemoteGetProfileDetailsState>(
           builder: (context, state) {
-            context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
             if (state is RemoteGetProfileDetailsLoading) {
               return CircularProgressIndicator();
             } else if (state is RemoteGetProfileDetailsDone) {
-              final getProfileDetails = state.getProfileDetails?.userProfiles[0];
-        
+              final getProfileDetails =
+                  state.getProfileDetails?.userProfiles[0];
+
               if (nameController.text.isEmpty) {
                 nameController.text = getProfileDetails?.fullName ?? '';
               }
@@ -167,13 +177,14 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               if (phoneController.text.isEmpty) {
                 phoneController.text = getProfileDetails?.phone ?? '';
               }
-        
+
               return Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
                   children: [
                     ChangeProfilePicture(
-                      image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
+                      image: getProfileDetails?.imageUrl ??
+                          'assets/images/user_propic.png',
                       onImageChanged: (File imageFile, String image) {
                         setState(() {
                           pickedImageFile = imageFile;

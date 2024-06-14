@@ -39,7 +39,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         CircleAvatar(
-          backgroundImage:AssetImage('assets/images/user_propic.png'),
+          backgroundImage: AssetImage('assets/images/user_propic.png'),
           // foregroundImage: image.contains("http") ? NetworkImage(image) : FileImage(File(image)) as ImageProvider,
           // backgroundImage: AssetImage('assets/images/user_propic.png') , // Use NetworkImage to load the image from a URL
           foregroundImage: image.contains("http")
@@ -60,7 +60,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
   }
 
   Future<void> pickImage() async {
-
     try {
       final pickedImage =
           await ImagePicker().pickImage(source: ImageSource.gallery);
@@ -71,8 +70,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       try {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.
-            upload),
+            content: Text(AppLocalizations.of(context)!.upload),
             duration: Duration(seconds: 10),
 
             // Adjust duration as needed
@@ -81,8 +79,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         await FirebaseAuth.instance.signInAnonymously();
         final storageRef = FirebaseStorage.instance.ref();
         final String imageName = const Uuid().v4();
-        final Reference profileImageRef =
-            storageRef.child("winpark-profile/$imageName");
+        final Reference profileImageRef = storageRef.child("$imageName");
         await profileImageRef.putFile(imageFile);
         final String fileUrl = await profileImageRef.getDownloadURL();
 
