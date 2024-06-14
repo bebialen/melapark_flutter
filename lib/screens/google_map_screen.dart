@@ -89,8 +89,10 @@ class _MapScreenState extends State<MapScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<LocationServiceBloc>().add(GetLocation());
+    _isCarouselVisible = true;
+    _currentCarouselIndex = 0;
   }
+
 
   @override
   void didChangeDependencies() {
@@ -481,6 +483,7 @@ class _MapScreenState extends State<MapScreen> {
                           onMapCreated: (GoogleMapController controller) {
                             mapController = controller;
                           },
+
                           polylines: Set<Polyline>.of(polylines.values),
                           initialCameraPosition: CameraPosition(
                             target: LatLng(
@@ -814,12 +817,12 @@ class _MapScreenState extends State<MapScreen> {
                         booking_grey500, // Color for unselected items
                     onTap: (type) {
                       if (type == 0) {
-                        mapOrganizationsToMarkers(parkingSpaceState
-                            .getParkingsListApiResponse!.parkingSpaces);
+                        mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
                       }
                       _onItemTapped(type, state.latitude.toString(),
                           state.longitude.toString());
                     },
+
                   );
                 } else {
                   return const SizedBox();
