@@ -48,6 +48,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       children: [
         CircleAvatar(
           backgroundImage: AssetImage('assets/images/user_propic.png'),
+
           foregroundImage: image.contains("http")
               ? NetworkImage(image)
               : FileImage(File(image)) as ImageProvider, // Use NetworkImage to load the image from a URL
@@ -82,13 +83,15 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
               ],
             ),
             duration: Duration(seconds: 10), // Adjust duration as needed
+
           ),
         );
 
         await FirebaseAuth.instance.signInAnonymously();
         final storageRef = FirebaseStorage.instance.ref();
         final String imageName = const Uuid().v4();
-        final Reference profileImageRef = storageRef.child("winpark-profile/$imageName");
+
+        final Reference profileImageRef = storageRef.child("$imageName");
         await profileImageRef.putFile(imageFile);
         final String fileUrl = await profileImageRef.getDownloadURL();
 

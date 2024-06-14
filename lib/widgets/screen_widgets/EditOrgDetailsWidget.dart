@@ -8,14 +8,11 @@ import 'package:winpark/models/getorgdetailsmodel.dart';
 import 'package:winpark/widgets/ribbonbuttonorg.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
-import '../../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
-import '../../blocks/getorgdetails/remote_getorgdetails_event.dart';
 
 import '../../core/constants/Ui_Colors.dart';
 import '../../models/booking_detail_model.dart';
 import '../../models/getenterprisedetailsmodel.dart';
 import 'package:getwidget/getwidget.dart';
-import '../../core/constants/text_constants.dart';
 import 'ClickTextFieldOrg.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -49,6 +46,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
   bool enableFields = false; // Initially, fields are disabled
   bool isEditing = false; // Flag to determine if we're editing or adding
   bool showVerifiedPillButton = false;
+
+  final GlobalKey<ClickTextFieldOrgState> clickTextFieldOrgKey = GlobalKey<ClickTextFieldOrgState>();
   @override
   void initState() {
     super.initState();
@@ -63,6 +62,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
@@ -76,6 +76,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         print("Selected Org ID: ${saveOrgDetailsBloc.id}");
         print("Org Name: ${saveOrgDetailsBloc.orgName}");
         print("Comp Name: ${saveOrgDetailsBloc.compName}");
+        print("Email: ${saveOrgDetailsBloc.email}");
+        print("EmployeeId: ${saveOrgDetailsBloc.empid}");
         return Column(
           children: [
             const SizedBox(height: 10),
@@ -176,8 +178,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                   widget.onDeSelectOrg();
                   clearBlockData(context);
                   setState(() {
-                    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgName(null));
-                    context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompName(null));
+                   // context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgName(null));
+                    // context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompName(null));
                     showAdditionalWidget = true;
                     enableFields = true; // Enable fields when + icon is pressed
                     isEditing =
@@ -228,7 +230,8 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                 ),
               ),
             if (showAdditionalWidget)
-              ClickTextFieldOrg(
+                ClickTextFieldOrg(
+                key: clickTextFieldOrgKey,//inorder to dispose the controller
                 EnterpriseName: saveOrgDetailsBloc.compName ?? "",
                 OrganizationName: saveOrgDetailsBloc.orgName ?? "",
                 OrganizationEmail: saveOrgDetailsBloc.email ?? "",
@@ -252,5 +255,9 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
     context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmpid(null));
     context.read<RemoteDeleteOrgDetailsBloc>().add(OnChangeIds(null));
     context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeId(null));
+
+
+    // Clear text fields in ClickTextFieldOrg widget
+    clickTextFieldOrgKey.currentState?.clearTextFields();//inorder to dispose the controller
   }
 }

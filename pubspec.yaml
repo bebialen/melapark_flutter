@@ -86,6 +86,7 @@ dependencies:
   flutter_polyline_points: ^1.0.0
   webview_flutter: ^4.8.0
   fluttertoast: ^8.2.6
+  firebase_app_check: ^0.2.2+7
 
 
 dev_dependencies:

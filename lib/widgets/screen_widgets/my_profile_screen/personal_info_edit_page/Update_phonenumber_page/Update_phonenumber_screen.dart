@@ -15,6 +15,7 @@ import 'package:winpark/models/GetProfileDetails.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
 import '../../../../../core/constants/text_constants.dart';
+import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -144,6 +145,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
             setState(() {
               _isOtpVisible = false;
+              _isExistingNo = true;
             });
 
                 print("The OTP log code is ${state.sendOtpResponse?.logCodes[0].logCode}");
@@ -152,7 +154,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               builder: (BuildContext context) {
                 return AlertDialog(
                   // title: Text('Alert'),
-                  content: Text('Account with this phone number already exists'),
+                  content: Text(AppLocalizations.of(context)!.accountExists),
                   actions: <Widget>[
                     TextButton(
                       onPressed: () {

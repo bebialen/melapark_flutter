@@ -453,7 +453,9 @@ class _BookingPageState extends State<BookingPage>
                                     children: [
                                       TextSpan(
                                         text: AppLocalizations.of(context)!.iAgree,
+
                                         style: TextStyle(
+                                          // color: Theme.of(context).cardColor,
                                           fontSize: currentLocale.languageCode == 'ta'
                                               ? 12
                                               : currentLocale.languageCode == 'ml'
@@ -853,8 +855,6 @@ class _BookingPageState extends State<BookingPage>
 
   void bookingdialogBox(BuildContext context, String message) {
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
-
-
     showDialog(
       context: context,
       builder: (BuildContext context) {

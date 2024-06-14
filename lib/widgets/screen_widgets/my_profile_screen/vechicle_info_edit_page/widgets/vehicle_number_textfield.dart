@@ -5,10 +5,6 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../../../core/constants/text_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
-
-
 
 class VehicleNumberTextField extends StatefulWidget {
   final TextEditingController controller1;

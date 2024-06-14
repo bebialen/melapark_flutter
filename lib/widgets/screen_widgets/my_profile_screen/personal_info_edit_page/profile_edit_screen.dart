@@ -5,15 +5,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/change_profile_picture_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
+import '../../../../blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
+
+import 'change_profile_picture_widget.dart';
 
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile? userProfile;
@@ -64,7 +65,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   void validateAndSave() async {
     setState(() {
-      nameError = nameController.text.isEmpty ? AppLocalizations.of(context)!.nameVal : null;
+      nameError = nameController.text.isEmpty
+          ? AppLocalizations.of(context)!.nameVal
+          : null;
       if (emailController.text.isEmpty) {
         emailError = AppLocalizations.of(context)!.emailVal;
       } else if (!isValidEmail(emailController.text)) {
@@ -95,7 +98,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       await widget.bookingsService.editProfileDetails(requestBody);
       if (context.mounted) {
         context.pop();
-        context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+        context
+            .read<RemoteGetProfileDetailsBloc>()
+            .add(const getProfileDetails());
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -109,7 +114,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context)!.profileFailed} $error'),
+          content:
+              Text('${AppLocalizations.of(context)!.profileFailed} $error'),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -118,6 +124,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
+// <<<<<<< HEAD
     return BlocListener<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
       listener: (context, state) {
         if (state is RemoteGetProfileDetailsDone) {
@@ -127,6 +134,13 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               SnackBar(
                 content: Text('please update the phone number before start booking your parking space'),
                 duration: Duration(hours: 2), // Adjust duration as needed
+                action: SnackBarAction(
+                  label: 'Close',
+                  onPressed: () {
+                    // Code to execute when the close button is pressed
+                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                  },
+                ),
               ),
             );
           }
@@ -226,6 +240,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               return Container();
             },
           ),
+
         ),
       ),
     );

@@ -284,8 +284,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               onPressed: () {
                 _context.read<RemoteDeleteVehicleDetailsBloc>().add(DeleteVehicleDetailsEvent());
                 context.pop();
-
-                
               },
               child: Text(AppLocalizations.of(context)!.yes,style: TextStyle(color: booking_green),),
             ),

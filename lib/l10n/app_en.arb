@@ -161,6 +161,9 @@
     "own": "Are You the Owner?",
     "vehNum": "Vehicle Number",
     "forExample":"For Example",
+
+    "accountExists":"Account with this phone number already exists",
+
     "licenseNum":"KL01AN3400",
     "perInfo": "Personal Info",
     "clickOpen": "Click to open",
@@ -217,6 +220,7 @@
 "upload":"Uploading..",
 "verOrg":"Verified Organization!",
 "parkingSlot":"Parkingslot will be assigned at",
+"parkingExtended":"Your booking has been successfully extended",
 "gate":"gate",
 "vehicleNotApplicable":"This vehicle type is not allowed to park",
 "phoneHeading":"phone",
