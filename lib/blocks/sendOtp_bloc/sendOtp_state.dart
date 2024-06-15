@@ -28,3 +28,7 @@ class RemoteSendOtpDone extends RemoteSendOtpState {
 class RemoteSendOtpError extends RemoteSendOtpState {
   const RemoteSendOtpError(DioException error) : super(error: error);
 }
+
+class RemoteSendOtpValidation extends RemoteSendOtpState{
+  const RemoteSendOtpValidation(): super();
+}

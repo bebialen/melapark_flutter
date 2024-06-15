@@ -38,8 +38,6 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   final GlobalKey<FormState> _otpFormKey = GlobalKey<FormState>();
   bool _isOtpVisible = false;
   bool _isInvalidOtp = false;
-  bool _isExistingNo = false;
-  // bool _setOtp = true;
   Color _buttonColor = Colors.grey; // Default to grey
   bool _isSaveButtonVisible = false;
 
@@ -110,8 +108,6 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         listeners: [
 
 
-
-
           BlocListener<RemoteUpdatePhoneNumberBloc, RemoteUpdatePhoneNumberState>(listener: (context, state) {
             if (state is RemoteUpdatePhoneNumberDone) {
               context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
@@ -123,10 +119,11 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               );
             }
             if (state is RemoteUpdatePhoneNumberValidation) {
-              setState(() {
-                _isInvalidOtp = true;
-              });
+              // setState(() {
+              //   _isInvalidOtp = false;
+              // });
               _formKey.currentState?.validate();
+              context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
             }
             Future.delayed(Duration(seconds: 1), () {
               setState(() {
@@ -140,36 +137,41 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 
         BlocListener<RemoteSendOtpBloc, RemoteSendOtpState>(
           listener: (context, state) {
-            if (state is RemoteSendOtpDone) {
+            if (state is RemoteSendOtpValidation) {
+              context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
+              // Future.delayed(Duration(seconds: 1), () {
+              //   setState(() {
+              //     _isOtpVisible = false;
+              //
+              //
+              //   });
+              // });
 
-          if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
-            setState(() {
-              _isOtpVisible = false;
-              _isExistingNo = true;
-            });
-
-                print("The OTP log code is ${state.sendOtpResponse?.logCodes[0].logCode}");
-            showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return AlertDialog(
-                  // title: Text('Alert'),
-                  content: Text(AppLocalizations.of(context)!.accountExists),
-                  actions: <Widget>[
-                    TextButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      child: Text('OK'),
-                    ),
-                  ],
+              showDialog(
+                  context: context,
+                  builder: (BuildContext context) {
+                    return AlertDialog(
+                      content: Text(AppLocalizations.of(context)!.accountExists),
+                      actions: <Widget>[
+                        TextButton(
+                          onPressed: () {
+                            context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
+                            setState(() {
+                              _isOtpVisible = false;
+                            });
+                            Navigator.of(context).pop();
+                            _phoneController.clear();
+                            },
+                          child: Text('OK'),
+                        ),
+                      ],
+                    );
+                  },
                 );
-              },
-            );
 
 
 
-          }else{}
+
             }
           },
         )
@@ -264,16 +266,14 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   shape: ButtonShape.semiRounded,
                   color: _buttonColor,
                   text: AppLocalizations.of(context)!.send_Otp,
-                  onPressed: _buttonColor == Colors.grey
-                      ? null
-                      : () {
+                  onPressed: _buttonColor == Colors.grey ? null : () {
                     if (_formKey.currentState!.validate()) {
                       String phoneNumber = _phoneController.text;
                       // print('the text 2 is $phoneNumber');
                       context.read<RemoteSendOtpBloc>().add(OnChangePhone(phoneNumber));
                       context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
-                      context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
-                      context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+                      // context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
+                      // context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
                       setState(() {
                         _isOtpVisible = true;
                         _isSaveButtonVisible = true;
