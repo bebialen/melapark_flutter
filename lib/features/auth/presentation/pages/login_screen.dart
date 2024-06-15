@@ -74,6 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void onPressGoogle(BuildContext context) async {
     try {
+      await GoogleSignIn().signOut();
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
       print(googleUser);
       if (googleUser != null) {
@@ -102,9 +103,26 @@ class _LoginScreenState extends State<LoginScreen> {
               const CircularProgressIndicator(
                 color: background_black,
               );
-            } else {
+            } else if (state is SendOtpSuccess) {
               context.pushNamed(RouterPath.verifyOtp,
                   extra: {"from": RouterPath.login, "phone": _controller.text});
+              setState(() {
+                _isButtonDisabled = false;
+              });
+            } else if (state is SendOtpFailed) {
+              setState(() {
+                _isButtonDisabled = false;
+              });
+            } else if (state is NoUserExist) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(AppLocalizations.of(context)!.userDoesntExist),
+                  duration: const Duration(seconds: 3),
+                ),
+              );
+              setState(() {
+                _isButtonDisabled = false;
+              });
             }
           }),
           BlocListener<ConnectivityBloc, ConnectivityState>(
@@ -273,26 +291,12 @@ class _LoginScreenState extends State<LoginScreen> {
                             _isButtonDisabled = true;
                           });
                           context.read<AuthenticationBloc>().add(
-                                LoginEvent(phoneNumber, () {
-                                  context.pushNamed(RouterPath.verifyOtp,
-                                      extra: {
-                                        "from": RouterPath.login,
-                                        "phone": _controller.text
-                                      });
-                                  setState(() {
-                                    _isButtonDisabled = false;
-                                  });
-                                }, () {
-                                  setState(() {
-                                    _isButtonDisabled = false;
-                                  });
-                                }),
+                                LoginEvent(phoneNumber),
                               );
-                        }else{
+                        } else {
                           setState(() {
                             _isButtonDisabled = false;
                           });
-
                         }
                       },
                       height: 44,

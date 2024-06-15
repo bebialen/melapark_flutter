@@ -171,7 +171,10 @@ class _MyAppState extends State<MyApp> {
     final appTheme = AppTheme();
     return BlocBuilder<AuthenticationBloc, AuthenticationState>(
       buildWhen: (previousState, state) {
-        if (state is AuthOtpVerificationFailed) {
+        if (state is AuthOtpVerificationFailed ||
+            state is SendOtpSuccess ||
+            state is SendOtpFailed ||
+            state is NoUserExist) {
           return false;
         }
         return true;

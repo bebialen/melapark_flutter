@@ -90,6 +90,10 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     context.read<LocationServiceBloc>().add(GetLocation());
+    setState(() {
+      _isCarouselVisible = true;
+      _currentCarouselIndex = 0;
+    });
   }
 
   @override
@@ -244,6 +248,7 @@ class _MapScreenState extends State<MapScreen> {
           _places[0].latitude,
           _places[0].longitude,
         )));
+        mapController?.showMarkerInfoWindow(MarkerId(results[0]['place_id']));
       }
 
       _addCurrentLocationMarker();
@@ -287,8 +292,8 @@ class _MapScreenState extends State<MapScreen> {
           snippet: item.location,
         ),
         onTap: () {
-
-          Marker existingMarker = _markers.firstWhere((marker) => marker.markerId == MarkerId(item.id));
+          Marker existingMarker = _markers
+              .firstWhere((marker) => marker.markerId == MarkerId(item.id));
           existingMarker = existingMarker.copyWith(
             infoWindowParam: InfoWindow(
               title: item.name,
@@ -316,10 +321,13 @@ class _MapScreenState extends State<MapScreen> {
     });
 
     if (mapController != null && items.isNotEmpty) {
-      mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
+      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
         items[0].latitude,
         items[0].longitude,
       )));
+      Future.delayed(Duration(milliseconds: 100), () {
+        mapController?.showMarkerInfoWindow(MarkerId(items[0].id));
+      });
     }
 
     _addCurrentLocationMarker();
@@ -355,8 +363,11 @@ class _MapScreenState extends State<MapScreen> {
 
     // Draw the filled rectangle with rounded corners
     RRect bubble = RRect.fromRectAndCorners(
-      Rect.fromLTWH(borderPaint.strokeWidth / 2, borderPaint.strokeWidth / 2,
-          width - borderPaint.strokeWidth, height - pointerHeight - borderPaint.strokeWidth / 2),
+      Rect.fromLTWH(
+          borderPaint.strokeWidth / 2,
+          borderPaint.strokeWidth / 2,
+          width - borderPaint.strokeWidth,
+          height - pointerHeight - borderPaint.strokeWidth / 2),
       topLeft: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
       topRight: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
       bottomLeft: Radius.circular(borderRadius - borderPaint.strokeWidth / 2),
@@ -376,9 +387,11 @@ class _MapScreenState extends State<MapScreen> {
 
     // Draw the pointer at the bottom
     Path pointer = Path()
-      ..moveTo(width / 2 - (pointerWidth - borderPaint.strokeWidth) / 2, height - pointerHeight)
+      ..moveTo(width / 2 - (pointerWidth - borderPaint.strokeWidth) / 2,
+          height - pointerHeight)
       ..lineTo(width / 2, height - borderPaint.strokeWidth / 2)
-      ..lineTo(width / 2 + (pointerWidth - borderPaint.strokeWidth) / 2, height - pointerHeight)
+      ..lineTo(width / 2 + (pointerWidth - borderPaint.strokeWidth) / 2,
+          height - pointerHeight)
       ..close();
 
     canvas.drawPath(pointer, paint);
@@ -397,7 +410,9 @@ class _MapScreenState extends State<MapScreen> {
           (height / 2) - (painter.height / 2) - pointerHeight / 2),
     );
 
-    final img = await pictureRecorder.endRecording().toImage(width.toInt(), height.toInt());
+    final img = await pictureRecorder
+        .endRecording()
+        .toImage(width.toInt(), height.toInt());
     final data = await img.toByteData(format: ui.ImageByteFormat.png);
     return BitmapDescriptor.fromBytes(data!.buffer.asUint8List());
   }
@@ -415,7 +430,7 @@ class _MapScreenState extends State<MapScreen> {
       place.latitude,
       place.longitude,
     )));
-     
+    mapController?.showMarkerInfoWindow(MarkerId(place.id));
   }
 
   @override
@@ -452,7 +467,8 @@ class _MapScreenState extends State<MapScreen> {
               listener: (context, parkState) {
                 if (parkState is RemoteGetOrgDetailsDone) {
                   orgDetailsList =
-                      parkState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {
+                      parkState.getOrgDetailsApiResponse?.orgDetails
+                              ?.map((orgDetail) => {
                                     'orgid': orgDetail.orgid,
                                     'status': orgDetail.status,
                                   })

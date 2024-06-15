@@ -72,13 +72,17 @@ class AuthenticationBloc
 
       if (dataState is DataSuccess) {
         // emit(AuthLoggedIn(dataState.data!));
-        event.callback();
+        if (dataState.data?.response[0][0]['_logcode'] == 1031) {
+          emit(const NoUserExist());
+        } else {
+          emit(const SendOtpSuccess());
+        }
       } else if (dataState is DataFailed) {
-        event.errorCallback();
+        emit(const SendOtpFailed());
         // emit(AuthError(dataState.error!));
       }
     } catch (e) {
-      event.errorCallback();
+      emit(const SendOtpFailed());
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
       //     error: 'An error occurred during app login.')));
@@ -103,9 +107,5 @@ class AuthenticationBloc
           requestOptions: RequestOptions(path: ''),
           error: 'An error occurred during app register.')));
     }
-  }
-
-  void handleUnauthorized() {
-    add(LogoutEvent());
   }
 }
