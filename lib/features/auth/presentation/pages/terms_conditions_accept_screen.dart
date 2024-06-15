@@ -22,6 +22,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
   Widget build(BuildContext context) {
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         fit: StackFit.expand,
         children: [

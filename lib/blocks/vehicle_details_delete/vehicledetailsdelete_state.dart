@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import '../../models/post/savevehicledetails_response_model.dart';
+import '../../models/post/deleteVehicleDetailsModel.dart';
 
 abstract class RemoteDeleteVehicleDetailsState {
   final DeleteVehicleDetailsResponse? deleteVehicleDetails;
@@ -20,6 +20,19 @@ class RemoteDeleteVehicleDetailsDone extends RemoteDeleteVehicleDetailsState {
 
 class RemoteDeleteVehicleDetailsError extends RemoteDeleteVehicleDetailsState {
   const RemoteDeleteVehicleDetailsError(DioException error) : super(error: error);
+}
+
+
+class RemoteDeletedVehicleMessage extends RemoteDeleteVehicleDetailsState {
+  final String message;
+
+  const RemoteDeletedVehicleMessage(this.message);
+}
+
+class RemoteIsActiveBookingMessage extends RemoteDeleteVehicleDetailsState {
+  final String message;
+
+  const RemoteIsActiveBookingMessage(this.message);
 }
 
 

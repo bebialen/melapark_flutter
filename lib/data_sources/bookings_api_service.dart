@@ -28,6 +28,7 @@ import '../models/post/BookingExtendStarted.dart';
 import '../models/post/BookingStartedModel.dart';
 import '../models/post/DeleteOrgDetailsmodel.dart';
 import '../models/post/RefundRequestedModel.dart';
+import '../models/post/deleteVehicleDetailsModel.dart';
 import '../models/post/saveOrgDetailsModel.dart';
 import '../models/post/savevehicledetails_response_model.dart';
 part 'bookings_api_service.g.dart';

@@ -110,7 +110,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               Container(
                                 padding: EdgeInsets.fromLTRB(7, 0, 0, 0),
                                 child: Text(
-                                  parking.about.length > 30 ? parking.about.substring(0, 20) + '...' : parking.about,
+                                  parking.about.length > 26 ? parking.about.substring(0, 26) + '...' : parking.about,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: TextStyle(

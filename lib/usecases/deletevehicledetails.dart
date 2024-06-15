@@ -1,5 +1,5 @@
 import '../core/resources/data_state.dart';
-import '../models/post/savevehicledetails_response_model.dart';
+import '../models/post/deleteVehicleDetailsModel.dart';
 import '../repository/deleteVehicleDetails_repository.dart';
 
 class DeleteVehicleDetailsUsecase {

@@ -160,6 +160,11 @@
     "setDef": "Set As Default",
     "own": "Are You the Owner?",
     "vehNum": "Vehicle Number",
+    "forExample":"For Example",
+
+    "accountExists":"Account with this phone number already exists",
+
+    "licenseNum":"KL01AN3400",
     "perInfo": "Personal Info",
     "clickOpen": "Click to open",
     "boomBarrier": "Boom Barrier",

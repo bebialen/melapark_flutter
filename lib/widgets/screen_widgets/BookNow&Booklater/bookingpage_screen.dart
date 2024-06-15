@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -241,6 +240,7 @@ class _BookingPageState extends State<BookingPage>
                         satisfiedVehicleTypes.contains(vehicle.vehicleType),
                     orElse: () =>
                     state.preBookDetailsApiResponse!.vehicleDetails.first,
+
                   );
               var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
 
@@ -308,11 +308,8 @@ class _BookingPageState extends State<BookingPage>
                             onIndexChanged: (index) {
                               setState(() {
                                 selectedIndex = index;
-                                _selectedTime =
-                                    getNearestFutureMultipleOfFifteen(
-                                        DateTime.now());
+                                _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
                               });
-                              print('selectedTime--------${_selectedTime}');
                             },
                           ),
                         ),
@@ -353,8 +350,7 @@ class _BookingPageState extends State<BookingPage>
 
                                         Vehicle? primaryVehicle = vehicleDetail;
                                         String defaultVehicleType =
-                                            primaryVehicle?.vehicleType ??
-                                                'Car';
+                                            primaryVehicle?.vehicleType ?? 'Car';
                                         String? vehicleTypeToUse =
                                         satisfiedVehicleTypes.contains(
                                             defaultVehicleType)
@@ -459,7 +455,7 @@ class _BookingPageState extends State<BookingPage>
                                         text: AppLocalizations.of(context)!.iAgree,
 
                                         style: TextStyle(
-                                          color: Theme.of(context).cardColor,
+                                          // color: Theme.of(context).cardColor,
                                           fontSize: currentLocale.languageCode == 'ta'
                                               ? 12
                                               : currentLocale.languageCode == 'ml'
@@ -468,6 +464,7 @@ class _BookingPageState extends State<BookingPage>
                                               ? 12
                                               : 12.0,
                                           fontWeight: FontWeight.w500,
+                                          color: Theme.of(context).primaryColor
                                         ),
                                       ),
                                       TextSpan(
