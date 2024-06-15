@@ -132,7 +132,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20.0),
-                                color: Theme.of(context).scaffoldBackgroundColor,
+                                color:
+                                    Theme.of(context).scaffoldBackgroundColor,
                                 height: MediaQuery.of(context).size.height *
                                     0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
@@ -154,13 +155,16 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         ),
                                         Text(
                                           AppLocalizations.of(context)!.reg,
-                                          style:  TextStyle(
-                                            color: Theme.of(context).primaryColor,
+                                          style: TextStyle(
+                                            color:
+                                                Theme.of(context).primaryColor,
                                             fontSize: 28.0,
                                             fontWeight: FontWeight.bold,
                                           ),
-                                          overflow: TextOverflow.ellipsis, // Handle overflow
-                                          maxLines: 1, // Ensure the text stays on one line
+                                          overflow: TextOverflow
+                                              .ellipsis, // Handle overflow
+                                          maxLines:
+                                              1, // Ensure the text stays on one line
                                         ),
                                         const SizedBox(height: 15.0),
                                         TextFormField(
@@ -184,10 +188,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                 10),
                                           ],
                                           controller: _phonecontroller,
-                                          style:  TextStyle(
+                                          style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: Theme.of(context).primaryColor,
+                                            color:
+                                                Theme.of(context).primaryColor,
                                           ),
                                           keyboardType: TextInputType.phone,
                                           textAlign: TextAlign.start,
@@ -215,7 +220,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                           fontWeight:
                                                               FontWeight.w500,
                                                           color:
-                                                          Theme.of(context).primaryColor,
+                                                              Theme.of(context)
+                                                                  .primaryColor,
                                                         ),
                                                       )
                                                     ],
@@ -243,7 +249,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                       fontSize: 15,
                                                       fontWeight:
                                                           FontWeight.w500,
-                                                      color: Theme.of(context).primaryColor,
+                                                      color: Theme.of(context)
+                                                          .primaryColor,
                                                     ),
                                                   )
                                                 ],
@@ -274,10 +281,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 15.0),
                                         TextFormField(
                                           controller: _emailcontroller,
-                                          style:  TextStyle(
+                                          style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: Theme.of(context).primaryColor,
+                                            color:
+                                                Theme.of(context).primaryColor,
                                           ),
                                           keyboardType:
                                               TextInputType.emailAddress,
@@ -306,10 +314,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 15.0),
                                         TextFormField(
                                           controller: _fullnamecontroller,
-                                          style:  TextStyle(
+                                          style: TextStyle(
                                             fontSize: 15,
                                             fontWeight: FontWeight.normal,
-                                            color: Theme.of(context).primaryColor,
+                                            color:
+                                                Theme.of(context).primaryColor,
                                           ),
                                           keyboardType:
                                               TextInputType.emailAddress,
@@ -350,8 +359,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                     UserRegisterEvent(
                                                         phoneNumber,
                                                         fullName,
-                                                        email,
-                                                        () {}),
+                                                        email),
                                                   );
                                             }
                                           },
