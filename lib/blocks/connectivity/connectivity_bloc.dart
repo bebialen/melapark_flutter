@@ -55,10 +55,16 @@ class ConnectivityBloc extends Bloc<ConnectivityEvent, ConnectivityState> {
 
   Future<void> _checkInternetConnection(Emitter<ConnectivityState> emit) async {
     final hasInternet = await _hasInternetConnection();
+
     if (hasInternet) {
       emit(ConnectivitySuccess());
     } else {
-      emit(ConnectivityFailure());
+      // Access the current state before emitting a new one
+      final currentState = this.state;
+
+      if (currentState is! ConnectivityFailure) {
+        emit(ConnectivityFailure());
+      }
     }
   }
 
