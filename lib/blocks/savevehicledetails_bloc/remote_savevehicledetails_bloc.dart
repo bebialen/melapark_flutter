@@ -23,11 +23,10 @@ class RemoteSaveVehicleDetailsBloc
     on<OnChangeVehType>(onChangeVehType);
     on<OnChangeSegment>(onChangeSegment);
     on<OnChangeVehNo>(onChangeVehNo);
-    on<OnChangeVehNo2>(onChangeVehNo2);
-    on<OnChangeVehNo3>(onChangeVehNo3);
+    // on<OnChangeVehNo2>(onChangeVehNo2);
+    // on<OnChangeVehNo3>(onChangeVehNo3);
     on<OnChangeIsPrimary>(onChangeisPrimary);
     on<OnChangeisOwner>(onChangeIsOwner);
-
     on<OnChangeisEdit>(onChangeIsEdit);
 
     on<OnChangeSaveId>(onChangeId);
@@ -59,30 +58,30 @@ class RemoteSaveVehicleDetailsBloc
     vehno = event.vehno;
     // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
   }
-  void onChangeVehNo2(
-      OnChangeVehNo2 event,
-      Emitter<RemoteSaveVehicleDetailsState> emit,
-      ) async {
-    if (!event.isValid()) {
-      emit(SaveVehicleDetailsNullError(
-          'Vehno2 is null or empty')); // Emit error state if validation fails
-      return;
-    }
-    vehno2 = event.vehno2;
-    // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
-  }
-
-  void onChangeVehNo3(
-      OnChangeVehNo3 event,
-      Emitter<RemoteSaveVehicleDetailsState> emit,
-      ) async {
-    if (!event.isValid()) {
-      emit(SaveVehicleDetailsNullError(
-          'Vehno3 is null or empty')); // Emit error state if validation fails
-      return;
-    }
-    vehno3 = event.vehno3;
-  }
+  // void onChangeVehNo2(
+  //     OnChangeVehNo2 event,
+  //     Emitter<RemoteSaveVehicleDetailsState> emit,
+  //     ) async {
+  //   if (!event.isValid()) {
+  //     emit(SaveVehicleDetailsNullError(
+  //         'Vehno2 is null or empty')); // Emit error state if validation fails
+  //     return;
+  //   }
+  //   vehno2 = event.vehno2;
+  //   // emit(RemoteSaveVehicleDetailsLoading()); // Example emit
+  // }
+  //
+  // void onChangeVehNo3(
+  //     OnChangeVehNo3 event,
+  //     Emitter<RemoteSaveVehicleDetailsState> emit,
+  //     ) async {
+  //   if (!event.isValid()) {
+  //     emit(SaveVehicleDetailsNullError(
+  //         'Vehno3 is null or empty')); // Emit error state if validation fails
+  //     return;
+  //   }
+  //   vehno3 = event.vehno3;
+  // }
 
   void onChangeisPrimary(OnChangeIsPrimary event,
       Emitter<RemoteSaveVehicleDetailsState> emit) async {
@@ -106,7 +105,7 @@ class RemoteSaveVehicleDetailsBloc
 
         vehtype,
         segment,
-        '${vehno}${vehno2}${vehno3}',
+        '${vehno}',
         isprimary,
         isowner,
         id == 0 ? 0 : 1,

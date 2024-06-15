@@ -268,6 +268,8 @@ const setDef= "Set As Default";
 const own= "Are You the Owner?";
 //VehicleNumberTextfield
 const vehNum= "Vehicle Number";
+const forExample = "For Example";
+const licenseNum="KL01AN3400";
 //ProfileInfoCard
 const perInfo= "Personal Info";
 //CustomButtonTicketPageBar
@@ -317,5 +319,7 @@ const dialog="Organization details updated successfully.Your organization email 
 const send_Otp = "Send OTP";
 const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
+const accountExists = "Account with this phone number already exists";
+
 //ribbonbuttonOrg
 const verOrg="Verified organization!";
