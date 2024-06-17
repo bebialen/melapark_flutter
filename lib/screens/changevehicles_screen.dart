@@ -29,7 +29,13 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool showDeleteButton = false;
   bool showSaveButton = false;
+  @override
+  void initState() {
+    super.initState();
+    context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
+
+  }
 
   void showSave(){
     setState(() {
@@ -55,12 +61,10 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   }
   @override
   Widget build(BuildContext context) {
-    context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
     return MultiBlocListener(
       listeners: [
-        BlocListener<RemoteDeleteVehicleDetailsBloc,
-            RemoteDeleteVehicleDetailsState>(
+        BlocListener<RemoteDeleteVehicleDetailsBloc, RemoteDeleteVehicleDetailsState>(
           listener: (context, state) {
             if (state is RemoteDeleteVehicleDetailsDone ) {
               if(state.deleteVehicleDetails?.logCodes[0].logCode == 4042){
@@ -76,13 +80,8 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               else{
 
                 context.pop();
-                context
-                    .read<RemoteGetVehicleDetailsBloc>()
-
-                    .add(const getVehicleDetails());
-                context
-                    .read<RemoteGetProfileDetailsBloc>()
-                    .add(const getProfileDetails());
+                context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
+                context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(AppLocalizations.of(context)!.vehDel),
@@ -120,7 +119,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
 
             }else{
-              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
               context.pop();
               ScaffoldMessenger.of(context).showSnackBar(
