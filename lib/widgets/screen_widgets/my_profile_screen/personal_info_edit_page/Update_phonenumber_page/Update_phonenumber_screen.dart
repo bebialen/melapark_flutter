@@ -51,6 +51,12 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
     _phoneController.text = widget.phone;
     _phoneController.addListener(_checkIfPhoneChanged);
   }
+  @override
+  void dispose() {
+    _phoneController.dispose();
+    _otpController.dispose();
+    super.dispose();
+  }
 
 
 
@@ -69,16 +75,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
     });
   }
 
-  @override
-  void dispose() {
-    _phoneController.dispose();
-    _otpController.dispose();
-    super.dispose();
-  }
+
 
   @override
   Widget build(BuildContext context) {
-    final formBloc = BlocProvider.of<RemoteSendOtpBloc>(context);
     if (_formKey.currentState != null && !_formKey.currentState!.validate()) {
       setState(() {});
     }
@@ -179,12 +179,13 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
               });
 
             }else if(state is RemoteSendOtpDone){
-
-
-              _isOtpSent = false;
+            _isLoading = false;
+            _isOtpVisible= false;
+            _isOtpSent = false;
             }
             else if(state is RemoteSendOtpError){
               _isOtpSent = false;
+              _isLoading = false;
             }
 
           },
@@ -217,7 +218,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                       labelText: AppLocalizations.of(context)!.phonenumber,
                       labelStyle: TextStyle(color: Theme.of(context).hintColor),
-                      suffix: _isLoading?CircularProgressIndicator():Icon(Icons.check_circle),
+                      suffix: _isLoading?SizedBox(width:20, height:20,child: CircularProgressIndicator( )):Icon(Icons.check_circle),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Row(
@@ -289,6 +290,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
                       setState(() {
                         _isOtpVisible = true;
+                        // _isLoading = true;
                         _isSaveButtonVisible = true;
                       });
                     }

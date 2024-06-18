@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
@@ -30,7 +29,7 @@ class _SupportScreenState extends State<SupportScreen> {
   Widget build(BuildContext context) {
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return Scaffold(
-      backgroundColor: booking_white,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(toolbarHeight: 40,
@@ -77,7 +76,7 @@ class _SupportScreenState extends State<SupportScreen> {
                    AppLocalizations.of(context)!.support_Help,
                             textAlign: TextAlign.start,
                             style: TextStyle(fontFamily: "Monserrat-Regular",
-                              color: booking_white,
+                              color: Theme.of(context).scaffoldBackgroundColor,
                              // fontSize: 22 * scale,
                               fontSize: currentLocale.languageCode == 'ta'
                                   ? 18 * scale
@@ -112,6 +111,8 @@ class _SupportScreenState extends State<SupportScreen> {
               height: MediaQuery.of(context).size.height, // Set a finite height
               child: Center(
                 child: WebViewWidget(
+
+
                   controller: _controller,
                 ),
               ),

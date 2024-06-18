@@ -23,9 +23,11 @@ class RemoteSendOtpBloc
 
    void onSendOtp(SendOtpEvent event,
       Emitter<RemoteSendOtpState> emit) async {
+
     final dataState = await _sendOtpUsecase.sendOtp(phone);
     if (dataState is DataSuccess) {
       if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
+        // await Future<void>.delayed(const Duration(seconds: 1));
         emit(RemoteSendOtpValidation());
       } else {
         emit(RemoteSendOtpDone(dataState.data!));
