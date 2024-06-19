@@ -185,7 +185,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                     child:  Text(
                       AppLocalizations.of(context)!.
                       save,
-                      style: TextStyle(color:Theme.of(context).splashColor,fontFamily: "Montserrat", fontSize: 20,),
+                      style: TextStyle(color:Theme.of(context).splashColor,fontFamily: "Segoe UI", fontSize: 20,),
                     ),
 
                   ),
