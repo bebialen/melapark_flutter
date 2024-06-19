@@ -272,6 +272,8 @@ const forExample = "For Example";
 const licenseNum="KL01AN3400";
 //ProfileInfoCard
 const perInfo= "Personal Info";
+
+const imgUploadFailed = "Image Upload Failed";
 //CustomButtonTicketPageBar
 const clickOpen= "Click to open";
 const boomBarrier= "Boom Barrier";
@@ -320,6 +322,8 @@ const send_Otp = "Send OTP";
 const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
 const accountExists = "Account with this phone number already exists";
+
+
 
 //ribbonbuttonOrg
 const verOrg="Verified organization!";

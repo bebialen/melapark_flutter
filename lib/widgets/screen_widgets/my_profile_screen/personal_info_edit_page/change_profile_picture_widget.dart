@@ -1,12 +1,12 @@
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
+
+import '../../../../core/constants/text_constants.dart';
 
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
@@ -38,7 +38,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
           backgroundImage: AssetImage('assets/images/user_propic.png'),
 
           foregroundImage: image.contains("http")
-              ? CachedNetworkImageProvider(image)
+              ? NetworkImage(image)
               : FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
           radius: 50, // Adjust the radius as needed
         ),
@@ -100,7 +100,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         print("FirebaseAuthException: ${e.code}");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Image Upload Failed'),
+            content: Text(AppLocalizations.of(context)!.imgUploadFailed),
             // content: Text("FirebaseAuthException: ${e.code}"),
           ),
         );
@@ -109,7 +109,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         print("FirebaseStorageException: $e");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Image Upload Failed'),
+            content: Text(AppLocalizations.of(context)!.imgUploadFailed),
 
             // content: Text("FirebaseStorageException: $e"),
           ),

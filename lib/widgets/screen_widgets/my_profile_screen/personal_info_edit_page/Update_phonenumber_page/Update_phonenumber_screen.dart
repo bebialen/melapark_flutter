@@ -265,7 +265,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     ],
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Please enter your phone number';
+                        return '';
                       } else if (value.length != 10) {
                         return 'Phone number must be 10 digits';
                       }
