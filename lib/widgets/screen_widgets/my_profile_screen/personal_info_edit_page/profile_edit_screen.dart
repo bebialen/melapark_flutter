@@ -137,7 +137,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
-                duration: Duration(hours: 3), // Adjust duration as needed
+                duration: Duration(seconds: 3), // Adjust duration as needed
                 action: SnackBarAction(
                   label: 'Close',
                   onPressed: () {
