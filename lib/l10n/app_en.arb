@@ -154,6 +154,7 @@
   "suv": "SUV",
   "unDef": "undefined",
   "sed": "Sedan",
+  "vehType": "Please select Vehicle type",
   "select": "Select",
   "seg": "Segment",
   "setDef": "Set As Default",
@@ -224,5 +225,8 @@
   "invalidEmployeeId": "Please enter a valid EmployeeId",
   "delVeh": "Are you sure you want to delete this vehicle?",
   "youAreHere": "you are here",
-  "userDoesntExist": "This number is not registered"
+  "userDoesntExist": "This number is not registered",
+  "accountExists": "Account with this phone number already exists",
+  "licenseNum": "KL01AN3400",
+  "forExample": "For Example"
 }
