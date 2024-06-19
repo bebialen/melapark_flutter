@@ -22,42 +22,23 @@ class RemoteDeleteVehicleDetailsBloc extends Bloc<
       OnChangeId event, Emitter<RemoteDeleteVehicleDetailsState> emit) async {
     id = event.id;
   }
-  //
-  // void onChangeSegment(OnChangeSegment event,
-  //     Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   segment = event.segment;
-  // }
-  //
-  // void onChangeVehNo(
-  //     OnChangeVehNo event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   vehno = event.vehno;
-  // }
-  //
-  // void onChangeVehNo2(
-  //     OnChangeVehNo2 event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   vehno2 = event.vehno2;
-  // }
-  //
-  // void onChangeVehNo3(
-  //     OnChangeVehNo3 event, Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   vehno3 = event.vehno3;
-  // }
-  //
-  // void onChangeisPrimary(OnChangeIsPrimary event,
-  //     Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   isprimary = event.isPrimary;
-  // }
-  //
-  // void onChangeIsOwner(OnChangeisOwner event,
-  //     Emitter<RemoteSaveVehicleDetailsState> emit) async {
-  //   isowner = event.isOwner;
+
 
   void onDeleteVehicleDetails(DeleteVehicleDetailsEvent event,
       Emitter<RemoteDeleteVehicleDetailsState> emit) async {
-    final dataState =
-        await _deleteVehicleDetailsUseCase.deleteVehicleDetails(id);
-    if (dataState is DataSuccess) {
+    final dataState = await _deleteVehicleDetailsUseCase.deleteVehicleDetails(id);
+    if (dataState is DataSuccess ) {
       emit(RemoteDeleteVehicleDetailsDone(dataState.data!));
+
+      // print("+++++simple check hello vehicle details  is ${state.deleteVehicleDetails?.logCodes[0].logCode}");
+      // if (state.deleteVehicleDetails?.logCodes[0].logCode == 4042){
+      //
+      //   emit(RemoteIsActiveBookingMessage('Active booking present for this vehicle'));
+      // }else{
+      //
+      //   emit(RemoteDeletedVehicleMessage('Vehicle deleted sucessfully'));
+      //
+      // }
     }
     if (dataState is DataSuccess) {
       emit(RemoteDeleteVehicleDetailsLoading());

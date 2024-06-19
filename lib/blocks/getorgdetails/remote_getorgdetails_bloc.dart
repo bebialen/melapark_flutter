@@ -6,8 +6,7 @@ import 'package:winpark/core/resources/data_state.dart';
 import '../../usecases/get_orgdetails.dart';
 
 
-class RemoteGetOrgDetailsBloc
-    extends Bloc<RemoteGetOrgDetailsEvent, RemoteGetOrgDetailsState> {
+class RemoteGetOrgDetailsBloc extends Bloc<RemoteGetOrgDetailsEvent, RemoteGetOrgDetailsState> {
   final GetOrgDetailsUseCase _getOrgDetailsUseCase;
 
   RemoteGetOrgDetailsBloc(this._getOrgDetailsUseCase)

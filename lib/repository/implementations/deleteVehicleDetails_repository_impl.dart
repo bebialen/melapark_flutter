@@ -8,6 +8,7 @@ import '../../core/constants/notificationconstants.dart';
 import '../../core/resources/data_state.dart';
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/get_vehicledetails_model.dart';
+import '../../models/post/deleteVehicleDetailsModel.dart';
 import '../../models/post/savevehicledetails_response_model.dart';
 import '../deleteVehicleDetails_repository.dart';
 import '../save_vehicleDetails_repository.dart';

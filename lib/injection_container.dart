@@ -175,7 +175,7 @@ Future<void> initializeDependencies() async {
                 firstElement[0]['_logcode'] != null) {
               int logcode = firstElement[0]['_logcode'];
               print("Logcodestring: $logcode");
-              if (logcode.toString().endsWith('1')) {
+              if (logcode.toString().endsWith('1') && logcode != 1001) {
                 authBloc.add(LogoutEvent());
               }
             }
@@ -190,7 +190,7 @@ Future<void> initializeDependencies() async {
                 firstElement[0]['_logcode'] != null) {
               int logcode = firstElement[0]['_logcode'];
               print("Logcodemap: $logcode");
-              if (logcode.toString().endsWith('1')) {
+              if (logcode.toString().endsWith('1') && logcode != 1001) {
                 authBloc.add(LogoutEvent());
               }
             }

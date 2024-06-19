@@ -376,6 +376,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                                   ? 12
                                                   : 12.0,
                                               fontWeight: FontWeight.w500,
+                                              color: Theme.of(context).primaryColor
                                             ),
                                           ),
                                           TextSpan(

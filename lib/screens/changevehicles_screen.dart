@@ -29,7 +29,13 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool showDeleteButton = false;
   bool showSaveButton = false;
+  @override
+  void initState() {
+    super.initState();
+    context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
+
+  }
 
   void showSave(){
     setState(() {
@@ -55,52 +61,79 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
   }
   @override
   Widget build(BuildContext context) {
-    context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
     return MultiBlocListener(
       listeners: [
-        BlocListener<RemoteDeleteVehicleDetailsBloc,
-            RemoteDeleteVehicleDetailsState>(
+        BlocListener<RemoteDeleteVehicleDetailsBloc, RemoteDeleteVehicleDetailsState>(
           listener: (context, state) {
-            if (state is RemoteDeleteVehicleDetailsDone) {
-              context.pop();
-              context
-                  .read<RemoteGetVehicleDetailsBloc>()
+            if (state is RemoteDeleteVehicleDetailsDone ) {
+              if(state.deleteVehicleDetails?.logCodes[0].logCode == 4042){
 
-                  .add(const getVehicleDetails());
-              context
-                  .read<RemoteGetProfileDetailsBloc>()
-                  .add(const getProfileDetails());
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(AppLocalizations.of(context)!.vehDel),
-                  duration: Duration(seconds: 2), // Adjust duration as needed
-                ),
-              );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Active booking is available for this vehicle'),
+                    duration: Duration(seconds: 2), // Adjust duration as needed
+                  ),
+                );
+
+              }
+              else{
+
+                context.pop();
+                context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
+                context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(AppLocalizations.of(context)!.vehDel),
+                    duration: Duration(seconds: 2), // Adjust duration as needed
+                  ),
+                );
+
+              }
+
             }
           },
         ),
         BlocListener<RemoteSaveVehicleDetailsBloc,
             RemoteSaveVehicleDetailsState>(listener: (context, state) {
 
+
           if (state is RemoteSaveVehicleDetailsDone) {
-            context
-                .read<RemoteGetProfileDetailsBloc>()
-                .add(const getProfileDetails());
-            context
-                .read<RemoteGetVehicleDetailsBloc>()
-                .add(const getVehicleDetails());
-            context.pop();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(AppLocalizations.of(context)!.
-                vehSave),
-                duration: Duration(seconds: 2), // Adjust duration as needed
-              ),
-            );
+
+            if(state.saveVehicleDetails?.logCodes[0].logCode == 1064){
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text('Vehicle Already exists, Please check your profile'),
+                  duration: Duration(hours: 1),
+                  action: SnackBarAction(
+
+                    label: 'Close',
+                    onPressed: () {
+                      // Code to execute when the close button is pressed
+                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    },
+                  ),
+                ),
+              );
+
+
+
+            }else{
+              // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
+              context.pop();
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(AppLocalizations.of(context)!.
+                  vehSave),
+                  duration: Duration(seconds: 2), // Adjust duration as needed
+                ),
+              );
+
+            }
+
           }
-          // if (state is SaveVehicleDetailsValidation) {
-          //   print('the message from logcode ${state.message}');
+
           else {
             print('an error occured');
           }
@@ -146,9 +179,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   if(showSaveButton)
                   TextButton(
                     onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());
-                      }
+                      if (_formKey.currentState!.validate()) {context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());}
                       print('save button pressed');
                     },
                     child:  Text(

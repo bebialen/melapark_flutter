@@ -20,12 +20,14 @@ class RemoteUpdatePhoneNumberBloc
   void onChangePhoneNumber(OnChangePhoneNumber event,
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
     phoneNumber = event.phoneNumber;
+    print('phonenumber-----${phoneNumber}');
   }
 
 
   void onChangeOtp(OnChangeOtp event,
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
     otp= event.otp;
+    print('otp-----${otp}');
   }
 
 
@@ -33,6 +35,7 @@ class RemoteUpdatePhoneNumberBloc
 
   void onUpdatePhoneNumber(UpdatePhoneNumberEvent event,
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
+    print('onUpdatePhoneNumber--${phoneNumber}---otp:${otp}');
     final dataState = await _updatePhoneNumberUseCase.updatePhoneNumber(phoneNumber, otp);
     if (dataState is DataSuccess) {
       if (dataState.data?.response[0][0]['_logcode'] == 3002) {

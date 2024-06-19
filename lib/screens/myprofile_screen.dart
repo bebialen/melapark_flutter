@@ -16,11 +16,25 @@ import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
 import '../widgets/shared_pref_helper.dart';
 
+class ProfilePage extends StatefulWidget {
+  ProfilePage({Key? key}) : super(key: key);
 
-class ProfilePage extends StatelessWidget {
+  @override
+  _ProfilePageState createState() => _ProfilePageState();
+}
+
+class _ProfilePageState extends State<ProfilePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
-  ProfilePage({Key? key}) : super(key: key);
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance?.addPostFrameCallback((_) {
+      context
+          .read<RemoteGetProfileDetailsBloc>()
+          .add(const getProfileDetails());
+    });
+  }
 
   Future<void> _launchPhoneDialer(
       BuildContext context, String phoneNumber) async {
@@ -43,7 +57,6 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authBloc = BlocProvider.of<AuthenticationBloc>(context);
-    context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     return Scaffold(
       key: _scaffoldKey,
       extendBody: true,
@@ -69,7 +82,8 @@ class ProfilePage extends StatelessWidget {
       ]),
       drawer: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle(
-          statusBarColor: Theme.of(context).splashColor, // Set your desired status bar color here
+          statusBarColor: Theme.of(context)
+              .splashColor, // Set your desired status bar color here
           statusBarIconBrightness:
               Brightness.dark, // Adjust based on your app's background
         ),
@@ -222,7 +236,8 @@ class ProfilePage extends StatelessWidget {
     );
   }
 
-  void showLogoutDialog(BuildContext context, AuthenticationBloc authenticationBloc) {
+  void showLogoutDialog(
+      BuildContext context, AuthenticationBloc authenticationBloc) {
     showDialog(
       context: context,
       builder: (BuildContext context) {
@@ -262,9 +277,6 @@ class ProfilePage extends StatelessWidget {
               //     SizedBox(width: 8), // Add some space between buttons
               TextButton(
                 onPressed: () {
-
-
-
                   authenticationBloc.add(LogoutEvent());
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
@@ -276,12 +288,9 @@ class ProfilePage extends StatelessWidget {
             ])
           ],
         );
-
-
       },
     );
   }
-
 
   _buildBody(BuildContext context) {
     return BlocBuilder<RemoteGetProfileDetailsBloc,
@@ -290,12 +299,13 @@ class ProfilePage extends StatelessWidget {
         return const Center(child: CupertinoActivityIndicator());
       }
       if (state is RemoteGetProfileDetailsError) {
-        return  Center(child: IconButton(
-          onPressed: (){
-            context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
-
+        return Center(
+            child: IconButton(
+          onPressed: () {
+            context
+                .read<RemoteGetProfileDetailsBloc>()
+                .add(const getProfileDetails());
           },
-
           icon: Icon(Icons.refresh),
         ));
       }
@@ -305,10 +315,11 @@ class ProfilePage extends StatelessWidget {
         );
       }
       return SizedBox(
-        child: Text(AppLocalizations.of(context)!.noProfile, style: TextStyle(color:Colors.red),),
+        child: Text(
+          AppLocalizations.of(context)!.noProfile,
+          style: TextStyle(color: Colors.red),
+        ),
       );
     });
   }
 }
-
-

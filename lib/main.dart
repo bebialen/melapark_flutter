@@ -1,4 +1,5 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -67,6 +68,11 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDependencies();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FirebaseAppCheck.instance
+      .activate(androidProvider: AndroidProvider.debug);
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -156,9 +162,6 @@ class MyApp extends StatefulWidget {
 class _MyAppState extends State<MyApp> {
   @override
   void initState() {
-    Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
     context.read<AuthenticationBloc>().add(AppStarted());
     super.initState();
   }
@@ -168,7 +171,10 @@ class _MyAppState extends State<MyApp> {
     final appTheme = AppTheme();
     return BlocBuilder<AuthenticationBloc, AuthenticationState>(
       buildWhen: (previousState, state) {
-        if (state is AuthOtpVerificationFailed) {
+        if (state is AuthOtpVerificationFailed ||
+            state is SendOtpSuccess ||
+            state is SendOtpFailed ||
+            state is NoUserExist) {
           return false;
         }
         return true;

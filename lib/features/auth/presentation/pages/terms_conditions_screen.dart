@@ -29,8 +29,8 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: booking_white,
-        surfaceTintColor: booking_white,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        surfaceTintColor:  Theme.of(context).scaffoldBackgroundColor,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
@@ -42,6 +42,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
         ),
       ),
       body: WebViewWidget(
+
         controller: controller,
       ),
     );

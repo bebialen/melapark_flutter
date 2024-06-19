@@ -65,3 +65,15 @@ class UserAuthenticated extends AuthenticationState {
 class UserNotAuthenticated extends AuthenticationState {
   const UserNotAuthenticated();
 }
+
+class SendOtpSuccess extends AuthenticationState {
+  const SendOtpSuccess();
+}
+
+class SendOtpFailed extends AuthenticationState {
+  const SendOtpFailed();
+}
+
+class NoUserExist extends AuthenticationState {
+  const NoUserExist();
+}

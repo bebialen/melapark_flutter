@@ -12,7 +12,6 @@ import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
 import 'package:winpark/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class VerifyOtpPage extends StatefulWidget {
   final Map<String, dynamic>? extraData;
 
@@ -179,9 +178,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-
                           AppLocalizations.of(context)!.noOtp, //
-                          style:  TextStyle(
+                          style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: Theme.of(context).secondaryHeaderColor),
@@ -192,14 +190,14 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                                 style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
-                                    color: Theme.of(context).secondaryHeaderColor),
+                                    color:
+                                        Theme.of(context).secondaryHeaderColor),
                               )
                             : GestureDetector(
                                 onTap: () {
                                   // Add your resend OTP logic here
                                   context.read<AuthenticationBloc>().add(
-                                        LoginEvent(widget.extraData?['phone'],
-                                            () {}, () {}),
+                                        LoginEvent(widget.extraData?['phone']),
                                       );
                                   setState(() {
                                     _remainingTime = 60;

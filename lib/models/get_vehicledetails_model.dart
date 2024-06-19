@@ -64,7 +64,7 @@ class Vehicle {
   factory Vehicle.fromJson(Map<String, dynamic> json) {
     return Vehicle(
       id: json['id'],
-      vehicleNo: json['vehicleno'],
+      vehicleNo: json['vehicleno'] ,
       vehicleType: json['vehicletype'],
       vehMake: json['vehmake'],
       vehModel: json['vehmodel'],
