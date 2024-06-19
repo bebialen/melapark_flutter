@@ -320,6 +320,9 @@ const send_Otp = "Send OTP";
 const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
 const accountExists = "Account with this phone number already exists";
-
+const pnVal = "Phone number must be 10 digits";
+const pnDiff = "Enter different Phone Number";
+const imgUploadFailed = "Image Upload Failed";
+const updatePhoneNumber = "please update the phone number before start booking your parking space";
 //ribbonbuttonOrg
 const verOrg="Verified organization!";
