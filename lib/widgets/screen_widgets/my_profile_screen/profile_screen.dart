@@ -5,8 +5,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/org_info_card.d
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
 
-import '../../../core/constants/Ui_Colors.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 
 class ProfileWidget extends StatelessWidget {
   final ProfileResponse? profileDetailsApiResponse;

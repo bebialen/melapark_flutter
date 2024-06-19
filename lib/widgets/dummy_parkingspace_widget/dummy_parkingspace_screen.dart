@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/cupertino.dart';
@@ -15,9 +16,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import '../../core/constants/router_constants.dart';
 
-
 CarouselController carouselController = CarouselController();
-
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
@@ -81,8 +80,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                     topLeft: Radius.circular(25),
                   ),
                   boxShadow:  [
-                    BoxShadow(
-                        color: Theme.of(context).bottomAppBarTheme.shadowColor as Color, spreadRadius: 2, blurRadius: 10),
+                    BoxShadow(color: Theme.of(context).bottomAppBarTheme.shadowColor as Color, spreadRadius: 2, blurRadius: 10),
                   ],
                 ),
                 child: Container(
@@ -301,11 +299,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         maxHeight = top;
                         print("the maxheight is ${maxHeight}");
                       }
-
-
-
-
-
                       return FlexibleSpaceBar(
                         centerTitle: false,
                         expandedTitleScale: 1.8,
@@ -318,8 +311,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         ),
                         title: LayoutBuilder(
                             builder: (BuildContext context, BoxConstraints constraints) {
-                              var collapsedHeight =
-                                  kToolbarHeight + MediaQuery.of(context).padding.top;
+                              var collapsedHeight = kToolbarHeight + MediaQuery.of(context).padding.top;
 
 
                               double xOffset = interpolate(top, collapsedHeight, maxHeight, 24, 0);
@@ -458,8 +450,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   delegate: SliverChildBuilderDelegate(
                         (context, index) {
                       final parkingSpace = parkingSpaces[index];
-                      print(
-                          'parkingSpace-------${parkingSpace.vehicleType.toString()}');
+                      print('parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
@@ -670,53 +661,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
     });
   }
 
-  //
-  // void showBottomDialog(BuildContext context) {
-  //   setState(() {
-  //     isAlertboxOpened = true;
-  //   });
-  //   final snackBar = SnackBar(
-  //     content: Row(
-  //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  //       children: [
-  //         Expanded(
-  //           child: Text(
-  //             AppLocalizations.of(context)!.noParkAv,
-  //             style: TextStyle(
-  //               color: Theme.of(context).dialogBackgroundColor,
-  //               fontSize: 13,
-  //             ),
-  //             textAlign: TextAlign.start,
-  //           ),
-  //         ),
-  //         TextButton(
-  //           onPressed: () {
-  //             ScaffoldMessenger.of(context).hideCurrentSnackBar();
-  //             setState(() {
-  //               _isButtonDisabled = false;
-  //               isAlertboxOpened = false;
-  //             });
-  //           },
-  //           child: Text(
-  //             AppLocalizations.of(context)!.close,
-  //             style: const TextStyle(color: green_light, fontSize: 12),
-  //           ),
-  //         ),
-  //       ],
-  //     ),
-  //     backgroundColor: booking_grey500,
-  //     behavior: SnackBarBehavior.floating,
-  //     shape: RoundedRectangleBorder(
-  //       borderRadius: BorderRadius.circular(4),
-  //     ),
-  //     margin: EdgeInsets.only(
-  //       left: 10,
-  //       right: 10,
-  //     ),
-  //   );
-  //
-  //   ScaffoldMessenger.of(context).showSnackBar(snackBar);
-  // }
+
 
   void navigateToBookingPage(int index) {
     GoRouter.of(context).go('/booking-page');
@@ -743,12 +688,15 @@ class CarousalWidget extends StatelessWidget {
         final imageUrl = imageUrls[index];
         return Stack(
           children: [
-            Image.network(
-              imageUrl,
+            CachedNetworkImage(
+              imageUrl: imageUrl,
               fit: BoxFit.cover,
               width: double.infinity,
               height: double.infinity,
+              placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
+              errorWidget: (context, url, error) => Icon(Icons.error),
             ),
+
             Container(
                 padding: const EdgeInsets.fromLTRB(0, 80, 0, 0),
                 child: Center(

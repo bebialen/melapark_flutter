@@ -5,6 +5,9 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../../../../core/constants/text_constants.dart';
+import '../../../../../core/constants/text_constants.dart';
+
 
 class VehicleNumberTextField extends StatefulWidget {
   final TextEditingController controller1;
@@ -82,9 +85,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                   textCapitalization: TextCapitalization.characters,
                   inputFormatters: [
 
-                    // FilteringTextInputFormatter.allow(RegExp(r'[A-Z0-9]')),
-                    // VehicleNumberInputFormatter(),
-                    // LengthLimitingTextInputFormatter(17)
+
                   ],
 
                   onChanged: (val) {
@@ -137,105 +138,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                 ),
               ),
               const SizedBox(width: 10),
-              // Expanded(
-              //   child: TextFormField(
-              //     validator: (value) {
-              //       if (value != null && value.isNotEmpty && !_validateAlpha(value)) {
-              //         setState(() {
-              //           _validation = "Invalid alpha character";
-              //         });
-              //         return '';
-              //       }
-              //       return null;
-              //     },
-              //
-              //
-              //     onChanged: (val) {
-              //       setState(() {
-              //         val = valueNum;
-              //
-              //       });
-              //
-              //       if (val.length == 2) {
-              //         if (_validateAlpha(val)) {
-              //           FocusScope.of(context).nextFocus();
-              //         }
-              //       }
-              //       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo2(val));
-              //
-              //     },
-              //     controller: widget.controller2,
-              //     maxLength: 2,
-              //     decoration: InputDecoration(
-              //       counterText: '',
-              //       filled: true,
-              //       fillColor: Theme.of(context).scaffoldBackgroundColor,
-              //       contentPadding: const EdgeInsets.symmetric(horizontal: 5),
-              //       enabledBorder: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //       focusedBorder: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //       border: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              // const SizedBox(width: 10),
-              // Expanded(
-              //   flex: 2,
-              //   child: TextFormField(
-              //     validator: (value) {
-              //       if (value == null || value.isEmpty) {
-              //         setState(() {
-              //           _validation = AppLocalizations.of(context)!.valNum;
-              //         });
-              //         return '';
-              //       }
-              //       if (!_validateNumber(value)) {
-              //         setState(() {
-              //           _validation = 'Invalid Number';
-              //         });
-              //         return '';
-              //       }
-              //       return null;
-              //     },
-              //     onChanged: (val) {
-              //       if (val.length == 4) {
-              //         if (_validateNumber(val)) {
-              //           FocusScope.of(context).unfocus();
-              //         }
-              //       }
-              //       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo3(val));
-              //     },
-              //     controller: widget.controller3,
-              //     keyboardType: TextInputType.number,
-              //     maxLength: 4,
-              //     decoration: InputDecoration(
-              //       filled: true,
-              //       counterText: '',
-              //       fillColor: Theme.of(context).scaffoldBackgroundColor,
-              //       contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-              //       enabledBorder: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //       focusedBorder: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //       border: OutlineInputBorder(
-              //         borderRadius: BorderRadius.circular(15),
-              //         borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-              //       ),
-              //     ),
-              //   ),
-              // ),
+
             ],
           ),
           Row(
@@ -256,26 +159,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
   bool _validateStateCode(String value) {
     // Example: "TN78XV9000" - must follow the pattern of 2 letters, 2 digits, 2 letters, and 4 digits
     return RegExp(r'^[a-zA-Z]{2}\d{2}[a-zA-Z]{1,2}\d{4}$').hasMatch(value);
-  }
-
-
-
-// bool _validateAlpha(String? value) {
-  //   // Allow null values
-  //   if (value == null) {
-  //     return true;
-  //   }
-  //
-  //   // Allow either 1 or 2 alphabet characters
-  //   return RegExp(r'^[a-zA-Z]{1,2}$').hasMatch(value);
-  // }
-  //
-  //
-  // bool _validateNumber(String value) {
-  //   // Example: "1000" - must be 1 to 4 digits
-  //   return RegExp(r'^\d{1,4}$').hasMatch(value);
-  // }
-}
+  }}
 
 
 class VehicleNumberInputFormatter extends TextInputFormatter {
