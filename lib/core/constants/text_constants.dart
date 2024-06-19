@@ -173,6 +173,8 @@ const profileFailed= "Failed to save profile details:";
 const name= "Name";
 const phone= "Phone";//
 
+const updatePhoneNumber = 'please update the phone number before start booking your parking space';
+
 //VehicleEditScreen//
 const addVehicle= "Click here to add new vehicle";
 const vehicleNumber= "Vehicle Number";//

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
@@ -57,7 +58,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
   }
   @override
   Widget build(BuildContext context) {
-    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
+    var currentLocale = Localizations.localeOf(context);  //Adjusted font-size according to the language
     RemoteSaveVehicleDetailsBloc saveVehDetailsBloc = BlocProvider.of<RemoteSaveVehicleDetailsBloc>(context);
     return Column(
       children: [
@@ -139,8 +140,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                           type: selectedVehicleIndex == index ? GFButtonType.solid : GFButtonType.outline,
                           borderShape: StadiumBorder(
                             side: BorderSide(
-                              color: selectedVehicleIndex == index
-                                  ? Theme.of(context).buttonTheme.colorScheme!.primary
+                              color: selectedVehicleIndex == index ? Theme.of(context).buttonTheme.colorScheme!.primary
                                   : Theme.of(context).buttonTheme.colorScheme?.background as Color,
                             ),
                           ),
@@ -155,8 +155,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
             ),
           ),
         ),
-        // if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
-        //   Center(child: Text(AppLocalizations.of(context)!.vehSel,style: TextStyle( fontFamily: 'Segoe UI'),)),
+
 
         if (widget.vehicleDetailsApiResponse?.vehicles.isNotEmpty ?? false)
           InkWell(
@@ -228,6 +227,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
 
 
   Widget buildBottomWidget(RemoteSaveVehicleDetailsBloc saveVehDetailsBloc) {
+    final screenWidth = MediaQuery.of(context).size.width;
 
     var vehicleType = [AppLocalizations.of(context)!.vehSelType, 'Car'];
     var vehicleSegment = [
@@ -299,7 +299,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               Column(
                 children: [
                   Container(
-                    padding: const EdgeInsets.fromLTRB(15, 0, 50, 0),
+                    padding:  EdgeInsets.fromLTRB(15, 0, screenWidth*0.1, 0),
                     child: VehicleNumberTextField(
                       controller1: controller1,
                       controller2: controller2,
@@ -320,19 +320,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                   child:  Text(AppLocalizations.of(context)!.setDef,style: TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w500),), //
                 //  const SizedBox(width: 175),
                 ),
-                Spacer(), // Takes up remaining space
-
-// <<<<<<< HEAD
-//
-//               SwitchExample(
-//                   defaultValue: (selectedVehicleIndex != -1 && widget.vehicleDetailsApiResponse ?.vehicles[selectedVehicleIndex].isPrimary == 1) ? true : false,
-//                   onChanged: (value) {
-//                     context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeIsPrimary(value ? 1 : 0));
-//                   }),
-//
-//             ],
-//           ),
-// =======
+                const Spacer(), // Takes up remaining space
                 SwitchExample(
                     defaultValue: (selectedVehicleIndex != -1 &&
                             widget.vehicleDetailsApiResponse

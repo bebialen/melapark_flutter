@@ -87,6 +87,7 @@ dependencies:
   webview_flutter: ^4.8.0
   fluttertoast: ^8.2.6
   firebase_app_check: ^0.2.2+7
+  flutter_screenutil: ^5.9.3
 
 
 dev_dependencies:

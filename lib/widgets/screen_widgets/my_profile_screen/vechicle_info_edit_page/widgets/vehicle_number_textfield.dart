@@ -5,8 +5,6 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../../../core/constants/text_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
 
 
 class VehicleNumberTextField extends StatefulWidget {
@@ -37,10 +35,6 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
     final vehNum = AppLocalizations.of(context)!.vehNum;
     final forExample = AppLocalizations.of(context)!.forExample;
     final licenseNum = AppLocalizations.of(context)!.licenseNum;
-
-
-
-    print('================the value of number is  ${valueNum} ===========');
     return Container(
 
       child: Column(
@@ -51,22 +45,27 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text.rich(
-                  TextSpan(
-                    text: '$vehNum ',
-                    style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
-                    children: <TextSpan>[
-                      TextSpan(text: '('),
-                      TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
-                      TextSpan(
-                        text: licenseNum,
-                        style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
-                        // Style for licenseNum
-                      ),
-                      TextSpan(
-                        text: ')', // Closing parenthesis
-                      ),
-                    ],
+
+                Container(
+                  child: Text.rich(
+
+
+                    TextSpan(
+                      text: '$vehNum ',
+                      style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
+                      children: <TextSpan>[
+                        TextSpan(text: '('),
+                        TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
+                        TextSpan(
+                          text: licenseNum,
+                          style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
+                          // Style for licenseNum
+                        ),
+                        TextSpan(
+                          text: ')', // Closing parenthesis
+                        ),
+                      ],
+                    ),
                   ),
                 )
 
@@ -80,7 +79,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
             // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                flex: 2,
+                // flex: 2,
                 child: TextFormField(
                   textCapitalization: TextCapitalization.characters,
                   inputFormatters: [

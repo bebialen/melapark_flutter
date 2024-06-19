@@ -132,10 +132,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           if (getProfileDetail?.phone == null || getProfileDetail?.phone == '') {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('please update the phone number before start booking your parking space'),
-                duration: Duration(hours: 2), // Adjust duration as needed
+                content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
+                duration: Duration(seconds: 20), // Adjust duration as needed
                 action: SnackBarAction(
-                  label: 'Close',
+                  label: AppLocalizations.of(context)!.close,
                   onPressed: () {
                     // Code to execute when the close button is pressed
                     ScaffoldMessenger.of(context).hideCurrentSnackBar();

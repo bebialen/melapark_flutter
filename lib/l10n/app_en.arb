@@ -175,9 +175,8 @@
 
   "imgUploadFailed":"Image Upload Failed",
   "forExample":"For Example",
-  "licenseNum":"KL01AN3400",
   "accountExists":"Account with this phone number already exists",
-
+  "updatePhoneNumber":"please update the phone number before start booking your parking space",
 
   "bookStat": "Booking Status:",
   "parkassign": "Parking slot will be assigned at parking gate",
