@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/main.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
@@ -127,21 +129,22 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 // <<<<<<< HEAD
     return BlocListener<RemoteGetProfileDetailsBloc,
         RemoteGetProfileDetailsState>(
-      listener: (context, state) {
+      listener: (_context, state) {
         if (state is RemoteGetProfileDetailsDone) {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
           if (getProfileDetail?.phone == null ||
               getProfileDetail?.phone == '') {
-            ScaffoldMessenger.of(context).showSnackBar(
+            MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
-                content: Text(
-                    'please update the phone number before start booking your parking space'),
-                duration: Duration(hours: 2), // Adjust duration as needed
+                content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
+                duration: Duration(hours: 3), // Adjust duration as needed
                 action: SnackBarAction(
                   label: 'Close',
                   onPressed: () {
+                    print('close for gods sake');
                     // Code to execute when the close button is pressed
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    MyApp.scaffoldMessengerKey.currentState
+                        ?.hideCurrentSnackBar();
                   },
                 ),
               ),
