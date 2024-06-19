@@ -125,14 +125,17 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   @override
   Widget build(BuildContext context) {
 // <<<<<<< HEAD
-    return BlocListener<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
+    return BlocListener<RemoteGetProfileDetailsBloc,
+        RemoteGetProfileDetailsState>(
       listener: (context, state) {
         if (state is RemoteGetProfileDetailsDone) {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
-          if (getProfileDetail?.phone == null || getProfileDetail?.phone == '') {
+          if (getProfileDetail?.phone == null ||
+              getProfileDetail?.phone == '') {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('please update the phone number before start booking your parking space'),
+                content: Text(
+                    'please update the phone number before start booking your parking space'),
                 duration: Duration(hours: 2), // Adjust duration as needed
                 action: SnackBarAction(
                   label: 'Close',
@@ -160,7 +163,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              context
+                  .read<RemoteGetProfileDetailsBloc>()
+                  .add(const getProfileDetails());
               GoRouter.of(context).pop();
             },
             color: Theme.of(context).splashColor,
@@ -170,36 +175,42 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               onPressed: validateAndSave,
               child: Text(
                 AppLocalizations.of(context)!.save,
-                style: TextStyle(color: Theme.of(context).splashColor, fontFamily: 'Segoe UI', fontSize: 20),
+                style: TextStyle(
+                    color: Theme.of(context).splashColor,
+                    fontFamily: 'Segoe UI',
+                    fontSize: 20),
               ),
             ),
           ],
         ),
         body: SingleChildScrollView(
-          child: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
+          child: BlocBuilder<RemoteGetProfileDetailsBloc,
+              RemoteGetProfileDetailsState>(
             builder: (context, state) {
               // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               if (state is RemoteGetProfileDetailsLoading) {
                 return CircularProgressIndicator();
               } else if (state is RemoteGetProfileDetailsDone) {
-                final getProfileDetails = state.getProfileDetails?.userProfiles[0];
+                final getProfileDetails =
+                    state.getProfileDetails?.userProfiles[0];
 
-                if (nameController.text.isEmpty) {
-                  nameController.text = getProfileDetails?.fullName ?? '';
-                }
-                if (emailController.text.isEmpty) {
-                  emailController.text = getProfileDetails?.email ?? '';
-                }
-                if (phoneController.text.isEmpty) {
-                  phoneController.text = getProfileDetails?.phone ?? '';
-                }
+                // if (nameController.text.isEmpty) {
+                nameController.text = getProfileDetails?.fullName ?? '';
+                // }
+                // if (emailController.text.isEmpty) {
+                emailController.text = getProfileDetails?.email ?? '';
+                // }
+                // if (phoneController.text.isEmpty) {
+                phoneController.text = getProfileDetails?.phone ?? '';
+                // }
 
                 return Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
                       ChangeProfilePicture(
-                        image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
+                        image: getProfileDetails?.imageUrl ??
+                            'assets/images/user_propic.png',
                         onImageChanged: (File imageFile, String image) {
                           setState(() {
                             pickedImageFile = imageFile;
@@ -240,10 +251,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               return Container();
             },
           ),
-
         ),
       ),
     );
   }
 }
-

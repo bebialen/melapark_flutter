@@ -98,14 +98,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                 if (_otpFormKey.currentState!.validate()) {
                   String otp = _otpController.text;
                   String phoneNumber = _phoneController.text;
-                  context
-                      .read<RemoteUpdatePhoneNumberBloc>()
-                      .add(OnChangePhoneNumber(phoneNumber));
-                  context
-                      .read<RemoteUpdatePhoneNumberBloc>()
-                      .add(OnChangeOtp(otp));
-                  // context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
-                  // context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangePhoneNumber(phoneNumber));
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangeOtp(otp));
+                  context.read<RemoteUpdatePhoneNumberBloc>().add(UpdatePhoneNumberEvent());
+                   //context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
                 }
               },
               child: Text(
@@ -120,10 +116,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           BlocListener<RemoteUpdatePhoneNumberBloc,
               RemoteUpdatePhoneNumberState>(listener: (context, state) {
             if (state is RemoteUpdatePhoneNumberDone) {
-              context
-                  .read<RemoteGetProfileDetailsBloc>()
-                  .add(getProfileDetails());
-              GoRouter.of(context).go('/profileScreen');
+              context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
+              context.pop();
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                     content: Text(AppLocalizations.of(context)!.phoneUpdate)),
@@ -136,9 +130,12 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   .add(UpdatePhoneNumberEvent());
             }
             Future.delayed(Duration(seconds: 1), () {
-              setState(() {
-                _isInvalidOtp = false;
-              });
+              _isInvalidOtp = false;
+              // setState(() {
+              //   _isInvalidOtp = false;
+              //
+              // });
+
             });
           }),
           BlocListener<RemoteSendOtpBloc, RemoteSendOtpState>(
