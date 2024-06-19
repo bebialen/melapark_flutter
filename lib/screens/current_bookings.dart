@@ -31,7 +31,7 @@ class DailyBookings extends StatelessWidget {
                       children: [
                         Text(
                           AppLocalizations.of(context)!.currentBooking,
-                          style: TextStyle(color: booking_white),
+                          style: TextStyle(color: booking_white,fontSize: 15),
                         ),
                       ],
                     ),
