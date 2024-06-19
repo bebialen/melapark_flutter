@@ -170,6 +170,13 @@
   "nameField": "Name:",
   "contact": "Contact:",
   "vehField": "Vehicle:",
+
+  "forExample":"For Example",
+  "licenseNum":"KL01AN3400",
+  "accountExists":"Account with this phone number already exists",
+
+
+
   "bookStat": "Booking Status:",
   "parkassign": "Parking slot will be assigned at parking gate",
   "amtDet": "Amount Details",

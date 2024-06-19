@@ -4,8 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/profile_edit_screen.dart';
-
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../../../models/GetProfileDetails.dart';
@@ -16,7 +14,6 @@ class PersonalInfoCard extends StatelessWidget {
   final String email;
   final String phone; // Subtitle, e.g., email
 
-// <<<<<<< HEAD
   const PersonalInfoCard({
     Key? key,
     required this.profileImage,
@@ -41,11 +38,7 @@ class PersonalInfoCard extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              // decoration: BoxDecoration(
-              //   borderRadius: BorderRadius.vertical(
-              //     top: Radius.circular(15), // Match the radius here
-              //   ),
-              // ),
+              
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
                 children: <Widget>[

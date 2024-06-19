@@ -178,7 +178,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         body: SingleChildScrollView(
           child: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
             builder: (context, state) {
-              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               if (state is RemoteGetProfileDetailsLoading) {
                 return CircularProgressIndicator();
               } else if (state is RemoteGetProfileDetailsDone) {
