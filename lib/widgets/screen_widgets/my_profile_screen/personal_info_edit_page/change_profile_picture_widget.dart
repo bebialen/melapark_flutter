@@ -6,6 +6,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 
+
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
   final Function(File, String) onImageChanged; // Callback function to notify the parent widget of the new image
@@ -72,7 +73,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
 
           ),
         );
-
         await FirebaseAuth.instance.signInAnonymously();
         final storageRef = FirebaseStorage.instance.ref();
         final String imageName = const Uuid().v4();
