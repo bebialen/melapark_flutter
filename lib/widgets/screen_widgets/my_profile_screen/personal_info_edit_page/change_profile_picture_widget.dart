@@ -98,7 +98,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         print("FirebaseAuthException: ${e.code}");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.imgUploadFailed),
+            content: Text(AppLocalizations.of(context)!.imageUploadFailed),
             // content: Text("FirebaseAuthException: ${e.code}"),
           ),
         );
@@ -107,7 +107,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         print("FirebaseStorageException: $e");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(AppLocalizations.of(context)!.imgUploadFailed),
+            content: Text(AppLocalizations.of(context)!.imageUploadFailed),
 
             // content: Text("FirebaseStorageException: $e"),
           ),

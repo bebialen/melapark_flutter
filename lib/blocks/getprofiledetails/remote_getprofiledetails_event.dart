@@ -4,4 +4,5 @@ abstract class RemoteGetProfileDetailsEvent {
 
 class getProfileDetails extends RemoteGetProfileDetailsEvent {
   const getProfileDetails();
+
 }

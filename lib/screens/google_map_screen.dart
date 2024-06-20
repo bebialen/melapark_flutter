@@ -12,27 +12,20 @@ import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map
 import 'package:winpark/blocks/location/location_services_bloc.dart';
 import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/location/location_services_state.dart';
-import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
-import 'package:winpark/blocks/parkingspace/remote_parkingspace_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/models/booking_model.dart' as book;
 import 'package:winpark/models/getparkingslist_model.dart';
 import 'package:winpark/models/map_item.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_edit_page/widgets/swich.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_polyline_points/flutter_polyline_points.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
-import '../widgets/screen_widgets/screen_parkingspace_tile.dart';
 
 enum PlaceType {
   CustomData,
@@ -94,7 +87,9 @@ class _MapScreenState extends State<MapScreen> {
       _isCarouselVisible = true;
       _currentCarouselIndex = 0;
     });
+
   }
+
 
   @override
   void didChangeDependencies() {
@@ -497,6 +492,7 @@ class _MapScreenState extends State<MapScreen> {
                           onMapCreated: (GoogleMapController controller) {
                             mapController = controller;
                           },
+
                           polylines: Set<Polyline>.of(polylines.values),
                           initialCameraPosition: CameraPosition(
                             target: LatLng(
@@ -830,12 +826,12 @@ class _MapScreenState extends State<MapScreen> {
                         booking_grey500, // Color for unselected items
                     onTap: (type) {
                       if (type == 0) {
-                        mapOrganizationsToMarkers(parkingSpaceState
-                            .getParkingsListApiResponse!.parkingSpaces);
+                        mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
                       }
                       _onItemTapped(type, state.latitude.toString(),
                           state.longitude.toString());
                     },
+
                   );
                 } else {
                   return const SizedBox();

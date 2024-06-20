@@ -325,7 +325,7 @@ const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
 const accountExists = "Account with this phone number already exists";
 
-
-
+const pnVal = "Phone number must be 10 digits";
+const pnDiff = "Enter different Phone Number";
 //ribbonbuttonOrg
 const verOrg="Verified organization!";

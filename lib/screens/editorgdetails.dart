@@ -270,7 +270,7 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                           style: TextStyle(
                               color: booking_green,
                               fontFamily: 'Segoe UI',
-                              fontSize: 18),
+                              fontSize: 20),
                         ),
                       ),
                   ],

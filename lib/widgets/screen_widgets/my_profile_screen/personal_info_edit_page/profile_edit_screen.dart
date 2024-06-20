@@ -1,11 +1,13 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
+import 'package:winpark/main.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:winpark/widgets/shared_pref_helper.dart';
@@ -125,20 +127,25 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   @override
   Widget build(BuildContext context) {
 // <<<<<<< HEAD
-    return BlocListener<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
-      listener: (context, state) {
+    return BlocListener<RemoteGetProfileDetailsBloc,
+        RemoteGetProfileDetailsState>(
+      listener: (_context, state) {
         if (state is RemoteGetProfileDetailsDone) {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
-          if (getProfileDetail?.phone == null || getProfileDetail?.phone == '') {
-            ScaffoldMessenger.of(context).showSnackBar(
+          if (getProfileDetail?.phone == null ||
+              getProfileDetail?.phone == '') {
+            MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
-                duration: Duration(seconds: 20), // Adjust duration as needed
+
+                duration: Duration(seconds: 3), // Adjust duration as needed
                 action: SnackBarAction(
                   label: AppLocalizations.of(context)!.close,
                   onPressed: () {
+                    print('close for gods sake');
                     // Code to execute when the close button is pressed
-                    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                    MyApp.scaffoldMessengerKey.currentState
+                        ?.hideCurrentSnackBar();
                   },
                 ),
               ),
@@ -160,7 +167,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              context
+                  .read<RemoteGetProfileDetailsBloc>()
+                  .add(const getProfileDetails());
               GoRouter.of(context).pop();
             },
             color: Theme.of(context).splashColor,
@@ -170,36 +179,42 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               onPressed: validateAndSave,
               child: Text(
                 AppLocalizations.of(context)!.save,
-                style: TextStyle(color: Theme.of(context).splashColor, fontFamily: 'Segoe UI', fontSize: 20),
+                style: TextStyle(
+                    color: Theme.of(context).splashColor,
+                    fontFamily: 'Segoe UI',
+                    fontSize: 20),
               ),
             ),
           ],
         ),
         body: SingleChildScrollView(
-          child: BlocBuilder<RemoteGetProfileDetailsBloc, RemoteGetProfileDetailsState>(
+          child: BlocBuilder<RemoteGetProfileDetailsBloc,
+              RemoteGetProfileDetailsState>(
             builder: (context, state) {
               // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               if (state is RemoteGetProfileDetailsLoading) {
                 return CircularProgressIndicator();
               } else if (state is RemoteGetProfileDetailsDone) {
-                final getProfileDetails = state.getProfileDetails?.userProfiles[0];
+                final getProfileDetails =
+                    state.getProfileDetails?.userProfiles[0];
 
-                if (nameController.text.isEmpty) {
-                  nameController.text = getProfileDetails?.fullName ?? '';
-                }
-                if (emailController.text.isEmpty) {
-                  emailController.text = getProfileDetails?.email ?? '';
-                }
-                if (phoneController.text.isEmpty) {
-                  phoneController.text = getProfileDetails?.phone ?? '';
-                }
+                // if (nameController.text.isEmpty) {
+                nameController.text = getProfileDetails?.fullName ?? '';
+                // }
+                // if (emailController.text.isEmpty) {
+                emailController.text = getProfileDetails?.email ?? '';
+                // }
+                // if (phoneController.text.isEmpty) {
+                phoneController.text = getProfileDetails?.phone ?? '';
+                // }
 
                 return Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
                       ChangeProfilePicture(
-                        image: getProfileDetails?.imageUrl ?? 'assets/images/user_propic.png',
+                        image: getProfileDetails?.imageUrl ??
+                            'assets/images/user_propic.png',
                         onImageChanged: (File imageFile, String image) {
                           setState(() {
                             pickedImageFile = imageFile;
@@ -240,10 +255,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               return Container();
             },
           ),
-
         ),
       ),
     );
   }
 }
-
