@@ -6,8 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 
-import '../../../../core/constants/text_constants.dart';
-
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
   final Function(File, String) onImageChanged; // Callback function to notify the parent widget of the new image

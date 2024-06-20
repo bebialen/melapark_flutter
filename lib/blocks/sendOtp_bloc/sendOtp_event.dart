@@ -10,7 +10,3 @@ class OnChangePhone extends RemoteSendOtpEvent {
   OnChangePhone(this.phone);
 }
 
-// class OtpFormValidationEvent extends RemoteSendOtpEvent{
-//   String?
-// }
-
