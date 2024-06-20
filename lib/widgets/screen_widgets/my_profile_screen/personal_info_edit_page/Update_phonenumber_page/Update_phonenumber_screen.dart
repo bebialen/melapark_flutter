@@ -15,8 +15,6 @@ import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.da
 import 'package:winpark/models/GetProfileDetails.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import '../../../../../core/constants/asset_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
 import '../../../../custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -32,7 +30,6 @@ class UpdatePhoneNumberScreen extends StatefulWidget {
   State<UpdatePhoneNumberScreen> createState() =>
       _UpdatePhoneNumberScreenState();
 }
-
 class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   late TextEditingController _phoneController;
   late TextEditingController _otpController;
@@ -257,6 +254,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     ],
                     validator: (value) {
                       if (value == null || value.isEmpty) {
+
                         return AppLocalizations.of(context)!.entPn;
                       } else if (value.length != 10) {
                         return AppLocalizations.of(context)!.pnCheck;
@@ -317,6 +315,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
             children: [
               Row(
                 children: [
+
                   Flexible(
                     child: RichText(
                       text: TextSpan(

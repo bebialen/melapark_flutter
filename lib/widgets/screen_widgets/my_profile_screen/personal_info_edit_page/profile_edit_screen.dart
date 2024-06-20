@@ -137,9 +137,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
+
                 duration: Duration(seconds: 3), // Adjust duration as needed
                 action: SnackBarAction(
-                  label: 'Close',
+                  label: AppLocalizations.of(context)!.close,
                   onPressed: () {
                     print('close for gods sake');
                     // Code to execute when the close button is pressed

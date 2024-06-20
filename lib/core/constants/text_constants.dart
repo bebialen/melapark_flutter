@@ -173,6 +173,8 @@ const profileFailed= "Failed to save profile details:";
 const name= "Name";
 const phone= "Phone";//
 
+const updatePhoneNumber = 'please update the phone number before start booking your parking space';
+
 //VehicleEditScreen//
 const addVehicle= "Click here to add new vehicle";
 const vehicleNumber= "Vehicle Number";//
@@ -272,6 +274,8 @@ const forExample = "For Example";
 const licenseNum="KL01AN3400";
 //ProfileInfoCard
 const perInfo= "Personal Info";
+
+const imgUploadFailed = "Image Upload Failed";
 //CustomButtonTicketPageBar
 const clickOpen= "Click to open";
 const boomBarrier= "Boom Barrier";
@@ -320,9 +324,8 @@ const send_Otp = "Send OTP";
 const phoneUpdate ='Phone number updated successfully';
 const upload="'Uploading...'";
 const accountExists = "Account with this phone number already exists";
+
 const pnVal = "Phone number must be 10 digits";
 const pnDiff = "Enter different Phone Number";
-const imgUploadFailed = "Image Upload Failed";
-const updatePhoneNumber = "please update the phone number before start booking your parking space";
 //ribbonbuttonOrg
 const verOrg="Verified organization!";

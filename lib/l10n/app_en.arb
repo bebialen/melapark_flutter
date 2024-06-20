@@ -171,10 +171,12 @@
   "nameField": "Name:",
   "contact": "Contact:",
   "vehField": "Vehicle:",
+
   "pnVal": "Phone number must be 10 digits",
   "pnDiff": "Enter a Different Phone number",
   "imageUploadFailed": "Image Upload Failed",
   "updatePhoneNumber": "Please update the phone number before start booking your Parking space",
+
   "bookStat": "Booking Status:",
   "parkassign": "Parking slot will be assigned at parking gate",
   "amtDet": "Amount Details",

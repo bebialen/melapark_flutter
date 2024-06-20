@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:webview_flutter/webview_flutter.dart';
-import '../../core/constants/text_constants.dart';
 
 class SupportScreen extends StatefulWidget {
   const SupportScreen({Key? key}) : super(key: key);

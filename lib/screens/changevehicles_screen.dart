@@ -119,7 +119,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
 
             }else{
-              // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
               context.pop();
               ScaffoldMessenger.of(context).showSnackBar(
