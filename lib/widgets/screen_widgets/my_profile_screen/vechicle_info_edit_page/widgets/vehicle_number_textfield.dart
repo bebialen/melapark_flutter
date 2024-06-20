@@ -6,7 +6,8 @@ import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../../core/constants/text_constants.dart';
-import '../../../../../core/constants/text_constants.dart';
+
+
 
 
 class VehicleNumberTextField extends StatefulWidget {
@@ -36,7 +37,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
   Widget build(BuildContext context) {
     final vehNum = AppLocalizations.of(context)!.vehNum;
     final forExample = AppLocalizations.of(context)!.forExample;
-    final licenseNum = AppLocalizations.of(context)!.licenseNum;
+    final screenWidth = MediaQuery.of(context).size.width;
 
 
 
@@ -51,22 +52,27 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text.rich(
-                  TextSpan(
-                    text: '$vehNum ',
-                    style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
-                    children: <TextSpan>[
-                      TextSpan(text: '('),
-                      TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
-                      TextSpan(
-                        text: licenseNum,
-                        style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
-                        // Style for licenseNum
-                      ),
-                      TextSpan(
-                        text: ')', // Closing parenthesis
-                      ),
-                    ],
+
+                Container(
+                  child: Text.rich(
+
+
+                    TextSpan(
+                      text: '$vehNum ',
+                      style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
+                      children: <TextSpan>[
+                        TextSpan(text: '('),
+                        TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
+                        TextSpan(
+                          text: licenseNum,
+                          style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
+                          // Style for licenseNum
+                        ),
+                        TextSpan(
+                          text: ')', // Closing parenthesis
+                        ),
+                      ],
+                    ),
                   ),
                 )
 
@@ -76,70 +82,73 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
           SizedBox(height: 20),
 
 
-          Row(
-            // mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(
-                flex: 2,
-                child: TextFormField(
-                  textCapitalization: TextCapitalization.characters,
-                  inputFormatters: [
+          Container(
+
+            child: Row(
+              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  flex: 2,
+                  child: TextFormField(
+                    textCapitalization: TextCapitalization.characters,
+                    inputFormatters: [
 
 
-                  ],
+                    ],
 
-                  onChanged: (val) {
-                    if (val.length == 4) {
-                      if (_validateStateCode(val)) {
-                        // FocusScope.of(context).nextFocus();
+                    onChanged: (val) {
+                      if (val.length == 4) {
+                        if (_validateStateCode(val)) {
+                          // FocusScope.of(context).nextFocus();
+                        }
                       }
-                    }
-                    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
-                  },
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
+                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
+                    },
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
 
+                        setState(() {
+                          _validation = AppLocalizations.of(context)!.valNum;
+                        });
+                        return '';
+                      }
+                      if (!_validateStateCode(value)) {
+                        setState(() {
+                          _validation = "Invalid Vehicle number format";
+                        });
+                        return '';
+                      }
                       setState(() {
-                        _validation = AppLocalizations.of(context)!.valNum;
+                        _validation = ''; // Clear error message when valid
                       });
-                      return '';
-                    }
-                    if (!_validateStateCode(value)) {
-                      setState(() {
-                        _validation = "Invalid Vehicle number format";
-                      });
-                      return '';
-                    }
-                    setState(() {
-                      _validation = ''; // Clear error message when valid
-                    });
-                    return null;
-                  },
-                  controller: widget.controller1,
-                  maxLength: 10,
-                  decoration: InputDecoration(
-                    counterText: '',
-                    filled: true,
-                    fillColor: Theme.of(context).scaffoldBackgroundColor,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                    enabledBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-                    ),
-                    focusedBorder: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(15),
-                      borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                      return null;
+                    },
+                    controller: widget.controller1,
+                    maxLength: 10,
+                    decoration: InputDecoration(
+                      counterText: '',
+                      filled: true,
+                      fillColor: Theme.of(context).scaffoldBackgroundColor,
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                      enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                      ),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                      ),
                     ),
                   ),
                 ),
-              ),
-              const SizedBox(width: 10),
+                const SizedBox(width: 10),
 
-            ],
+              ],
+            ),
           ),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
