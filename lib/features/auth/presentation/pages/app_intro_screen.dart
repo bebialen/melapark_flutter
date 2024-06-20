@@ -44,8 +44,8 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         globalBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
         allowImplicitScrolling: false,
         autoScrollDuration: 500000,
-        infiniteAutoScroll: false,
-        freeze: true,
+     //   infiniteAutoScroll: false,
+      //  freeze: true,
         pages: [
           PageViewModel(
             title: AppLocalizations.of(context)!.easyParking,
