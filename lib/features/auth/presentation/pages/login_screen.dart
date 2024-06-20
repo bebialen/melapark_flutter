@@ -94,6 +94,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(
+        context); //Adjusted fontsize according to the language
+
     return Scaffold(
       body: MultiBlocListener(
         listeners: [
@@ -177,9 +180,16 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           Text(
                             AppLocalizations.of(context)!.login,
-                            style: const TextStyle(
+                            style:  TextStyle(
                               color: booking_white,
-                              fontSize: 30.0,
+                              fontSize: currentLocale.languageCode == 'ta'
+                                  ? 28
+                                  : currentLocale.languageCode == 'ml'
+                                  ? 28.0
+                                  : currentLocale.languageCode == 'hi'
+                                  ? 28.0
+                                  : 29.0,
+
                               fontWeight: FontWeight.bold,
                             ),
                           ),
