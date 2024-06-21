@@ -132,6 +132,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
           if (getProfileDetail?.phone == null ||
               getProfileDetail?.phone == '') {
+
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
@@ -140,10 +141,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 action: SnackBarAction(
                   label: AppLocalizations.of(context)!.close,
                   onPressed: () {
-                    print('close for gods sake');
                     // Code to execute when the close button is pressed
-                    MyApp.scaffoldMessengerKey.currentState
-                        ?.hideCurrentSnackBar();
+                    MyApp.scaffoldMessengerKey.currentState?.hideCurrentSnackBar();
                   },
                 ),
               ),
@@ -198,7 +197,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               emailController.text = getProfileDetails?.email ?? '';
 
               phoneController.text = getProfileDetails?.phone ?? '';
-              // }
+
 
               return Padding(
                 padding: const EdgeInsets.all(20),

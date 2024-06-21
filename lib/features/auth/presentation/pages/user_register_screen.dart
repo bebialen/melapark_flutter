@@ -1,5 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/painting.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -97,25 +99,95 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
         },
         child: Stack(
           children: [
+
             Container(
-              height: MediaQuery.of(context).size.height * 0.6,
-              decoration: const BoxDecoration(
-                // image: DecorationImage(
-                //   image: AssetImage(AssetsConstants.homeBgm),
-                //   fit: BoxFit.fitHeight,
-                // ),
+              child: Stack(
+                children: [
+
+
+                  Opacity(opacity: 0.9,
+                    child: ClipPath(
+                      clipBehavior: Clip.hardEdge,
+                      clipper: WaveClipper(),
+                      child: Container(
+                        height: 280,
+                        color: Theme.of(context).indicatorColor,
+                      ),
+
+                    ),),
+                  Opacity(opacity: 0.7,
+                    child: ClipPath(
+                      clipper: WaveClipper(),
+                      child: Container(
+                        height: 310,
+                        color: Theme.of(context).primaryColorDark,
+                      ),
+
+                    ),),
+                  Opacity(opacity: 0.5,
+                    child: ClipPath(
+                      clipper: WaveClipper(),
+                      child: Container(
+                        height: 340,
+                        color: Theme.of(context).primaryColorDark,
+                      ),
+
+                    ),),
+
+                ],
               ),
             ),
+            // Container(
+            //   decoration: BoxDecoration(
+            //     borderRadius: BorderRadius.only(
+            //     bottomLeft: Radius.circular(50),
+            //     bottomRight: Radius.circular(50),
+            //   ),
+            //
+            //   ),
+            //   child: CustomPaint(
+            //     size: Size(double.infinity, 300),
+            //     painter: CurvedBackgroundPainter(
+            //         color1: Theme.of(context).indicatorColor,
+            //         color2: Theme.of(context).primaryColorDark,
+            //         color3: Colors.lightGreen
+            //     ),
+            //   ),
+            // ),
+            // Container(
+            //   height: MediaQuery.of(context).size.height * 0.6,
+            //
+            //
+            //   decoration: BoxDecoration(
+            //
+            //     gradient: LinearGradient(
+            //       stops: List.from(_elements),
+            //       colors: [Theme.of(context).primaryColorDark, Theme.of(context).indicatorColor],
+            //       begin: Alignment.topCenter,
+            //       end: Alignment.bottomCenter,
+            //     ),
+            //     borderRadius: BorderRadius.only(
+            //       bottomLeft: Radius.circular(50),
+            //       bottomRight: Radius.circular(50),
+            //     ),
+            //   ),
+            //
+            //
+            // ),
             SingleChildScrollView(
               child: Column(
                 children: [
-                  const SizedBox(height: 20.0),
+                  const SizedBox(height: 60.0),
                   Image.asset(
+
                     AssetsConstants.logo,
                     height: 75,
                     color: booking_white,
+
+
+
                   ),
-                  const SizedBox(height: 100.0),
+                  const SizedBox(height: 50.0),
                   Center(
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.6,
@@ -125,15 +197,21 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                           children: [
                             Card(
                               elevation: 20.0,
-                              shape: const RoundedRectangleBorder(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(20.0)),
+                              shadowColor: Theme.of(context).bottomAppBarTheme.shadowColor,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.all(Radius.circular(18)),
                               ),
                               child: Container(
+
+                                decoration: BoxDecoration(
+
+                                  borderRadius: BorderRadius.circular(18),
+                                  color: Theme.of(context).scaffoldBackgroundColor,
+                                ),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20.0),
-                                color:
-                                    Theme.of(context).scaffoldBackgroundColor,
+                                // color:
+                                //     Theme.of(context).scaffoldBackgroundColor,
                                 height: MediaQuery.of(context).size.height *
                                     0.55, // 60% of the screen height
                                 width: MediaQuery.of(context).size.width * 0.9,
@@ -390,3 +468,60 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
     );
   }
 }
+
+
+class WaveClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) {
+    var path = Path();
+
+    // Start from the bottom-left corner
+    path.lineTo(0, size.height);
+
+    // Create a quadratic Bezier curve for the parabola
+    var controlPoint = Offset(size.width / 2, size.height - 100); // Top of the parabola
+    var endPoint = Offset(size.width, size.height); // Bottom-right corner
+
+    path.quadraticBezierTo(controlPoint.dx, controlPoint.dy, endPoint.dx, endPoint.dy);
+
+    path.lineTo(size.width, 0); // Go to the top-right corner
+    path.close(); // Close the path to complete the shape
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(CustomClipper<Path> oldClipper) {
+    return false; // Return false because the clip does not need to be recalculated
+  }
+}
+
+
+// class WaveClipper extends CustomClipper<Path> {
+//   @override
+//   Path getClip(Size size) {
+//     var path = Path();
+//     path.lineTo(0, size.height); // Start from the bottom-left corner
+//     // First quadratic Bezier curve
+//     var firstStart = Offset(size.width / 5, size.height); // First control point
+//     var firstEnd = Offset(size.width / 2.25, size.height - 50.0); // First end point
+//     path.quadraticBezierTo(firstStart.dx, firstStart.dy, firstEnd.dx, firstEnd.dy);
+//
+//     // Second quadratic Bezier curve
+//     var secondStart = Offset(size.width - (size.width / 3.00), size.height - 105); // Second control point
+//     var secondEnd = Offset(size.width, size.height - 10); // Second end point
+//     path.quadraticBezierTo(secondStart.dx, secondStart.dy, secondEnd.dx, secondEnd.dy);
+//
+//     path.lineTo(size.width, 0); // Go to the top-right corner
+//     path.close(); // Close the path to complete the shape
+//
+//     return path;
+//   }
+//
+//   @override
+//   bool shouldReclip(CustomClipper<Path> oldClipper) {
+//     return false; // Return false because the clip does not need to be recalculated
+//   }
+// }
+
+

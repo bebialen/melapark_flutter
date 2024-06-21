@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -171,8 +172,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(AssetsConstants.logo,
-                            height: 100, color: green_light),
+                        Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
+                        // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
                       ],
                     ),
                     Padding(
