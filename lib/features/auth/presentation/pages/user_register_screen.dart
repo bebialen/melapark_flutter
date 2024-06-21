@@ -144,7 +144,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        const SizedBox(height: 30.0),
+                                        const SizedBox(height: 20.0),
                                         Text(
                                           AppLocalizations.of(context)!.hello,
                                           style: const TextStyle(
