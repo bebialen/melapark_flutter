@@ -141,10 +141,20 @@ class _LoginScreenState extends State<LoginScreen> {
           )
         ],
         child: Container(
-          decoration: const BoxDecoration(
+          decoration:  BoxDecoration(
+            color: Theme.of(context).primaryColorDark,
+
             image: DecorationImage(
+              colorFilter: ColorFilter.mode(
+                Colors.black.withOpacity(0.5), // Adjust the color and opacity as needed
+                BlendMode.srcATop,
+              ),
               image: AssetImage(AssetsConstants.homeBgm),
-              fit: BoxFit.fill,
+
+
+
+              // alignment: Alignment(0, -150),
+              fit: BoxFit.fitWidth,
             ),
           ),
           child: Column(
@@ -163,7 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 10),
+                      padding: const EdgeInsets.only(left: 15),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
