@@ -100,10 +100,10 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
             Container(
               height: MediaQuery.of(context).size.height * 0.6,
               decoration: const BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(AssetsConstants.homeBgm),
-                  fit: BoxFit.fitHeight,
-                ),
+                // image: DecorationImage(
+                //   image: AssetImage(AssetsConstants.homeBgm),
+                //   fit: BoxFit.fitHeight,
+                // ),
               ),
             ),
             SingleChildScrollView(
