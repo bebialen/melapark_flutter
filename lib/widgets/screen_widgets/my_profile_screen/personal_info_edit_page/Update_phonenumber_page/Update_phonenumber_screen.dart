@@ -86,6 +86,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           icon: Icon(Icons.arrow_back),
           onPressed: () {
             context.pop();
+            // FocusScope.of(context).unfocus();
+
           },
         ),
         actions: [
@@ -275,16 +277,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       : () {
                           if (_formKey.currentState!.validate()) {
                             String phoneNumber = _phoneController.text;
-                            // print('the text 2 is $phoneNumber');
-                            context
-                                .read<RemoteSendOtpBloc>()
-                                .add(OnChangePhone(phoneNumber));
-                            context
-                                .read<RemoteSendOtpBloc>()
-                                .add(SendOtpEvent());
+                            context.read<RemoteSendOtpBloc>().add(OnChangePhone(phoneNumber));
+                            context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
                             setState(() {
                               _isOtpVisible = true;
-                              // _isLoading = true;
                               _isSaveButtonVisible = true;
                             });
                           }

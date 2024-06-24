@@ -14,7 +14,6 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
-import '../widgets/shared_pref_helper.dart';
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({Key? key}) : super(key: key);
@@ -30,9 +29,7 @@ class _ProfilePageState extends State<ProfilePage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance?.addPostFrameCallback((_) {
-      context
-          .read<RemoteGetProfileDetailsBloc>()
-          .add(const getProfileDetails());
+      context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     });
   }
 

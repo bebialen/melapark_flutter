@@ -199,43 +199,45 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               phoneController.text = getProfileDetails?.phone ?? '';
 
 
-              return Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  children: [
-                    ChangeProfilePicture(
-                      image: getProfileDetails?.imageUrl ??
-                          'assets/images/user_propic.png',
-                      onImageChanged: (File imageFile, String image) {
-                        setState(() {
-                          pickedImageFile = imageFile;
-                          imageUrl = image;
-                        });
-                      },
-                    ),
-                    const SizedBox(height: 50),
-                    CircularTextField(
-                      controller: nameController,
-                      hintText: AppLocalizations.of(context)!.name,
-                      labelText: AppLocalizations.of(context)!.name,
-                      errorText: nameError,
-                    ),
-                    const SizedBox(height: 10),
-                    CircularTextField(
-                      controller: emailController,
-                      hintText: AppLocalizations.of(context)!.email,
-                      labelText: AppLocalizations.of(context)!.email,
-                      errorText: emailError,
-                    ),
-                    const SizedBox(height: 10),
-                    PhoneNumberTextField(
-                      controller: phoneController,
-                      labelText: AppLocalizations.of(context)!.phone,
-                      prefixText: '+91',
-                      errorText: phoneError,
-                    ),
-                    const SizedBox(height: 10),
-                  ],
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      ChangeProfilePicture(
+                        image: getProfileDetails?.imageUrl ??
+                            'assets/images/user_propic.png',
+                        onImageChanged: (File imageFile, String image) {
+                          setState(() {
+                            pickedImageFile = imageFile;
+                            imageUrl = image;
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 50),
+                      CircularTextField(
+                        controller: nameController,
+                        hintText: AppLocalizations.of(context)!.name,
+                        labelText: AppLocalizations.of(context)!.name,
+                        errorText: nameError,
+                      ),
+                      const SizedBox(height: 10),
+                      CircularTextField(
+                        controller: emailController,
+                        hintText: AppLocalizations.of(context)!.email,
+                        labelText: AppLocalizations.of(context)!.email,
+                        errorText: emailError,
+                      ),
+                      const SizedBox(height: 10),
+                      PhoneNumberTextField(
+                        controller: phoneController,
+                        labelText: AppLocalizations.of(context)!.phone,
+                        prefixText: '+91',
+                        errorText: phoneError,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                  ),
                 ),
               );
             } else if (state is RemoteGetProfileDetailsError) {
