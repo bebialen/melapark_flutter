@@ -206,7 +206,7 @@ abstract class BookingsService {
   Future<HttpResponse<BookingExtendConfirmApiResponse>> bookingExtendConfirm(
       {@Field("token") String? token,
       @Field("bookingid") String? bookingid,
-      @Field("razorpayid") String? razorpayid,
+      @Field("payid") String? razorpayid,
       @Field("paymentid") int? paymentid,
       @Field('duration') String? duration,
       @Field('paytype') String? paytype});
