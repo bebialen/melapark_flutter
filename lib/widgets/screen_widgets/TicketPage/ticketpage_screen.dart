@@ -57,6 +57,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
             onPressed: () {
               if (shouldAllowPop() == false) {
+                print('Pop operation is allowed.');
                 while (context.canPop()) {
                   context.pop();
                 }
@@ -73,11 +74,13 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           canPop: shouldAllowPop(),
           onPopInvoked: (bool didPop) async {
             if (didPop) {
+              print('PopScope operation is allowed.');
               return;
             }
             while (context.canPop()) {
               context.pop();
             }
+            print('PopScope operation not allowed.');
             context.pushReplacementNamed(RouterPath.home,
                 extra: {"initialScreenIndex": 1});
           },
@@ -141,6 +144,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
             : null;
 
     return TicketLayoutWidget(
+      cancellation: bookingDetail!.cancellation ?? '',
+      pnumber: bookingDetail!.pnumber ?? '',
       isActive: bookingDetail!.isActive ?? 0,
       cancel: bookingDetail.cancel ?? 0,
       cancelFee: bookingDetail.cancelFee ?? 0,
