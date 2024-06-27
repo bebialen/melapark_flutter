@@ -784,7 +784,7 @@ class _BookingsService implements BookingsService {
     final _data = {
       'token': token,
       'bookingid': bookingid,
-      'razorpayid': razorpayid,
+      'payid': razorpayid,
       'paymentid': paymentid,
       'duration': duration,
       'paytype': paytype,

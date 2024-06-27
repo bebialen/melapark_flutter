@@ -96,8 +96,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   }
 
   void cancelBooking() {
-    context.read<BookingCancelBloc>().add(PostBookingCancel(widget.bookingId!, paymentid.toString()!, paymentType.toString()));
-    bookingExtendStartedDialog(AppLocalizations.of(context)!.bookingCancel);
+    //context.read<BookingCancelBloc>().add(PostBookingCancel(widget.bookingId!, paymentid.toString()!, paymentType.toString()));
+    bookingCancelDialog(AppLocalizations.of(context)!.bookingCancel);
   }
 
   @override
@@ -872,6 +872,69 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                   ],
                 ),
               ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void bookingCancelDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        Future.delayed(Duration(seconds: 1), () {
+          Navigator.of(context).pop(); // Close the dialog
+        });
+        return Dialog(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            padding: EdgeInsets.zero,
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedBuilder(
+                        animation: _controller,
+                        builder: (BuildContext context, Widget? child) {
+                          return RotationTransition(
+                            turns: _controller,
+                            child: const Icon(
+                              Icons.refresh, // Icon you want to display
+                              color: booking_green, // Color of the icon
+                              size: 24, // Size of the icon
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        message,
+                        style: TextStyle(color: booking_grey500),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                  // Add some space between the icon and text
+                ],
+              ),
             ),
           ),
         );

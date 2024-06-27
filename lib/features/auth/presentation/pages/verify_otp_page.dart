@@ -21,17 +21,23 @@ class VerifyOtpPage extends StatefulWidget {
   _VerifyOtpPageState createState() => _VerifyOtpPageState();
 }
 
-class _VerifyOtpPageState extends State<VerifyOtpPage> {
+class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProviderStateMixin {
   final TextEditingController _otpController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String otp = '';
   int _remainingTime = 60;
   late Timer _timer;
+  late AnimationController _controller;
+
 
   @override
   void initState() {
     super.initState();
     _startTimer();
+    _controller = AnimationController(
+      duration: const Duration(seconds: 1), // Duration for one rotation
+      vsync: this, // This is typically the State object
+    )..repeat();
   }
 
   void _startTimer() {
@@ -50,7 +56,71 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
   void dispose() {
     _timer.cancel();
     _otpController.dispose();
+    _controller.dispose();
     super.dispose();
+  }
+
+  void successDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        Future.delayed(Duration(milliseconds: 500), () {
+          Navigator.of(context).pop(); // Close the dialog
+        });
+        return Dialog(
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            padding: EdgeInsets.zero,
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedBuilder(
+                        animation: _controller,
+                        builder: (BuildContext context, Widget? child) {
+                          return RotationTransition(
+                            turns: _controller,
+                            child: const Icon(
+                              Icons.refresh, // Icon you want to display
+                              color: booking_green, // Color of the icon
+                              size: 24, // Size of the icon
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(width: 12),
+                  Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        message,
+                        style: TextStyle(color: booking_grey500),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  )
+                  // Add some space between the icon and text
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   @override
@@ -196,6 +266,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> {
                             : GestureDetector(
                                 onTap: () {
                                   // Add your resend OTP logic here
+                                  successDialog(AppLocalizations.of(context)!.tokenResend);
                                   context.read<AuthenticationBloc>().add(
                                         LoginEvent(widget.extraData?['phone']),
                                       );

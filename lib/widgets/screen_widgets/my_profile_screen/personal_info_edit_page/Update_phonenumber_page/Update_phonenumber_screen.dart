@@ -18,7 +18,6 @@ import '../../../../../core/constants/asset_constants.dart';
 import '../../../../custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
 class UpdatePhoneNumberScreen extends StatefulWidget {
   final UserProfile? userProfile;
   final String phone;
@@ -41,7 +40,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
   bool _isOtpLoading = false; //loading otp state for send otp
   bool _isUpdatePhoneNumberLoading = false;
   Color _buttonColor = Colors.grey; // Default to grey
-  bool _isBuildContentVisible = false;
+
+  bool _isBuildContentVisible = true;
 
 
 
@@ -52,7 +52,8 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
     _otpController = TextEditingController();
     _phoneController.text = widget.phone;
     _phoneController.addListener(_checkIfPhoneChanged);
-    // _phoneController.text==widget.phone ?_isBuildContentVisible = false:null;
+
+    _phoneController.text==widget.phone ?_isBuildContentVisible = false:null;
   }
 
   void _checkIfPhoneChanged() {
@@ -185,6 +186,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                                     .add(UpdatePhoneNumberEvent());
                                 context.read<RemoteSendOtpBloc>()
                                     .add(SendOtpEvent());
+
                                 Navigator.of(context).pop();
                                 _phoneController.clear();
                               },
@@ -198,6 +200,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 
                 } else if (state is RemoteSendOtpLoading) {
 
+                  // setState(() {
+                  //   _isOtpVisible = true;
+                  //
+                  // });
                 }
               }
             },
@@ -288,7 +294,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       LengthLimitingTextInputFormatter(10),
                     ],
                     validator: (value) {
-                      print('_____the controller value is $value');
+
 
                       if (value == null || value.isEmpty) {
                         return 'Please enter your phone number';
@@ -308,9 +314,9 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   text: AppLocalizations.of(context)!.send_Otp,
                   onPressed: _buttonColor == Colors.grey
                       ? null
-                      : (){
-                    if (_formKey.currentState!.validate()) {
 
+                      : () async {
+                    if (_formKey.currentState!.validate()) {
                       String phoneNumber = _phoneController.text;
                       print('the text 2 is $phoneNumber');
                       context.read<RemoteSendOtpBloc>().add(
@@ -318,9 +324,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       context.read<RemoteSendOtpBloc>().add(SendOtpEvent());
 
                       setState(() {
-                        _isBuildContentVisible = true;
-                        _isSaveButtonVisible = true;
-
+                        _isOtpVisible = true;
                       });
                     }
                   },
@@ -329,40 +333,30 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                 ),
                 SizedBox(height: 16.0),
 
-                // BlocBuilder<RemoteSendOtpBloc, RemoteSendOtpState>(
-                //   builder: (context, state) {
-                //     if(state is RemoteSendOtpDone){
-                //       if(state.sendOtpResponse?.logCodes[0].logCode == 2090){
-                //         _isBuildContentVisible = true;
-                //         _isSaveButtonVisible = true;
-                //
-                //
-                //       }
-                //
-                //       else{
-                //         _isBuildContentVisible = false;
-                //         _isSaveButtonVisible = false;
-                //
-                //
-                //       }
-                //
-                //
-                //     }
-                //     if(state is RemoteSendOtpLoading){
-                //       // _isBuildContentVisible = true;
-                //       return CircularProgressIndicator();
-                //     }
-                //     if(state is RemoteSendOtpError){
-                //       return Container();
-                //     }
-                //
-                //
-                //     return Container();
-                //
-                //
-                //
-                //   },
-                // ),
+
+                BlocBuilder<RemoteSendOtpBloc, RemoteSendOtpState>(
+                  builder: (context, state) {
+                    if(state is RemoteSendOtpDone){
+                      if(state.sendOtpResponse?.logCodes[0].logCode == 2092){
+                        _isBuildContentVisible = false;
+                        _isSaveButtonVisible = false;
+
+                      }
+                      else{
+                        _isBuildContentVisible = true;
+                        _isSaveButtonVisible = true;
+
+                      }
+
+
+                    }
+
+                    return Container();
+
+
+
+                  },
+                ),
 
                 Visibility(
                   visible: _isBuildContentVisible,
@@ -379,7 +373,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
     );
   }
 
-  Widget  buildContent() {
+  Widget buildContent() {
 
 
     return Padding(
@@ -404,7 +398,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w500,
-                      color: Theme.of(context).hintColor,
+
+                      color: Theme
+                          .of(context)
+                          .hintColor,
                     ),
                   )
                 ],
@@ -427,8 +424,11 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 
 
                     validator: (value) {
+
+                      print('########the otp value is ${_otpController.text}');
                       final states = context.read<RemoteUpdatePhoneNumberBloc>().state;
-                      if (states.updatePhoneNumberResponse?.logCodes[0].logCode == 3002) {
+                      // BlocProvider.of<RemoteUpdatePhoneNumberBloc>(context, listen: false);
+                      if (states is RemoteUpdatePhoneNumberValidation) {
                         return AppLocalizations.of(context)!.inOtp;
                       }
 
@@ -486,7 +486,3 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 }
 
 
-// Future<void> onComplete(){
-//
-//   setState
-// }

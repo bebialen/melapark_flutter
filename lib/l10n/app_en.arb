@@ -234,5 +234,7 @@
   "userDoesntExist": "This number is not registered",
   "accountExists": "Account with this phone number already exists",
   "licenseNum": "KL01AN3400",
-  "forExample": "For Example"
+  "forExample": "For Example",
+  "tokenResend":"Token resend success",
+  "callSupport":"Select a number to call support"
 }

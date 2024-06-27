@@ -19,9 +19,13 @@ import '../../../../core/constants/text_constants.dart';
 class UserRegistrationScreen extends StatefulWidget {
   const UserRegistrationScreen({super.key});
 
+
+
+
   @override
   State<UserRegistrationScreen> createState() => _UserRegistrationScreenState();
 }
+
 
 class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final TextEditingController _phonecontroller = TextEditingController();
@@ -30,6 +34,17 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isFocused = false;
   String phoneNumber = '', email = '', fullName = '';
+  final RegExp emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+(com|in)$');
+
+  String? _validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter an email address.';
+    }
+    if (!emailRegex.hasMatch(value)) {
+      return 'Please enter a valid email address with .com or .in domain.';
+    }
+    return null;
+  }
 
   void showPhoneExistDialog(BuildContext context) {
     showDialog(
@@ -383,11 +398,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           },
                                           onChanged: (value) {
                                             setState(() {
-                                              email =
-                                                  value; // Storing the entered phone number
+                                              email = value; // Storing the entered phone number
                                               _isFocused = value.isNotEmpty;
                                             });
                                           },
+                                            validator: _validateEmail,
                                         ),
                                         const SizedBox(height: 15.0),
                                         TextFormField(
