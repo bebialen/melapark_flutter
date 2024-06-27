@@ -283,12 +283,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         builder: (context, state) {
           return BookingPage(
               parkingSpaceId: state.uri.queryParameters['parkingSpaceId'] ?? "",
-              parkingSpaceName:
-              state.uri.queryParameters['parkingSpaceName'] ?? "",
-              vehicleType: state.uri.queryParameters['vehicleType'] != null
-                  ? List<String>.from(
-                  state.uri.queryParametersAll['vehicleType']!)
-                  : []);
+              parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "",
+              vehicleType: state.uri.queryParameters['vehicleType'] != null ? List<String>.from(state.uri.queryParametersAll['vehicleType']!) : [],
+              cancellation: state.uri.queryParameters['cancellation'] ?? "");
         },
       ),
       GoRoute(
@@ -324,9 +321,10 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         path: RouterPath.bookingExtendPage,
         builder: (context, state) {
           return BookingExtendPage(
-              bookingId: state.uri.queryParameters['bookingId'] ?? "",
-              parkingSpaceName:
-              state.uri.queryParameters['parkingSpaceName'] ?? "");
+              bookingId: state.uri.queryParameters['bookingId'] ?? "", parkingSpaceName:
+              state.uri.queryParameters['parkingSpaceName'] ?? "",
+              cancellation: state.uri.queryParameters['cancellation'] ?? "");
+
         },
       ),
     ],

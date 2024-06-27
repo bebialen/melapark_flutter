@@ -825,7 +825,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       context.pushReplacementNamed(RouterPath.bookingExtendPage,
           queryParameters: {
             "bookingId": widget.bookingId,
-            "parkingSpaceName": widget.parkinglotName
+            "parkingSpaceName": widget.parkinglotName,
+            "cancellation":widget.cancellation
           });
     }
   }
@@ -894,6 +895,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
+          backgroundColor: Theme.of(context).cardTheme.color,
           title: Text(AppLocalizations.of(context)!.callSupport),
           content: Wrap(
             spacing: 8.0,
@@ -903,6 +905,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                 label: Text(phoneNumber.trim(),
                 style: TextStyle(color: Colors.white)), // Text color),
                 backgroundColor: Colors.green,
+                side: BorderSide(color: Colors.green),
                 onPressed: () {
                   Navigator.of(context).pop(); // Close the dialog
                   launchPhoneDialer(phoneNumber.trim());
@@ -912,7 +915,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
           ),
           actions: <Widget>[
             TextButton(
-              child: Text('Close'),
+              child: Text('Close',style: TextStyle(color: Colors.green)),
               onPressed: () {
                 Navigator.of(context).pop();
               },

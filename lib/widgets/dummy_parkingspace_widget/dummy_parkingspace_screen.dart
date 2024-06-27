@@ -151,22 +151,15 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       setState(() {
                                         _isButtonDisabled = false;
                                       });
+                                      print('cancellation---${state.getParkingsListApiResponse?.organization.cancellation}');
                                       context.pushNamed(
                                         RouterPath.bookingPage,
                                         extra: widget.organization,
                                         queryParameters: {
-                                          "parkingSpaceId": state
-                                              .getParkingsListApiResponse
-                                              ?.parkingSpaces[_selectedIndex]
-                                              .parkingSpaceId,
-                                          "parkingSpaceName": state
-                                              .getParkingsListApiResponse
-                                              ?.parkingSpaces[_selectedIndex]
-                                              .parkingSpaceName,
-                                          "vehicleType": state
-                                              .getParkingsListApiResponse
-                                              ?.parkingSpaces[_selectedIndex]
-                                              .vehicleType,
+                                          "parkingSpaceId": state.getParkingsListApiResponse?.parkingSpaces[_selectedIndex].parkingSpaceId,
+                                          "parkingSpaceName": state.getParkingsListApiResponse?.parkingSpaces[_selectedIndex].parkingSpaceName,
+                                          "vehicleType": state.getParkingsListApiResponse?.parkingSpaces[_selectedIndex].vehicleType,
+                                          "cancellation": state.getParkingsListApiResponse?.organization.cancellation,
                                         },
                                       );
                                     } else {

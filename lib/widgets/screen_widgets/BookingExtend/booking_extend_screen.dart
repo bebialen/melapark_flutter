@@ -48,9 +48,11 @@ enum PaymentType {
 class BookingExtendPage extends StatefulWidget {
   final String bookingId;
   final String parkingSpaceName;
+  final String cancellation;
 
   BookingExtendPage(
-      {Key? key, required this.bookingId, required this.parkingSpaceName})
+      {Key? key, required this.bookingId, required this.parkingSpaceName,
+        required this.cancellation})
       : super(key: key) {}
 
   @override
@@ -77,6 +79,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   late AnimationController _controller;
   late ScaffoldMessengerState _scaffoldMessengerState;
   late Timer _timer;
+  late String cancellation;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -406,6 +409,30 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 ],
                               ),
                             ),
+                      Visibility(
+                        visible: widget.cancellation != '1',
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 23),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Icon(Icons.info_outline,color: Theme.of(context).primaryColor,size: Checkbox.width,), SizedBox(width: 14,),
+                              Text(AppLocalizations.of(context)!.noCancellation,style: TextStyle(
+                                // color: Theme.of(context).cardColor,
+                                  fontSize: currentLocale.languageCode == 'ta'
+                                      ? 12
+                                      : currentLocale.languageCode == 'ml'
+                                      ? 12
+                                      : currentLocale.languageCode == 'hi'
+                                      ? 12
+                                      : 12.0,
+                                  fontWeight: FontWeight.w500,
+                                  color: Theme.of(context).primaryColor),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                     ],
                   ),
                 ),
