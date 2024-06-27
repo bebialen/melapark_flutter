@@ -4,11 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../../core/constants/text_constants.dart';
-
-
-
 
 class VehicleNumberTextField extends StatefulWidget {
   final TextEditingController controller1;
@@ -27,36 +23,22 @@ class VehicleNumberTextField extends StatefulWidget {
 }
 
 class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
-
-
-  String _validation = '';
-  String valueNum = '';
-
-
   @override
   Widget build(BuildContext context) {
     final vehNum = AppLocalizations.of(context)!.vehNum;
     final forExample = AppLocalizations.of(context)!.forExample;
-    final screenWidth = MediaQuery.of(context).size.width;
-
-
-
-    print('================the value of number is  ${valueNum} ===========');
     return Container(
 
       child: Column(
         children: [
           Container(
             padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
-            // decoration: BoxDecoration(color: Colors.green),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
 
                 Container(
                   child: Text.rich(
-
-
                     TextSpan(
                       text: '$vehNum ',
                       style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
@@ -85,42 +67,27 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
           Container(
 
             child: Row(
-              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
                   flex: 2,
                   child: TextFormField(
                     textCapitalization: TextCapitalization.characters,
-                    inputFormatters: [
 
-
-                    ],
 
                     onChanged: (val) {
-                      if (val.length == 4) {
-                        if (_validateStateCode(val)) {
-                          // FocusScope.of(context).nextFocus();
-                        }
-                      }
                       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
                     },
                     validator: (value) {
                       if (value == null || value.isEmpty) {
 
-                        setState(() {
-                          _validation = AppLocalizations.of(context)!.valNum;
-                        });
-                        return '';
+
+                        return AppLocalizations.of(context)!.valNum;
                       }
                       if (!_validateStateCode(value)) {
-                        setState(() {
-                          _validation = "Invalid Vehicle number format";
-                        });
-                        return '';
+                        //
+                        return 'Invalid Vehicle number format';
                       }
-                      setState(() {
-                        _validation = ''; // Clear error message when valid
-                      });
+
                       return null;
                     },
                     controller: widget.controller1,
@@ -150,16 +117,16 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
               ],
             ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _validation,
-                style: TextStyle(color: Colors.red, fontSize: 10),
-              ),
-            ],
-          ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.start,
+          //   crossAxisAlignment: CrossAxisAlignment.start,
+          //   children: [
+          //     Text(
+          //       _validation,
+          //       style: TextStyle(color: Colors.red, fontSize: 10),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );
@@ -171,27 +138,3 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
   }}
 
 
-class VehicleNumberInputFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    String text = newValue.text.toUpperCase();
-
-    // Remove existing dashes to avoid confusion while formatting
-    text = text.replaceAll('-', '');
-
-    StringBuffer buffer = StringBuffer();
-    for (int i = 0; i < text.length; i++) {
-      if (i == 2 || i == 4 || i == 6) {
-        buffer.write('-');
-      }
-      buffer.write(text[i]);
-    }
-
-    String formatted = buffer.toString();
-
-    return newValue.copyWith(
-      text: formatted,
-      selection: TextSelection.collapsed(offset: formatted.length),
-    );
-  }
-}
