@@ -14,7 +14,10 @@ abstract class RemoteSendOtpState extends Equatable {
   @override
   List<Object?> get props => [sendOtpResponse, error];
 }
+class SendOtpInitialState extends RemoteSendOtpState{
+  const SendOtpInitialState();
 
+}
 class RemoteSendOtpLoading extends RemoteSendOtpState {
   const RemoteSendOtpLoading();
 }
