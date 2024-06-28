@@ -237,5 +237,6 @@
   "forExample": "For Example",
   "otpResend":"otp resend success",
   "callSupport":"Select a number to call support",
-  "noCancellation":"Cancellation not available"
+  "noCancellation":"Cancellation not available",
+  "cancelCharges":"(Cancellation charges applied : Rs"
 }

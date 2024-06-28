@@ -145,8 +145,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
   bool _performExtendTimeCalculation() {
     if (combineDateTime(
-        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) ||
-        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))) {
+        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now().toUtc().toLocal()) ||
+        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal()))) {
       return false;
     }
     return true;
@@ -154,15 +154,15 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
   bool _performTimeCalculation() {
     if (combineDateTime(
-        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) ||
-        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))) {
+        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now().toUtc().toLocal()) ||
+        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal()))) {
       return true;
     }
     return false;
   }
 
   DateTime stringToDateTime(String dateString) {
-    int currentYear = DateTime.now().year;
+    int currentYear = DateTime.now().toUtc().toLocal().year;
     dateString = "$dateString, $currentYear";
     DateFormat format = DateFormat("MMM d, hh:mm a, y");
     DateTime dateTime = format.parse(dateString);
@@ -794,7 +794,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
   void refundRequested(BuildContext context) {
     String charges = '0';
-    DateTime now = DateTime.now();
+    DateTime now = DateTime.now().toUtc().toLocal();
   //  String cancelTime = DateFormat('dd-MM-yyyy h:mm a').format(now);
   //  print(cancelTime);
     print('canceltime----${widget.cancelTime.toString()}');
@@ -851,10 +851,21 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    '${AppLocalizations.of(context)!.confirmam} ${widget.amount}${AppLocalizations.of(context)!.confirmEnd}',
-                    style: TextStyle(color: booking_grey500, fontSize: 13),
-                    textAlign: TextAlign.center,
+                  Visibility(
+                    visible: widget.isExtended == 0,
+                    child: Text(
+                      '${AppLocalizations.of(context)!.confirmam} ${widget.amount-(widget.cancelFee ?? 0)}${AppLocalizations.of(context)!.confirmEnd} ${AppLocalizations.of(context)!.cancelCharges} ${widget.cancelFee ?? '0'} ${')'}',
+                      style: TextStyle(color: booking_grey500, fontSize: 13),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                  Visibility(
+                    visible: widget.isExtended == 1,
+                    child: Text(
+                      '${AppLocalizations.of(context)!.confirmam} ${widget.amount+widget.extendedAmount-(widget.cancelFee ?? 0)}${AppLocalizations.of(context)!.confirmEnd} ${AppLocalizations.of(context)!.cancelCharges} ${widget.cancelFee ?? '0'} ${')'}',
+                      style: TextStyle(color: booking_grey500, fontSize: 13),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,

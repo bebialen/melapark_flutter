@@ -68,8 +68,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   int selectedIndex = 1;
   bool isExtend = true;
   Vehicle? _selectedVehicle;
-  DateTime? _selectedTime = DateTime.now();
-  DateTime? _selectedDate = DateTime.now();
+  DateTime? _selectedTime = DateTime.now().toUtc().toLocal();
+  DateTime? _selectedDate = DateTime.now().toUtc().toLocal();
   String? selectedUnitPrice;
   String? _selectedUnitEnd;
   String? _unitType;
@@ -348,7 +348,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       ),
 
                       combineDateTime(_selectedDate, _selectedTime)!
-                              .isBefore(DateTime.now())
+                              .isBefore(DateTime.now().toUtc().toLocal())
                           ? Text(AppLocalizations.of(context)!.bookingDenied)
                           : Padding(
                               padding: const EdgeInsets.only(left: 7.5),
@@ -444,7 +444,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
         }),
         bottomNavigationBar: Visibility(
           visible: !combineDateTime(_selectedDate, _selectedTime)!
-              .isBefore(DateTime.now()),
+              .isBefore(DateTime.now().toUtc().toLocal()),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
             isDisabled: _isButtonDisabled,
@@ -667,7 +667,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                                 style: TextStyle(
                                   color: booking_green,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w300,
+                                  fontWeight: FontWeight.w500,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -709,7 +709,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                             style: TextStyle(
                               color: booking_green,
                               fontSize: 16,
-                              fontWeight: FontWeight.w300,
+                              fontWeight: FontWeight.w500,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -759,9 +759,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     return TimeAndDurationWidget(
       status: index == 0 ? 'booknow' : 'booklater',
       showDurationView: combineDateTime(_selectedDate, _selectedTime)!
-              .isAfter(DateTime.now()) ||
+              .isAfter(DateTime.now().toUtc().toLocal()) ||
           combineDateTime(_selectedDate, _selectedTime)!.isAtSameMomentAs(
-              getNearestFutureMultipleOfFifteen(DateTime.now())),
+              getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal())),
       onDurationChanged: onDurationChanged,
       onDateChanged: (selectedDate) {
         setState(() {
