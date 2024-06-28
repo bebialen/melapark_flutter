@@ -1,0 +1,19 @@
+{
+  "hi": [
+    "pnVal",
+    "imageUploadFailed",
+    "updatePnnum"
+  ],
+
+  "ml": [
+    "pnVal",
+    "imageUploadFailed",
+    "updatePnnum"
+  ],
+
+  "ta": [
+    "pnVal",
+    "imageUploadFailed",
+    "updatePnnum"
+  ]
+}

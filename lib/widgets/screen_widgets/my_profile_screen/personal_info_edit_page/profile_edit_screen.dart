@@ -126,7 +126,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-// <<<<<<< HEAD
     return BlocListener<RemoteGetProfileDetailsBloc,
         RemoteGetProfileDetailsState>(
       listener: (_context, state) {
@@ -136,7 +135,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
               getProfileDetail?.phone == '') {
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
-                content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
+                content: Text(AppLocalizations.of(context)!.updatePnnum),
 
                 duration: Duration(seconds: 3), // Adjust duration as needed
                 action: SnackBarAction(
