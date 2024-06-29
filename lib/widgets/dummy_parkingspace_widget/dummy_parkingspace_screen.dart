@@ -35,6 +35,8 @@ class DummyParkingspaceScreen extends StatefulWidget {
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
   bool _isButtonDisabled = false;
+  int _currentImageIndex = 0; // Add this line
+
 
   double interpolate(double input, double inputStart, double inputEnd, double outputStart, double outputEnd) {
     if (input <= inputStart) {
@@ -69,9 +71,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   .getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
 
               final vasList = valueServices.split(',');
-              print("the valueservices is ${valueServices}");
-              print("the vasList is ${vasList} and parking space name is ${parking.parkingSpaceName}");
-
               return Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).bottomAppBarTheme.color,
@@ -290,7 +289,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                       var top = constraints.biggest.height;
                       if(maxHeight == 0) {
                         maxHeight = top;
-                        print("the maxheight is ${maxHeight}");
                       }
                       return FlexibleSpaceBar(
                         centerTitle: false,
@@ -298,17 +296,21 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         titlePadding: EdgeInsets.only(
                           bottom: 0,
                           left:20,
-
-
-
                         ),
                         title: LayoutBuilder(
                             builder: (BuildContext context, BoxConstraints constraints) {
                               var collapsedHeight = kToolbarHeight + MediaQuery.of(context).padding.top;
 
+                              var imgUrl = state.getParkingsListApiResponse?.parkingSpaces[_selectedIndex].imageUrl;
 
                               double xOffset = interpolate(top, collapsedHeight, maxHeight, 24, 0);
-                              print(xOffset);
+                              bool showDotsIndicator = true;
+                              //dots indicator
+                               if(top <= collapsedHeight/0.7){
+                                 showDotsIndicator = false;
+                               }else{
+                                 showDotsIndicator = true;
+                               }
                               return Container(
                                 padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
                                 // decoration: BoxDecoration(color: Colors.grey),
@@ -318,6 +320,13 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
 
+                                    AnimatedOpacity(
+                                      opacity: showDotsIndicator ? 1.0 : 0.0,
+                                      duration: Duration(milliseconds: 700), // Adjust duration as needed
+                                      child: Center(
+                                        child: DotsIndicatorWidget(imgUrl!, _currentImageIndex),
+                                      ),
+                                    ),
                                     Transform.translate(
                                       offset: Offset(xOffset, 0),
                                       child: Text(widget.organization!.orgname,
@@ -336,6 +345,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       // decoration: BoxDecoration(color:Colors.blue),
                                       child: Row(
                                         children: [
+
                                           Container(
                                             padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
                                             width:15,
@@ -412,7 +422,9 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             latitude:
                             parkingSpaces[_selectedIndex].latitude ?? 0.0,
                             longitude:
-                            parkingSpaces[_selectedIndex].longitude ?? 0.0,
+                            parkingSpaces[_selectedIndex].longitude ?? 0.0, onPageChanged: (index) {  setState(() {
+                            _currentImageIndex = index;
+                          });},
                           ),
                         ),
                       );
@@ -665,12 +677,14 @@ class CarousalWidget extends StatelessWidget {
   final List<String> imageUrls;
   final double latitude;
   final double longitude;
+  final ValueChanged<int> onPageChanged;
 
   const CarousalWidget({
     Key? key,
     required this.imageUrls,
     required this.latitude,
     required this.longitude,
+    required this.onPageChanged,
   }) : super(key: key);
 
   @override
@@ -690,35 +704,16 @@ class CarousalWidget extends StatelessWidget {
               errorWidget: (context, url, error) => Icon(Icons.error),
             ),
 
-            Container(
-                padding: const EdgeInsets.fromLTRB(0, 80, 0, 0),
-                child: Center(
-                  child: DotsIndicator(
-                    dotsCount: imageUrls.length,
-                    position: index.toDouble(),
-                    decorator: DotsDecorator(
-                      activeColor: Theme.of(context).scaffoldBackgroundColor,
-                      activeShape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                        side: BorderSide(color: Colors.black, width: 1.0),
-                      ),
-                      color: Colors.grey, // Inactive dot color
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                        side: BorderSide(color: Colors.black, width: 1.0),
-                      ),
-                    ),
-                  ),
-                )
 
-            ),
           ],
         );
       },
       carouselController: carouselController,
       options: CarouselOptions(
+        onPageChanged: (index, reason) {
+          onPageChanged(index); // Add this line
+        },
         viewportFraction: 1,
-        onPageChanged: (index, reason) {},
         enableInfiniteScroll: false,
         autoPlayInterval: const Duration(seconds: 10),
         autoPlay: true,
@@ -727,6 +722,42 @@ class CarousalWidget extends StatelessWidget {
         enlargeCenterPage: false,
         scrollPhysics: const PageScrollPhysics(),
         pageSnapping: false,
+      ),
+    );
+  }
+}
+
+
+class DotsIndicatorWidget extends StatelessWidget {
+  final List<String> imageUrls;
+  final int index;
+
+  DotsIndicatorWidget(this.imageUrls, this.index);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      // padding: const EdgeInsets.fromLTRB(0, 80, 0, 0),
+      child: DotsIndicator(
+
+        dotsCount:  imageUrls.length > 0 ? imageUrls.length : 1,
+        position: index < imageUrls.length ? index.toDouble() : 0.0,
+        // Update this line
+        decorator: DotsDecorator(
+          activeSize: Size.fromRadius(3),
+          activeColor: Theme.of(context).scaffoldBackgroundColor,
+          activeShape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            side: BorderSide(color: Colors.black, width: 0.5),
+          ),
+          color: Colors.grey,
+          size: const Size.square(6),// Inactive dot color
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(5.0),
+            side: BorderSide(color: Colors.black, width: 0.5),
+          ),
+
+        ),
       ),
     );
   }

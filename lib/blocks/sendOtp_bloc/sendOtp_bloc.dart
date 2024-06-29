@@ -2,10 +2,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_event.dart';
 import 'package:winpark/blocks/sendOtp_bloc/sendOtp_state.dart';
 import 'package:winpark/core/resources/data_state.dart';
+import 'package:winpark/models/post/sendOtp_model.dart';
+import 'package:winpark/repository/sendOtp_repository.dart';
 import '../../usecases/sendOtp_usecase.dart';
 
-class RemoteSendOtpBloc
-    extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
+
+
+
+
+
+class RemoteSendOtpBloc extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
   String? phone;
 
   final SendOtpUsecase _sendOtpUsecase;
@@ -21,7 +27,8 @@ class RemoteSendOtpBloc
     phone = event.phone;
   }
 
-   void onSendOtp(SendOtpEvent event,
+
+     void onSendOtp(SendOtpEvent event,
       Emitter<RemoteSendOtpState> emit) async {
 
     final dataState = await _sendOtpUsecase.sendOtp(phone);

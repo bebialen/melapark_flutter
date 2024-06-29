@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
@@ -126,7 +125,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-// <<<<<<< HEAD
     return BlocListener<RemoteGetProfileDetailsBloc,
         RemoteGetProfileDetailsState>(
       listener: (_context, state) {
@@ -134,6 +132,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
           if (getProfileDetail?.phone == null ||
               getProfileDetail?.phone == '') {
+
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePhoneNumber),
@@ -142,10 +141,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                 action: SnackBarAction(
                   label: AppLocalizations.of(context)!.close,
                   onPressed: () {
-                    print('close for gods sake');
                     // Code to execute when the close button is pressed
-                    MyApp.scaffoldMessengerKey.currentState
-                        ?.hideCurrentSnackBar();
+                    MyApp.scaffoldMessengerKey.currentState?.hideCurrentSnackBar();
                   },
                 ),
               ),
@@ -167,9 +164,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              context
-                  .read<RemoteGetProfileDetailsBloc>()
-                  .add(const getProfileDetails());
+              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               GoRouter.of(context).pop();
             },
             color: Theme.of(context).splashColor,
@@ -187,28 +182,25 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             ),
           ],
         ),
-        body: SingleChildScrollView(
-          child: BlocBuilder<RemoteGetProfileDetailsBloc,
-              RemoteGetProfileDetailsState>(
-            builder: (context, state) {
-              // context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
-              if (state is RemoteGetProfileDetailsLoading) {
-                return CircularProgressIndicator();
-              } else if (state is RemoteGetProfileDetailsDone) {
-                final getProfileDetails =
-                    state.getProfileDetails?.userProfiles[0];
+        body: BlocBuilder<RemoteGetProfileDetailsBloc,
+            RemoteGetProfileDetailsState>(
+          builder: (context, state) {
+            if (state is RemoteGetProfileDetailsLoading) {
+              return  Center(
 
-                // if (nameController.text.isEmpty) {
-                nameController.text = getProfileDetails?.fullName ?? '';
-                // }
-                // if (emailController.text.isEmpty) {
-                emailController.text = getProfileDetails?.email ?? '';
-                // }
-                // if (phoneController.text.isEmpty) {
-                phoneController.text = getProfileDetails?.phone ?? '';
-                // }
+                child: CircularProgressIndicator()
+              );
+            } else if (state is RemoteGetProfileDetailsDone) {
+              final getProfileDetails =
+                  state.getProfileDetails?.userProfiles[0];
+              nameController.text = getProfileDetails?.fullName ?? '';
+              emailController.text = getProfileDetails?.email ?? '';
 
-                return Padding(
+              phoneController.text = getProfileDetails?.phone ?? '';
+
+
+              return SingleChildScrollView(
+                child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
@@ -246,15 +238,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                       const SizedBox(height: 10),
                     ],
                   ),
-                );
-              } else if (state is RemoteGetProfileDetailsError) {
-                return Center(
-                  child: Text(AppLocalizations.of(context)!.profileFailed),
-                );
-              }
-              return Container();
-            },
-          ),
+                ),
+              );
+            } else if (state is RemoteGetProfileDetailsError) {
+              return Center(
+                child: Text(AppLocalizations.of(context)!.profileFailed),
+              );
+            }
+            return Container();
+          },
         ),
       ),
     );

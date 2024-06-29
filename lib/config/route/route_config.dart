@@ -199,8 +199,9 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
       GoRoute(
           path: RouterPath.editProfilePage,
           name: RouterPath.editProfilePage,
+
+
           //so we need user profile model as an argument
-          // builder: (context, state) => ProfileEditWidget(userProfile: ,)),
           builder: (context, state) => ProfileEditWidget()),
 
       GoRoute(
