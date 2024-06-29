@@ -266,7 +266,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
                             : GestureDetector(
                                 onTap: () {
                                   // Add your resend OTP logic here
-                                  successDialog(AppLocalizations.of(context)!.tokenResend);
+                                  successDialog(AppLocalizations.of(context)!.otpResend);
                                   context.read<AuthenticationBloc>().add(
                                         LoginEvent(widget.extraData?['phone']),
                                       );

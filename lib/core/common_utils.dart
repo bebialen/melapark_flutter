@@ -1,6 +1,6 @@
 DateTime combineDateTime(DateTime? selectedDate, DateTime? selectedTime) {
   // Extract year, month, and day from selectedDate
-  if (selectedDate == null || selectedTime == null) return DateTime.now();
+  if (selectedDate == null || selectedTime == null) return DateTime.now().toUtc().toLocal();
   int year = selectedDate!.year;
   int month = selectedDate.month;
   int day = selectedDate.day;

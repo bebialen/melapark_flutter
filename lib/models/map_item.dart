@@ -13,6 +13,7 @@ class MapItem {
   final String displaytag;
   final int reservation;
   final String orgid;
+  final String cancellation;
 
   MapItem(
       {required this.id,
@@ -26,7 +27,8 @@ class MapItem {
       required this.vehicleType,
       required this.displaytag,
       required this.reservation,
-      required this.orgid});
+      required this.orgid,
+      required this.cancellation});
 
   factory MapItem.fromPlace(Map<String, dynamic> place) {
     return MapItem(
@@ -41,7 +43,8 @@ class MapItem {
         vehicleType: [],
         displaytag: "",
         reservation: 0,
-        orgid: "");
+        orgid: "",
+        cancellation: "");
   }
 
   factory MapItem.fromOrganization(ParkingsList org) {
@@ -57,6 +60,7 @@ class MapItem {
         vehicleType: org.vehicleType,
         displaytag: org.displaytag,
         reservation: org.reservation,
-        orgid: org.orgid);
+        orgid: org.orgid,
+        cancellation: org.cancellation);
   }
 }

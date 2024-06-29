@@ -52,7 +52,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   static DateTime? currentBackPressTime;
 
   static Future<void> handlePop() async {
-    DateTime now = DateTime.now();
+    DateTime now = DateTime.now().toUtc().toLocal();
     if (currentBackPressTime == null ||
         now.difference(currentBackPressTime!) > Duration(seconds: 2)) {
       currentBackPressTime = now;

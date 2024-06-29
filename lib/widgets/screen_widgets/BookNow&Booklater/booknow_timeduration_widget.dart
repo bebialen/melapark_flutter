@@ -82,7 +82,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     if (widget.selectedTime != oldWidget.selectedTime) {
       setState(() {
         formattedDate = DateFormat('dd-MM-yyyy')
-            .format(widget.selectedTime ?? DateTime.now());
+            .format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
       });
     }
   }
@@ -111,13 +111,13 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   onBuild() {
     widget.showTimePicker = widget.status == 'booklater' && !widget.isExtend;
     formattedTime =
-        DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now());
+        DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
     formattedDate =
-        DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now());
+        DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
     print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
     _futureTime =
-        calculateFutureTime(widget.selectedTime ?? DateTime.now(), index);
+        calculateFutureTime(widget.selectedTime ?? DateTime.now().toUtc().toLocal(), index);
   }
 
   @override
@@ -246,7 +246,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                     int index =
                                         _unitEnds.indexOf(_selectedUnitEnd);
                                     _futureTime = calculateFutureTime(
-                                        widget.selectedTime ?? DateTime.now(),
+                                        widget.selectedTime ?? DateTime.now().toUtc().toLocal(),
                                         index);
 
                                     String? unitPrice =
@@ -297,7 +297,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                               const SizedBox(height: 2),
                               Text(
                                 DateFormat('h:mm a')
-                                    .format(_futureTime ?? DateTime.now()),
+                                    .format(_futureTime ?? DateTime.now().toUtc().toLocal()),
                                 style: const TextStyle(
                                     fontWeight: FontWeight.bold),
                               ),

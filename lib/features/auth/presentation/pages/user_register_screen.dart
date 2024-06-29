@@ -36,7 +36,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter an email address.';
+      return null;
     }
     if (!emailRegex.hasMatch(value)) {
       return 'Please enter a valid email address with .com or .in domain.';
