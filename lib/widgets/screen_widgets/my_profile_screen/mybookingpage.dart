@@ -59,6 +59,7 @@ class MyBookinglist extends StatelessWidget {
               labelStyle: TextStyle(
                 fontSize: 16.0,
                 fontFamily: 'Montserrat',
+                fontWeight: FontWeight.w600,
               ),
               indicatorColor: booking_green,
               indicatorWeight: 5.0,

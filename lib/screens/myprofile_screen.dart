@@ -31,9 +31,7 @@ class _ProfilePageState extends State<ProfilePage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance?.addPostFrameCallback((_) {
-      context
-          .read<RemoteGetProfileDetailsBloc>()
-          .add(const getProfileDetails());
+      context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     });
   }
   Future<void> _launchUrl() async {

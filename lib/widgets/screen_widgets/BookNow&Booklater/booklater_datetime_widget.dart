@@ -66,7 +66,7 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   @override
   Widget build(BuildContext context) {
     // Define list of dates and format
-    DateTime today = DateTime.now();
+    DateTime today = DateTime.now().toUtc().toLocal();
     DateTime tomorrow = today.add(const Duration(days: 1));
     DateTime dayAfterTomorrow = tomorrow.add(const Duration(days: 1));
     List<DateTime> dateList = widget.isExtend ? [today] : [today, tomorrow];

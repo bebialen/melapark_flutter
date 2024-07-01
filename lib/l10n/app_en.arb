@@ -54,7 +54,7 @@
   "no": "NO",
   "yes": "YES",
   "launchFailed": "Could not launch",
-  "appLink": "Check out my new Android app: https://play.google.com/store/apps/details?id:com.example.myapp and My IOS app:https://www.apple.com/store/apps/details?id:com.example.myapp",
+  "appLink": "Check out my new Android app: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public and My IOS app:https://play.google.com/store/apps/details?id=com.elvicto.elpark_public",
   "subjects": "Invite to My App",
   "notifications": "Notifications",
   "parkingspaces": "Parkingspaces",
@@ -247,6 +247,9 @@
   "valSub":"Please enter the subject",
   "comment":"Comment",
   "valCom":"Please enter your comment",
-  "send":"Send"
-  
+  "send":"Send",
+  "otpResend":"otp resend success",
+  "callSupport":"Select a number to call support",
+  "noCancellation":"Cancellation not available",
+  "cancelCharges":"(Cancellation charges applied : Rs"
 }

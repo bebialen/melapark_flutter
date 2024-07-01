@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
@@ -36,9 +37,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         CircleAvatar(
           backgroundImage: AssetImage('assets/images/user_propic.png'),
 
-          foregroundImage: image.contains("http")
-              ? NetworkImage(image)
-              : FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
+          foregroundImage: image.contains("http") ? NetworkImage(image): FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
           radius: 50, // Adjust the radius as needed
         ),
         const SizedBox(height: 20),
@@ -50,6 +49,20 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         ),
       ],
     );
+  }
+  Future<File?> _cropImage({required File imageFile}) async {
+    try {
+      CroppedFile? croppedImg = await ImageCropper()
+          .cropImage(sourcePath: imageFile.path, compressQuality: 100);
+      if (croppedImg == null) {
+        return null;
+      } else {
+        return File(croppedImg.path);
+      }
+    } catch (e) {
+      print(e);
+    }
+    return null;
   }
 
   Future<void> pickImage() async {

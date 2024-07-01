@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -18,11 +19,9 @@ import 'package:google_sign_in/google_sign_in.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
-
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
-
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focus = FocusNode();
@@ -144,10 +143,20 @@ class _LoginScreenState extends State<LoginScreen> {
           )
         ],
         child: Container(
-          decoration: const BoxDecoration(
+          decoration:  BoxDecoration(
+            color: Theme.of(context).primaryColorDark,
+
             image: DecorationImage(
+              colorFilter: ColorFilter.mode(
+                Colors.black.withOpacity(0.5), // Adjust the color and opacity as needed
+                BlendMode.srcATop,
+              ),
               image: AssetImage(AssetsConstants.homeBgm),
-              fit: BoxFit.fill,
+
+
+
+              // alignment: Alignment(0, -150),
+              fit: BoxFit.fitWidth,
             ),
           ),
           child: Column(
@@ -161,12 +170,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(AssetsConstants.logo,
-                            height: 100, color: green_light),
+                        Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
+                        // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 10),
+                      padding: const EdgeInsets.only(left: 15),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [

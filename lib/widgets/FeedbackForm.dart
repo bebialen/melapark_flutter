@@ -176,14 +176,14 @@ class _FeedbackFormState extends State<FeedbackForm> {
                     onChanged: (value) {
                       widget.onFeedbackTypeChanged(value!);
                     },
-                    // validator: (value) {
-                    //   if (value == null ||
-                    //       value.isEmpty ||
-                    //       value == selOpt) {
-                    //     return AppLocalizations.of(context)!.selVal;
-                    //   }
-                    //   return null;
-                    // },
+                    validator: (value) {
+                      if (value == null ||
+                          value.isEmpty ||
+                          value == selOpt) {
+                        return AppLocalizations.of(context)!.selVal;
+                      }
+                      return null;
+                    },
                   ),
                 ),
               ),

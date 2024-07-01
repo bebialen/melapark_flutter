@@ -53,7 +53,7 @@
   "no": "ഇല്ല",
   "yes": "അതെ",
   "launchFailed": "ലോഞ്ച് ചെയ്യാൻ സാധിച്ചില്ല",
-  "appLink": "എന്റെ പുതിയ ആൻഡ്രോയിഡ് ആപ്പ് പരിശോധിക്കുക: https://play.google.com/store/apps/details?id=com.example.myapp and My IOS app: https://www.apple.com/store/apps/details?id=com.example.myapp",
+  "appLink": "എന്റെ പുതിയ ആൻഡ്രോയിഡ് ആപ്പ് പരിശോധിക്കുക: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public and My IOS app: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public",
   "subjects": "എന്റെ ആപ്പിലേക്ക് ക്ഷണിക്കുന്നു",
   "notifications": "അറിയിപ്പുകൾ",
   "parkingspaces": "പാർക്കിംഗ് സ്ഥലങ്ങൾ",
@@ -228,7 +228,7 @@
   "userDoesntExist": "ഈ നമ്പർ രജിസ്റ്റർ ചെയ്‌തിട്ടില്ല",
   "pnDiff": "വ്യത്യസ്ത ഫോൺ നമ്പർ നൽകുക",
   "updatePnnum": "നിങ്ങളുടെ പാർക്കിംഗ് സ്ഥലം ബുക്ക് ചെയ്യാൻ തുടങ്ങുന്നതിന് മുമ്പ് ദയവായി ഫോൺ നമ്പർ അപ്ഡേറ്റ് ചെയ്യുക",
-  "imageUploadFailed ": "ചിത്രം അപ്‌ലോഡ് പരാജയപ്പെട്ടു",
+ "imageUploadFailed": "ചിത്രം അപ്‌ലോഡ് പരാജയപ്പെട്ടു",
   "accountExists": "ഈ ഫോൺ നമ്പറുമായി ഒരു അക്കൗണ്ട് ഇതിനകം നിലവിലുണ്ട്",
   "licenseNum": "KL01AN3400",
   "forExample": "ഉദാഹരണത്തിന്",
@@ -246,5 +246,15 @@
   "valSub":"ദയവായി വിഷയം നൽകുക",
   "subject":"അഭിപ്രായം",
   "valCom":"ദയവായി നിങ്ങളുടെ അഭിപ്രായം രേഖപ്പെടുത്തുക",
-  "send":"അയയ്‌ക്കുക"
+  "send":"അയയ്‌ക്കുക",
+    "imageUploadFailed": "ചിത്രം അപ്‌ലോഡ് പരാജയപ്പെട്ടു",
+  "updatePhoneNumber": "നിങ്ങളുടെ പാർക്കിംഗ് സ്ഥലം ബുക്ക് ചെയ്യാൻ തുടങ്ങുന്നതിന് മുമ്പ് ദയവായി ഫോൺ നമ്പർ അപ്ഡേറ്റ് ചെയ്യുക",
+  "accountExists": "ഈ ഫോൺ നമ്പറുമായി ഒരു അക്കൗണ്ട് ഇതിനകം നിലവിലുണ്ട്",
+  "licenseNum": "KL01AN3400",
+  "forExample": "ഉദാഹരണത്തിന്",
+  "otpResend":"ഒടിപി വിജയം വീണ്ടും അയയ്ക്കുക",
+  "callSupport":"പിന്തുണയെ വിളിക്കാൻ ഒരു നമ്പർ തിരഞ്ഞെടുക്കുക",
+  "noCancellation":"റദ്ദാക്കൽ ലഭ്യമല്ല",
+  "cancelCharges":"(റദ്ദാക്കൽ നിരക്കുകൾ ബാധകമാണ്: രൂപ "
+
 }

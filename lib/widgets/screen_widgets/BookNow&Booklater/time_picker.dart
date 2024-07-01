@@ -36,7 +36,7 @@ class _TimeSelectorState extends State<TimeSelector> {
       _scrollController =
           FixedExtentScrollController(initialItem: currentIndex);
     } else {
-      selectedTimeofDay = getNearestFutureMultipleOfFifteen(DateTime.now());
+      selectedTimeofDay = getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal());
       int currentIndex =
           (selectedTimeofDay!.hour * 4) + (selectedTimeofDay!.minute ~/ 15);
       _scrollController =
@@ -47,7 +47,7 @@ class _TimeSelectorState extends State<TimeSelector> {
   @override
   Widget build(BuildContext context) {
     print('######${widget.currentTime}');
-    DateTime selectedDate = widget.currentTime ?? DateTime.now();
+    DateTime selectedDate = widget.currentTime ?? DateTime.now().toUtc().toLocal();
     DateTime startTime = DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
 
     // Create a list to store DateTime objects
@@ -115,7 +115,7 @@ class _TimeSelectorState extends State<TimeSelector> {
     bool isSelected = selectedTimeofDay != null &&
         datetime.hour == selectedTimeofDay!.hour &&
         datetime.minute == selectedTimeofDay!.minute;
-    bool isFutureTime = datetime.isAfter(DateTime.now());
+    bool isFutureTime = datetime.isAfter(DateTime.now().toUtc().toLocal());
     Color bg = isSelected ? booking_green : Theme.of(context).scaffoldBackgroundColor;
     Color contentColor = isSelected
         ? Theme.of(context).scaffoldBackgroundColor

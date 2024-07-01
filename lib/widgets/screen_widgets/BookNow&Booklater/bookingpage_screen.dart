@@ -43,12 +43,14 @@ class BookingPage extends StatefulWidget {
   final String parkingSpaceId;
   final String parkingSpaceName;
   final List<String> vehicleType;
+  final String cancellation;
 
   BookingPage(
       {Key? key,
         required this.parkingSpaceId,
         required this.parkingSpaceName,
-        required this.vehicleType})
+        required this.vehicleType,
+        required this.cancellation})
       : super(key: key) {}
 
   @override
@@ -63,8 +65,8 @@ class _BookingPageState extends State<BookingPage>
   int index = 0;
   int selectedIndex = 0;
   Vehicle? _selectedVehicle;
-  DateTime? _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
-  DateTime? _selectedDate = DateTime.now();
+  DateTime? _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal());
+  DateTime? _selectedDate = DateTime.now().toUtc().toLocal();
   String? selectedUnitPrice;
   String? _selectedUnitEnd;
   String? _unitType;
@@ -78,6 +80,7 @@ class _BookingPageState extends State<BookingPage>
   List<String> vehicleType = [];
   late ScaffoldMessengerState _scaffoldMessengerState;
   late Timer _timer;
+  late String cancellation;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -136,7 +139,8 @@ class _BookingPageState extends State<BookingPage>
 
   void initState() {
     super.initState();
-    print('_selectedTime-------${_selectedTime}');
+    print('in bookingpage cancellation-${widget.cancellation}');
+    print('_selectedTime-------${DateTime.now().toUtc().toLocal()}');
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
@@ -309,7 +313,7 @@ class _BookingPageState extends State<BookingPage>
                             onIndexChanged: (index) {
                               setState(() {
                                 selectedIndex = index;
-                                _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now());
+                                _selectedTime = getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal());
                               });
                             },
                           ),
@@ -432,7 +436,7 @@ class _BookingPageState extends State<BookingPage>
 
                         combineDateTime(_selectedDate, _selectedTime)!.isBefore(
                             getNearestFutureMultipleOfFifteen(
-                                DateTime.now()))
+                                DateTime.now().toUtc().toLocal()))
                             ? Text(AppLocalizations.of(context)!.bookingDenied)
                             : Padding(
                           padding: const EdgeInsets.only(left: 7.5),
@@ -495,6 +499,30 @@ class _BookingPageState extends State<BookingPage>
                             ],
                           ),
                         ),
+                        Visibility(
+                          visible: widget.cancellation != '1',
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 23),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                Icon(Icons.info_outline,color: Theme.of(context).primaryColor,size: Checkbox.width,), SizedBox(width: 14,),
+                                Text(AppLocalizations.of(context)!.noCancellation,style: TextStyle(
+                              // color: Theme.of(context).cardColor,
+                              fontSize: currentLocale.languageCode == 'ta'
+                                  ? 12
+                                  : currentLocale.languageCode == 'ml'
+                                  ? 12
+                                  : currentLocale.languageCode == 'hi'
+                                  ? 12
+                                  : 12.0,
+                              fontWeight: FontWeight.w500,
+                              color: Theme.of(context).primaryColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -507,7 +535,7 @@ class _BookingPageState extends State<BookingPage>
         }),
         bottomNavigationBar: Visibility(
           visible: !combineDateTime(_selectedDate, _selectedTime)!
-              .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now())),
+              .isBefore(getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal())),
           child: BottomAppBarWidget(
             selectedUnitPrice: selectedUnitPrice,
             isDisabled: _isButtonDisabled,
@@ -624,7 +652,7 @@ class _BookingPageState extends State<BookingPage>
                                 style: const TextStyle(
                                   color: booking_green,
                                   fontSize: 16,
-                                  fontWeight: FontWeight.w300,
+                                  fontWeight: FontWeight.w500,
                                 ),
                                 textAlign: TextAlign.center,
                               ),
@@ -666,7 +694,7 @@ class _BookingPageState extends State<BookingPage>
                             style: const TextStyle(
                               color: booking_green,
                               fontSize: 16,
-                              fontWeight: FontWeight.w300,
+                              fontWeight: FontWeight.w500,
                             ),
                             textAlign: TextAlign.center,
                           ),
@@ -718,9 +746,9 @@ class _BookingPageState extends State<BookingPage>
     return TimeAndDurationWidget(
       status: index == 0 ? 'booknow' : 'booklater',
       showDurationView: combineDateTime(_selectedDate, _selectedTime)!
-          .isAfter(getNearestFutureMultipleOfFifteen(DateTime.now())) ||
+          .isAfter(getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal())) ||
           combineDateTime(_selectedDate, _selectedTime)!.isAtSameMomentAs(
-              getNearestFutureMultipleOfFifteen(DateTime.now())),
+              getNearestFutureMultipleOfFifteen(DateTime.now().toUtc().toLocal())),
       onDurationChanged: onDurationChanged,
       onDateChanged: (selectedDate) {
         setState(() {

@@ -54,7 +54,7 @@
   "no": "இல்லை",
   "yes": "ஆம்",
   "launchFailed": "துவக்க முடியவில்லை",
-  "appLink": "என் புதிய Android செயலியைப் பார்க்கவும்: https://play.google.com/store/apps/details?id=com.example.myapp மற்றும் My IOS செயலி: https://www.apple.com/store/apps/details?id=com.example.myapp",
+  "appLink": "என் புதிய Android செயலியைப் பார்க்கவும்: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public மற்றும் என் IOS செயலி: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public",
   "subjects": "என் செயலிக்கான அழைப்பு",
   "notifications": "அறிவிப்புகள்",
   "parkingspaces": "வாகன நிறுத்துமிடம்",
@@ -228,7 +228,7 @@
   "userDoesntExist": "இந்த எண்ணை பதிவு செய்யவில்லை",
   "pnDiff": "வேறு தொலைபேசி எண்ணை உள்ளிடவும்",
   "updatePnnum": "உங்கள் வாகன நிறுத்துமிடத்தை முன்பதிவு செய்வதற்கு முன் தொலைபேசி எண்ணைப் புதுப்பிக்கவும்",
-  "imageUploadFailed ": "படப் பதிவேற்றம் தோல்வியடைந்தது",
+  "imageUploadFailed": "படப் பதிவேற்றம் தோல்வியடைந்தது",
   "accountExists": "இந்த தொலைபேசி எண்ணுடன் கணக்கு ஏற்கனவே உள்ளது",
   "licenseNum": "KL01AN3400",
   "forExample": "உதாரணமாக",
@@ -245,5 +245,15 @@
   "subject":"பொருள்",
   "valSub":"தயவுசெய்து தலைப்பை உள்ளிடவும்",
   "comment":"கருத்து",
-  "send":"அனுப்பவும்"
+  "send":"அனுப்பவும்",
+  "imageUploadFailed": "படப் பதிவேற்றம் தோல்வியடைந்தது",
+  "updatePhoneNumber": "உங்கள் வாகன நிறுத்துமிடத்தை முன்பதிவு செய்வதற்கு முன் தொலைபேசி எண்ணைப் புதுப்பிக்கவும் ",
+  "accountExists": "இந்த தொலைபேசி எண்ணுடன் கணக்கு ஏற்கனவே உள்ளது",
+  "licenseNum": "KL01AN3400",
+  "forExample": "உதாரணமாக",
+  "otpResend":"otp வெற்றியை மீண்டும் அனுப்புகிறது",
+  "callSupport":"ஆதரவை அழைக்க எண்ணைத் தேர்ந்தெடுக்கவும்",
+  "noCancellation":"ரத்துசெய்தல் கிடைக்கவில்லை",
+  "cancelCharges":"(ரத்து செய்வதற்கான கட்டணம்: ரூபாய் "
+
 }

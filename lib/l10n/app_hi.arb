@@ -54,7 +54,7 @@
   "no": "नहीं",
   "yes": "हाँ",
   "launchFailed": "लॉन्च नहीं हो सका",
-  "appLink": "मेरे नए एंड्रॉइड ऐप को देखें: https://play.google.com/store/apps/details?id=com.example.myapp और मेरे IOS ऐप को देखें: https://www.apple.com/store/apps/details?id=com.example.myapp",
+  "appLink": "मेरे नए एंड्रॉइड ऐप को देखें: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public और मेरे IOS ऐप को देखें: https://play.google.com/store/apps/details?id=com.elvicto.elpark_public",
   "subjects": "मेरे ऐप पर आमंत्रित करें",
   "notifications": "सूचनाएं",
   "parkingspaces": "पार्किंग के स्थान",
@@ -228,7 +228,7 @@
   "userDoesntExist": "यह नंबर पंजीकृत नहीं है",
   "pnDiff": "अलग फ़ोन नंबर दर्ज करें",
   "updatePnnum": "कृपया अपना पार्किंग स्थान बुक करना शुरू करने से पहले फ़ोन नंबर अपडेट करें",
-  "imageUploadFailed ": "छवि अपलोड असफल",
+   "imageUploadFailed": "छवि अपलोड  असफल",
   "accountExists": "इस फोन नंबर के साथ एक खाता पहले से मौजूद है",
   "licenseNum": "KL01AN3400",
   "forExample": "उदाहरण के लिए",
@@ -246,5 +246,14 @@
   "valSub":"कृपया विषय दर्ज करें",
   "comment":"टिप्पणी",
   "valCom":"कृपया अपनी टिप्पणी दर्ज करें",
-  "send"  :"भेजना"
+  "send" :"भेजना",
+  "imageUploadFailed": "छवि अपलोड असफल",
+  "updatePhoneNumber": "कृपया अपना पार्किंग स्थान बुक करना शुरू करने से पहले फ़ोन नंबर अपडेट करें",
+  "accountExists": "इस फोन नंबर के साथ एक खाता पहले से मौजूद है",
+  "licenseNum": "KL01AN3400",
+  "forExample": "उदाहरण के लिए",
+  "otpResend":"ओटीपी पुनः भेजें सफलता",
+  "callSupport":"सहायता को कॉल करने के लिए एक नंबर चुनें",
+  "noCancellation":"रद्दीकरण उपलब्ध नहीं है",
+  "cancelCharges":"(रद्दीकरण शुल्क लागू: रु"
 }
