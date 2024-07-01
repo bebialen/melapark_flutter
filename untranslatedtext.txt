@@ -1,19 +1,17 @@
 {
   "hi": [
     "pnVal",
-    "imageUploadFailed",
-    "updatePnnum"
+    "imageUploadFailed"
   ],
 
   "ml": [
     "pnVal",
-    "imageUploadFailed",
-    "updatePnnum"
+    "imageUploadFailed"
   ],
 
   "ta": [
     "pnVal",
     "imageUploadFailed",
-    "updatePnnum"
+    "valCom"
   ]
 }

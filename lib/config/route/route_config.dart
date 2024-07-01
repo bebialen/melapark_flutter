@@ -33,6 +33,7 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_e
 
 import '../../screens/current_bookings.dart';
 import '../../screens/myprofile_screen.dart';
+import '../../widgets/SupportScreen.dart';
 import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';

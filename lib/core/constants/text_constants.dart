@@ -315,6 +315,21 @@ const addVeh='Click here to add new vehicle';
 
 //supportpage
 const support_Help='Support & Help';
+const selOpt='Select an Option';
+const subEmail='Dear Elvicto Team,';
+const  emailId='elvicto@info.in';
+const  cont='CONTACT';
+const  contactback='Contact us and we will get back to you within 24 hours.';
+const place='Technopark, Trivandrum';
+const selOpts='Select Options';
+const selVal='Please select an option';
+const valName='Please enter your name';
+const valEmail='Please enter your email';
+const subject='Subject';
+const valSub='Please enter the subject';
+const comment='Comment';
+const valCom='Please enter your comment';
+const send='Send';
 //editorgdetails
 const help="HELP";
 const dialog="Organization details updated successfully.Your organization email domain didn't match with our data";

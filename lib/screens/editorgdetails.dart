@@ -319,7 +319,6 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
   }
 
   void _showDeleteConfirmationDialog(BuildContext _context) {
-    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
 
     showDialog(
       context: context,

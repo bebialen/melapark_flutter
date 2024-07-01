@@ -27,6 +27,8 @@ class MyBookingDetailModel {
   final int? isExtended;
   final double? extendAmount;
   final String? parkingSpaceId;
+  final String? pnumber;
+  final String? cancellation;
 
   MyBookingDetailModel({
     this.paymentId,
@@ -55,6 +57,8 @@ class MyBookingDetailModel {
     this.isExtended,
     this.extendAmount,
     this.parkingSpaceId,
+    this.pnumber,
+    this.cancellation,
   });
 
   factory MyBookingDetailModel.fromJson(Map<String, dynamic> json) {
@@ -62,6 +66,8 @@ class MyBookingDetailModel {
       paymentId: json['paymentid'] as int?,
       fullName: json['fullname'] as String?,
       contact: json['contact'] as String?,
+      pnumber: json['pnumber'] as String?,
+      cancellation: json['cancellation'] as String?,
       parkingLotName: json['parking_lot_name'] as String?,
       orgName: json['org_name'] as String?,
       locationName: json['locationname'] as String?,

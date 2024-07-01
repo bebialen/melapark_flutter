@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -6,15 +7,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_event.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:screenshot/screenshot.dart';
+import 'package:share/share.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_event.dart';
 import 'package:winpark/blocks/refundRequested/refundRequested_state.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_slot_widget.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
-import '../../../blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import '../../../blocks/refundRequested/refundRequested_bloc.dart';
 import '../../../core/common_utils.dart';
@@ -23,6 +24,8 @@ import '../../../injection_container.dart';
 import 'customClipper.dart';
 import 'customPainter.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'dart:typed_data';
+
 
 class TicketLayoutWidget extends StatefulWidget {
   // Add the TicketData information as properties
@@ -49,6 +52,8 @@ class TicketLayoutWidget extends StatefulWidget {
   final int cancelTime;
   final int cancelFee;
   final int isExtended;
+  final String pnumber;
+  final String cancellation;
 
   TicketLayoutWidget({
     required this.paymentID,
@@ -73,6 +78,8 @@ class TicketLayoutWidget extends StatefulWidget {
     required this.cancelFee,
     required this.cancelTime,
     required this.isExtended,
+    required this.pnumber,
+    required this.cancellation,
   });
 
   @override
@@ -102,14 +109,28 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   late int cancel;
   late int cancelTime;
   late int cancelFee;
+  late String pnumber;
+  late String cancellation;
   int cancelFlag = 0;
   bool cancelFlagBool = true;
+  bool extendFlagBool = false;
+  ScreenshotController screenshotController = ScreenshotController();
 
   @override
   void initState() {
     super.initState();
     _initializeProperties();
     _calculateCancelFlagMenu();
+    _calculateExtendFlagMenu();
+
+  }
+  Future<void> _calculateExtendFlagMenu() async {
+    await Future.delayed(
+        Duration(milliseconds: 20)); // Simulating async operation
+    setState(() {
+      extendFlagBool = _performExtendTimeCalculation();
+      print('extendFlagBool----${extendFlagBool}'); // Replace with your calculation logic
+    });
   }
 
   Future<void> _calculateCancelFlagMenu() async {
@@ -122,13 +143,19 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     });
   }
 
+  bool _performExtendTimeCalculation() {
+    if (combineDateTime(
+        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) ||
+        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))) {
+      return false;
+    }
+    return true;
+  }
+
   bool _performTimeCalculation() {
     if (combineDateTime(
-                stringToDateTime(startDate), stringToDateTime(startDate))
-            .isAtSameMomentAs(DateTime.now()) ||
-        combineDateTime(
-                stringToDateTime(startDate), stringToDateTime(startDate))
-            .isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))) {
+        stringToDateTime(startDate), stringToDateTime(startDate)).isAtSameMomentAs(DateTime.now()) ||
+        combineDateTime(stringToDateTime(startDate), stringToDateTime(startDate)).isAfter(getNearestFutureMultipleOfFifteen(DateTime.now()))) {
       return true;
     }
     return false;
@@ -165,6 +192,8 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     cancel = widget.cancel;
     cancelTime = widget.cancelTime;
     cancelFee = widget.cancelFee;
+    pnumber=widget.pnumber;
+    cancellation=widget.cancellation;
   }
 
   @override
@@ -191,420 +220,199 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         oldWidget.cancel != widget.cancel ||
         oldWidget.cancelTime != widget.cancelTime ||
         oldWidget.cancelFee != widget.cancelFee ||
-        oldWidget.isExtended != widget.isExtended) {
+        oldWidget.isExtended != widget.isExtended ||
+        oldWidget.pnumber != widget.pnumber ||
+        oldWidget.cancellation != widget.cancellation) {
       _initializeProperties();
     }
   }
 
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.all(10),
-        child: Center(
-          child: ClipPath(
-            clipper: DolDurmaClipper(
-                holeRadius: 30, bottom: widget.isExtended == 1 ? 215 : 165),
-            child: Card(
-              child: Padding(
-                padding: const EdgeInsets.all(1),
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.only(
-                        topRight: Radius.circular(10),
-                        topLeft: Radius.circular(10),
-                        bottomRight: Radius.circular(10),
-                        bottomLeft: Radius.circular(10)),
-                    color: Theme.of(context).cardTheme.color,
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(15.0),
-                    child: Column(
-                      children: [
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Row(
-                                  children: [
-                                    Text(AppLocalizations.of(context)!.pay,
-                                        style: TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            fontSize: 14,
-                                            color: Theme.of(context)
-                                                .secondaryHeaderColor)),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                    Column(
-                                      children: [
-                                        Text('${widget.paymentID}',
-                                            style: TextStyle(
-                                                color: Theme.of(context)
-                                                    .primaryColor,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 18)),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                                MultiBlocProvider(
-                                  providers: [
-                                    BlocProvider<BookingCancelBloc>(
-                                      create: (context) =>
-                                          sl<BookingCancelBloc>(),
-                                    ),
-                                    BlocProvider<RefundRequestedBloc>(
-                                      create: (context) =>
-                                          sl<RefundRequestedBloc>(),
-                                    ),
-                                  ],
-                                  child: Column(
+      child: Screenshot(
+        controller: screenshotController,
+        child: Container(
+          padding: EdgeInsets.all(10),
+          child: Center(
+            child: ClipPath(
+              clipper: DolDurmaClipper(
+                  holeRadius: 30, bottom: widget.isExtended == 1 ? 215 : 165),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(1),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(10),
+                          topLeft: Radius.circular(10),
+                          bottomRight: Radius.circular(10),
+                          bottomLeft: Radius.circular(10)),
+                      color: Theme.of(context).cardTheme.color,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(15.0),
+                      child: Column(
+                        children: [
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
                                     children: [
-                                      Visibility(
-                                        visible: widget.isActive ==
-                                            1, // Show GestureDetector only if isCancelled is true
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            // Define the behavior for the tap event
-                                            print('Image tapped');
-                                          },
-                                          child: PopupMenuButton<String>(
-                                            color: Theme.of(context)
-                                                .dialogBackgroundColor,
-                                            icon: Container(
-                                              alignment: Alignment.center,
-                                              decoration: BoxDecoration(
-                                                color: Theme.of(context)
-                                                    .cardTheme
-                                                    .color,
-                                              ),
-                                              child: Image.asset(
-                                                'assets/images/kebab.png',
-                                                color: Theme.of(context)
-                                                    .primaryColorDark,
-                                                height: 30.0,
-                                                width: 30.0,
-                                              ),
-                                            ),
-                                            onSelected: (String value) {
-                                              // Handle the selected value here
-                                              if (value ==
-                                                  AppLocalizations.of(context)!
-                                                      .cancel) {
-                                                // Trigger the booking cancel dialog
-                                                bookingCancelDialog(context);
-                                              }
-                                              if (value == AppLocalizations.of(context)!.extend) {
-                                                navigateToBookingExtend(widget.bookingId, true);
-                                              }
-                                              // Handle other actions if needed
-                                            },
-                                            itemBuilder:
-                                                (BuildContext context) =>
-                                                    <PopupMenuEntry<String>>[
-                                              PopupMenuItem<String>(
-                                                value: AppLocalizations.of(
-                                                        context)!
-                                                    .share,
-                                                child: Text(AppLocalizations.of(
-                                                        context)!
-                                                    .share),
-                                              ),
-                                              PopupMenuItem<String>(
-                                                value: AppLocalizations.of(
-                                                        context)!
-                                                    .support,
-                                                child: Text(AppLocalizations.of(
-                                                        context)!
-                                                    .support),
-                                              ),
-                                              if (cancelFlagBool == true && widget.isExtended != 1)
-                                                PopupMenuItem<String>(
-                                                  value: AppLocalizations.of(
-                                                      context)!.cancel,
-                                                  child: Text(
-                                                      AppLocalizations.of(context)!.cancel),
-                                                ),
-                                              PopupMenuItem<String>(
-                                                value: AppLocalizations.of(context)!.extend,
-                                                child: Text(AppLocalizations.of(context)!.extend),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
+                                      Text(AppLocalizations.of(context)!.pay,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14,
+                                              color: Theme.of(context)
+                                                  .secondaryHeaderColor)),
+                                      SizedBox(
+                                        width: 10,
+                                      ),
+                                      Column(
+                                        children: [
+                                          Text('${widget.paymentID}',
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .primaryColor,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 18)),
+                                        ],
                                       ),
                                     ],
                                   ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(widget.parkinglotName,
-                                    softWrap: true,
-                                    maxLines: 3,
-                                    style: TextStyle(
-                                      color: Theme.of(context).primaryColor,
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 14,
-                                    ))
-                              ],
-                            ),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(widget.location,
-                                    style: TextStyle(
-                                        fontWeight: FontWeight.w400,
-                                        color: Theme.of(context)
-                                            .secondaryHeaderColor,
-                                        fontSize: 14)),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: Theme.of(context).primaryColor,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.name,
+                                  MultiBlocProvider(
+                                    providers: [
+                                      BlocProvider<BookingCancelBloc>(
+                                        create: (context) =>
+                                            sl<BookingCancelBloc>(),
+                                      ),
+                                      BlocProvider<RefundRequestedBloc>(
+                                        create: (context) =>
+                                            sl<RefundRequestedBloc>(),
+                                      ),
+                                    ],
+                                    child: Column(
+                                      children: [
+                                        Visibility(
+                                          visible: widget.isActive == 1, // Show GestureDetector only if isCancelled is true
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              // Define the behavior for the tap event
+                                              print('Image tapped');
+                                            },
+                                            child: PopupMenuButton<String>(
+                                              color: Theme.of(context)
+                                                  .dialogBackgroundColor,
+                                              icon: Container(
+                                                alignment: Alignment.center,
+                                                decoration: BoxDecoration(
+                                                  color: Theme.of(context)
+                                                      .cardTheme
+                                                      .color,
+                                                ),
+                                                child: Image.asset(
+                                                  'assets/images/kebab.png',
+                                                  color: Theme.of(context)
+                                                      .primaryColorDark,
+                                                  height: 30.0,
+                                                  width: 30.0,
+                                                ),
+                                              ),
+                                              onSelected: (String value) {
+                                                // Handle the selected value here
+                                                if (value == AppLocalizations.of(context)!.cancel) {
+                                                  // Trigger the booking cancel dialog
+                                                  bookingCancelDialog(context);
+                                                }
+                                                if (value == AppLocalizations.of(context)!.extend) {
+                                                  navigateToBookingExtend(widget.bookingId, true);
+                                                }
+                                                if(value == AppLocalizations.of(context)!.share){
+                                                  screenshotController
+                                                      .capture(delay: Duration(milliseconds: 5))
+                                                      .then((capturedImage) async {
+                                                    ShowCapturedWidget(context, capturedImage!);
+                                                  }).catchError((onError) {
+                                                    print(onError);
+                                                  });
+                                                }
+                                                if(value == AppLocalizations.of(context)!.support){
+                                                  showPhoneNumberDialog(context,widget.pnumber);
+                                                }
+                                              },
+                                              itemBuilder:
+                                                  (BuildContext context) => <PopupMenuEntry<String>>[
+                                                PopupMenuItem<String>(
+                                                  value: AppLocalizations.of(context)!.share,
+                                                  child: Text(AppLocalizations.of(context)!.share),
+                                                ),
+                                                PopupMenuItem<String>(
+                                                  value: AppLocalizations.of(context)!.support,
+                                                  child: Text(AppLocalizations.of(context)!.support),
+                                                ),
+                                                if (widget.cancellation != '0' && cancelFlagBool == true)
+                                                  PopupMenuItem<String>(
+                                                    value: AppLocalizations.of(
+                                                        context)!.cancel,
+                                                    child: Text(AppLocalizations.of(context)!.cancel),
+                                                  ),
+                                                PopupMenuItem<String>(
+                                                  value: AppLocalizations.of(context)!.extend,
+                                                  child: Text(AppLocalizations.of(context)!.extend),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 20),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(widget.parkinglotName,
+                                      softWrap: true,
+                                      maxLines: 3,
+                                      style: TextStyle(
+                                        color: Theme.of(context).primaryColor,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                      ))
+                                ],
+                              ),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(widget.location,
                                       style: TextStyle(
                                           fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Theme.of(context)
-                                              .secondaryHeaderColor)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.contact,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Theme.of(context)
-                                              .secondaryHeaderColor)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 12.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.vehField,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Theme.of(context)
-                                              .secondaryHeaderColor)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 0.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.bookStat,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Theme.of(context)
-                                              .secondaryHeaderColor)),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(widget.name,
-                                      style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(widget.contact,
-                                      style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 10.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(widget.vehicle,
-                                      style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 0.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Text(widget.bookingStatus,
-                                      style: TextStyle(
-                                          color: Theme.of(context).primaryColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 16)),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: Theme.of(context).secondaryHeaderColor,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 20),
-                        TicketSlotWidget(
-                          isExtend: widget.isExtend,
-                          startDate: widget.startDate,
-                          duration: widget.duration,
-                          endDate: widget.endDate,
-                          parkinglotName: widget.parkinglotName,
-                          parkingNumber: widget.parkingNumber,
-                        ),
-                        SizedBox(height: 15),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Container(
-                              child: Text(
-                                  AppLocalizations.of(context)!.parkassign,
-                                  textAlign: TextAlign.start,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 12,
-                                      color: Theme.of(context)
-                                          .secondaryHeaderColor)),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 17),
-                        CustomPaint(
-                          size: Size(MediaQuery.of(context).size.width - 40, 1),
-                          painter:
-                              DashedLinePainter(dashWidth: 7.5, dashSpace: 12),
-                        ),
-                        SizedBox(height: 15),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Text(AppLocalizations.of(context)!.amtDet,
-                                style: TextStyle(
-                                    color: Theme.of(context).primaryColor,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16)),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.serCharge,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color: Theme.of(context)
-                                              .secondaryHeaderColor)),
-                                ),
-                              ],
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 5.0), // Bottom and left padding
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.currency_rupee_outlined,
                                           color: Theme.of(context)
                                               .secondaryHeaderColor,
-                                          size: Checkbox.width),
-                                      //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
-                                      Text(widget.amount.toString(),
-                                          style: TextStyle(
-                                              color: Theme.of(context)
-                                                  .secondaryHeaderColor,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18)),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              height: 0.5,
-                              width: MediaQuery.of(context).size.width - 60,
-                              color: Theme.of(context).secondaryHeaderColor,
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: 10),
-                        Visibility(
-                          visible: widget.isExtended == 1,
-                          child: Row(
+                                          fontSize: 14)),
+                                ],
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 0.5,
+                                width: MediaQuery.of(context).size.width - 60,
+                                color: Theme.of(context).primaryColor,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 20),
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Column(
@@ -612,11 +420,42 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.only(
-                                        top: 8.0,
-                                        bottom: 4.0), // Bottom padding of 8.0
+                                        bottom: 12.0), // Bottom padding of 8.0
                                     child: Text(
-                                        AppLocalizations.of(context)!
-                                            .extendCharge,
+                                        AppLocalizations.of(context)!.name,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Theme.of(context)
+                                                .secondaryHeaderColor)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 12.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.contact,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Theme.of(context)
+                                                .secondaryHeaderColor)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 12.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.vehField,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Theme.of(context)
+                                                .secondaryHeaderColor)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 0.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.bookStat,
                                         style: TextStyle(
                                             fontWeight: FontWeight.w400,
                                             fontSize: 14,
@@ -626,27 +465,151 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                 ],
                               ),
                               Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 10.0,
+                                        left: 10.0,
+                                        right: 0.0,
+                                        top: 0.0), // Bottom and left padding
+                                    child: Text(widget.name,
+                                        style: TextStyle(
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 10.0,
+                                        left: 10.0,
+                                        right: 0.0,
+                                        top: 0.0), // Bottom and left padding
+                                    child: Text(widget.contact,
+                                        style: TextStyle(
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 10.0,
+                                        left: 10.0,
+                                        right: 0.0,
+                                        top: 0.0), // Bottom and left padding
+                                    child: Text(widget.vehicle,
+                                        style: TextStyle(
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 0.0,
+                                        left: 10.0,
+                                        right: 0.0,
+                                        top: 0.0), // Bottom and left padding
+                                    child: Text(widget.bookingStatus,
+                                        style: TextStyle(
+                                            color: Theme.of(context).primaryColor,
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 16)),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 20),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 0.5,
+                                width: MediaQuery.of(context).size.width - 60,
+                                color: Theme.of(context).secondaryHeaderColor,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 20),
+                          TicketSlotWidget(
+                            isExtend: widget.isExtend,
+                            startDate: widget.startDate,
+                            duration: widget.duration,
+                            endDate: widget.endDate,
+                            parkinglotName: widget.parkinglotName,
+                            parkingNumber: widget.parkingNumber,
+                          ),
+                          SizedBox(height: 15),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Container(
+                                child: Text(
+                                    AppLocalizations.of(context)!.parkassign,
+                                    textAlign: TextAlign.start,
+                                    style: TextStyle(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 12,
+                                        color: Theme.of(context)
+                                            .secondaryHeaderColor)),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 17),
+                          CustomPaint(
+                            size: Size(MediaQuery.of(context).size.width - 40, 1),
+                            painter:
+                                DashedLinePainter(dashWidth: 7.5, dashSpace: 12),
+                          ),
+                          SizedBox(height: 15),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(AppLocalizations.of(context)!.amtDet,
+                                  style: TextStyle(
+                                      color: Theme.of(context).primaryColor,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 16)),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 8.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.serCharge,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color: Theme.of(context)
+                                                .secondaryHeaderColor)),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
                                   Padding(
                                     padding: const EdgeInsets.only(
                                         bottom: 8.0,
                                         left: 10.0,
                                         right: 0.0,
-                                        top: 10.0), // Bottom and left padding
+                                        top: 5.0), // Bottom and left padding
                                     child: Row(
                                       children: [
                                         Icon(Icons.currency_rupee_outlined,
                                             color: Theme.of(context)
                                                 .secondaryHeaderColor,
                                             size: Checkbox.width),
-                                        Text(
-                                            (widget.extendedAmount
-                                                    .toString()
-                                                    .isNotEmpty
-                                                ? widget.extendedAmount
-                                                    .toString()
-                                                : "0.0"),
+                                        //--------------------------------since value added service is not added in api,i will use '0.0' as its value--------------------
+                                        Text(widget.amount.toString(),
                                             style: TextStyle(
                                                 color: Theme.of(context)
                                                     .secondaryHeaderColor,
@@ -659,81 +622,151 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                               ),
                             ],
                           ),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                          SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 0.5,
+                                width: MediaQuery.of(context).size.width - 60,
+                                color: Theme.of(context).secondaryHeaderColor,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 10),
+                          Visibility(
+                            visible: widget.isExtended == 1,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: 8.0,
-                                      bottom: 4.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.total,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 14,
-                                          color:
-                                              Theme.of(context).primaryColor)),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 8.0,
+                                          bottom: 4.0), // Bottom padding of 8.0
+                                      child: Text(
+                                          AppLocalizations.of(context)!
+                                              .extendCharge,
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14,
+                                              color: Theme.of(context)
+                                                  .secondaryHeaderColor)),
+                                    ),
+                                  ],
                                 ),
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0), // Bottom padding of 8.0
-                                  child: Text(
-                                      AppLocalizations.of(context)!.incGst,
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12,
-                                          color:
-                                              Theme.of(context).primaryColor)),
-                                )
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(
+                                          bottom: 8.0,
+                                          left: 10.0,
+                                          right: 0.0,
+                                          top: 10.0), // Bottom and left padding
+                                      child: Row(
+                                        children: [
+                                          Icon(Icons.currency_rupee_outlined,
+                                              color: Theme.of(context)
+                                                  .secondaryHeaderColor,
+                                              size: Checkbox.width),
+                                          Text(
+                                              (widget.extendedAmount
+                                                      .toString()
+                                                      .isNotEmpty
+                                                  ? widget.extendedAmount
+                                                      .toString()
+                                                  : "0.0"),
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .secondaryHeaderColor,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 18)),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                      bottom: 8.0,
-                                      left: 10.0,
-                                      right: 0.0,
-                                      top: 0.0), // Bottom and left padding
-                                  child: Row(
-                                    children: [
-                                      Icon(Icons.currency_rupee_outlined,
-                                          color: Theme.of(context).primaryColor,
-                                          size: Checkbox.width),
-                                      Visibility(
-                                        visible: widget.isExtended == 1,
-                                        child: Text(
-                                            (widget.amount +
-                                                    widget.extendedAmount)
-                                                .toString(),
-                                            style: TextStyle(
-                                                color: Theme.of(context)
-                                                    .primaryColor,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 18)),
-                                      ),
-                                      Visibility(
-                                        visible: widget.isExtended != 1,
-                                        child: Text(widget.amount.toString(),
-                                            style: TextStyle(
-                                                color: Theme.of(context)
-                                                    .primaryColor,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 18)),
-                                      ),
-                                    ],
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 8.0,
+                                        bottom: 4.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.total,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 14,
+                                            color:
+                                                Theme.of(context).primaryColor)),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 8.0), // Bottom padding of 8.0
+                                    child: Text(
+                                        AppLocalizations.of(context)!.incGst,
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12,
+                                            color:
+                                                Theme.of(context).primaryColor)),
+                                  )
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        bottom: 8.0,
+                                        left: 10.0,
+                                        right: 0.0,
+                                        top: 0.0), // Bottom and left padding
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.currency_rupee_outlined,
+                                            color: Theme.of(context).primaryColor,
+                                            size: Checkbox.width),
+                                        Visibility(
+                                          visible: widget.isExtended == 1,
+                                          child: Text(
+                                              (widget.amount +
+                                                      widget.extendedAmount)
+                                                  .toString(),
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .primaryColor,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 18)),
+                                        ),
+                                        Visibility(
+                                          visible: widget.isExtended != 1,
+                                          child: Text(widget.amount.toString(),
+                                              style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .primaryColor,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 18)),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -745,6 +778,14 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     );
   }
 
+  Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
+    final directory = await getTemporaryDirectory();
+    final imagePath = '${directory.path}/captured_image.png';
+    final imageFile = File(imagePath);
+    await imageFile.writeAsBytes(capturedImage);
+    Share.shareFiles([imagePath], text: 'Check out this screenshot!');
+  }
+
   void cancelBooking() {
     context.read<BookingCancelBloc>().add(PostBookingCancel(
         widget.bookingId, widget.paymentID, widget.razorpayId));
@@ -754,14 +795,15 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   void refundRequested(BuildContext context) {
     String charges = '0';
     DateTime now = DateTime.now();
-    String cancelTime = DateFormat('dd-MM-yyyy h:mm a').format(now);
-    print(cancelTime);
+  //  String cancelTime = DateFormat('dd-MM-yyyy h:mm a').format(now);
+  //  print(cancelTime);
+    print('canceltime----${widget.cancelTime.toString()}');
     context.read<RefundRequestedBloc>().add(PostRefundRequested(
         widget.bookingId,
         widget.razorpayId,
         widget.amount.toString(),
         charges,
-        cancelTime));
+        widget.cancelTime.toString()));
     bookingCancelSuccessDialog(context);
   }
 
@@ -845,8 +887,53 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
       },
     );
   }
+  Future<void> showPhoneNumberDialog(BuildContext context, String phoneNumbers) async {
+    List<String> phoneNumberList = phoneNumbers.split(',');
 
-  void takeScreenShot() {}
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(AppLocalizations.of(context)!.callSupport),
+          content: Wrap(
+            spacing: 8.0,
+            runSpacing: 4.0,
+            children: phoneNumberList.map((phoneNumber) {
+              return ActionChip(
+                label: Text(phoneNumber.trim(),
+                style: TextStyle(color: Colors.white)), // Text color),
+                backgroundColor: Colors.green,
+                onPressed: () {
+                  Navigator.of(context).pop(); // Close the dialog
+                  launchPhoneDialer(phoneNumber.trim());
+                },
+              );
+            }).toList(),
+          ),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Close'),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void launchPhoneDialer(String phoneNumber) async {
+    final Uri phoneUri = Uri(scheme: 'tel', path: phoneNumber);
+    if (await canLaunch(phoneUri.toString())) {
+      await launch(phoneUri.toString());
+    } else {
+      print('$AppLocalizations.of(context)!.failedLaunch $phoneUri');
+      // Optionally, you can use a Snackbar or other UI notification
+      // to inform the user of the failure to launch the dialer.
+    }
+  }
+
 
   void bookingCancelSuccessDialog(BuildContext context) {
     showDialog(
