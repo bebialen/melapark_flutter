@@ -18,7 +18,7 @@ class OrgInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-          surfaceTintColor: Theme.of(context).cardTheme.color,
+        surfaceTintColor: Theme.of(context).cardTheme.color,
         color: Theme.of(context).cardTheme.color,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15), // Adjust the radius here
@@ -27,26 +27,20 @@ class OrgInfoCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              decoration: const BoxDecoration(
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(15), // Match the radius here
                 ),
               ),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text(AppLocalizations.of(context)!.orgInfo,style: TextStyle(
-                      fontFamily: "Segoe UI"
-                  ), ),
-                ],
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
-                  child: SizedBox(
+                  Text(
+                    AppLocalizations.of(context)!.orgInfo,
+                    style: const TextStyle(fontFamily: "Segoe UI"),
+                  ),
+                  SizedBox(
                     height: 40,
                     width: 40,
                     child: ElevatedButton(
@@ -56,7 +50,7 @@ class OrgInfoCard extends StatelessWidget {
                         context.pushNamed(RouterPath.orgDetails);
                       },
                       style: ElevatedButton.styleFrom(
-                        surfaceTintColor:Theme.of(context).cardTheme.color,
+                        surfaceTintColor: Theme.of(context).cardTheme.color,
                         backgroundColor: Theme.of(context).cardTheme.color,
                         padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
@@ -77,8 +71,8 @@ class OrgInfoCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             Column(
               children: organizations.map((organization) {
@@ -87,7 +81,8 @@ class OrgInfoCard extends StatelessWidget {
                     maxRadius: 30,
                     backgroundColor: lighticon,
                     child: Padding(
-                      padding: EdgeInsets.all(8.0), // Adjust the padding as needed
+                      padding:
+                          EdgeInsets.all(8.0), // Adjust the padding as needed
                       child: ImageIcon(
                         AssetImage('assets/images/organization_icon_new.png'),
                         color: booking_green500,
@@ -97,20 +92,19 @@ class OrgInfoCard extends StatelessWidget {
                   title: Text(
                     organization.orgName ?? "",
                     style: TextStyle(
-
-                      color: Theme.of(context).primaryColor,
-                      fontWeight: FontWeight.w600,
-                        fontFamily: "Segoe UI"
-                    ),
+                        color: Theme.of(context).primaryColor,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: "Segoe UI"),
                   ),
                   subtitle: Text(
                     organization.email ?? "",
                     style: TextStyle(
-                      color: Theme.of(context).secondaryHeaderColor,
-                        fontFamily: "Segoe UI"
-                    ),
+                        color: Theme.of(context).secondaryHeaderColor,
+                        fontFamily: "Segoe UI"),
                   ),
-                  trailing: organization.status == 1 ? const VerifiedPillButton() : null,
+                  trailing: organization.status == 1
+                      ? const VerifiedPillButton()
+                      : null,
                 );
               }).toList(),
             ),

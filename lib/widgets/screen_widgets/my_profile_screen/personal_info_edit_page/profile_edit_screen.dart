@@ -33,6 +33,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   late TextEditingController nameController;
   late TextEditingController emailController;
   late TextEditingController phoneController;
+  late TextEditingController imageController;
   File? pickedImageFile;
   String imageUrl = "";
 
@@ -43,10 +44,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
   @override
   void initState() {
     super.initState();
-
     nameController = TextEditingController();
     emailController = TextEditingController();
     phoneController = TextEditingController();
+    imageController = TextEditingController();
   }
 
   @override
@@ -54,6 +55,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     nameController.dispose();
     emailController.dispose();
     phoneController.dispose();
+    imageController.dispose();
     super.dispose();
   }
 
@@ -87,7 +89,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       Map<String, dynamic> requestBody = {
         "token": token,
         "fullname": nameController.text,
-        "imgurl": imageUrl,
+        "imgurl": imageController.text,
         "email": emailController.text,
         "address": "random one",
       };
@@ -132,7 +134,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           final getProfileDetail = state.getProfileDetails?.userProfiles[0];
           if (getProfileDetail?.phone == null ||
               getProfileDetail?.phone == '') {
-
             MyApp.scaffoldMessengerKey.currentState?.showSnackBar(
               SnackBar(
                 content: Text(AppLocalizations.of(context)!.updatePnnum),
@@ -142,7 +143,8 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                   label: AppLocalizations.of(context)!.close,
                   onPressed: () {
                     // Code to execute when the close button is pressed
-                    MyApp.scaffoldMessengerKey.currentState?.hideCurrentSnackBar();
+                    MyApp.scaffoldMessengerKey.currentState
+                        ?.hideCurrentSnackBar();
                   },
                 ),
               ),
@@ -164,7 +166,9 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              context
+                  .read<RemoteGetProfileDetailsBloc>()
+                  .add(const getProfileDetails());
               GoRouter.of(context).pop();
             },
             color: Theme.of(context).splashColor,
@@ -182,30 +186,31 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             ),
           ],
         ),
-        body: BlocBuilder<RemoteGetProfileDetailsBloc,
+        body: BlocConsumer<RemoteGetProfileDetailsBloc,
             RemoteGetProfileDetailsState>(
-          builder: (context, state) {
-            if (state is RemoteGetProfileDetailsLoading) {
-              return  Center(
-
-                child: CircularProgressIndicator()
-              );
-            } else if (state is RemoteGetProfileDetailsDone) {
+          listener: (context, state) {
+            if (state is RemoteGetProfileDetailsDone) {
               final getProfileDetails =
                   state.getProfileDetails?.userProfiles[0];
+              print("Setting name ########");
+              print(nameController.text = getProfileDetails?.fullName ?? '');
               nameController.text = getProfileDetails?.fullName ?? '';
               emailController.text = getProfileDetails?.email ?? '';
-
+              imageController.text = getProfileDetails?.imageUrl ?? "";
               phoneController.text = getProfileDetails?.phone ?? '';
-
-
+            }
+          },
+          builder: (context, state) {
+            if (state is RemoteGetProfileDetailsLoading) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state is RemoteGetProfileDetailsDone) {
               return SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
                     children: [
                       ChangeProfilePicture(
-                        image: getProfileDetails?.imageUrl ??
+                        image: imageController.text ??
                             'assets/images/user_propic.png',
                         onImageChanged: (File imageFile, String image) {
                           setState(() {
