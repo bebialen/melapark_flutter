@@ -44,14 +44,14 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         globalBackgroundColor: Theme.of(context).scaffoldBackgroundColor,
         allowImplicitScrolling: false,
         autoScrollDuration: 500000,
-     //   infiniteAutoScroll: false,
-      //  freeze: true,
+        //   infiniteAutoScroll: false,
+        //  freeze: true,
         pages: [
           PageViewModel(
             title: AppLocalizations.of(context)!.easyParking,
             image: _buildImage(AssetsConstants.parking),
             decoration: pageDecoration,
-            bodyWidget:  Text(
+            bodyWidget: Text(
               AppLocalizations.of(context)!.parkVehicle,
               style: TextStyle(
                   fontSize: 12,
@@ -63,7 +63,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
             title: AppLocalizations.of(context)!.vat,
             image: _buildImage(AssetsConstants.services),
             decoration: pageDecoration,
-            bodyWidget:  Text(
+            bodyWidget: Text(
               AppLocalizations.of(context)!.para1,
               style: TextStyle(
                   fontSize: 12,
@@ -75,7 +75,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
             title: AppLocalizations.of(context)!.easyPayment,
             image: _buildImage(AssetsConstants.payment),
             decoration: pageDecoration,
-            bodyWidget:  Text(
+            bodyWidget: Text(
               AppLocalizations.of(context)!.para2,
               style: TextStyle(
                   fontSize: 12,
@@ -92,9 +92,15 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         showBackButton: false,
         //rtl: true, // Display as right-to-left
         back: const Icon(Icons.arrow_back),
-        skip:  Text(AppLocalizations.of(context)!.skip, style: TextStyle(fontWeight: FontWeight.w600)),
-        next:  Text(AppLocalizations.of(context)!.next, style: TextStyle(fontWeight: FontWeight.w600)),
-        done:  Text(AppLocalizations.of(context)!.done, style: TextStyle(fontWeight: FontWeight.w600)),
+        skip: Text(AppLocalizations.of(context)!.skip,
+            style:
+                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
+        next: Text(AppLocalizations.of(context)!.next,
+            style:
+                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
+        done: Text(AppLocalizations.of(context)!.done,
+            style:
+                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
         curve: Curves.fastLinearToSlowEaseIn,
         controlsMargin: const EdgeInsets.all(16),
         controlsPadding: kIsWeb
@@ -102,7 +108,7 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
             : const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 4.0),
         dotsDecorator: const DotsDecorator(
           size: Size(10.0, 10.0),
-          color: green,
+          color: introActionText,
           activeSize: Size(22.0, 10.0),
           activeShape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(25.0)),

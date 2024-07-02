@@ -53,6 +53,7 @@ class Organization {
   final double? longitude;
   final double? latitude;
   final String availability;
+  final String? cancellation;
   final String? startTime;
   final String? endTime;
 
@@ -62,6 +63,7 @@ class Organization {
     this.longitude,
     this.latitude,
     required this.availability,
+    this.cancellation,
     this.startTime,
     this.endTime,
   });
@@ -73,6 +75,7 @@ class Organization {
       longitude: json['longitude']?.toDouble(),
       latitude: json['latitude']?.toDouble(),
       availability: json['availability'].replaceAll(r'\"', ''),
+      cancellation: json['cancellation'],
       startTime: json['starttime'],
       endTime: json['endtime'],
     );
@@ -96,6 +99,7 @@ class ParkingsList {
   final String displaytag;
   final int reservation;
   final String orgid;
+  final String cancellation;
 
   ParkingsList({
     required this.parkingSpaceName,
@@ -114,6 +118,7 @@ class ParkingsList {
     required this.displaytag,
     required this.reservation,
     required this.orgid,
+    required this.cancellation
   });
 
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
@@ -144,6 +149,7 @@ class ParkingsList {
       displaytag: json['displaytag'] ?? "",
       reservation: json['reservation'] ?? 0,
       orgid: json['orgid'] ?? "",
+      cancellation: json['cancellation'] ?? ""
     );
   }
 }

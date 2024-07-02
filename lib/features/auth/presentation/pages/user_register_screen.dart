@@ -19,13 +19,9 @@ import '../../../../core/constants/text_constants.dart';
 class UserRegistrationScreen extends StatefulWidget {
   const UserRegistrationScreen({super.key});
 
-
-
-
   @override
   State<UserRegistrationScreen> createState() => _UserRegistrationScreenState();
 }
-
 
 class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final TextEditingController _phonecontroller = TextEditingController();
@@ -38,7 +34,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
 
   String? _validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Please enter an email address.';
+      return null;
     }
     if (!emailRegex.hasMatch(value)) {
       return 'Please enter a valid email address with .com or .in domain.';
@@ -114,13 +110,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
         },
         child: Stack(
           children: [
-
             Container(
               child: Stack(
                 children: [
-
-
-                  Opacity(opacity: 0.9,
+                  Opacity(
+                    opacity: 0.9,
                     child: ClipPath(
                       clipBehavior: Clip.hardEdge,
                       clipper: WaveClipper(),
@@ -128,27 +122,28 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                         height: 280,
                         color: Theme.of(context).indicatorColor,
                       ),
-
-                    ),),
-                  Opacity(opacity: 0.7,
+                    ),
+                  ),
+                  Opacity(
+                    opacity: 0.7,
                     child: ClipPath(
                       clipper: WaveClipper(),
                       child: Container(
                         height: 310,
                         color: Theme.of(context).primaryColorDark,
                       ),
-
-                    ),),
-                  Opacity(opacity: 0.5,
+                    ),
+                  ),
+                  Opacity(
+                    opacity: 0.5,
                     child: ClipPath(
                       clipper: WaveClipper(),
                       child: Container(
                         height: 340,
                         color: Theme.of(context).primaryColorDark,
                       ),
-
-                    ),),
-
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -194,13 +189,9 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 children: [
                   const SizedBox(height: 60.0),
                   Image.asset(
-
                     AssetsConstants.logo,
                     height: 75,
                     color: booking_white,
-
-
-
                   ),
                   const SizedBox(height: 50.0),
                   Center(
@@ -212,16 +203,18 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                           children: [
                             Card(
                               elevation: 20.0,
-                              shadowColor: Theme.of(context).bottomAppBarTheme.shadowColor,
+                              shadowColor: Theme.of(context)
+                                  .bottomAppBarTheme
+                                  .shadowColor,
                               shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.all(Radius.circular(18)),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(18)),
                               ),
                               child: Container(
-
                                 decoration: BoxDecoration(
-
                                   borderRadius: BorderRadius.circular(18),
-                                  color: Theme.of(context).scaffoldBackgroundColor,
+                                  color:
+                                      Theme.of(context).scaffoldBackgroundColor,
                                 ),
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 20.0),
@@ -398,11 +391,12 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           },
                                           onChanged: (value) {
                                             setState(() {
-                                              email = value; // Storing the entered phone number
+                                              email =
+                                                  value; // Storing the entered phone number
                                               _isFocused = value.isNotEmpty;
                                             });
                                           },
-                                            validator: _validateEmail,
+                                          validator: _validateEmail,
                                         ),
                                         const SizedBox(height: 15.0),
                                         TextFormField(
@@ -431,8 +425,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                           },
                                           onChanged: (value) {
                                             setState(() {
-                                              email =
-                                                  value; // Storing the entered phone number
+                                              fullName = value;
                                               _isFocused = value.isNotEmpty;
                                             });
                                           },
@@ -484,7 +477,6 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   }
 }
 
-
 class WaveClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
@@ -494,10 +486,12 @@ class WaveClipper extends CustomClipper<Path> {
     path.lineTo(0, size.height);
 
     // Create a quadratic Bezier curve for the parabola
-    var controlPoint = Offset(size.width / 2, size.height - 100); // Top of the parabola
+    var controlPoint =
+        Offset(size.width / 2, size.height - 100); // Top of the parabola
     var endPoint = Offset(size.width, size.height); // Bottom-right corner
 
-    path.quadraticBezierTo(controlPoint.dx, controlPoint.dy, endPoint.dx, endPoint.dy);
+    path.quadraticBezierTo(
+        controlPoint.dx, controlPoint.dy, endPoint.dx, endPoint.dy);
 
     path.lineTo(size.width, 0); // Go to the top-right corner
     path.close(); // Close the path to complete the shape

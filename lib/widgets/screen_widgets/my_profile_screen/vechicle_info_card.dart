@@ -24,33 +24,30 @@ class VehicleInfoCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Card(
-          surfaceTintColor: Theme.of(context).cardTheme.color,
+        surfaceTintColor: Theme.of(context).cardTheme.color,
         color: Theme.of(context).cardTheme.color,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 10, 50, 10),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
-                  Text(AppLocalizations.of(context)!.vehicleInfo, style: TextStyle(fontFamily: 'Segoe UI',),),
-                ],
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 35, vertical: 0),
-                  child: SizedBox(
+                  Text(
+                    AppLocalizations.of(context)!.vehicleInfo,
+                    style: TextStyle(
+                      fontFamily: 'Segoe UI',
+                    ),
+                  ),
+                  SizedBox(
                     width: 40,
                     height: 40,
                     child: ElevatedButton(
-
                       onPressed: () async {
                         // Navigate to the ProfileEditWidget page
-                        final bool? result = await context.pushNamed(RouterPath.editVehicle);
+                        final bool? result =
+                            await context.pushNamed(RouterPath.editVehicle);
                         if (result ?? false) {
                           context
                               .read<RemoteGetProfileDetailsBloc>()
@@ -58,7 +55,7 @@ class VehicleInfoCard extends StatelessWidget {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        surfaceTintColor:Theme.of(context).cardTheme.color,
+                        surfaceTintColor: Theme.of(context).cardTheme.color,
                         backgroundColor: Theme.of(context).cardTheme.color,
                         padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
                         shape: RoundedRectangleBorder(
@@ -73,15 +70,14 @@ class VehicleInfoCard extends StatelessWidget {
                             width: 20, // Adjust width as needed
                             height: 20, // Adjust height as needed
                           ),
-                          SizedBox(width: 0), // Adjust spacing as needed
-                          // Text('Edit Profile'),
                         ],
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
+
             const SizedBox(height: 10),
             // Display list of vehicle numbers
             Column(
@@ -104,8 +100,7 @@ class VehicleInfoCard extends StatelessWidget {
                   title: Text(
                     vehicle.vehicleNo?.toUpperCase() ?? "",
                     style: TextStyle(
-                        fontFamily:
-                        'Montserrat-Regular',
+                        fontFamily: 'Montserrat-Regular',
                         color: Theme.of(context).primaryColor,
                         fontWeight: FontWeight.w500),
                   ),

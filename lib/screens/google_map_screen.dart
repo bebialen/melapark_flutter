@@ -692,6 +692,7 @@ class _MapScreenState extends State<MapScreen> {
                                                       _isButtonDisabled = true;
                                                     });
                                                   }
+                                                  print('cancellation----in googlemap press-${place.cancellation}');
                                                   if (place.availability != 0 &&
                                                       place.reservation != 0) {
                                                     context.pushNamed(
@@ -703,6 +704,7 @@ class _MapScreenState extends State<MapScreen> {
                                                             place.name,
                                                         "vehicleType":
                                                             place.vehicleType,
+                                                        "cancellation":place.cancellation
                                                       },
                                                     );
                                                     if (place.displaytag ==
@@ -727,6 +729,7 @@ class _MapScreenState extends State<MapScreen> {
                                                                   place.name,
                                                               "vehicleType": place
                                                                   .vehicleType,
+                                                              "cancellation":place.cancellation
                                                             },
                                                           );
                                                         } else {
@@ -760,6 +763,7 @@ class _MapScreenState extends State<MapScreen> {
                                                               place.name,
                                                           "vehicleType":
                                                               place.vehicleType,
+                                                          "cancellation":place.cancellation
                                                         },
                                                       );
                                                     }

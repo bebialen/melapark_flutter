@@ -22,7 +22,6 @@ class PersonalInfoCard extends StatelessWidget {
     required this.phone,
   }) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -37,30 +36,69 @@ class PersonalInfoCard extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+              // decoration: BoxDecoration(border: Border.all(color: green)),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween, // Adjust alignment as needed
+                mainAxisAlignment: MainAxisAlignment
+                    .spaceBetween, // Adjust alignment as needed
                 children: <Widget>[
                   Text(AppLocalizations.of(context)!.perInfo),
+                  SizedBox(
+                    width: 40,
+                    height: 40,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        context
+                            .read<RemoteGetProfileDetailsBloc>()
+                            .add(const getProfileDetails());
+                        // Navigate to the ProfileEditWidget page
 
+                        // GoRouter.of(context).go('/editprofile');
+                        context.pushNamed(RouterPath.editProfile,
+                            extra: UserProfile(
+                              fullName: profileName,
+                              email: email,
+                              phone: phone,
+                              imageUrl: profileImage,
+                            ));
+                      },
+                      style: ElevatedButton.styleFrom(
+                        surfaceTintColor: Theme.of(context).cardTheme.color,
+                        backgroundColor: Theme.of(context).cardTheme.color,
+                        padding: const EdgeInsets.fromLTRB(0, 10, 0, 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            'assets/images/edit_pencil.png',
+                            width: 20, // Adjust width as needed
+                            height: 20, // Adjust height as needed
+                          ),
+                          const SizedBox(width: 0), // Adjust spacing as needed
+                          // Text('Edit Profile'),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-
-              ],
-
+              children: [],
             ),
             Column(
               children: <Widget>[
                 ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    foregroundImage:NetworkImage(profileImage) ,
-                    backgroundImage:AssetImage('assets/images/user_propic.png') ,
+                    foregroundImage: NetworkImage(profileImage),
+                    backgroundImage:
+                        const AssetImage('assets/images/user_propic.png'),
                     backgroundColor: avt, // Load image from network
                   ),
                   title: Text(
@@ -75,62 +113,21 @@ class PersonalInfoCard extends StatelessWidget {
                     children: [
                       Text(
                         email,
-                        style: TextStyle(color: Theme.of(context).secondaryHeaderColor),
+                        style: TextStyle(
+                            color: Theme.of(context).secondaryHeaderColor),
                       ),
-                      SizedBox(height: 3),
+                      const SizedBox(height: 3),
                       Text(
                         phone,
-                        style: TextStyle(color: Theme.of(context).secondaryHeaderColor),
+                        style: TextStyle(
+                            color: Theme.of(context).secondaryHeaderColor),
                       ),
-
                     ],
                   ),
-                  trailing: Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 0, 20, 15),
-                    child: SizedBox(
-                      width: 40,
-                      height: 40,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          context.read<RemoteGetProfileDetailsBloc>().add(getProfileDetails());
-                          // Navigate to the ProfileEditWidget page
 
-                          // GoRouter.of(context).go('/editprofile');
-                          context.pushNamed(RouterPath.editProfile, extra: UserProfile(
-                            fullName: profileName,
-                            email: email,
-                            phone: phone,
-                            imageUrl: profileImage,
-                          ));
-
-
-                        },
-                        style: ElevatedButton.styleFrom(
-                          surfaceTintColor:Theme.of(context).cardTheme.color,
-
-                          backgroundColor: Theme.of(context).cardTheme.color,
-                          padding: EdgeInsets.fromLTRB(0, 10, 0, 10),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(
-                              'assets/images/edit_pencil.png',
-                              width: 20, // Adjust width as needed
-                              height: 20, // Adjust height as needed
-                            ),
-                            SizedBox(width: 0), // Adjust spacing as needed
-                            // Text('Edit Profile'),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
 // <<<<<<< HEAD
-                  contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
 // =======
 //                   contentPadding:
 //                       EdgeInsets.symmetric(horizontal: 16, vertical: 8),
