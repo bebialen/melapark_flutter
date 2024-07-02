@@ -1,14 +1,1 @@
-{
-  "hi": [
-    "pnVal"
-  ],
-
-  "ml": [
-    "pnVal"
-  ],
-
-  "ta": [
-    "pnVal",
-    "valCom"
-  ]
-}
+{}
