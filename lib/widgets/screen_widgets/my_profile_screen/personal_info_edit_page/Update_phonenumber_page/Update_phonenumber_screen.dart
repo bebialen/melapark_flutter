@@ -173,6 +173,15 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 
           BlocListener<RemoteSendOtpBloc, RemoteSendOtpState>(
             listener: (context, state) {
+              // if(state is RemoteSendOtpValidation){
+              //
+              //   _showDialog();
+              //   setState(() {
+              //     _isOtpVisible = false;
+              //   });
+              //
+              // }
+
               if (state is RemoteSendOtpDone) {
                 if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
                   _showDialog();
@@ -180,8 +189,18 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   setState(() {
                     _isOtpVisible = false;
                   });
+                }else{
+                  setState(() {
+                    _isOtpVisible = true;
+                  });
                 }
               }
+              if(state is RemoteSendOtpLoading){
+                setState(() {
+                  _isOtpVisible = false;
+                });
+              }
+
             },
           )
 

@@ -112,8 +112,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.imageUploadFailed),
-            // content: Text("FirebaseAuthException: ${e.code}"),
-          ),
+z          ),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

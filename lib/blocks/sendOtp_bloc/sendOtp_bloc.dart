@@ -7,10 +7,6 @@ import 'package:winpark/repository/sendOtp_repository.dart';
 import '../../usecases/sendOtp_usecase.dart';
 
 
-
-
-
-
 class RemoteSendOtpBloc extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
   String? phone;
 
@@ -33,6 +29,7 @@ class RemoteSendOtpBloc extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
 
     final dataState = await _sendOtpUsecase.sendOtp(phone);
     if (dataState is DataSuccess) {
+      emit(RemoteSendOtpLoading());
       if (state.sendOtpResponse?.logCodes[0].logCode==2092) {
         // await Future<void>.delayed(const Duration(seconds: 1));
         emit(RemoteSendOtpValidation());
