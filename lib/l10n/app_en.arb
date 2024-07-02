@@ -251,5 +251,9 @@
   "otpResend":"otp resend success",
   "callSupport":"Select a number to call support",
   "noCancellation":"Cancellation not available",
-  "cancelCharges":"(Cancellation charges applied : Rs"
+  "cancelCharges":"(Cancellation charges applied : Rs",
+  "actVehBook":"Active booking is available for this vehicle",
+  "vehExist":"Vehicle Already exists, Please check your profile",
+  "valEmailReg":"Please enter a valid email address with .com or .in domain.",
+  "emailSendFailed":"Failed to send email:"
 }

@@ -37,6 +37,7 @@ const reg= "Register";
 const email= "Email";
 const emails="Email (Optional)";
 const fullNames= "Full Name (Optional)";
+const valEmailReg='Please enter a valid email address with .com or .in domain.';
 
 //Verify Otp Page
 const verificationCode= "Verification Code";
@@ -217,6 +218,9 @@ const selSeg= "Select a segment";
 const emptyField= "Fields cannot be empty";//
 const vehSave= "Vehicle details saved sucessfully";
 const delVeh= "Are you sure you want to delete this vehicle?";
+const actVehBook="Active booking is available for this vehicle";
+const vehExist="'Vehicle Already exists, Please check your profile'";
+
 //Editorgdetatils
 const saveFail= "Failed to save organization details";
 const saveOrg= "Organization details saved successfully.";
@@ -330,6 +334,8 @@ const valSub='Please enter the subject';
 const comment='Comment';
 const valCom='Please enter your comment';
 const send='Send';
+const emailSendFailed="Failed to send email:";
+
 //editorgdetails
 const help="HELP";
 const dialog="Organization details updated successfully.Your organization email domain didn't match with our data";

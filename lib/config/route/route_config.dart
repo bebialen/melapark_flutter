@@ -22,7 +22,6 @@ import 'package:winpark/home.dart';
 import 'package:winpark/injection_container.dart';
 import 'package:winpark/models/GetProfileDetails.dart' as OrgDetails;
 import 'package:winpark/models/booking_model.dart';
-import 'package:winpark/screens/changeprofile_screen.dart';
 import 'package:winpark/screens/editorgdetails.dart';
 import 'package:winpark/screens/changevehicles_screen.dart';
 import 'package:winpark/screens/google_map_screen.dart';

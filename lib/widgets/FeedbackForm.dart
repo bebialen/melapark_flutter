@@ -55,7 +55,7 @@ class _FeedbackFormState extends State<FeedbackForm> {
       // );
     } catch (error) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send email: $error')),
+        SnackBar(content: Text('${AppLocalizations.of(context)!.emailSendFailed} $error')),
       );
     }
   }
@@ -163,7 +163,7 @@ class _FeedbackFormState extends State<FeedbackForm> {
                       ),
                     ),
                     items: [
-                     selOpt,
+                    selOpt,
                       'Feedback',
                       'Complaint',
                       'Others'
