@@ -245,6 +245,7 @@
   "subject":"Subject",
   "valSub":"Please enter the subject",
   "comment":"Comment",
+  "valCom":"Please enter your comment",
   "send":"Send",
   "otpResend":"otp resend success",
   "callSupport":"Select a number to call support",
