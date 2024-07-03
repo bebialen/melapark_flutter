@@ -57,9 +57,9 @@ class MyBookinglist extends StatelessWidget {
             bottom: TabBar(
               tabs: myTabs,
               labelStyle: TextStyle(
-                fontSize: 16.0,
-                fontFamily: 'Montserrat',
-                fontWeight: FontWeight.w600,
+                fontSize: 17.0,
+                fontFamily: 'Segoe_UI',
+             //   fontWeight: FontWeight.w600,
               ),
               indicatorColor: booking_green,
               indicatorWeight: 5.0,
