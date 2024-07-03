@@ -37,21 +37,17 @@ class RemoteUpdatePhoneNumberBloc
     // print('onUpdatePhoneNumber--${phoneNumber}---otp:${otp}');
     final dataState = await _updatePhoneNumberUseCase.updatePhoneNumber(phoneNumber, otp);
     if (dataState is DataSuccess) {
+      emit(RemoteUpdatePhoneNumberLoading());
       if (dataState.data?.response[0][0]['_logcode'] == 3002) {
         emit(RemoteUpdatePhoneNumberValidation());
       } else {
         emit(RemoteUpdatePhoneNumberDone(dataState.data!));
       }
-    }
-    // if (dataState.data.logCodes.||dataState.data==''){
-    //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
-    //   print('--data state null');
-    //   print(dataState);
-    // }
-    else if (dataState is DataFailed) {
+    } else if (dataState is DataFailed) {
       print('--data state error');
       emit(RemoteUpdatePhoneNumberError(dataState.error!));
     }
+
   }
 }
 

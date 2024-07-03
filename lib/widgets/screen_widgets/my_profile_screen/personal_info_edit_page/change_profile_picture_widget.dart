@@ -53,7 +53,27 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
   Future<File?> _cropImage({required File imageFile}) async {
     try {
       CroppedFile? croppedImg = await ImageCropper()
-          .cropImage(sourcePath: imageFile.path, compressQuality: 100);
+          .cropImage(sourcePath: imageFile.path, compressQuality: 100,uiSettings: [
+        AndroidUiSettings(
+          toolbarTitle: 'Crop Image',
+
+          backgroundColor:Theme.of(context).scaffoldBackgroundColor,
+          toolbarColor: Theme.of(context).scaffoldBackgroundColor,
+          toolbarWidgetColor: Theme.of(context).primaryColor,
+          statusBarColor: Theme.of(context).scaffoldBackgroundColor,
+          dimmedLayerColor: Theme.of(context).scaffoldBackgroundColor,
+          initAspectRatio: CropAspectRatioPreset.original,
+          lockAspectRatio: false,
+
+
+          // aspectRatioPresets: [
+          //   CropAspectRatioPreset.original,
+          //   CropAspectRatioPreset.square,
+          //   CropAspectRatioPresetCustom(),
+          // ],
+        ),
+
+      ],);
       if (croppedImg == null) {
         return null;
       } else {
@@ -71,6 +91,9 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       if (pickedImage == null) return;
 
       final File imageFile = File(pickedImage.path);
+      final File? croppedFile = await _cropImage(imageFile: imageFile);
+      if(croppedFile == null) return;
+
 
       try {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -92,13 +115,13 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         final String folderName = 'winpark-profile';
 
         final Reference profileImageRef = storageRef.child("$folderName/$imageName");
-        await profileImageRef.putFile(imageFile);
+        await profileImageRef.putFile(croppedFile);
         final String fileUrl = await profileImageRef.getDownloadURL();
 
         setState(() {
           image = fileUrl;
         });
-        widget.onImageChanged(imageFile, fileUrl);
+        widget.onImageChanged(croppedFile, fileUrl);
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -112,7 +135,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.imageUploadFailed),
-z          ),
+       ),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

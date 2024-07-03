@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
 import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
@@ -50,18 +49,12 @@ import 'blocks/payment/extend_cancel/paymentextend_cancel_bloc.dart';
 import 'blocks/payment/extend_confirm/paymentextend_confirm_bloc.dart';
 import 'blocks/payment/extend_started/paymentextend_started_bloc.dart';
 import 'blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
-import 'blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'blocks/prebook_detials/prebook_details_event.dart';
-
-import 'blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'blocks/notification/remote_notification_bloc.dart';
 import 'blocks/parkingspace/remote_parkingspace_bloc.dart';
-
 import '../blocks/pastbooking/remote_pastbooking_event.dart';
 import '../blocks/pastbooking/remote_pastbookings_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import 'core/constants/Ui_Colors.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 
@@ -86,7 +79,6 @@ Future<void> main() async {
       BlocProvider<MapSwitchBloc>(
         create: (context) => MapSwitchBloc(false),
       ),
-
       BlocProvider<AuthenticationBloc>(create: (context) => sl()),
       BlocProvider<VerifyOtpBloc>(create: (context) => sl()),
       BlocProvider<RegistrationBloc>(create: (context) => sl()),
@@ -118,14 +110,6 @@ Future<void> main() async {
           create: (context) => sl()..add(const GetPrebookTiming())),
       BlocProvider<RemoteGetVehicleDetailsBloc>(
           create: (context) => sl()..add(const getVehicleDetails())),
-      // BlocProvider<RemoteChangeVehicleDetailsBloc>(
-      //     create: (context) => sl()..add(const changeVehicleDetails())),
-
-      // BlocProvider<RemoteSaveVehicleDetailsBloc>(
-      //     create: (context) => sl()..add( saveVehicleDetails())),
-
-      // BlocProvider<RemoteGetParkingsListBloc>(
-      //     create: (context) => sl()..add(const GetParkingsList())),
       BlocProvider<RemoteGetParkingsListBloc>(create: (context) => sl()),
       BlocProvider<RemoteGetParkingsListMapBloc>(create: (context) => sl()),
       BlocProvider<PrebookDetailsBloc>(

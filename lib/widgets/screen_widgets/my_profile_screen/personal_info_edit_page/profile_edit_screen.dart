@@ -48,6 +48,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     emailController = TextEditingController();
     phoneController = TextEditingController();
     imageController = TextEditingController();
+
   }
 
   @override

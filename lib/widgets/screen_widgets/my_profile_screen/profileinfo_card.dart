@@ -37,7 +37,6 @@ class PersonalInfoCard extends StatelessWidget {
           children: <Widget>[
             Container(
               padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
-              // decoration: BoxDecoration(border: Border.all(color: green)),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment
                     .spaceBetween, // Adjust alignment as needed
@@ -53,7 +52,6 @@ class PersonalInfoCard extends StatelessWidget {
                             .add(const getProfileDetails());
                         // Navigate to the ProfileEditWidget page
 
-                        // GoRouter.of(context).go('/editprofile');
                         context.pushNamed(RouterPath.editProfile,
                             extra: UserProfile(
                               fullName: profileName,
@@ -99,7 +97,7 @@ class PersonalInfoCard extends StatelessWidget {
                     foregroundImage: NetworkImage(profileImage),
                     backgroundImage:
                         const AssetImage('assets/images/user_propic.png'),
-                    backgroundColor: avt, // Load image from network
+                    backgroundColor: avt,
                   ),
                   title: Text(
                     profileName,
