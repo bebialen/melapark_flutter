@@ -106,17 +106,19 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               ),
                               Container(
                                 padding: EdgeInsets.fromLTRB(7, 0, 0, 0),
-                                child: Text(
-                                  parking.about.length > 26 ? parking.about.substring(0, 26) + '...' : parking.about,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    // maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      color: Theme.of(context).secondaryHeaderColor,
-                                      fontWeight: FontWeight.w200,
-                                      fontSize: 15,
-                                      fontFamily: 'Segoe UI'),
+                                child: Expanded(
+                                  child: Text(
+                                    parking.about.length > 25 ? parking.about.substring(0, 25) + '...' : parking.about,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      // maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        color: Theme.of(context).secondaryHeaderColor,
+                                        fontWeight: FontWeight.w200,
+                                        fontSize: 15,
+                                        fontFamily: 'Segoe UI'),
+                                  ),
                                 ),
                               ),
                             ],
