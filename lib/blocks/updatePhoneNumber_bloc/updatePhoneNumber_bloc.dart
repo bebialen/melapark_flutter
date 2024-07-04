@@ -20,39 +20,34 @@ class RemoteUpdatePhoneNumberBloc
   void onChangePhoneNumber(OnChangePhoneNumber event,
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
     phoneNumber = event.phoneNumber;
-    print('phonenumber-----${phoneNumber}');
+    // print('phonenumber-----${phoneNumber}');
   }
 
 
   void onChangeOtp(OnChangeOtp event,
       Emitter<RemoteUpdatePhoneNumberState> emit) async {
     otp= event.otp;
-    print('otp-----${otp}');
+    // print('otp-----${otp}');
   }
 
 
 
 
-  void onUpdatePhoneNumber(UpdatePhoneNumberEvent event,
-      Emitter<RemoteUpdatePhoneNumberState> emit) async {
-    print('onUpdatePhoneNumber--${phoneNumber}---otp:${otp}');
+  void onUpdatePhoneNumber(UpdatePhoneNumberEvent event, Emitter<RemoteUpdatePhoneNumberState> emit) async {
+    // print('onUpdatePhoneNumber--${phoneNumber}---otp:${otp}');
     final dataState = await _updatePhoneNumberUseCase.updatePhoneNumber(phoneNumber, otp);
     if (dataState is DataSuccess) {
+      emit(RemoteUpdatePhoneNumberLoading());
       if (dataState.data?.response[0][0]['_logcode'] == 3002) {
         emit(RemoteUpdatePhoneNumberValidation());
       } else {
         emit(RemoteUpdatePhoneNumberDone(dataState.data!));
       }
-    }
-    // if (dataState.data.logCodes.||dataState.data==''){
-    //   emit(SaveVehicleDetailsNullError('The Fields are empty'));
-    //   print('--data state null');
-    //   print(dataState);
-    // }
-    else if (dataState is DataFailed) {
+    } else if (dataState is DataFailed) {
       print('--data state error');
       emit(RemoteUpdatePhoneNumberError(dataState.error!));
     }
+
   }
 }
 

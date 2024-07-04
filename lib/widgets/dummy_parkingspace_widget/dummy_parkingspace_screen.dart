@@ -347,7 +347,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                         children: [
 
                                           Container(
-                                            padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
+                                            padding: EdgeInsets.fromLTRB(0, 0, 0, 0),
                                             width:15,
                                             height:15,
                                             // decoration:BoxDecoration(
@@ -403,6 +403,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                             style: const TextStyle(
                                               color: booking_white,
                                               fontSize: 8,
+                                                fontFamily: 'Segoe UI'
                                             ),
                                           ),
                                         ],
@@ -418,11 +419,13 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                         background: Container(
                           padding: const EdgeInsets.fromLTRB(0, 35, 0, 0),
                           child: CarousalWidget(
+
                             imageUrls: parkingSpaces[_selectedIndex].imageUrl,
                             latitude:
                             parkingSpaces[_selectedIndex].latitude ?? 0.0,
                             longitude:
                             parkingSpaces[_selectedIndex].longitude ?? 0.0, onPageChanged: (index) {  setState(() {
+
                             _currentImageIndex = index;
                           });},
                           ),
@@ -436,9 +439,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   child: Text(AppLocalizations.of(context)!.noProfile));
             },
           ),
-          // SliverToBoxAdapter(child: SizedBox(height: 10,),),
-
-
           BlocBuilder<RemoteGetParkingsListBloc, RemoteGetParkingsListState>(
             builder: (_, state) {
               if (state is RemoteGetParkingsListLoading) {
@@ -455,7 +455,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   delegate: SliverChildBuilderDelegate(
                         (context, index) {
                       final parkingSpace = parkingSpaces[index];
-                      print('parkingSpace-------${parkingSpace.vehicleType.toString()}');
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
@@ -472,10 +471,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             border: Border(
                               left: BorderSide(
                                 width: 12,
-                                color: _selectedIndex == index
-                                    ? Colors.green
-                                    : (Theme.of(context).cardTheme.color ??
-                                    Colors.transparent),
+                                color: _selectedIndex == index ? Colors.green : (Theme.of(context).cardTheme.color ?? Colors.transparent),
 
                               ),
                             ),
@@ -694,15 +690,43 @@ class CarousalWidget extends StatelessWidget {
       itemBuilder: (context, index, realIndex) {
         final imageUrl = imageUrls[index];
         return Stack(
+
           children: [
-            CachedNetworkImage(
-              imageUrl: imageUrl,
-              fit: BoxFit.cover,
-              width: double.infinity,
-              height: double.infinity,
-              placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
-              errorWidget: (context, url, error) => Icon(Icons.error),
-            ),
+            Container(
+              child: Stack(
+                children: [
+                  CachedNetworkImage(
+                    imageUrl: imageUrl,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                    height: double.infinity,
+                    placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
+                    errorWidget: (context, url, error) => Icon(Icons.error),
+                  ),
+                  // ShaderMask(
+                  //   shaderCallback: (rect) {
+                  //     return LinearGradient(
+                  //       begin: Alignment.topCenter,
+                  //       end: Alignment.bottomCenter,
+                  //       colors: [
+                  //         Colors.transparent,
+                  //         Colors.white.withOpacity(0.5), // Adjust the opacity as needed
+                  //       ],
+                  //       stops: [0.7, 0], // Adjust the stops to control the gradient's effect
+                  //     ).createShader(rect);
+                  //   },
+                  //   blendMode: BlendMode.modulate,
+                  //   child: Container(
+                  //     width: double.infinity,
+                  //     height: double.infinity,
+                  //     color: Colors.black.withOpacity(0.3), // This is necessary to apply the shader effect
+                  //   ),
+                  // ),
+                ],
+              ),
+            )
+
+
 
 
           ],
@@ -737,25 +761,30 @@ class DotsIndicatorWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      // padding: const EdgeInsets.fromLTRB(0, 80, 0, 0),
+      height: 11,
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.4), // Background color of the tag
+        borderRadius: BorderRadius.circular(30), // Large radius to create the pill shape
+      ),
       child: DotsIndicator(
-
         dotsCount:  imageUrls.length > 0 ? imageUrls.length : 1,
         position: index < imageUrls.length ? index.toDouble() : 0.0,
         // Update this line
         decorator: DotsDecorator(
-          activeSize: Size.fromRadius(3),
-          activeColor: Theme.of(context).scaffoldBackgroundColor,
+          activeSize: Size(12.0, 6.0),  // Tab-like size
+          activeColor: Colors.white,
           activeShape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5.0),
             side: BorderSide(color: Colors.black, width: 0.5),
           ),
           color: Colors.grey,
+
           size: const Size.square(6),// Inactive dot color
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(5.0),
             side: BorderSide(color: Colors.black, width: 0.5),
           ),
+          spacing: EdgeInsets.all(3)
 
         ),
       ),

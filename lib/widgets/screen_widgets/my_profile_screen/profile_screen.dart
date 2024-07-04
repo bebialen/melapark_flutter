@@ -14,7 +14,6 @@ class ProfileWidget extends StatelessWidget {
       : super(key: key);
 
 
-
   @override
   Widget build(BuildContext context) {
     if (profileDetailsApiResponse == null ||

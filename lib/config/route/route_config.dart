@@ -37,7 +37,6 @@ import '../../widgets/screen_widgets/BookingExtend/booking_extend_screen.dart';
 import '../../widgets/screen_widgets/my_profile_screen/aboutpage.dart';
 import '../../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/Update_phonenumber_page/Update_phonenumber_screen.dart';
-import '../../widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
 import '../../widgets/screen_widgets/supportscreen.dart';
@@ -322,8 +321,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         path: RouterPath.bookingExtendPage,
         builder: (context, state) {
           return BookingExtendPage(
-              bookingId: state.uri.queryParameters['bookingId'] ?? "", parkingSpaceName:
-              state.uri.queryParameters['parkingSpaceName'] ?? "",
+              bookingId: state.uri.queryParameters['bookingId'] ?? "",
+              parkingSpaceName: state.uri.queryParameters['parkingSpaceName'] ?? "",
               cancellation: state.uri.queryParameters['cancellation'] ?? "");
 
         },
