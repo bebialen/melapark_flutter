@@ -37,7 +37,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
       return null;
     }
     if (!emailRegex.hasMatch(value)) {
-      return 'Please enter a valid email address with .com or .in domain.';
+      return AppLocalizations.of(context)!.valEmailReg;
     }
     return null;
   }
