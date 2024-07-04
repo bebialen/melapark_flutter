@@ -7,15 +7,12 @@ import '../../usecases/sendOtp_usecase.dart';
 
 class RemoteSendOtpBloc extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
   String? phone;
-
   final SendOtpUsecase _sendOtpUsecase;
-
   RemoteSendOtpBloc(this._sendOtpUsecase) : super(const RemoteSendOtpLoading()) {
     on<SendOtpEvent>(onSendOtp);
     on<OnChangePhone>(onChangePhone);
 
   }
-
   void onChangePhone(OnChangePhone event,
       Emitter<RemoteSendOtpState> emit) async {
     phone = event.phone;
@@ -33,7 +30,6 @@ class RemoteSendOtpBloc extends Bloc<RemoteSendOtpEvent, RemoteSendOtpState> {
 
     }
     else if (dataState is DataFailed) {
-      // print('--data state error');
       emit(RemoteSendOtpError(dataState.error!));
     }
   }
