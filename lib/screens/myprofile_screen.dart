@@ -14,6 +14,8 @@ import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
+import '../widgets/shared_pref_helper.dart';
+final Uri _url = Uri.parse('https://play.google.com/store/apps/details?id=com.elvicto.elpark_public');
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({Key? key}) : super(key: key);
@@ -32,7 +34,11 @@ class _ProfilePageState extends State<ProfilePage> {
       context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     });
   }
-
+  Future<void> _launchUrl() async {
+    if (!await launchUrl(_url)) {
+      throw Exception('Could not launch $_url');
+    }
+  }
   Future<void> _launchPhoneDialer(
       BuildContext context, String phoneNumber) async {
     final Uri phoneUri = Uri(
@@ -163,6 +169,8 @@ class _ProfilePageState extends State<ProfilePage> {
                       //    fontWeight: FontWeight.bold,
                     ),
                   ),
+                  onTap: _launchUrl,
+
                 ),
                 const Divider(), // Add a divider
                 ListTile(

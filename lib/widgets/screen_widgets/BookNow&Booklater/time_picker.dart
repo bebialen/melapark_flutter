@@ -125,7 +125,6 @@ class _TimeSelectorState extends State<TimeSelector> {
     if (minute == 0) {
       return Container(
         width: 52,
-        height: 54,
         padding: const EdgeInsets.only(top: 8, bottom: 2, left: 4, right: 4),
         decoration: BoxDecoration(color: isSelected ? booking_green : Theme.of(context).scaffoldBackgroundColor),
         child: Column(

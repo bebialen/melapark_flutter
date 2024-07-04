@@ -8,6 +8,7 @@ import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
@@ -71,7 +72,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Active booking is available for this vehicle'),
+                    content: Text(AppLocalizations.of(context)!.actVehBook),
                     duration: Duration(seconds: 2), // Adjust duration as needed
                   ),
                 );
@@ -103,11 +104,11 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
             if(state.saveVehicleDetails?.logCodes[0].logCode == 1064){
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('Vehicle Already exists, Please check your profile'),
+                  content: Text(AppLocalizations.of(context)!.vehExist),
                   duration: Duration(hours: 1),
                   action: SnackBarAction(
 
-                    label: 'Close',
+                    label: AppLocalizations.of(context)!.close,
                     onPressed: () {
                       // Code to execute when the close button is pressed
                       ScaffoldMessenger.of(context).hideCurrentSnackBar();

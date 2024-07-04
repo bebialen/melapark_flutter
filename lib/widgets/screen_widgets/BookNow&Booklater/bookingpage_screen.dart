@@ -218,7 +218,7 @@ class _BookingPageState extends State<BookingPage>
                     }
                   }
                   if (satisfiedVehicleTypes.isEmpty) {
-                    context.pushNamed(RouterPath.editVehicle);
+                    context.pushReplacementNamed(RouterPath.editVehicle);
                     WidgetsBinding.instance?.addPostFrameCallback((_) {
                       bookingdialogBox(
                           context, AppLocalizations.of(context)!.noVehicle);

@@ -83,7 +83,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   ],
                 ),
                 child: Container(
-                  padding: const EdgeInsets.fromLTRB(10, 20, 10, 0),
+                  padding: const EdgeInsets.fromLTRB(10, 15, 10, 0),
                   child: Column(
                     children: [
                       Row(
