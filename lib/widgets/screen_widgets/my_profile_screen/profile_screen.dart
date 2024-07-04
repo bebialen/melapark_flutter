@@ -20,6 +20,8 @@ class ProfileWidget extends StatelessWidget {
         !profileDetailsApiResponse!.status) {
       // Return a loading or error state widget here if necessary
       return const Center(child: CircularProgressIndicator());
+
+
     }
 
     return Container(

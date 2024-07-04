@@ -14,7 +14,6 @@ import '../../../../blocks/getprofiledetails/remote_getprofiledetails_state.dart
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
-
 import 'change_profile_picture_widget.dart';
 
 class ProfileEditWidget extends StatefulWidget {
