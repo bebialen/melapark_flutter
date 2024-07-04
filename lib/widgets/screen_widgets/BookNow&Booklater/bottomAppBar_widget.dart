@@ -23,7 +23,7 @@ class BottomAppBarWidget extends StatelessWidget {
       child: Container(
         height: 75,
         color: Theme.of(context).scaffoldBackgroundColor,
-        padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+        padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 5.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
