@@ -81,8 +81,6 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                     },
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-
-
                         return AppLocalizations.of(context)!.valNum;
                       }
                       if (!_validateStateCode(value)) {
@@ -138,5 +136,7 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
     // Example: "TN78XV9000" - must follow the pattern of 2 letters, 2 digits, 2 letters, and 4 digits
     return RegExp(r'^[a-zA-Z]{2}\d{2}[a-zA-Z]{1,2}\d{4}$').hasMatch(value);
   }}
+
+
 
 

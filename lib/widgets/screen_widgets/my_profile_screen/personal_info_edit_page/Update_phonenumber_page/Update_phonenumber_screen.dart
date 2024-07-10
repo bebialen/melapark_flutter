@@ -135,8 +135,10 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
       appBar: AppBar(
         surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(
-          AppLocalizations.of(context)!.phoneHeading,
-          style: TextStyle(color: Theme.of(context).primaryColor),
+          AppLocalizations.of(context)!.phone,
+          style: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,
+            fontSize: 20,
+            fontFamily: 'Montserrat',),
         ),
         centerTitle: false,
         leading: IconButton(
@@ -144,6 +146,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           onPressed: () {
             context.pop();
           },
+          color: Theme.of(context).splashColor,
         ),
         actions: [
           Visibility(
@@ -151,6 +154,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
             child: TextButton(
               onPressed: ()async{
                 if (_otpFormKey.currentState!.validate()) {
+                  TextInput.finishAutofillContext();
                   String otp = _otpController.text;
                   String phoneNumber = _phoneController.text;
                   context.read<RemoteUpdatePhoneNumberBloc>().add(OnChangePhoneNumber(phoneNumber));
@@ -313,6 +317,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                   text: AppLocalizations.of(context)!.send_Otp,
                   onPressed: _buttonColor == Colors.grey?null : () {
                     if (_formKey.currentState!.validate()) {
+
                       _startDelay();
                       _otpController.clear();
                       String phoneNumber = _phoneController.text;

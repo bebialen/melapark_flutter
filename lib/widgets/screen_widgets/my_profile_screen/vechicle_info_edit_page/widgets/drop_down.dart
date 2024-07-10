@@ -11,25 +11,40 @@ class RoundedDropdownField extends StatefulWidget {
   final String? hintText;
   final void Function(String?)? onChanged;
   final String? Function(String?)? validator;
+  final bool defaultValue;
 
-  const RoundedDropdownField(
-      {Key? key,
-        required this.items,
-        this.hintText,
-        this.value,
-        this.labelText,
-        this.onChanged,
-        this.validator})
-      : super(key: key);
+  const RoundedDropdownField({
+    Key? key,
+    required this.items,
+    this.hintText,
+    this.value,
+    this.labelText,
+    this.onChanged,
+    this.validator,
+    this.defaultValue = false,
+  }) : super(key: key);
 
   @override
   _RoundedDropdownFieldState createState() => _RoundedDropdownFieldState();
 }
 
 class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
+  String? _currentValue;
+
   @override
   void initState() {
     super.initState();
+    _currentValue = widget.value;
+  }
+
+  @override
+  void didUpdateWidget(covariant RoundedDropdownField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.defaultValue) {
+      setState(() {
+        _currentValue = widget.value;
+      });
+    }
   }
 
   @override
@@ -39,49 +54,59 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
         canvasColor: Theme.of(context).scaffoldBackgroundColor,
       ),
       child: DropdownButtonFormField<String>(
-        value: widget.value,
+        value: _currentValue,
         items: widget.items.map((String item) {
           return DropdownMenuItem<String>(
             value: item,
-      
-      
-            child: Text(item, style: TextStyle(fontSize: 14), ),
-      
+            child: Text(item, style: TextStyle(fontSize: 14)),
           );
         }).toList(),
         onChanged: (newValue) {
+          setState(() {
+            _currentValue = newValue;
+          });
           widget.onChanged?.call(newValue);
         },
         validator: widget.validator,
         decoration: InputDecoration(
-          hintText: widget.hintText ??AppLocalizations.of(context)!.
-          select,
-      
+          hintText: widget.hintText ?? AppLocalizations.of(context)!.select,
           labelText: widget.labelText,
-          labelStyle: TextStyle(color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
-          hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
+          labelStyle: TextStyle(
+            color: Theme.of(context).hintColor,
+            fontFamily: 'Montserrat',
+          ),
+          hintStyle: TextStyle(
+            fontSize: 14,
+            color: Theme.of(context).hintColor,
+            fontFamily: 'Montserrat',
+          ),
           filled: true,
-      
           fillColor: Theme.of(context).scaffoldBackgroundColor,
-      
-      
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.0),
-            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 1.0),
+            borderSide: BorderSide(
+              color: Theme.of(context).indicatorColor,
+              width: 1.0,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+            borderSide: BorderSide(
+              color: Theme.of(context).indicatorColor,
+              width: 2.0,
+            ),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            // gapPadding: 10,
-      
-            borderSide:  BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+            borderSide: BorderSide(
+              color: Theme.of(context).indicatorColor,
+              width: 2.0,
+            ),
           ),
         ),
       ),
     );
   }
 }
+
