@@ -7,9 +7,9 @@ import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
 import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
 import 'package:winpark/models/getcompanydetailsmodel.dart';
 import 'package:winpark/models/getenterprisedetailsmodel.dart';
+import '../../core/constants/Ui_Colors.dart';
 import '../../core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 
 class ClickTextFieldOrg extends StatefulWidget {
   final String EnterpriseName;
@@ -42,14 +42,18 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
   @override
   void initState() {
     super.initState();
-    enterpriseNameController = TextEditingController(text: widget.EnterpriseName?? '');
-    organizationNameController = TextEditingController(text: widget.OrganizationName?? '');
-    organizationEmailController = TextEditingController(text: widget.OrganizationEmail?? '');
-    employeeIdController = TextEditingController(text: widget.EmployeeId?? '');
+    enterpriseNameController =
+        TextEditingController(text: widget.EnterpriseName ?? '');
+    organizationNameController =
+        TextEditingController(text: widget.OrganizationName ?? '');
+    organizationEmailController =
+        TextEditingController(text: widget.OrganizationEmail ?? '');
+    employeeIdController = TextEditingController(text: widget.EmployeeId ?? '');
 
     print('widget.EnterpriseName----${enterpriseNameController}');
     print('widget.employeeIdController----${employeeIdController}');
-    print('widget.organizationEmailController----${organizationEmailController}');
+    print(
+        'widget.organizationEmailController----${organizationEmailController}');
   }
 
   @override
@@ -60,7 +64,6 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
     employeeIdController.dispose();
     super.dispose();
   }
-
 
   @override
   void didUpdateWidget(covariant ClickTextFieldOrg oldWidget) {
@@ -79,7 +82,6 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     // final enterpriseNameController =
@@ -93,48 +95,68 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(20,10, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
               child: TextFormField(
                 onTap: () async {
                   if (widget.isEditable) {
                     FocusScope.of(context).requestFocus(FocusNode());
 
-                    Organization? organization = await context.pushNamed<Organization>(RouterPath.searchpage);
+                    Organization? organization = await context
+                        .pushNamed<Organization>(RouterPath.searchpage);
                     if (organization != null && context.mounted) {
-
-                      enterpriseNameController.text = organization.orgname ?? "";
+                      enterpriseNameController.text =
+                          organization.orgname ?? "";
                       organizationNameController.text = "";
-                      context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeCompid(null));
+                      context
+                          .read<RemoteSaveOrgDetailsBloc>()
+                          .add(OnChangeCompid(null));
 
-                      context.read<RemoteGetCompanyDetailsBloc>().add(getCompanyDetails(organization.orgid ?? ""));
-                      context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeOrgid(organization.orgid ?? ""));
+                      context
+                          .read<RemoteGetCompanyDetailsBloc>()
+                          .add(getCompanyDetails(organization.orgid ?? ""));
+                      context
+                          .read<RemoteSaveOrgDetailsBloc>()
+                          .add(OnChangeOrgid(organization.orgid ?? ""));
                     }
                   }
                 },
                 enableInteractiveSelection: false,
-             //   readOnly: true,
-                readOnly: !widget.isEditable, // Changed to match the isEditable flag
+                //   readOnly: true,
+                readOnly:
+                    !widget.isEditable, // Changed to match the isEditable flag
 
                 controller: enterpriseNameController,
                 style: TextStyle(
-                  color: widget.isEditable ? Theme.of(context).primaryColor : Colors.grey,
+                  color: widget.isEditable
+                      ? Theme.of(context).primaryColor
+                      : Colors.grey,
                 ),
                 decoration: InputDecoration(
                   hintText: widget.EnterpriseName ?? '',
                   labelText: AppLocalizations.of(context)!.enterpriseName,
                   hintStyle: const TextStyle(fontSize: 14),
                   contentPadding: EdgeInsets.symmetric(horizontal: 20),
+                  labelStyle: const TextStyle(
+                      fontSize: 15,
+                      color: Colors.grey,
+                      fontFamily: 'Montserrat-Regular'),
+                  floatingLabelStyle: TextStyle(color: booking_green),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide: BorderSide(
+                      color: booking_grey,
+                    ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide:
+                        BorderSide(color: Theme.of(context).indicatorColor),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide: BorderSide(
+                      color: booking_grey,
+                    ),
                   ),
                   suffixIcon: const Icon(Icons.arrow_drop_down),
                 ),
@@ -174,28 +196,41 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
                   return null;
                 },
                 enableInteractiveSelection: false,
-                readOnly: !widget.isEditable, // Changed to match the isEditable flag
+                readOnly:
+                    !widget.isEditable, // Changed to match the isEditable flag
                 //readOnly: true,
                 controller: organizationNameController,
                 style: TextStyle(
-                  color: widget.isEditable ? Theme.of(context).primaryColor : Colors.grey
+                  color: widget.isEditable
+                      ? Theme.of(context).primaryColor
+                      : Colors.grey,
                 ),
                 decoration: InputDecoration(
                   hintText: widget.OrganizationName ?? '',
                   labelText: AppLocalizations.of(context)!.organizationName,
+                  labelStyle: const TextStyle(
+                      fontSize: 15,
+                      color: Colors.grey,
+                      fontFamily: 'Montserrat-Regular'),
                   hintStyle: const TextStyle(fontSize: 14),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                  floatingLabelStyle: TextStyle(color: booking_green),
                   enabledBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide: BorderSide(
+                      color: booking_grey,
+                    ),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide:
+                        BorderSide(color: Theme.of(context).indicatorColor),
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
-                    borderSide: BorderSide(color: Theme.of(context).indicatorColor),
+                    borderSide: BorderSide(
+                      color: booking_grey,
+                    ),
                   ),
                   suffixIcon: const Icon(Icons.arrow_drop_down),
                 ),
@@ -204,14 +239,16 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
             const SizedBox(height: 20),
             _buildTextFormField(
               context: context,
-             // hintText: widget.OrganizationEmail ?? '',
-              hintText:  '',
+              // hintText: widget.OrganizationEmail ?? '',
+              hintText: '',
               labelText: AppLocalizations.of(context)!.organizationEmail,
-            //  controller: TextEditingController(text: widget.OrganizationEmail ?? ''),
+              //  controller: TextEditingController(text: widget.OrganizationEmail ?? ''),
 
-                controller: organizationEmailController,
+              controller: organizationEmailController,
               onChanged: (String text) {
-                context.read<RemoteSaveOrgDetailsBloc>().add(OnChangeEmail(text));
+                context
+                    .read<RemoteSaveOrgDetailsBloc>()
+                    .add(OnChangeEmail(text));
               },
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -229,10 +266,10 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
             const SizedBox(height: 20),
             _buildTextFormField(
               context: context,
-              hintText:  '',
-             // hintText: AppLocalizations.of(context)!.employeeId ?? '',
+              hintText: '',
+              // hintText: AppLocalizations.of(context)!.employeeId ?? '',
               labelText: AppLocalizations.of(context)!.employeeIdLabel,
-            //  controller: TextEditingController(text: widget.EmployeeId ?? ''),
+              //  controller: TextEditingController(text: widget.EmployeeId ?? ''),
               controller: employeeIdController,
               onChanged: (String text) {
                 context
@@ -244,13 +281,15 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
                   return null; // Allow null values
                 }
                 if (RegExp(r'^0+$').hasMatch(value)) {
-                  return AppLocalizations.of(context)!.invalidEmployeeId; // Assume you have this in your localization file
+                  return AppLocalizations.of(context)!
+                      .invalidEmployeeId; // Assume you have this in your localization file
                 }
                 final employeeIdRegex = RegExp(
                   r'^[a-zA-Z0-9]{2,10}$',
                 );
                 if (!employeeIdRegex.hasMatch(value)) {
-                  return AppLocalizations.of(context)!.invalidEmployeeId; // Assume you have this in your localization file
+                  return AppLocalizations.of(context)!
+                      .invalidEmployeeId; // Assume you have this in your localization file
                 }
                 return null;
               },
@@ -269,7 +308,15 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
     required Function(String text) onChanged,
     String? Function(String?)? validator,
   }) {
-    return Container(
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child:  Container(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: TextFormField(
         onChanged: onChanged,
@@ -279,30 +326,39 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
         decoration: InputDecoration(
           hintText: hintText,
           labelText: labelText,
-          // filled: false,
-          // fillColor: Colors.white, // Assuming you have a booking_white variable
-          labelStyle: const TextStyle(fontSize: 15),
+          labelStyle: const TextStyle(
+              fontSize: 15,
+              color: Colors.grey,
+              fontFamily: 'Montserrat-Regular'),
           hintStyle: const TextStyle(fontSize: 15),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+          floatingLabelStyle: TextStyle(color: booking_green),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+            borderSide: BorderSide(
+              color: booking_grey,
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+            borderSide: BorderSide(color: Theme.of(context).indicatorColor),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+            borderSide: BorderSide(
+              color: booking_grey,
+            ),
           ),
         ),
       ),
+    ),
     );
   }
+
   void clearTextFields() {
     enterpriseNameController.clear();
     organizationNameController.clear();
     organizationEmailController.clear();
     employeeIdController.clear();
-  }}
+  }
+}

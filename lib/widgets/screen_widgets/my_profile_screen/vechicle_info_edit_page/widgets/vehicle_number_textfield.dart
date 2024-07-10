@@ -27,8 +27,16 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
   Widget build(BuildContext context) {
     final vehNum = AppLocalizations.of(context)!.vehNum;
     final forExample = AppLocalizations.of(context)!.forExample;
-    return Container(
 
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: Container(
       child: Column(
         children: [
           Container(
@@ -36,19 +44,28 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-
                 Expanded(
                   child: Container(
                     child: Text.rich(
                       TextSpan(
                         text: '$vehNum ',
-                        style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
+                        style: TextStyle(
+                          fontFamily: 'Montserrat',
+                        ), // Common style for all text
                         children: <TextSpan>[
                           TextSpan(text: '('),
-                          TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
+                          TextSpan(
+                              text: '$forExample ',
+                              style: TextStyle(
+                                fontStyle: FontStyle.italic,
+                                fontFamily: 'Montserrat',
+                              )),
                           TextSpan(
                             text: licenseNum,
-                            style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
+                            style: TextStyle(
+                              color: Colors.deepPurple,
+                              fontFamily: 'Montserrat',
+                            ),
                             // Style for licenseNum
                           ),
                           TextSpan(
@@ -59,30 +76,24 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                     ),
                   ),
                 )
-
               ],
             ),
           ),
           SizedBox(height: 20),
-
-
           Container(
-
             child: Row(
               children: [
                 Expanded(
                   flex: 2,
                   child: TextFormField(
                     textCapitalization: TextCapitalization.characters,
-
-
                     onChanged: (val) {
-                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehNo(val));
+                      context
+                          .read<RemoteSaveVehicleDetailsBloc>()
+                          .add(OnChangeVehNo(val));
                     },
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-
-
                         return AppLocalizations.of(context)!.valNum;
                       }
                       if (!_validateStateCode(value)) {
@@ -98,45 +109,36 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
                       counterText: '',
                       filled: true,
                       fillColor: Theme.of(context).scaffoldBackgroundColor,
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 10),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                        borderSide: BorderSide(color: Colors.grey),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                        borderSide: BorderSide(
+                            color: Theme.of(context).primaryColorDark),
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(15),
-                        borderSide: BorderSide(color: Theme.of(context).primaryColorDark),
+                        borderSide: BorderSide(color: Colors.grey),
                       ),
                     ),
                   ),
                 ),
                 const SizedBox(width: 10),
-
               ],
             ),
           ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.start,
-          //   crossAxisAlignment: CrossAxisAlignment.start,
-          //   children: [
-          //     Text(
-          //       _validation,
-          //       style: TextStyle(color: Colors.red, fontSize: 10),
-          //     ),
-          //   ],
-          // ),
         ],
       ),
+    ),
     );
   }
 
   bool _validateStateCode(String value) {
     // Example: "TN78XV9000" - must follow the pattern of 2 letters, 2 digits, 2 letters, and 4 digits
     return RegExp(r'^[a-zA-Z]{2}\d{2}[a-zA-Z]{1,2}\d{4}$').hasMatch(value);
-  }}
-
-
+  }
+}
