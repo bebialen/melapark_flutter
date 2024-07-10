@@ -217,7 +217,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                           color: booking_green,
                           fontFamily: 'Segoe UI',
                           fontSize: currentLocale.languageCode == 'ta'
-                              ? 10.5
+                              ? 11
                               : currentLocale.languageCode == 'ml'
                               ? 11
                               : currentLocale.languageCode == 'hi'

@@ -66,7 +66,7 @@ class CustomButton extends StatelessWidget {
                 color: textColor,
                 fontSize: 16.0,
                 fontWeight: FontWeight.w400,
-                letterSpacing: 1.0),
+                letterSpacing: 1.0,fontFamily: 'Segoe UI'),
           ),
         ],
       );
@@ -76,7 +76,7 @@ class CustomButton extends StatelessWidget {
         style: TextStyle(
             color: textColor,
             fontSize: 16.0,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w400,fontFamily: 'Segoe UI',
             letterSpacing: 1.0),
       );
     }

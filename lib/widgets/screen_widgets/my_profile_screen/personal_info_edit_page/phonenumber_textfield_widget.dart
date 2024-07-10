@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../../core/constants/Ui_Colors.dart';
 import '../../../../core/constants/asset_constants.dart';
 import '../../../../core/constants/router_constants.dart';
 import '../../../../models/GetProfileDetails.dart';
@@ -15,54 +16,39 @@ class PhoneNumberTextField extends StatelessWidget {
   // final UserProfile? userProfile;
   final String? phoneNumber;
 
+  const PhoneNumberTextField(
+      {Key? key,
+      this.hintText,
 
-  const PhoneNumberTextField({
-    Key? key,
-    this.hintText,
-
-    // requ
-    this.labelText,
-    this.prefixText, // Initialize the prefixText parameter
-    this.obscureText = false,
-    this.controller,
-    this.errorText,
-    // this.userProfile,
-    this.phoneNumber
-  }) : super(key: key);
+      // requ
+      this.labelText,
+      this.prefixText, // Initialize the prefixText parameter
+      this.obscureText = false,
+      this.controller,
+      this.errorText,
+      // this.userProfile,
+      this.phoneNumber})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      onTap: (){
-        // MaterialPageRoute(
-        //   builder: (context) => UpdatePhoneNumberScreen(
-        //
-        //   //   userProfile: UserProfile(
-        //   //     fullName: profileName,
-        //   //     email: email,
-        //   //     phone: phone,
-        //   //     imageUrl: profileImage,
-        //   //   ),
-        //   // ),
-        // ),
-        // GoRouter.of(context).go('/updatephone');
-        context.pushNamed(RouterPath.updatePhone, queryParameters: {"phone": controller?.text});
+      onTap: () {
+        context.pushNamed(RouterPath.updatePhone,
+            queryParameters: {"phone": controller?.text});
       },
       readOnly: true,
       controller: controller,
       obscureText: obscureText,
       maxLength: 10,
-
       keyboardType: TextInputType.numberWithOptions(),
       decoration: InputDecoration(
         errorText: errorText,
         hintText: hintText,
-
         labelText: labelText,
-
-
-
-        // prefixText: prefixText,
+        labelStyle: TextStyle(
+          color: Theme.of(context).primaryColorDark,
+        ),
 
         prefixIcon: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -86,25 +72,34 @@ class PhoneNumberTextField extends StatelessWidget {
             ],
           ),
         ),
-        prefixStyle: TextStyle(color: Theme.of(context).primaryColor,fontSize: 15,
-          fontWeight: FontWeight.w500,),// Set the prefixText value
+        prefixStyle: TextStyle(
+          color: Theme.of(context).primaryColor,
+          fontSize: 15,
+          fontWeight: FontWeight.w500,
+        ), // Set the prefixText value
         filled: true,
         fillColor: Theme.of(context).scaffoldBackgroundColor,
         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
-          borderSide:  BorderSide(
-              color: Theme.of(context).primaryColorDark, width: 1), // Set the outline border color
+          borderSide: BorderSide(
+              color: booking_grey, width: 1), // Set the outline border color
         ),
 
         focusedBorder: OutlineInputBorder(
-
           borderRadius: BorderRadius.circular(10),
           borderSide: BorderSide(
-              color: Theme.of(context).primaryColorDark, width: 2), // Set the outline border color
+              color: Theme.of(context).indicatorColor,
+              width: 1), // Set the outline border color
+        ),
+
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          // gapPadding: 10,
+
+          borderSide: BorderSide(color: Colors.grey, width: 1.0),
         ),
       ),
-
     );
   }
 }

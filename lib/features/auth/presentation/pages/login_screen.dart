@@ -22,6 +22,7 @@ class LoginScreen extends StatefulWidget {
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
+
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _controller = TextEditingController();
   final FocusNode _focus = FocusNode();
@@ -95,8 +96,15 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     var currentLocale = Localizations.localeOf(
         context); //Adjusted fontsize according to the language
-
-    return Scaffold(
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: Scaffold(
       body: MultiBlocListener(
         listeners: [
           BlocListener<AuthenticationBloc, AuthenticationState>(
@@ -143,21 +151,27 @@ class _LoginScreenState extends State<LoginScreen> {
           )
         ],
         child: Container(
-          decoration:  BoxDecoration(
+          decoration: BoxDecoration(
             color: Theme.of(context).primaryColorDark,
-
             image: DecorationImage(
               colorFilter: ColorFilter.mode(
-                Colors.black.withOpacity(0.5), // Adjust the color and opacity as needed
+                Colors.black12
+                    .withOpacity(0.5), // Adjust the color and opacity as needed
                 BlendMode.srcATop,
               ),
               image: AssetImage(AssetsConstants.homeBgm),
 
-
-
               // alignment: Alignment(0, -150),
               fit: BoxFit.fitWidth,
-            ),
+
+            ), gradient: LinearGradient(
+            colors: [
+              Theme.of(context).primaryColorDark.withOpacity(0.8), // Light green at the top
+              Theme.of(context).primaryColorDark.withOpacity(0.9), // Dark green at the bottom
+            ],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,18 +184,20 @@ class _LoginScreenState extends State<LoginScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
+                        Image.asset(AssetsConstants.logo,
+                            height: 80, color: booking_white),
                         // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
                       ],
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 15),
+                    //  padding: const EdgeInsets.only(left: 15),
+                      padding: EdgeInsets.fromLTRB(20, 30, 0, 0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             AppLocalizations.of(context)!.contin,
-                            style: const TextStyle(
+                            style: const TextStyle(fontFamily: 'Montserrat',
                               color: booking_white,
                               fontSize: 20.0,
                               fontWeight: FontWeight.w300,
@@ -189,16 +205,15 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           Text(
                             AppLocalizations.of(context)!.login,
-                            style:  TextStyle(
+                            style: TextStyle(fontFamily: 'Montserrat',
                               color: booking_white,
                               fontSize: currentLocale.languageCode == 'ta'
                                   ? 28
                                   : currentLocale.languageCode == 'ml'
-                                  ? 28.0
-                                  : currentLocale.languageCode == 'hi'
-                                  ? 28.0
-                                  : 29.0,
-
+                                      ? 28.0
+                                      : currentLocale.languageCode == 'hi'
+                                          ? 28.0
+                                          : 29.0,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
@@ -230,9 +245,11 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: InputDecoration(
                           //labelText: 'Phone Number',
                           floatingLabelBehavior: FloatingLabelBehavior.always,
-
                           label:
                               Text(AppLocalizations.of(context)!.phonenumber),
+                          labelStyle: TextStyle(color: Colors.grey),
+                          floatingLabelStyle: TextStyle(color: booking_green),
+
                           prefixIcon: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             child: Row(
@@ -364,6 +381,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         ),
       ),
+    ),
     );
   }
 }

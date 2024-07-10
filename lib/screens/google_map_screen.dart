@@ -26,6 +26,7 @@ import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 enum PlaceType {
   CustomData,
@@ -430,6 +431,7 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return BlocBuilder<LocationServiceBloc, LocationServiceState>(
       builder: (context, state) {
         return MultiBlocListener(
@@ -779,7 +781,18 @@ class _MapScreenState extends State<MapScreen> {
                                                 },
                                                 child: Text(AppLocalizations.of(
                                                         context)!
-                                                    .bookNow),
+                                                    .bookNow,
+                                                  style:  TextStyle(fontFamily: "Monserrat-Regular",
+                                                    fontSize: currentLocale.languageCode == 'ta'
+                                                        ? 13
+                                                        : currentLocale.languageCode == 'ml'
+                                                        ? 13
+                                                        : currentLocale.languageCode == 'hi'
+                                                        ? 13
+                                                        : 14.0,
+                                                  ),
+                                                ),
+
                                               ),
                                             ),
                                         ],

@@ -96,7 +96,15 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: Scaffold(
       body: BlocListener<RegistrationBloc, RegistrationState>(
         listener: (context, state) {
           if (state is RegistrationStateInit) {
@@ -147,52 +155,37 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 ],
               ),
             ),
-            // Container(
-            //   decoration: BoxDecoration(
-            //     borderRadius: BorderRadius.only(
-            //     bottomLeft: Radius.circular(50),
-            //     bottomRight: Radius.circular(50),
-            //   ),
-            //
-            //   ),
-            //   child: CustomPaint(
-            //     size: Size(double.infinity, 300),
-            //     painter: CurvedBackgroundPainter(
-            //         color1: Theme.of(context).indicatorColor,
-            //         color2: Theme.of(context).primaryColorDark,
-            //         color3: Colors.lightGreen
-            //     ),
-            //   ),
-            // ),
-            // Container(
-            //   height: MediaQuery.of(context).size.height * 0.6,
-            //
-            //
-            //   decoration: BoxDecoration(
-            //
-            //     gradient: LinearGradient(
-            //       stops: List.from(_elements),
-            //       colors: [Theme.of(context).primaryColorDark, Theme.of(context).indicatorColor],
-            //       begin: Alignment.topCenter,
-            //       end: Alignment.bottomCenter,
-            //     ),
-            //     borderRadius: BorderRadius.only(
-            //       bottomLeft: Radius.circular(50),
-            //       bottomRight: Radius.circular(50),
-            //     ),
-            //   ),
-            //
-            //
-            // ),
             SingleChildScrollView(
               child: Column(
                 children: [
                   const SizedBox(height: 60.0),
-                  Image.asset(
-                    AssetsConstants.logo,
-                    height: 75,
-                    color: booking_white,
-                  ),
+                  Stack(children: [
+                    Image.asset(
+                      AssetsConstants.logo,
+                      height: 75,
+                      color: booking_white,
+                    ),
+                    Image.asset(
+                      AssetsConstants.logo,
+                      height: 75,
+                      color: booking_white,
+                    ),
+                    Image.asset(
+                      AssetsConstants.logo,
+                      height: 75,
+                      color: booking_white,
+                    ),
+                    Image.asset(
+                      AssetsConstants.logo,
+                      height: 75,
+                      color: booking_white,
+                    ),
+                    Image.asset(
+                      AssetsConstants.logo,
+                      height: 75,
+                      color: booking_white,
+                    ),
+                  ]),
                   const SizedBox(height: 50.0),
                   Center(
                     child: SizedBox(
@@ -242,11 +235,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         Text(
                                           AppLocalizations.of(context)!.reg,
                                           style: TextStyle(
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                            fontSize: 28.0,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                              color: Theme.of(context)
+                                                  .primaryColor,
+                                              fontSize: 26.0,
+                                              fontWeight: FontWeight.bold,
+                                              fontFamily: 'Montserrat'),
                                           overflow: TextOverflow
                                               .ellipsis, // Handle overflow
                                           maxLines:
@@ -347,9 +340,30 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                               fontWeight: FontWeight.w500,
                                               color: background_black,
                                             ),
+                                            labelStyle:
+                                                TextStyle(color: Colors.grey),
+                                            floatingLabelStyle:
+                                                TextStyle(color: booking_green),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: booking_grey,
+                                              ),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                  color: Theme.of(context)
+                                                      .indicatorColor),
+                                            ),
                                             border: OutlineInputBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(10.0),
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: booking_grey,
+                                              ),
                                             ),
                                           ),
                                           onTap: () {
@@ -379,9 +393,30 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             labelText:
                                                 AppLocalizations.of(context)!
                                                     .emails,
+                                            labelStyle:
+                                                TextStyle(color: Colors.grey),
+                                            floatingLabelStyle:
+                                                TextStyle(color: booking_green),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: booking_grey,
+                                              ),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                  color: Theme.of(context)
+                                                      .indicatorColor),
+                                            ),
                                             border: OutlineInputBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(10.0),
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: booking_grey,
+                                              ),
                                             ),
                                           ),
                                           onTap: () {
@@ -413,9 +448,30 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             labelText:
                                                 AppLocalizations.of(context)!
                                                     .fullNames,
+                                            labelStyle:
+                                                TextStyle(color: Colors.grey),
+                                            floatingLabelStyle:
+                                                TextStyle(color: booking_green),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: booking_grey,
+                                              ),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                  color: Theme.of(context)
+                                                      .indicatorColor),
+                                            ),
                                             border: OutlineInputBorder(
                                               borderRadius:
-                                                  BorderRadius.circular(10.0),
+                                                  BorderRadius.circular(10),
+                                              borderSide: BorderSide(
+                                                color: Colors.grey,
+                                              ),
                                             ),
                                           ),
                                           onTap: () {
@@ -432,7 +488,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         ),
                                         const SizedBox(height: 30.0),
                                         CustomButton(
-                                          shape: ButtonShape.rounded,
+                                          shape: ButtonShape.semiRounded,
                                           color: Theme.of(context).shadowColor,
                                           text:
                                               AppLocalizations.of(context)!.reg,
@@ -473,6 +529,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           ],
         ),
       ),
+    ),
     );
   }
 }
@@ -504,33 +561,3 @@ class WaveClipper extends CustomClipper<Path> {
     return false; // Return false because the clip does not need to be recalculated
   }
 }
-
-
-// class WaveClipper extends CustomClipper<Path> {
-//   @override
-//   Path getClip(Size size) {
-//     var path = Path();
-//     path.lineTo(0, size.height); // Start from the bottom-left corner
-//     // First quadratic Bezier curve
-//     var firstStart = Offset(size.width / 5, size.height); // First control point
-//     var firstEnd = Offset(size.width / 2.25, size.height - 50.0); // First end point
-//     path.quadraticBezierTo(firstStart.dx, firstStart.dy, firstEnd.dx, firstEnd.dy);
-//
-//     // Second quadratic Bezier curve
-//     var secondStart = Offset(size.width - (size.width / 3.00), size.height - 105); // Second control point
-//     var secondEnd = Offset(size.width, size.height - 10); // Second end point
-//     path.quadraticBezierTo(secondStart.dx, secondStart.dy, secondEnd.dx, secondEnd.dy);
-//
-//     path.lineTo(size.width, 0); // Go to the top-right corner
-//     path.close(); // Close the path to complete the shape
-//
-//     return path;
-//   }
-//
-//   @override
-//   bool shouldReclip(CustomClipper<Path> oldClipper) {
-//     return false; // Return false because the clip does not need to be recalculated
-//   }
-// }
-
-

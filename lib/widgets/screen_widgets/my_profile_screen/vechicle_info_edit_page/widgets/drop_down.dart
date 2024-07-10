@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -14,12 +12,12 @@ class RoundedDropdownField extends StatefulWidget {
 
   const RoundedDropdownField(
       {Key? key,
-        required this.items,
-        this.hintText,
-        this.value,
-        this.labelText,
-        this.onChanged,
-        this.validator})
+      required this.items,
+      this.hintText,
+      this.value,
+      this.labelText,
+      this.onChanged,
+      this.validator})
       : super(key: key);
 
   @override
@@ -43,10 +41,10 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
         items: widget.items.map((String item) {
           return DropdownMenuItem<String>(
             value: item,
-      
-      
-            child: Text(item, style: TextStyle(fontSize: 14), ),
-      
+            child: Text(
+              item,
+              style: TextStyle(fontSize: 14),
+            ),
           );
         }).toList(),
         onChanged: (newValue) {
@@ -54,31 +52,32 @@ class _RoundedDropdownFieldState extends State<RoundedDropdownField> {
         },
         validator: widget.validator,
         decoration: InputDecoration(
-          hintText: widget.hintText ??AppLocalizations.of(context)!.
-          select,
-      
+          hintText: widget.hintText ?? AppLocalizations.of(context)!.select,
           labelText: widget.labelText,
-          labelStyle: TextStyle(color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
-          hintStyle: TextStyle(fontSize: 14,color: Theme.of(context).hintColor,fontFamily: 'Montserrat'),
+          labelStyle: TextStyle(
+              color: Theme.of(context).primaryColorDark,
+              fontFamily: 'Montserrat'),
+          hintStyle: TextStyle(
+              fontSize: 14,
+              color: Theme.of(context).hintColor,
+              fontFamily: 'Montserrat'),
           filled: true,
-      
           fillColor: Theme.of(context).scaffoldBackgroundColor,
-      
-      
           contentPadding: const EdgeInsets.symmetric(horizontal: 20),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.0),
-            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 1.0),
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+            borderSide:
+                BorderSide(color: Theme.of(context).indicatorColor, width: 1.0),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             // gapPadding: 10,
-      
-            borderSide:  BorderSide(color: Theme.of(context).indicatorColor, width: 2.0),
+
+            borderSide: BorderSide(color: Colors.grey, width: 1.0),
           ),
         ),
       ),
