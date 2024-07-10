@@ -47,7 +47,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     emailController = TextEditingController();
     phoneController = TextEditingController();
     imageController = TextEditingController();
-
   }
 
   @override
@@ -127,7 +126,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<RemoteGetProfileDetailsBloc,
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: BlocListener<RemoteGetProfileDetailsBloc,
         RemoteGetProfileDetailsState>(
       listener: (_context, state) {
         if (state is RemoteGetProfileDetailsDone) {
@@ -161,7 +168,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           titleTextStyle: TextStyle(
             color: Theme.of(context).appBarTheme.titleTextStyle?.color,
             fontSize: 20,
-            fontFamily: 'Montserrat',
+            fontFamily: 'Segoe UI',
           ),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
@@ -254,6 +261,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           },
         ),
       ),
+    ),
     );
   }
 }

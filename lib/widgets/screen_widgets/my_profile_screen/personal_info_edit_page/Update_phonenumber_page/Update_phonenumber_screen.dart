@@ -130,7 +130,15 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
       setState(() {
       });
     }
-    return Scaffold(
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: Scaffold(
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
         surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
@@ -252,7 +260,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                     decoration: InputDecoration(
                       floatingLabelBehavior: FloatingLabelBehavior.always,
                       labelText: AppLocalizations.of(context)!.phonenumber,
-                      labelStyle: TextStyle(color: Theme.of(context).hintColor),
+                      labelStyle: TextStyle(color: Theme.of(context).primaryColorDark),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Row(
@@ -281,15 +289,15 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
                       ),
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
-                        borderSide: BorderSide(color: booking_grey, width: 2.0),
+                        borderSide: BorderSide(color: booking_grey, width: 1.0),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
-                        borderSide: BorderSide(color: booking_green, width: 2.0),
+                        borderSide: BorderSide(color: booking_green, width: 1.0),
                       ),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(10.0),
-                        borderSide: BorderSide(color: booking_grey, width: 2.0),
+                        borderSide: BorderSide(color: booking_grey, width: 1.0),
                       ),
 
                     ),
@@ -341,6 +349,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
           ),
         ),
       ),
+    ),
     );
   }
 

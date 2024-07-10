@@ -94,21 +94,21 @@ class _AppIntroScreenState extends State<AppIntroScreen> {
         back: const Icon(Icons.arrow_back),
         skip: Text(AppLocalizations.of(context)!.skip,
             style:
-                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
+                TextStyle(fontWeight: FontWeight.w600, color: Theme.of(context).indicatorColor)),
         next: Text(AppLocalizations.of(context)!.next,
             style:
-                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
+                TextStyle(fontWeight: FontWeight.w600, color: Theme.of(context).indicatorColor)),
         done: Text(AppLocalizations.of(context)!.done,
             style:
-                TextStyle(fontWeight: FontWeight.w600, color: introActionText)),
+                TextStyle(fontWeight: FontWeight.w600, color:Theme.of(context).indicatorColor)),
         curve: Curves.fastLinearToSlowEaseIn,
         controlsMargin: const EdgeInsets.all(16),
         controlsPadding: kIsWeb
             ? const EdgeInsets.all(12.0)
             : const EdgeInsets.fromLTRB(8.0, 4.0, 8.0, 4.0),
-        dotsDecorator: const DotsDecorator(
+        dotsDecorator:  DotsDecorator(
           size: Size(10.0, 10.0),
-          color: introActionText,
+          color: Colors.grey,
           activeSize: Size(22.0, 10.0),
           activeShape: RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(25.0)),

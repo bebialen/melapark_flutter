@@ -155,9 +155,9 @@ class _VerifyOtpPageState extends State<VerifyPhoneOtpPage> {
                               color: Colors.black54),
                         ),
                         Text(
-                          AppLocalizations.of(context)!.resend, //change if functionality changes
+                          AppLocalizations.of(context)!.resend,
                           style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 12,fontFamily: 'Segoe UI',
                               fontWeight: FontWeight.w500,
                               color: Colors.black54),
                         ),

@@ -21,14 +21,14 @@ class VerifyOtpPage extends StatefulWidget {
   _VerifyOtpPageState createState() => _VerifyOtpPageState();
 }
 
-class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProviderStateMixin {
+class _VerifyOtpPageState extends State<VerifyOtpPage>
+    with SingleTickerProviderStateMixin {
   final TextEditingController _otpController = TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   String otp = '';
   int _remainingTime = 60;
   late Timer _timer;
   late AnimationController _controller;
-
 
   @override
   void initState() {
@@ -76,7 +76,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
           child: Container(
             padding: EdgeInsets.zero,
             decoration:
-            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Padding(
               padding: const EdgeInsets.all(20.0),
               child: Row(
@@ -127,7 +127,15 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
   Widget build(BuildContext context) {
     final String? fromRoute = widget.extraData?['from'];
     final String? phoneNumber = widget.extraData?['phone'];
-    return Scaffold(
+    return Theme(
+        data: Theme.of(context).copyWith(
+          textSelectionTheme: TextSelectionThemeData(
+            cursorColor: Theme.of(context).indicatorColor,
+            selectionColor: Theme.of(context).indicatorColor.withOpacity(0.5), // Color of the selected text background
+            selectionHandleColor: Theme.of(context).indicatorColor, // Color of the text selection handles
+          ),
+        ),
+    child: Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: booking_white,
@@ -207,8 +215,21 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
                         keyboardType: TextInputType.number,
                         decoration: InputDecoration(
                           labelText: AppLocalizations.of(context)!.enterOtp,
+                          labelStyle: TextStyle(color: Colors.grey,fontFamily: 'Segoe UI'),
+                          floatingLabelStyle: TextStyle(color: booking_green),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(color: Colors.grey),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(
+                                color: Theme.of(context).indicatorColor),
+                          ),
                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10.0),
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: BorderSide(
+                                color: Theme.of(context).indicatorColor),
                           ),
                         ),
                         onTap: () {
@@ -250,7 +271,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
                         Text(
                           AppLocalizations.of(context)!.noOtp, //
                           style: TextStyle(
-                              fontSize: 12,
+                              fontSize: 12,fontFamily: 'Segoe UI',
                               fontWeight: FontWeight.w500,
                               color: Theme.of(context).secondaryHeaderColor),
                         ),
@@ -266,7 +287,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
                             : GestureDetector(
                                 onTap: () {
                                   // Add your resend OTP logic here
-                                  successDialog(AppLocalizations.of(context)!.otpResend);
+                                  successDialog(
+                                      AppLocalizations.of(context)!.otpResend);
                                   context.read<AuthenticationBloc>().add(
                                         LoginEvent(widget.extraData?['phone']),
                                       );
@@ -280,6 +302,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
                                   style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
+                                      fontFamily: 'Segoe UI',
                                       color: booking_green),
                                 ),
                               ),
@@ -292,6 +315,7 @@ class _VerifyOtpPageState extends State<VerifyOtpPage> with SingleTickerProvider
           ),
         ),
       ),
+    ),
     );
   }
 }
