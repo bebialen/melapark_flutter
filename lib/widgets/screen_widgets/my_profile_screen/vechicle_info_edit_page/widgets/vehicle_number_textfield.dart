@@ -38,22 +38,24 @@ class _VehicleNumberTextFieldState extends State<VehicleNumberTextField> {
               children: [
 
                 Container(
-                  child: Text.rich(
-                    TextSpan(
-                      text: '$vehNum ',
-                      style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
-                      children: <TextSpan>[
-                        TextSpan(text: '('),
-                        TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
-                        TextSpan(
-                          text: licenseNum,
-                          style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
-                          // Style for licenseNum
-                        ),
-                        TextSpan(
-                          text: ')', // Closing parenthesis
-                        ),
-                      ],
+                  child: Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        text: '$vehNum ',
+                        style: TextStyle(fontFamily: 'Montserrat', ), // Common style for all text
+                        children: <TextSpan>[
+                          TextSpan(text: '('),
+                          TextSpan(text: '$forExample ',style: TextStyle(fontStyle: FontStyle.italic,fontFamily: 'Montserrat',)),
+                          TextSpan(
+                            text: licenseNum,
+                            style: TextStyle(color: Colors.deepPurple,fontFamily: 'Montserrat',),
+                            // Style for licenseNum
+                          ),
+                          TextSpan(
+                            text: ')', // Closing parenthesis
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 )
