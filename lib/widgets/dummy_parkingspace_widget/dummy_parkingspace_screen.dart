@@ -315,6 +315,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                }
                               return Container(
                                 padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
+
                                 // decoration: BoxDecoration(color: Colors.grey),
 
                                 child: Column(
@@ -322,20 +323,14 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
 
-                                    AnimatedOpacity(
-                                      opacity: showDotsIndicator ? 1.0 : 0.0,
-                                      duration: Duration(milliseconds: 700), // Adjust duration as needed
-                                      child: Center(
-                                        child: DotsIndicatorWidget(imgUrl!, _currentImageIndex),
-                                      ),
-                                    ),
+
                                     Transform.translate(
                                       offset: Offset(xOffset, 0),
                                       child: Text(widget.organization!.orgname,
                                         textAlign: TextAlign.start,
                                         style: TextStyle(
                                             color: Colors.white,
-                                            fontSize: 15,
+                                            fontSize: 16,
                                             fontFamily: 'Segoe UI'
                                         ),
                                       ),
@@ -343,7 +338,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
                                     Container(
                                       padding:EdgeInsets.fromLTRB(0, 0, 0, 0),
-                                      height:15,
+
+                                      // height:15,
                                       // decoration: BoxDecoration(color:Colors.blue),
                                       child: Row(
                                         children: [
@@ -408,6 +404,16 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                                 fontFamily: 'Segoe UI'
                                             ),
                                           ),
+
+                                          SizedBox(width: 45,),
+
+                                          // AnimatedOpacity(
+                                          //   opacity: showDotsIndicator ? 1.0 : 0.0,
+                                          //   duration: Duration(milliseconds: 700), // Adjust duration as needed
+                                          //   child: Center(
+                                          //     child: DotsIndicatorWidget(),
+                                          //   ),
+                                          // ),
                                         ],
                                       ),
                                     ),
@@ -671,7 +677,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   }
 }
 
-class CarousalWidget extends StatelessWidget {
+
+class CarousalWidget extends StatefulWidget {
   final List<String> imageUrls;
   final double latitude;
   final double longitude;
@@ -686,110 +693,233 @@ class CarousalWidget extends StatelessWidget {
   }) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    return CarouselSlider.builder(
-      itemCount: imageUrls.length,
-      itemBuilder: (context, index, realIndex) {
-        final imageUrl = imageUrls[index];
-        return Stack(
-
-          children: [
-            Container(
-              child: Stack(
-                children: [
-                  CachedNetworkImage(
-                    imageUrl: imageUrl,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: double.infinity,
-                    placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
-                    errorWidget: (context, url, error) => Icon(Icons.error),
-                  ),
-                  // ShaderMask(
-                  //   shaderCallback: (rect) {
-                  //     return LinearGradient(
-                  //       begin: Alignment.topCenter,
-                  //       end: Alignment.bottomCenter,
-                  //       colors: [
-                  //         Colors.transparent,
-                  //         Colors.white.withOpacity(0.5), // Adjust the opacity as needed
-                  //       ],
-                  //       stops: [0.7, 0], // Adjust the stops to control the gradient's effect
-                  //     ).createShader(rect);
-                  //   },
-                  //   blendMode: BlendMode.modulate,
-                  //   child: Container(
-                  //     width: double.infinity,
-                  //     height: double.infinity,
-                  //     color: Colors.black.withOpacity(0.3), // This is necessary to apply the shader effect
-                  //   ),
-                  // ),
-                ],
-              ),
-            )
-
-
-
-
-          ],
-        );
-      },
-      carouselController: carouselController,
-      options: CarouselOptions(
-        onPageChanged: (index, reason) {
-          onPageChanged(index); // Add this line
-        },
-        viewportFraction: 1,
-        enableInfiniteScroll: false,
-        autoPlayInterval: const Duration(seconds: 10),
-        autoPlay: true,
-        autoPlayAnimationDuration: const Duration(milliseconds: 2),
-        pauseAutoPlayOnTouch: true,
-        enlargeCenterPage: false,
-        scrollPhysics: const PageScrollPhysics(),
-        pageSnapping: false,
-      ),
-    );
-  }
+  _CarousalWidgetState createState() => _CarousalWidgetState();
 }
 
+class _CarousalWidgetState extends State<CarousalWidget> {
+  late PageController _pageController;
+  int _currentPage = 0;
 
-class DotsIndicatorWidget extends StatelessWidget {
-  final List<String> imageUrls;
-  final int index;
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+  }
 
-  DotsIndicatorWidget(this.imageUrls, this.index);
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 11,
-      decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.4), // Background color of the tag
-        borderRadius: BorderRadius.circular(30), // Large radius to create the pill shape
-      ),
-      child: DotsIndicator(
-        dotsCount:  imageUrls.length > 0 ? imageUrls.length : 1,
-        position: index < imageUrls.length ? index.toDouble() : 0.0,
-        // Update this line
-        decorator: DotsDecorator(
-          activeSize: Size(12.0, 6.0),  // Tab-like size
-          activeColor: Colors.white,
-          activeShape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5.0),
-            side: BorderSide(color: Colors.black, width: 0.5),
-          ),
-          color: Colors.grey,
-
-          size: const Size.square(6),// Inactive dot color
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(5.0),
-            side: BorderSide(color: Colors.black, width: 0.5),
-          ),
-          spacing: EdgeInsets.all(3)
-
+    return Stack(
+      children: [
+        PageView.builder(
+          controller: _pageController,
+          itemCount: widget.imageUrls.length,
+          onPageChanged: (index) {
+            setState(() {
+              _currentPage = index;
+            });
+            widget.onPageChanged(index);
+          },
+          itemBuilder: (context, index) {
+            return _buildImageItem(widget.imageUrls[index]);
+          },
         ),
-      ),
+        if (widget.imageUrls.length > 1)
+          Positioned(
+            bottom: 8,
+            right: 20,
+            child: DotsIndicatorWidget(
+              dotsCount: widget.imageUrls.length,
+              position: _currentPage,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildImageItem(String imageUrl) {
+    return Stack(
+      children: [
+        CachedNetworkImage(
+          imageUrl: imageUrl,
+          fit: BoxFit.cover,
+          width: double.infinity,
+          height: double.infinity,
+          placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
+          errorWidget: (context, url, error) => Icon(Icons.error),
+        ),
+        ShaderMask(
+          shaderCallback: (rect) {
+            return LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.transparent,
+                Colors.white.withOpacity(0.9),
+              ],
+              stops: [0.7, 0.5],
+            ).createShader(rect);
+          },
+          blendMode: BlendMode.modulate,
+          child: Container(
+            width: double.infinity,
+            height: double.infinity,
+            color: Colors.black.withOpacity(0.3),
+          ),
+        ),
+      ],
     );
   }
 }
+
+class DotsIndicatorWidget extends StatelessWidget {
+  final int dotsCount;
+  final int position;
+
+  const DotsIndicatorWidget({
+    Key? key,
+    required this.dotsCount,
+    required this.position,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(dotsCount, (index) {
+        return AnimatedContainer(
+          duration: Duration(milliseconds: 300),
+          margin: EdgeInsets.symmetric(horizontal: 3),
+          height: 4,
+          width: index == position ? 6 : 4,
+          decoration: BoxDecoration(
+            color: index == position ? Colors.white : Colors.grey,
+            borderRadius: BorderRadius.circular(5),
+          ),
+        );
+      }),
+    );
+  }
+}
+
+// class CarousalWidget extends StatelessWidget {
+//   final List<String> imageUrls;
+//   final double latitude;
+//   final double longitude;
+//   final ValueChanged<int> onPageChanged;
+//
+//   const CarousalWidget({
+//     Key? key,
+//     required this.imageUrls,
+//     required this.latitude,
+//     required this.longitude,
+//     required this.onPageChanged,
+//   }) : super(key: key);
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return CarouselSlider.builder(
+//       itemCount: imageUrls.length,
+//       itemBuilder: (context, index, realIndex) {
+//         final imageUrl = imageUrls[index];
+//         return Stack(
+//
+//           children: [
+//             Container(
+//               child: Stack(
+//                 children: [
+//                   CachedNetworkImage(
+//                     imageUrl: imageUrl,
+//                     fit: BoxFit.cover,
+//                     width: double.infinity,
+//                     height: double.infinity,
+//                     placeholder: (context, url) => Center(child: CupertinoActivityIndicator()),
+//                     errorWidget: (context, url, error) => Icon(Icons.error),
+//                   ),
+//                   ShaderMask(
+//                     shaderCallback: (rect) {
+//                       return LinearGradient(
+//                         begin: Alignment.topCenter,
+//                         end: Alignment.bottomCenter,
+//                         colors: [
+//                           Colors.transparent,
+//                           Colors.white.withOpacity(0.9), // Adjust the opacity as needed
+//                         ],
+//                         stops: [0.7, 0.5], // Adjust the stops to control the gradient's effect
+//                       ).createShader(rect);
+//                     },
+//                     blendMode: BlendMode.modulate,
+//                     child: Container(
+//                       width: double.infinity,
+//                       height: double.infinity,
+//                       color: Colors.black.withOpacity(0.3), // This is necessary to apply the shader effect
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             )
+//
+//
+//
+//
+//           ],
+//         );
+//       },
+//       carouselController: carouselController,
+//
+//       options: CarouselOptions(
+//         onPageChanged: (index, reason) {
+//           onPageChanged(index); // Add this line
+//         },
+//         viewportFraction: 1,
+//         enableInfiniteScroll: false,
+//         autoPlayInterval: const Duration(seconds: 10),
+//         autoPlay: true,
+//         autoPlayAnimationDuration: const Duration(milliseconds: 2),
+//         pauseAutoPlayOnTouch: true,
+//         enlargeCenterPage: false,
+//         scrollPhysics: const PageScrollPhysics(),
+//         pageSnapping: false,
+//       ),
+//     );
+//   }
+// }
+//
+//
+// class DotsIndicatorWidget extends StatelessWidget {
+//   final List<String> imageUrls;
+//   final int index;
+//
+//   DotsIndicatorWidget(this.imageUrls, this.index);
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return DotsIndicator(
+//       dotsCount:  imageUrls.length > 0 ? imageUrls.length : 1,
+//       position: index < imageUrls.length ? index.toDouble() : 0.0,
+//       // Update this line
+//       decorator: DotsDecorator(
+//         activeSize: Size(6.0, 4.0),  // Tab-like size
+//         activeColor: Colors.white,
+//         activeShape: RoundedRectangleBorder(
+//           borderRadius: BorderRadius.circular(5.0),
+//           // side: BorderSide(color: Colors.black, width: 0.5),
+//         ),
+//         color: Colors.grey,
+//
+//         size: const Size.square(4),// Inactive dot color
+//         shape: RoundedRectangleBorder(
+//           borderRadius: BorderRadius.circular(5.0),
+//           // side: BorderSide(color: Colors.black, width: 0.5),
+//         ),
+//         spacing: EdgeInsets.all(3)
+//
+//       ),
+//     );
+//   }
+// }

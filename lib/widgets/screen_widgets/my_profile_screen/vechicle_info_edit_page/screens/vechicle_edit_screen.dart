@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:getwidget/components/button/gf_button.dart';
 import 'package:getwidget/shape/gf_button_shape.dart';
 import 'package:getwidget/types/gf_button_type.dart';
 import 'package:toggle_switch/toggle_switch.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_bloc.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -27,6 +25,7 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
   final Function onSelectVehicleSave;
   final Function onDeselectVehicleSave;
 
+
   ChangeVehicleDetailsWidget({
     Key? key,
     this.vehicleDetailsApiResponse,
@@ -44,6 +43,7 @@ class ChangeVehicleDetailsWidget extends StatefulWidget {
 class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget> {
   int selectedVehicleIndex = -1;
   bool showBottomWidget = false;
+  bool resetValue = false;
   late TextEditingController controller1;
   late TextEditingController controller2;
   late TextEditingController controller3;
@@ -54,6 +54,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
     controller1 = TextEditingController();
     controller2 = TextEditingController();
     controller3 = TextEditingController();
+
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.vehicleDetailsApiResponse?.vehicles.isEmpty ?? true) {
@@ -73,6 +74,15 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
     controller3.dispose();
     super.dispose();
   }
+
+  void resetFields() {
+    controller1.clear();
+    controller2.clear();
+    controller3.clear();
+    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+    context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -170,15 +180,20 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
               widget.onDeselectVehicle();
               widget.onSelectVehicleSave();
               context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
-              context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
-              context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+
+              resetFields();
+              // context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+              // context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+
 
               setState(() {
+
                 controller1.clear();
                 controller2.clear();
                 controller3.clear();
                 selectedVehicleIndex = -1;
                 showBottomWidget = true;
+                resetValue = true;
               });
             },
             child: Container(
@@ -191,8 +206,11 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                       widget.onDeselectVehicle();
                       widget.onSelectVehicleSave();
                       context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSaveId(0));
-                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
-                      context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+                      resetFields();
+
+                      // context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeVehType(null));
+                      // context.read<RemoteSaveVehicleDetailsBloc>().add(OnChangeSegment(null));
+                      context.read<RemoteGetVehicleDetailsBloc>().add(const getVehicleDetails());
 
                       setState(() {
                         controller1.clear();
@@ -200,6 +218,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                         controller3.clear();
                         selectedVehicleIndex = -1;
                         showBottomWidget = true;
+                        resetValue = true;
                       });
                     },
                     icon: const Icon(Icons.add),
@@ -250,6 +269,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                 padding: EdgeInsets.fromLTRB(15, 10, 15, 10),
                 child: RoundedDropdownField(
                   items: vehicleType,
+                  defaultValue: resetValue,
                   value: saveVehDetailsBloc.vehtype ?? vehicleType[0],
                   labelText: AppLocalizations.of(context)!.vehSelType,
                   hintText: AppLocalizations.of(context)!.select,
@@ -268,6 +288,7 @@ class _ChangeVehicleDetailsWidgetState extends State<ChangeVehicleDetailsWidget>
                 padding: EdgeInsets.fromLTRB(15, 10, 15, 5),
                 child: RoundedDropdownField(
                   items: vehicleSegment,
+                  defaultValue: resetValue,
                   value: saveVehDetailsBloc.segment ?? vehicleSegment[0],
                   labelText: AppLocalizations.of(context)!.seg,
                   hintText: AppLocalizations.of(context)!.select,

@@ -34,11 +34,36 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CircleAvatar(
-          backgroundImage: AssetImage('assets/images/user_propic.png'),
+        Stack(
+          children: [
+            CircleAvatar(
+              backgroundImage: AssetImage('assets/images/user_propic.png'),
 
-          foregroundImage: image.contains("http") ? NetworkImage(image): FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
-          radius: 50, // Adjust the radius as needed
+              foregroundImage: image.contains("http") ? NetworkImage(image): FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
+              radius: 50, // Adjust the radius as needed
+            ),
+            Positioned(
+              bottom: 0,
+              right: 0,
+              child: CircleAvatar(
+
+                radius: 15,
+                backgroundColor: Theme.of(context).primaryColorDark,
+                child: IconButton(
+                  icon: Icon(
+                    Icons.add_a_photo,
+                    color: Colors.white,
+                    size: 15,
+                  ),
+                  onPressed: (){
+                    pickImage();
+                  },
+                  padding: EdgeInsets.zero, // Remove default padding for smaller button
+                ),
+              ),
+            ),
+
+          ],
         ),
         const SizedBox(height: 20),
         TextButton(

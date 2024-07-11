@@ -173,9 +173,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
-              context
-                  .read<RemoteGetProfileDetailsBloc>()
-                  .add(const getProfileDetails());
+              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
               GoRouter.of(context).pop();
             },
             color: Theme.of(context).splashColor,
@@ -226,12 +224,13 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                           });
                         },
                       ),
-                      const SizedBox(height: 50),
+                      const SizedBox(height: 20),
                       CircularTextField(
                         controller: nameController,
                         hintText: AppLocalizations.of(context)!.name,
                         labelText: AppLocalizations.of(context)!.name,
                         errorText: nameError,
+                        keyboardType: TextInputType.text,
                       ),
                       const SizedBox(height: 10),
                       CircularTextField(
@@ -239,6 +238,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
                         hintText: AppLocalizations.of(context)!.email,
                         labelText: AppLocalizations.of(context)!.email,
                         errorText: emailError,
+                        keyboardType: TextInputType.emailAddress,
                       ),
                       const SizedBox(height: 10),
                       PhoneNumberTextField(

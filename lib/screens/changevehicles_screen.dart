@@ -8,7 +8,6 @@ import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
 import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
-import 'package:winpark/core/constants/text_constants.dart';
 import '../blocks/getVehicleDetails/remote_getVehicledetails_bloc.dart';
 import '../blocks/getVehicleDetails/remote_getprofiledetails_state.dart';
 import '../blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
@@ -105,7 +104,7 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(AppLocalizations.of(context)!.vehExist),
-                  duration: Duration(hours: 1),
+                  duration: Duration(seconds: 6),
                   action: SnackBarAction(
 
                     label: AppLocalizations.of(context)!.close,

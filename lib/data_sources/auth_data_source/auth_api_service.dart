@@ -5,10 +5,7 @@ import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/google_register_response.dart';
 import 'package:winpark/models/post/LoginModel.dart';
 import 'package:winpark/models/post/RegisterModel.dart';
-import 'package:winpark/models/post/VerifyOtpModel.dart';
 import 'package:winpark/models/verify_otp_response.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
-
 part 'auth_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)
