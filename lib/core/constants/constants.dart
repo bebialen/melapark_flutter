@@ -4,7 +4,8 @@ const String termsNConditionBaseUrl = 'https://elvicto.in';
 const String termsNConditions =
     '$termsNConditionBaseUrl/privacy_policy/privacy_policy.html';
 const String appTitle = 'Elvicto Winpark';
-const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
+//const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
+const String elvictoBaseUrl = 'http://13.127.162.249:7713';
 
 const razorpayapikey = "rzp_test_HjUBydZaoMIRE0";
 const razorpaysecretkey = "gFF794US6lRafmSn0vMAJTBL";
