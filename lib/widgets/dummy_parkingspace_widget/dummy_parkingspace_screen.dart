@@ -487,7 +487,11 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               setState(() {
                                 _selectedIndex = index;
                                 _selectedIndex = index;
-                                carouselController.animateToPage(index);
+                              });
+                              carouselController.onReady.then((_) {
+                                carouselController.animateToPage(index); // Replace 3 with the desired index
+                              }).catchError((error) {
+                                print('Error: $error');
                               });
                             },
                             child: ListTile(
