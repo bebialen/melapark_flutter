@@ -13,7 +13,7 @@ class _AuthenticationService implements AuthenticationService {
     this._dio, {
     this.baseUrl,
   }) {
-    baseUrl ??= 'https://pubapi.winpark.elvicto.in';
+    baseUrl ??= 'http://13.127.162.249:7713';
   }
 
   final Dio _dio;
