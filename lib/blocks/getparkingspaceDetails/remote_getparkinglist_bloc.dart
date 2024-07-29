@@ -1,4 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+  import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:winpark/core/resources/data_state.dart';

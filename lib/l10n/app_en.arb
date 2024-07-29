@@ -254,5 +254,8 @@
   "actVehBook":"Active booking is available for this vehicle",
   "vehExist":"Vehicle Already exists, Please check your profile",
   "valEmailReg":"Please enter a valid email address with .com or .in domain.",
-  "emailSendFailed":"Failed to send email:"
+  "emailSendFailed":"Failed to send email:",
+  "feedback":"Feedback",
+  "complaint":"Complaint",
+  "others":"Others"
 }
