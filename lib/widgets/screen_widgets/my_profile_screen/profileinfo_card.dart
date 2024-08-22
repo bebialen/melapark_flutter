@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -29,9 +31,6 @@ class PersonalInfoCard extends StatelessWidget {
         surfaceTintColor: Theme.of(context).cardTheme.color,
         elevation: 2,
         color: Theme.of(context).cardTheme.color,
-        // shape: RoundedRectangleBorder(
-        //   borderRadius: BorderRadius.circular(15), // Adjust the radius here
-        // ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -51,7 +50,6 @@ class PersonalInfoCard extends StatelessWidget {
                             .read<RemoteGetProfileDetailsBloc>()
                             .add(const getProfileDetails());
                         // Navigate to the ProfileEditWidget page
-
                         context.pushNamed(RouterPath.editProfile,
                             extra: UserProfile(
                               fullName: profileName,
@@ -94,9 +92,10 @@ class PersonalInfoCard extends StatelessWidget {
                 ListTile(
                   leading: CircleAvatar(
                     maxRadius: 30,
-                    foregroundImage: NetworkImage(profileImage),
-                    backgroundImage:
-                        const AssetImage('assets/images/user_propic.png'),
+                  //  foregroundImage: NetworkImage(profileImage),
+                    foregroundImage:
+                    _getImageProvider(profileImage),
+                    //const AssetImage('assets/images/user_propic.png'),
                     backgroundColor: avt,
                   ),
                   title: Text(
@@ -109,27 +108,23 @@ class PersonalInfoCard extends StatelessWidget {
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      if (email.isNotEmpty)
+                        Text(
                         email,
                         style: TextStyle(
                             color: Theme.of(context).secondaryHeaderColor),
                       ),
-                      const SizedBox(height: 3),
-                      Text(
+                      if (email.isNotEmpty) const SizedBox(height: 3),
+                      if (phone.isNotEmpty)
+                        Text(
                         phone,
                         style: TextStyle(
                             color: Theme.of(context).secondaryHeaderColor),
                       ),
                     ],
                   ),
-
-// <<<<<<< HEAD
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-// =======
-//                   contentPadding:
-//                       EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-// >>>>>>> 1a10503776b3056828d3221ea5be07261f775903
                 ),
               ],
             ),
@@ -138,4 +133,34 @@ class PersonalInfoCard extends StatelessWidget {
       ),
     );
   }
+  ImageProvider _getImageProvider(String imagePath) {
+    print("Image path received: $imagePath");
+
+    if (imagePath.isEmpty) {
+      print("Image path is empty. Using default image.");
+      return const AssetImage('assets/images/user_propic.png');
+    } else if (Uri.tryParse(imagePath)?.hasAbsolutePath == true) {
+      // Check if the path is a valid URI and has a host (indicating a network path)
+      if (imagePath.startsWith('http')) {
+        print("Loading image from network: $imagePath");
+        return NetworkImage(imagePath);
+      } else {
+        print("Invalid URL format, falling back to default image.");
+        return const AssetImage('assets/images/user_propic.png');
+      }
+    } else {
+      // Assuming it's a local file path
+      final file = File(imagePath);
+      if (file.existsSync()) {
+        print("Loading image from local file: $imagePath");
+        return FileImage(file);
+      } else {
+        print("File not found at $imagePath. Using default image.");
+        return const AssetImage('assets/images/user_propic.png');
+      }
+    }
+  }
 }
+
+
+

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
@@ -17,6 +19,17 @@ class Parkingspaces extends StatelessWidget {
   const Parkingspaces({Key? key, required this.showMap}) : super(key: key);
   @override
   Widget build(BuildContext context) {
+    Locale systemLanguage = Localizations.localeOf(context);
+    print(systemLanguage);
+    print('''
+===============================================================
+                     SYSTEM LANGUAGE DETECTED  2nd TIME
+===============================================================
+                 System Language: ${systemLanguage}
+===============================================================
+''');
+
+
     return Scaffold(
       body: Column(children: [
         Expanded(

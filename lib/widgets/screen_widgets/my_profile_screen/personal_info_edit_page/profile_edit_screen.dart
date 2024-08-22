@@ -70,13 +70,13 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       nameError = nameController.text.isEmpty
           ? AppLocalizations.of(context)!.nameVal
           : null;
-      if (emailController.text.isEmpty) {
-        emailError = AppLocalizations.of(context)!.emailVal;
-      } else if (!isValidEmail(emailController.text)) {
-        emailError = AppLocalizations.of(context)!.invalidEmail;
-      } else {
-        emailError = null;
-      }
+      // if (emailController.text.isEmpty) {
+      //   emailError = AppLocalizations.of(context)!.emailVal;
+      // } else if (!isValidEmail(emailController.text)) {
+      //   emailError = AppLocalizations.of(context)!.invalidEmail;
+      // } else {
+      //   emailError = null;
+      // }
     });
 
     if (nameError != null || emailError != null) {
@@ -209,7 +209,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             if (state is RemoteGetProfileDetailsLoading) {
               return Center(child: CircularProgressIndicator());
             } else if (state is RemoteGetProfileDetailsDone) {
-              return SingleChildScrollView(
+             if (imageController.text != null ){print(imageController.text);}else{
+               print(" ......");
+             }
+             return SingleChildScrollView(
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(

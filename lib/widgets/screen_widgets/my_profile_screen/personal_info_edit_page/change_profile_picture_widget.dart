@@ -7,14 +7,16 @@ import 'package:image_picker/image_picker.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../core/constants/Ui_Colors.dart';
 
 class ChangeProfilePicture extends StatefulWidget {
   final String image;
-  final Function(File, String) onImageChanged; // Callback function to notify the parent widget of the new image
+  final Function(File, String)
+      onImageChanged; // Callback function to notify the parent widget of the new image
 
-  const ChangeProfilePicture({
-    Key? key, required this.image, required this.onImageChanged
-  }) : super(key: key);
+  const ChangeProfilePicture(
+      {Key? key, required this.image, required this.onImageChanged})
+      : super(key: key);
 
   @override
   _ChangeProfilePictureState createState() => _ChangeProfilePictureState();
@@ -22,7 +24,6 @@ class ChangeProfilePicture extends StatefulWidget {
 
 class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
   late String image; // Store the image path as a string
-
   @override
   void initState() {
     super.initState();
@@ -37,16 +38,16 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         Stack(
           children: [
             CircleAvatar(
-              backgroundImage: AssetImage('assets/images/user_propic.png'),
+              //   backgroundImage: AssetImage('assets/images/user_propic.png'),
+              foregroundImage: _getImageProvider(image),
 
-              foregroundImage: image.contains("http") ? NetworkImage(image): FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
+              //   foregroundImage: image.startsWith("http") ? NetworkImage(image): FileImage(File(image)) as ImageProvider,// Use NetworkImage to load the image from a URL
               radius: 50, // Adjust the radius as needed
             ),
             Positioned(
               bottom: 0,
               right: 0,
               child: CircleAvatar(
-
                 radius: 15,
                 backgroundColor: Theme.of(context).primaryColorDark,
                 child: IconButton(
@@ -55,14 +56,14 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
                     color: Colors.white,
                     size: 15,
                   ),
-                  onPressed: (){
+                  onPressed: () {
                     pickImage();
                   },
-                  padding: EdgeInsets.zero, // Remove default padding for smaller button
+                  padding: EdgeInsets
+                      .zero, // Remove default padding for smaller button
                 ),
               ),
             ),
-
           ],
         ),
         const SizedBox(height: 20),
@@ -75,30 +76,51 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       ],
     );
   }
+
+  ImageProvider _getImageProvider(String imagePath) {
+    if (imagePath.isEmpty) {
+      print("Image path is empty. Using default image.");
+      return AssetImage('assets/images/user_propic.png');
+    } else if (imagePath.startsWith('http')) {
+      print("Loading image from network: $imagePath");
+      return NetworkImage(imagePath);
+    } else {
+      final file = File(imagePath);
+      if (file.existsSync()) {
+        print("Loading image from local file: $imagePath");
+        return FileImage(file);
+      } else {
+        print("File not found at $imagePath. Using default image.");
+        return AssetImage('assets/images/user_propic.png');
+      }
+    }
+  }
+
   Future<File?> _cropImage({required File imageFile}) async {
     try {
-      CroppedFile? croppedImg = await ImageCropper()
-          .cropImage(sourcePath: imageFile.path, compressQuality: 100,uiSettings: [
-        AndroidUiSettings(
-          toolbarTitle: 'Crop Image',
+      CroppedFile? croppedImg = await ImageCropper().cropImage(
+        sourcePath: imageFile.path,
+        compressQuality: 100,
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: 'Crop Image',
 
-          backgroundColor:Theme.of(context).scaffoldBackgroundColor,
-          toolbarColor: Theme.of(context).scaffoldBackgroundColor,
-          toolbarWidgetColor: Theme.of(context).primaryColor,
-          statusBarColor: Theme.of(context).scaffoldBackgroundColor,
-          dimmedLayerColor: Theme.of(context).scaffoldBackgroundColor,
-          initAspectRatio: CropAspectRatioPreset.original,
-          lockAspectRatio: false,
+            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            toolbarColor: Theme.of(context).scaffoldBackgroundColor,
+            toolbarWidgetColor: Theme.of(context).primaryColor,
+            statusBarColor: Theme.of(context).scaffoldBackgroundColor,
+            dimmedLayerColor: Theme.of(context).scaffoldBackgroundColor,
+            initAspectRatio: CropAspectRatioPreset.original,
+            lockAspectRatio: false,
 
-
-          // aspectRatioPresets: [
-          //   CropAspectRatioPreset.original,
-          //   CropAspectRatioPreset.square,
-          //   CropAspectRatioPresetCustom(),
-          // ],
-        ),
-
-      ],);
+            // aspectRatioPresets: [
+            //   CropAspectRatioPreset.original,
+            //   CropAspectRatioPreset.square,
+            //   CropAspectRatioPresetCustom(),
+            // ],
+          ),
+        ],
+      );
       if (croppedImg == null) {
         return null;
       } else {
@@ -112,13 +134,13 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
 
   Future<void> pickImage() async {
     try {
-      final pickedImage = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 10);
+      final pickedImage = await ImagePicker()
+          .pickImage(source: ImageSource.gallery, imageQuality: 10);
       if (pickedImage == null) return;
 
       final File imageFile = File(pickedImage.path);
       final File? croppedFile = await _cropImage(imageFile: imageFile);
-      if(croppedFile == null) return;
-
+      if (croppedFile == null) return;
 
       try {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -131,7 +153,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
               ],
             ),
             duration: Duration(seconds: 10), // Adjust duration as needed
-
           ),
         );
         await FirebaseAuth.instance.signInAnonymously();
@@ -139,7 +160,8 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         final String imageName = const Uuid().v4();
         final String folderName = 'winpark-profile';
 
-        final Reference profileImageRef = storageRef.child("$folderName/$imageName");
+        final Reference profileImageRef =
+            storageRef.child("$folderName/$imageName");
         await profileImageRef.putFile(croppedFile);
         final String fileUrl = await profileImageRef.getDownloadURL();
 
@@ -160,7 +182,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.imageUploadFailed),
-       ),
+          ),
         );
       } catch (e) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
@@ -177,10 +199,10 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
       print('${AppLocalizations.of(context)!.profileChangeFailed}$e');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${AppLocalizations.of(context)!.profileChangeFailed}$e'),
+          content:
+              Text('${AppLocalizations.of(context)!.profileChangeFailed}$e'),
         ),
       );
     }
   }
 }
-

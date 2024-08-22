@@ -22,7 +22,13 @@ class ProfileWidget extends StatelessWidget {
 
 
     }
+    // Define the default name
+    const String defaultName = "Hi there!";
 
+    // Get the name from the API response or fallback to the default name
+    String displayName = profileDetailsApiResponse?.userProfiles[0].fullName?.isNotEmpty == true
+        ? profileDetailsApiResponse!.userProfiles[0].fullName!
+        : defaultName;
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
 
@@ -38,9 +44,7 @@ class ProfileWidget extends StatelessWidget {
               child: Column(
                 children: [
                   PersonalInfoCard(
-                    profileName:
-                        profileDetailsApiResponse?.userProfiles[0].fullName ??
-                            "",
+                    profileName: displayName,
                     email:
                         profileDetailsApiResponse?.userProfiles[0].email ?? "",
                     phone:

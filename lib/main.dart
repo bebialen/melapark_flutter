@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/material.dart';
@@ -137,6 +139,7 @@ Future<void> main() async {
 }
 
 class MyApp extends StatefulWidget {
+
   static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
       GlobalKey<ScaffoldMessengerState>();
   const MyApp({super.key});
@@ -177,7 +180,9 @@ class _MyAppState extends State<MyApp> {
           darkTheme: appTheme.darkTheme(),
           title: "Win Park",
           builder: (context, child) {
-            return ScreenWrapper(child: child!);
+            return ScreenWrapper(child: child!,
+              systemLanguage: Localizations.localeOf(context),
+            );
           },
         );
       },
