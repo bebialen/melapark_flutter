@@ -91,8 +91,7 @@ dependencies:
   flutter_email_sender: ^6.0.3
   image_cropper: ^4.0.1
   smooth_page_indicator: ^1.1.0
-
-
+  flutter_image: ^4.1.11
 dev_dependencies:
   flutter_test:
     sdk: flutter

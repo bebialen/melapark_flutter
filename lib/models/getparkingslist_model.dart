@@ -124,11 +124,17 @@ class ParkingsList {
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
     return ParkingsList(
       parkingSpaceName: json['parkingspacename'] ?? "",
-      imageUrl: json['imageurl'] != null
-          ? List<String>.from(jsonDecode(json['imageurl'])
-              .map((url) => url.toString())
-              .toList())
-          : [],
+      // imageUrl: json['imageurl'] != null
+      //     ? List<String>.from(jsonDecode(json['imageurl'])
+      //         .map((url) => url.toString())
+      //         .toList())
+      //     : [],
+        imageUrl: json['imageurl'] != null
+            ? List<String>.from(
+            jsonDecode(json['imageurl'].replaceAll(r'\"', '').replaceAll(r'"', ''))
+                .map((url) => url.toString())
+                .toList())
+        :[],
       parkingSpaceId: json['parkingspaceid'] ?? "",
       distanceInKm: json['distanceinkm'] ?? 0,
       vehicleType: json['vehicletype'] != null

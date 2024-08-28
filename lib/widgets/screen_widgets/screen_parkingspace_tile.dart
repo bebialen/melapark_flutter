@@ -84,7 +84,9 @@ class ParkingspaceWidget extends StatelessWidget {
                                   padding: const EdgeInsets.only(
                                       left: 14.0, top: 14.0, bottom: 4.0),
                                   child: Text(
-                                    parkingspace!.orgname,
+                                    parkingspace!.orgname.length>30 ? parkingspace!.orgname.substring(0,30)+ '...' :parkingspace!.orgname,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                         fontSize: 14,
                                         fontFamily: 'Montserrat',
@@ -128,6 +130,8 @@ class ParkingspaceWidget extends StatelessWidget {
                                 bottom: 6.0), // Adjust padding between texts
                             child: Text(
                               parkingspace!.orgname,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                   fontSize: 14,
                                   fontFamily: 'Montserrat',
