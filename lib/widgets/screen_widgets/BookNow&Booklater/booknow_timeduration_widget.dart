@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/booklater_datetime_widget.dart';
 import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
+import '../../../core/common_utils.dart';
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -47,6 +48,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   late String formattedDate;
 
   DateTime? _futureTime;
+  DateTime? _futureTimenow;
   List<String> _unitEnds = [];
   String unitType = '';
   Map<String, String> _unitEndPriceMap = {};
@@ -88,25 +90,25 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   }
 
   // Callback function to handle new time value from TimeSelector
-  void onTimeChanged(DateTime? newTime) {
-    if (newTime != null && widget.status == 'booklater') {
-      setState(() {
-        // Update selected date with the new time
-        selectedDate = newTime;
-        // Update formatted time and date based on new time
-        formattedTime = DateFormat('h:mm a').format(newTime);
-        formattedDate = DateFormat('dd-MM-yyyy').format(newTime);
-        // Calculate future time based on the selected duration
-        int index = _unitEnds.indexOf(_selectedUnitEnd);
-        _futureTime = calculateFutureTime(selectedDate, index);
-      });
-    } else {
-      // setState(() {
-      //   // Update selected date with the new time
-      //   selectedDate = null;
-      // });
-    }
-  }
+  // void onTimeChanged(DateTime? newTime) {
+  //   if (newTime != null && widget.status == 'booklater') {
+  //     setState(() {
+  //       // Update selected date with the new time
+  //       selectedDate = newTime;
+  //       // Update formatted time and date based on new time
+  //       formattedTime = DateFormat('h:mm a').format(newTime);
+  //       formattedDate = DateFormat('dd-MM-yyyy').format(newTime);
+  //       // Calculate future time based on the selected duration
+  //       int index = _unitEnds.indexOf(_selectedUnitEnd);
+  //       _futureTime = calculateFutureTime(selectedDate, index);
+  //     });
+  //   } else {
+  //     // setState(() {
+  //     //   // Update selected date with the new time
+  //     //   selectedDate = null;
+  //     // });
+  //   }
+  //}
 
   onBuild() {
     widget.showTimePicker = widget.status == 'booklater' && !widget.isExtend;
@@ -116,8 +118,10 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
         DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
     print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
-    _futureTime =
-        calculateFutureTime(widget.selectedTime ?? DateTime.now().toUtc().toLocal(), index);
+    _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now().toUtc().toLocal(), index);
+    _futureTimenow = calculateFutureTime(DateTime.now().toUtc().toLocal(), index);
+    print("futuretime--------${_futureTime}");
+
   }
 
   @override
@@ -130,6 +134,9 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
         'unitDataList-=-=-=-=-=-=${widget.unitDataList.first.unitPrice.toString()}');
     print(
         'price-=-=-=-=${widget.unitDataList.map((unitData) => unitData.unitEnd).toList()}');
+    print("selected time for date time widget in time duration widget ---${widget.selectedTime}");
+    print("widget.isextend in time duration widget ---${widget.isExtend}");
+    print("widget.showtimepicker in time duration widget ---${widget.showTimePicker}");
     setState(() {
       _unitEndPriceMap = {
         for (var unitData in widget.unitDataList)
@@ -205,10 +212,29 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                formattedTime,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold),
+                              Visibility(
+                                visible: !widget.showTimePicker && !widget.isExtend,
+                                child: Text(
+                                  DateFormat('h:mm a').format(DateTime.now().toUtc().toLocal()),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              Visibility(
+                                visible: widget.showTimePicker && !widget.isExtend,
+                                child: Text(
+                                  formattedTime,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              Visibility(
+                                visible: widget.isExtend && !widget.showTimePicker,
+                                child: Text(
+                                  formattedTime,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(formattedDate),
@@ -248,7 +274,6 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                     _futureTime = calculateFutureTime(
                                         widget.selectedTime ?? DateTime.now().toUtc().toLocal(),
                                         index);
-
                                     String? unitPrice =
                                         _unitEndPriceMap[_selectedUnitEnd];
                                     widget.onUnitPriceSelected(unitPrice ?? '');
@@ -295,19 +320,42 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
                                 ),
                               ),
                               const SizedBox(height: 2),
-                              Text(
-                                DateFormat('h:mm a')
-                                    .format(_futureTime ?? DateTime.now().toUtc().toLocal()),
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold),
+                              Visibility(
+                                visible: widget.showTimePicker && !widget.isExtend,
+                                child: Text(
+                                  DateFormat('h:mm a')
+                                      .format(_futureTime ?? DateTime.now().toUtc().toLocal()),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              Visibility(
+                                visible: !widget.showTimePicker && !widget.isExtend,
+                                child: Text(
+                                  DateFormat('h:mm a')
+                                      .format(_futureTimenow ?? DateTime.now().toUtc().toLocal()),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                              Visibility(
+                                visible: widget.isExtend,
+                                child: Text(
+                                  DateFormat('h:mm a')
+                                      .format(_futureTime ?? DateTime.now().toUtc().toLocal()),
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.bold),
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 widget.isExtend
-                                    ? DateFormat('dd-MM-yyyy')
-                                        .format(_futureTime ?? selectedDate)
-                                    : formattedDate,
+                                    ? DateFormat('dd-MM-yyyy').format(_futureTime ?? selectedDate)
+                                    :  DateFormat('dd-MM-yyyy').format(_futureTime!),
                               ),
+                              // Text(
+                              //   DateFormat('dd-MM-yyyy').format(_futureTime!)
+                              // ),
                             ],
                           ),
                         ),

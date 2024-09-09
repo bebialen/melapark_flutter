@@ -23,10 +23,12 @@ DateTime getNearestFutureMultipleOfFifteen(DateTime? timeOfDay) {
 
   // If the rounded minute is 60, adjust the DateTime object accordingly
   if (roundedMinute == 60) {
-    roundedDateTime = roundedDateTime.add(Duration(hours: 1));
+    //roundedDateTime = roundedDateTime.add(Duration(hours: 1));
     roundedDateTime = DateTime(roundedDateTime.year, roundedDateTime.month,
         roundedDateTime.day, roundedDateTime.hour, 0);
   }
 
   return roundedDateTime;
 }
+
+

@@ -44,6 +44,8 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   int selectedIndex = 0;
   late DateTime selectedDate;
   String? selectedUnitPrice;
+  late DateTime today;
+  late DateTime tomorrow;
 
 
 
@@ -66,8 +68,29 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   @override
   Widget build(BuildContext context) {
     // Define list of dates and format
-    DateTime today = DateTime.now().toUtc().toLocal();
-    DateTime tomorrow = today.add(const Duration(days: 1));
+
+
+
+  if(widget.isExtend){
+    DateTime endOfDay = DateTime(
+      widget.selectedTime!.year,
+      widget.selectedTime!.month,
+      widget.selectedTime!.day,
+      23,
+      59,
+      0,
+    );
+      if(widget.selectedTime!.isAfter(endOfDay)|| widget.selectedTime!.isAtSameMomentAs(endOfDay)) {
+        today = widget.selectedTime!.add(const Duration(days: 1));
+        tomorrow = today.add(const Duration(days: 1));
+      }
+    today = widget.selectedTime!;
+    tomorrow = today.add(const Duration(days: 1));
+  }else{
+      today = DateTime.now().toUtc().toLocal();
+      tomorrow = today.add(const Duration(days: 1));
+    }
+
     DateTime dayAfterTomorrow = tomorrow.add(const Duration(days: 1));
     List<DateTime> dateList = widget.isExtend ? [today] : [today, tomorrow];
     final String selectedDateText = widget.isExtend ? AppLocalizations.of(context)!.bookingDate : AppLocalizations.of(context)!.selectDate;

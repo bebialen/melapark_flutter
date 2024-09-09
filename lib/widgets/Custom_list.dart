@@ -35,25 +35,25 @@ class BookingListWidget extends StatelessWidget {
         itemBuilder: (context, index) {
           return Container(
             // decoration: BoxDecoration(color: Theme.of(context).cardTheme.color),
-           // margin: const EdgeInsets.all(12.0),
-          margin: const EdgeInsets.all(11.0),
-          decoration: BoxDecoration(
-          shape: BoxShape.rectangle,
-          borderRadius: BorderRadius.circular(12),
-          // Example: 12 as the radius value
-          color: Theme.of(context).cardTheme.color,
-            boxShadow: [
-              BoxShadow(
-                color: Color.fromRGBO(0, 0, 0, 0.23),
-                // Set shadow color to RGBA(0,0,0,0.23)
-                offset: Offset(0, 0),
-                // Set the offset of the shadow
-                blurRadius: 2.0,
-                // Set the blur radius of the shadow
-                spreadRadius: 0, // Set the spread radius of the shadow
-              ),
-            ],
-          ),
+            // margin: const EdgeInsets.all(12.0),
+            margin: const EdgeInsets.all(11.0),
+            decoration: BoxDecoration(
+              shape: BoxShape.rectangle,
+              borderRadius: BorderRadius.circular(12),
+              // Example: 12 as the radius value
+              color: Theme.of(context).cardTheme.color,
+              boxShadow: [
+                BoxShadow(
+                  color: Color.fromRGBO(0, 0, 0, 0.23),
+                  // Set shadow color to RGBA(0,0,0,0.23)
+                  offset: Offset(0, 0),
+                  // Set the offset of the shadow
+                  blurRadius: 2.0,
+                  // Set the blur radius of the shadow
+                  spreadRadius: 0, // Set the spread radius of the shadow
+                ),
+              ],
+            ),
             child: Center(
               child: Stack(
                 children: <Widget>[
@@ -81,7 +81,7 @@ class BookingListWidget extends StatelessWidget {
                         subtitle: Text(bookingDetailsApiResponse
                             ?.bookingDetails[index].locationName ??
                             "",style: TextStyle(
-                          color: Theme.of(context).secondaryHeaderColor
+                            color: Theme.of(context).secondaryHeaderColor
                         ),
                         ),
                       ),
@@ -99,22 +99,23 @@ class BookingListWidget extends StatelessWidget {
                         Text(
                             (bookingDetailsApiResponse?.bookingDetails[index].startDate ?? "") + (' - '),
                             style:
-                            const TextStyle(color: booking_green, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12,fontWeight: FontWeight.w500)),
                         Text(
                             bookingDetailsApiResponse?.bookingDetails[index].endDate ?? "",
                             style:
-                            const TextStyle(color: booking_green, fontSize: 12)),
+                            const TextStyle(color: booking_green, fontSize: 12,fontWeight: FontWeight.w500)),
                       ],
                     ),
                   ),
-                   Positioned(
+                  Positioned(
                       top: 42.5,
                       right: 130,
                       child: Text(
                         AppLocalizations.of(context)!.slotNo,
                       )),
                   Positioned(
-                    bottom: 7,
+                    top: 25,
+                    bottom: 5,
                     right: 12,
                     child: SizedBox(
                       width: 90, // Set the width of the container

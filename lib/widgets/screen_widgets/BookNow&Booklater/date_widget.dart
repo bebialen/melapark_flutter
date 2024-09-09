@@ -36,6 +36,7 @@ class _DateWidgetState extends State<DateWidget> {
     formattedMonth = DateFormat.MMM().format(dateTime);
     formattedDay = DateFormat.E().format(dateTime);
     formattedDate = DateFormat.d().format(dateTime);
+    print("date selected in date widget -------${formattedDate}");
   }
 
   @override

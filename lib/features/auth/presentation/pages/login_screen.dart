@@ -177,50 +177,52 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 50),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset(AssetsConstants.logo,
-                            height: 80, color: booking_white),
-                        // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
-                      ],
-                    ),
-                    Padding(
-                    //  padding: const EdgeInsets.only(left: 15),
-                      padding: EdgeInsets.fromLTRB(20, 30, 0, 0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SizedBox(height: 50),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            AppLocalizations.of(context)!.contin,
-                            style: const TextStyle(fontFamily: 'Montserrat',
-                              color: booking_white,
-                              fontSize: 20.0,
-                              fontWeight: FontWeight.w300,
-                            ),
-                          ),
-                          Text(
-                            AppLocalizations.of(context)!.login,
-                            style: TextStyle(fontFamily: 'Montserrat',
-                              color: booking_white,
-                              fontSize: currentLocale.languageCode == 'ta'
-                                  ? 28
-                                  : currentLocale.languageCode == 'ml'
-                                      ? 28.0
-                                      : currentLocale.languageCode == 'hi'
-                                          ? 28.0
-                                          : 29.0,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
+                          Image.asset(AssetsConstants.logo,
+                              height: 80, color: booking_white),
+                          // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
                         ],
                       ),
-                    ),
-                  ],
+                      Padding(
+                      //  padding: const EdgeInsets.only(left: 15),
+                        padding: EdgeInsets.fromLTRB(20, 30, 0, 0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.contin,
+                              style: const TextStyle(fontFamily: 'Montserrat',
+                                color: booking_white,
+                                fontSize: 20.0,
+                                fontWeight: FontWeight.w300,
+                              ),
+                            ),
+                            Text(
+                              AppLocalizations.of(context)!.login,
+                              style: TextStyle(fontFamily: 'Montserrat',
+                                color: booking_white,
+                                fontSize: currentLocale.languageCode == 'ta'
+                                    ? 28
+                                    : currentLocale.languageCode == 'ml'
+                                        ? 28.0
+                                        : currentLocale.languageCode == 'hi'
+                                            ? 28.0
+                                            : 29.0,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               Container(
