@@ -29,6 +29,7 @@ class _TimeSelectorState extends State<TimeSelector> {
   @override
   void initState() {
     super.initState();
+
     if (widget.currentTime != null) {
       selectedTimeofDay = getNearestFutureMultipleOfFifteen(widget.currentTime);
       int currentIndex =
@@ -46,7 +47,6 @@ class _TimeSelectorState extends State<TimeSelector> {
 
   @override
   Widget build(BuildContext context) {
-    print('######${widget.currentTime}');
     DateTime selectedDate = widget.currentTime ?? DateTime.now().toUtc().toLocal();
     DateTime startTime = DateTime(selectedDate.year, selectedDate.month, selectedDate.day, 0, 0);
 
@@ -55,58 +55,63 @@ class _TimeSelectorState extends State<TimeSelector> {
     for (int i = 0; i <= 23 * 4 + 3; i++) {
       dateTimeList.add(startTime.add(Duration(minutes: i * 15)));
     }
-    return Column(
-      children: [
-         Padding(
-          padding: EdgeInsets.only(left: 20),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Text(AppLocalizations.of(context)!.selectStartTime),
-          ),
-        ),
-        //  Text(widget.currentTime.toString()),
-        const Icon(
-          Icons.location_on,
-          color: booking_green,
-        ),
-        SizedBox(
-          height: 80,
-          child: RotatedBox(
-            quarterTurns: 3,
-            child: ListWheelScrollView.useDelegate(
-              controller: _scrollController,
-              physics: const FixedExtentScrollPhysics(),
-              itemExtent: 52,
-              perspective: 0.00000001,
-              squeeze: 1,
-              onSelectedItemChanged: (index) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double width = constraints.maxWidth * 0.95; // Adjust width as needed
 
-                  setState(() {
-                    selectedTimeofDay =
-                        getNearestFutureMultipleOfFifteen(dateTimeList[index]);
-                  });
-                  widget.onChanged(dateTimeList[index]);
-
-              },
-              childDelegate: ListWheelChildBuilderDelegate(
-                builder: (BuildContext context, int index) {
-                  return RotatedBox(
-                    quarterTurns: -3,
-                    child: Container(
-                      alignment: Alignment.center,
-                      child: Column(
-                        children: [_renderDateTime(dateTimeList[index])],
-                      ),
-                    ),
-                  );
-                },
-                childCount: dateTimeList
-                    .length, // Total number of 15-minute intervals in 24 hours
+        return Container(
+          width: width,
+          child: Column(
+            children: [
+              Padding(
+                padding: EdgeInsets.only(left: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(AppLocalizations.of(context)!.selectStartTime),
+                ),
               ),
-            ),
+              const Icon(
+                Icons.location_on,
+                color: booking_green,
+              ),
+              SizedBox(
+                height: 80,
+                child: RotatedBox(
+                  quarterTurns: 3,
+                  child: ListWheelScrollView.useDelegate(
+                    controller: _scrollController,
+                    physics: const FixedExtentScrollPhysics(),
+                    itemExtent: 52,
+                    perspective: 0.00000001,
+                    squeeze: 1,
+                    onSelectedItemChanged: (index) {
+                      setState(() {
+                        selectedTimeofDay =
+                            getNearestFutureMultipleOfFifteen(dateTimeList[index]);
+                      });
+                      widget.onChanged(dateTimeList[index]);
+                    },
+                    childDelegate: ListWheelChildBuilderDelegate(
+                      builder: (BuildContext context, int index) {
+                        return RotatedBox(
+                          quarterTurns: -3,
+                          child: Container(
+                            alignment: Alignment.center,
+                            child: Column(
+                              children: [_renderDateTime(dateTimeList[index])],
+                            ),
+                          ),
+                        );
+                      },
+                      childCount: dateTimeList.length,
+                    ),
+                  ),
+                ),
+              )
+            ],
           ),
-        )
-      ],
+        );
+      },
     );
   }
 

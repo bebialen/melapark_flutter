@@ -123,39 +123,31 @@ class ParkingsList {
 
   factory ParkingsList.fromJson(Map<String, dynamic> json) {
     return ParkingsList(
-      parkingSpaceName: json['parkingspacename'] ?? "",
-      // imageUrl: json['imageurl'] != null
-      //     ? List<String>.from(jsonDecode(json['imageurl'])
-      //         .map((url) => url.toString())
-      //         .toList())
-      //     : [],
+        parkingSpaceName: json['parkingspacename'] ?? "",
         imageUrl: json['imageurl'] != null
-            ? List<String>.from(
-            jsonDecode(json['imageurl'].replaceAll(r'\"', '').replaceAll(r'"', ''))
-                .map((url) => url.toString())
-                .toList())
-        :[],
-      parkingSpaceId: json['parkingspaceid'] ?? "",
-      distanceInKm: json['distanceinkm'] ?? 0,
-      vehicleType: json['vehicletype'] != null
-          ? List<String>.from((json['vehicletype'] ?? "")
-              .replaceAll(RegExp(r'[\[\]]'), '')
-              .split(',')
-              .map((e) => e.trim())
-              .toList())
-          : [],
-      vas: json['vas'] ?? "",
-      location: json['location'] ?? "",
-      longitude: json['longitude'] != null ? json['longitude'].toDouble() : 0.0,
-      latitude: json['latitude'] != null ? json['latitude'].toDouble() : 0.0,
-      availability: json['availability'] ?? "",
-      about: json['about'] ?? "",
-      carCount: json['carcount'] ?? 0,
-      bikeCount: json['bikecount'] ?? 0,
-      displaytag: json['displaytag'] ?? "",
-      reservation: json['reservation'] ?? 0,
-      orgid: json['orgid'] ?? "",
-      cancellation: json['cancellation'] ?? ""
+            ? List<String>.from(jsonDecode(json['imageurl']).map((url) => url.toString()).toList())
+            : [],
+        parkingSpaceId: json['parkingspaceid'] ?? "",
+        distanceInKm: json['distanceinkm'] ?? 0,
+        vehicleType: json['vehicletype'] != null
+            ? List<String>.from((json['vehicletype'] ?? "")
+            .replaceAll(RegExp(r'[\[\]]'), '')
+            .split(',')
+            .map((e) => e.trim())
+            .toList())
+            : [],
+        vas: json['vas'] ?? "",
+        location: json['location'] ?? "",
+        longitude: json['longitude'] != null ? json['longitude'].toDouble() : 0.0,
+        latitude: json['latitude'] != null ? json['latitude'].toDouble() : 0.0,
+        availability: json['availability'] ?? "",
+        about: json['about'] ?? "",
+        carCount: json['carcount'] ?? 0,
+        bikeCount: json['bikecount'] ?? 0,
+        displaytag: json['displaytag'] ?? "",
+        reservation: json['reservation'] ?? 0,
+        orgid: json['orgid'] ?? "",
+        cancellation: json['cancellation'] ?? ""
     );
   }
 }

@@ -9,7 +9,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:share/share.dart';
 
 import 'package:url_launcher/url_launcher.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_event.dart';
@@ -26,6 +25,8 @@ import 'customClipper.dart';
 import 'customPainter.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'dart:typed_data';
+import 'package:share_plus/share_plus.dart';
+import 'package:image/image.dart' as img;
 
 
 class TicketLayoutWidget extends StatefulWidget {
@@ -239,7 +240,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
           child: Center(
             child: ClipPath(
               clipper: DolDurmaClipper(
-                  holeRadius: 30, bottom: widget.isExtended == 1 ? 215 : 165),
+                  holeRadius: 30, bottom: widget.isExtended == 1 ? 225 : 180),
               child: Card(
                 child: Padding(
                   padding: const EdgeInsets.all(1),
@@ -334,7 +335,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 }
                                                 if(value == AppLocalizations.of(context)!.share){
                                                   screenshotController
-                                                      .capture(delay: Duration(milliseconds: 5))
+                                                      .capture(delay: Duration(milliseconds: 2))
                                                       .then((capturedImage) async {
                                                     ShowCapturedWidget(context, capturedImage!);
                                                   }).catchError((onError) {
@@ -779,13 +780,49 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     );
   }
 
+  Future<File> cropImageProgrammatically(File imageFile) async {
+    // Read the image
+    final bytes = await imageFile.readAsBytes();
+    final originalImage = img.decodeImage(bytes);
+
+    // Define the cropping area (adjust x, y, width, height as needed)
+    final croppedImage = img.copyCrop(
+      originalImage!,
+      x: 50, // adjust according to your needs
+      y: 50, // adjust according to your needs
+      width: originalImage.width - 100,
+      height: originalImage.height - 100,
+    );
+
+    // Save the cropped image
+    final croppedFile = await imageFile.writeAsBytes(img.encodePng(croppedImage));
+    return croppedFile;
+  }
+
   Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
-    final directory = await getTemporaryDirectory();
-    final imagePath = '${directory.path}/captured_image.png';
+    final directory = await getExternalCacheDirectories();
+    final imagePath = '${directory?.first.path}/captured_image.png';
+    print("directory----$directory------and imagepath---$imagePath");
+
     final imageFile = File(imagePath);
     await imageFile.writeAsBytes(capturedImage);
-    Share.shareFiles([imagePath], text: 'Check out this screenshot!');
+
+    // Crop the image programmatically before sharing
+    final croppedFile = await cropImageProgrammatically(imageFile);
+
+    // Share the cropped image
+    Share.shareFiles([croppedFile.path], text: 'Check out this screenshot!');
   }
+
+  // Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
+  //   final directory = await getExternalCacheDirectories();
+  //   final imagePath = '${directory?.first.path}/captured_image.png';
+  //   print("directory----${directory}------and imagepath---${imagePath}");
+  //
+  //   final imageFile = File(imagePath);
+  //   await imageFile.writeAsBytes(capturedImage);
+  //   Share.shareFiles([imagePath], text: 'Check out this screenshot!');
+  // }
 
   void cancelBooking() {
     context.read<BookingCancelBloc>().add(PostBookingCancel(

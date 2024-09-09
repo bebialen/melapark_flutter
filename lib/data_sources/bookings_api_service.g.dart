@@ -6,12 +6,13 @@ part of 'bookings_api_service.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
 
 class _BookingsService implements BookingsService {
   _BookingsService(
     this._dio, {
     this.baseUrl,
+    this.errorLogger,
   }) {
     baseUrl ??= 'http://13.127.162.249:7713';
   }
@@ -19,6 +20,8 @@ class _BookingsService implements BookingsService {
   final Dio _dio;
 
   String? baseUrl;
+
+  final ParseErrorLogger? errorLogger;
 
   @override
   Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings(
@@ -28,7 +31,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -44,9 +47,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingDetailsApiResponse _value;
+    try {
+      _value = BookingDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -65,25 +75,31 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<BookingApiResponse>>(Options(
+    final _options = _setStreamType<HttpResponse<BookingApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              '/api/usr_getdashboarddetails',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = BookingApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+        .compose(
+          _dio.options,
+          '/api/usr_getdashboarddetails',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingApiResponse _value;
+    try {
+      _value = BookingApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -95,7 +111,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<NotificationApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -111,9 +127,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = NotificationApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late NotificationApiResponse _value;
+    try {
+      _value = NotificationApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -125,25 +148,31 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<ProfileResponse>>(Options(
+    final _options = _setStreamType<HttpResponse<ProfileResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              '/api/usr_getprofiledetails',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = ProfileResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+        .compose(
+          _dio.options,
+          '/api/usr_getprofiledetails',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ProfileResponse _value;
+    try {
+      _value = ProfileResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -155,25 +184,31 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<VehicleResponse>>(Options(
+    final _options = _setStreamType<HttpResponse<VehicleResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              '/api/usr_getmyvehdetails',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = VehicleResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+        .compose(
+          _dio.options,
+          '/api/usr_getmyvehdetails',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late VehicleResponse _value;
+    try {
+      _value = VehicleResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -185,7 +220,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<PastBookingDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -201,9 +236,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = PastBookingDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PastBookingDetailsApiResponse _value;
+    try {
+      _value = PastBookingDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -224,25 +266,31 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<ParkingsListResponse>>(Options(
+    final _options = _setStreamType<HttpResponse<ParkingsListResponse>>(Options(
       method: 'GET',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              '/api/usr_getparkingspacelist',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = ParkingsListResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+        .compose(
+          _dio.options,
+          '/api/usr_getparkingspacelist',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ParkingsListResponse _value;
+    try {
+      _value = ParkingsListResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -254,7 +302,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<GetOrgDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -270,9 +318,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = GetOrgDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetOrgDetailsApiResponse _value;
+    try {
+      _value = GetOrgDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -284,7 +339,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<GetEnterpriseDetailsResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -300,9 +355,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = GetEnterpriseDetailsResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetEnterpriseDetailsResponse _value;
+    try {
+      _value = GetEnterpriseDetailsResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -319,7 +381,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<GetCompanyDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -335,9 +397,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = GetCompanyDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late GetCompanyDetailsApiResponse _value;
+    try {
+      _value = GetCompanyDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -354,7 +423,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<PreBookDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -370,9 +439,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = PreBookDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PreBookDetailsApiResponse _value;
+    try {
+      _value = PreBookDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -391,7 +467,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<PrebookTimingApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -407,9 +483,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = PrebookTimingApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late PrebookTimingApiResponse _value;
+    try {
+      _value = PrebookTimingApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -420,7 +503,7 @@ class _BookingsService implements BookingsService {
     final _headers = <String, dynamic>{};
     final _data = <String, dynamic>{};
     _data.addAll(body);
-    final _result = await _dio.fetch(_setStreamType<dynamic>(Options(
+    final _options = _setStreamType<dynamic>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -435,9 +518,10 @@ class _BookingsService implements BookingsService {
             baseUrl: _combineBaseUrls(
           _dio.options.baseUrl,
           baseUrl,
-        ))));
-    final value = _result.data;
-    return value;
+        )));
+    final _result = await _dio.fetch(_options);
+    final _value = _result.data;
+    return _value;
   }
 
   @override
@@ -454,25 +538,31 @@ class _BookingsService implements BookingsService {
       'phone': phone,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
-        _setStreamType<HttpResponse<SendOtpResponse>>(Options(
+    final _options = _setStreamType<HttpResponse<SendOtpResponse>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
     )
-            .compose(
-              _dio.options,
-              '/api/usr_sendotp',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            ))));
-    final value = SendOtpResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+        .compose(
+          _dio.options,
+          '/api/usr_sendotp',
+          queryParameters: queryParameters,
+          data: _data,
+        )
+        .copyWith(
+            baseUrl: _combineBaseUrls(
+          _dio.options.baseUrl,
+          baseUrl,
+        )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SendOtpResponse _value;
+    try {
+      _value = SendOtpResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -492,7 +582,7 @@ class _BookingsService implements BookingsService {
       'otp': otp,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<UpdatePhoneNumberResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -508,9 +598,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = UpdatePhoneNumberResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late UpdatePhoneNumberResponse _value;
+    try {
+      _value = UpdatePhoneNumberResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -540,7 +637,7 @@ class _BookingsService implements BookingsService {
       'id': id,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<SaveVehicleDetailsResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -556,9 +653,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = SaveVehicleDetailsResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SaveVehicleDetailsResponse _value;
+    try {
+      _value = SaveVehicleDetailsResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -576,7 +680,7 @@ class _BookingsService implements BookingsService {
       'id': id,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<DeleteVehicleDetailsResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -592,9 +696,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = DeleteVehicleDetailsResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DeleteVehicleDetailsResponse _value;
+    try {
+      _value = DeleteVehicleDetailsResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -622,7 +733,7 @@ class _BookingsService implements BookingsService {
       'amount': amount,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingStartedApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -638,9 +749,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingStartedApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingStartedApiResponse _value;
+    try {
+      _value = BookingStartedApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -666,7 +784,7 @@ class _BookingsService implements BookingsService {
       'paytype': paytype,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingConfirmApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -682,9 +800,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingConfirmApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingConfirmApiResponse _value;
+    try {
+      _value = BookingConfirmApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -706,7 +831,7 @@ class _BookingsService implements BookingsService {
       'razorpayid': razorpayid,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingCancelApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -722,9 +847,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingCancelApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingCancelApiResponse _value;
+    try {
+      _value = BookingCancelApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -746,7 +878,7 @@ class _BookingsService implements BookingsService {
       'amount': amount,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingExtendStartedApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -762,9 +894,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingExtendStartedApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingExtendStartedApiResponse _value;
+    try {
+      _value = BookingExtendStartedApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -790,7 +929,7 @@ class _BookingsService implements BookingsService {
       'paytype': paytype,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingExtendConfirmApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -806,9 +945,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingExtendConfirmApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingExtendConfirmApiResponse _value;
+    try {
+      _value = BookingExtendConfirmApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -830,7 +976,7 @@ class _BookingsService implements BookingsService {
       'duration': duration,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<BookingExtendCancelApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -846,9 +992,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = BookingExtendCancelApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BookingExtendCancelApiResponse _value;
+    try {
+      _value = BookingExtendCancelApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -874,7 +1027,7 @@ class _BookingsService implements BookingsService {
       'canceltime': canceltime,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<RefundRequestedApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -890,9 +1043,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = RefundRequestedApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late RefundRequestedApiResponse _value;
+    try {
+      _value = RefundRequestedApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -920,7 +1080,7 @@ class _BookingsService implements BookingsService {
       'id': id,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<SaveOrgDetailsApiResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -936,9 +1096,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = SaveOrgDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late SaveOrgDetailsApiResponse _value;
+    try {
+      _value = SaveOrgDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -956,7 +1123,7 @@ class _BookingsService implements BookingsService {
       'id': id,
     };
     _data.removeWhere((k, v) => v == null);
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<DeleteOrgDetailsResponse>>(Options(
       method: 'POST',
       headers: _headers,
@@ -972,9 +1139,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = DeleteOrgDetailsResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late DeleteOrgDetailsResponse _value;
+    try {
+      _value = DeleteOrgDetailsResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -991,7 +1165,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<MyBookingDetailApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -1007,9 +1181,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = MyBookingDetailApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late MyBookingDetailApiResponse _value;
+    try {
+      _value = MyBookingDetailApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -1026,7 +1207,7 @@ class _BookingsService implements BookingsService {
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<ExtendBookDetailsApiResponse>>(Options(
       method: 'GET',
       headers: _headers,
@@ -1042,9 +1223,16 @@ class _BookingsService implements BookingsService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = ExtendBookDetailsApiResponse.fromJson(_result.data!);
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ExtendBookDetailsApiResponse _value;
+    try {
+      _value = ExtendBookDetailsApiResponse.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 

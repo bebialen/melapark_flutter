@@ -68,8 +68,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   int selectedIndex = 1;
   bool isExtend = true;
   Vehicle? _selectedVehicle;
-  DateTime? _selectedTime = DateTime.now().toUtc().toLocal();
-  DateTime? _selectedDate = DateTime.now().toUtc().toLocal();
+  DateTime? _selectedTime;
+  DateTime? _selectedDate;
   String? selectedUnitPrice;
   String? _selectedUnitEnd;
   String? _unitType;
@@ -160,7 +160,8 @@ class _BookingExtendPageState extends State<BookingExtendPage>
             extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
         _selectedDate =
             extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
-        print('_selectedTime------${_selectedTime}');
+        print('_selectedTime in extendbooking------${_selectedTime}');
+        print('_selectedDate in extendbooking------${_selectedDate}');
       });
     }
   }

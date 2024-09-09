@@ -167,7 +167,7 @@ class _MapScreenState extends State<MapScreen> {
     const double iconSize = 48.0;
 
     final TextPainter textPainter =
-        TextPainter(textDirection: TextDirection.ltr);
+    TextPainter(textDirection: TextDirection.ltr);
     textPainter.text = TextSpan(
       text: String.fromCharCode(iconData.codePoint),
       style: TextStyle(
@@ -431,6 +431,7 @@ class _MapScreenState extends State<MapScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('');
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
     return BlocBuilder<LocationServiceBloc, LocationServiceState>(
       builder: (context, state) {
@@ -438,38 +439,38 @@ class _MapScreenState extends State<MapScreen> {
           listeners: [
             BlocListener<LocationServiceBloc, LocationServiceState>(
                 listener: (context, state) {
-              if (state is LocationLoaded) {
-                _currentLocation = LatLng(state.latitude!, state.longitude!);
-                context.read<RemoteGetParkingsListMapBloc>().add(
-                    GetParkingsListMap(state.latitude.toString(),
-                        state.longitude.toString(), 'map'));
-                context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
-                    state.latitude.toString(), state.longitude.toString()));
-              }
-            }),
+                  if (state is LocationLoaded) {
+                    _currentLocation = LatLng(state.latitude!, state.longitude!);
+                    context.read<RemoteGetParkingsListMapBloc>().add(
+                        GetParkingsListMap(state.latitude.toString(),
+                            state.longitude.toString(), 'map'));
+                    context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
+                        state.latitude.toString(), state.longitude.toString()));
+                  }
+                }),
             BlocListener<RemoteGetParkingsListMapBloc,
-                    RemoteGetParkingsListMapState>(
+                RemoteGetParkingsListMapState>(
                 listener: (context, parkingSpaceState) {
-              if (parkingSpaceState is RemoteGetParkingsListMapDone) {
-                bool done = false;
-                while (mapController != null && !done) {
-                  done = true;
-                  mapOrganizationsToMarkers(parkingSpaceState
-                      .getParkingsListApiResponse!.parkingSpaces);
-                }
-                context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
-              }
-            }),
+                  if (parkingSpaceState is RemoteGetParkingsListMapDone) {
+                    bool done = false;
+                    while (mapController != null && !done) {
+                      done = true;
+                      mapOrganizationsToMarkers(parkingSpaceState
+                          .getParkingsListApiResponse!.parkingSpaces);
+                    }
+                    context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
+                  }
+                }),
             BlocListener<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
               listener: (context, parkState) {
                 if (parkState is RemoteGetOrgDetailsDone) {
                   orgDetailsList =
                       parkState.getOrgDetailsApiResponse?.orgDetails
-                              ?.map((orgDetail) => {
-                                    'orgid': orgDetail.orgid,
-                                    'status': orgDetail.status,
-                                  })
-                              .toList() ??
+                          ?.map((orgDetail) => {
+                        'orgid': orgDetail.orgid,
+                        'status': orgDetail.status,
+                      })
+                          .toList() ??
                           [];
                   orgIdsWithStatusOne.addAll(orgDetailsList
                       .where((element) => element['status'] == 1)
@@ -483,329 +484,329 @@ class _MapScreenState extends State<MapScreen> {
           child: Scaffold(
             body: (state is LocationLoaded)
                 ? Stack(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            _isCarouselVisible = false;
-                          });
-                        },
-                        child: GoogleMap(
-                          onMapCreated: (GoogleMapController controller) {
-                            mapController = controller;
-                          },
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _isCarouselVisible = false;
+                    });
+                  },
+                  child: GoogleMap(
+                    onMapCreated: (GoogleMapController controller) {
+                      mapController = controller;
+                    },
 
-                          polylines: Set<Polyline>.of(polylines.values),
-                          initialCameraPosition: CameraPosition(
-                            target: LatLng(
-                              state.latitude!,
-                              state.longitude!,
-                            ),
-                            zoom: 14.0,
-                          ),
-                          markers: _markers,
-                        ),
+                    polylines: Set<Polyline>.of(polylines.values),
+                    initialCameraPosition: CameraPosition(
+                      target: LatLng(
+                        state.latitude!,
+                        state.longitude!,
                       ),
-                      // BlocBuilder<MapSwitchBloc, bool>(
-                      //   builder: (context, isMapVisible) {
-                      //     return Positioned(
-                      //       top: 40,
-                      //       right: 4,
-                      //       child: Row(
-                      //         children: [
-                      //            Text(AppLocalizations.of(context)!.list),
-                      //           SwitchExample(
-                      //             defaultValue: isMapVisible,
-                      //             onChanged: (value) {
-                      //               context
-                      //                   .read<MapSwitchBloc>()
-                      //                   .add(SwitchEvent.Toggle);
-                      //             },
-                      //           )
-                      //         ],
-                      //       ),
-                      //     );
-                      //   },
-                      // ),
+                      zoom: 14.0,
+                    ),
+                    markers: _markers,
+                  ),
+                ),
+                // BlocBuilder<MapSwitchBloc, bool>(
+                //   builder: (context, isMapVisible) {
+                //     return Positioned(
+                //       top: 40,
+                //       right: 4,
+                //       child: Row(
+                //         children: [
+                //            Text(AppLocalizations.of(context)!.list),
+                //           SwitchExample(
+                //             defaultValue: isMapVisible,
+                //             onChanged: (value) {
+                //               context
+                //                   .read<MapSwitchBloc>()
+                //                   .add(SwitchEvent.Toggle);
+                //             },
+                //           )
+                //         ],
+                //       ),
+                //     );
+                //   },
+                // ),
 
-                      if (_isCarouselVisible && _places.isNotEmpty)
-                        Positioned(
-                          bottom: 16,
-                          left: 16,
-                          right: 16,
-                          child: CarouselSlider.builder(
-                            carouselController: _controller,
-                            options: CarouselOptions(
-                              initialPage: _currentCarouselIndex,
-                              height: 150,
-                              viewportFraction: 1.0,
-                              enlargeCenterPage: true,
-                              onPageChanged: (index, reason) {
-                                _onCarouselItemChanged(index);
-                              },
-                            ),
-                            itemCount: _places.length,
-                            itemBuilder: (context, index, realIndex) {
-                              print(index);
-                              var place = _places[index];
+                if (_isCarouselVisible && _places.isNotEmpty)
+                  Positioned(
+                    bottom: 16,
+                    left: 16,
+                    right: 16,
+                    child: CarouselSlider.builder(
+                      carouselController: _controller,
+                      options: CarouselOptions(
+                        initialPage: _currentCarouselIndex,
+                        height: 150,
+                        viewportFraction: 1.0,
+                        enlargeCenterPage: true,
+                        onPageChanged: (index, reason) {
+                          _onCarouselItemChanged(index);
+                        },
+                      ),
+                      itemCount: _places.length,
+                      itemBuilder: (context, index, realIndex) {
+                        print(index);
+                        var place = _places[index];
 
-                              return SizedBox(
-                                width: MediaQuery.of(context).size.width - 32,
-                                child: Card(
-                                  child: Row(
-                                    children: [
-                                      if (place.image
-                                          .isNotEmpty) // Only show if image URL is available
-                                        Container(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.4, // Adjust as needed
-                                          height: double.infinity,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                const BorderRadius.only(
-                                                    topLeft:
-                                                        Radius.circular(12),
-                                                    bottomLeft:
-                                                        Radius.circular(12)),
-                                            image: DecorationImage(
-                                              image: NetworkImage(place.image),
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-                                      Expanded(
-                                        child: Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 8),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            top: 4.0),
-                                                    child: Container(
-                                                      child: Visibility(
-                                                          visible: place
-                                                                  .displaytag !=
-                                                              'Public',
-                                                          child: Text(
-                                                            place.displaytag,
-                                                            style: TextStyle(
-                                                                fontSize: 10,
-                                                                fontStyle:
-                                                                    FontStyle
-                                                                        .italic),
-                                                          )),
-                                                      padding: EdgeInsets.only(
-                                                          left: 2.0,
-                                                          right: 1.2),
-                                                      color: deeporange,
-                                                    ),
-                                                  ),
-                                                  Visibility(
-                                                    visible: place.displaytag !=
-                                                        'Public',
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              top: 4.0),
-                                                      child: Image.asset(
-                                                        'assets/images/bookmark-2.png',
-                                                        width:
-                                                            20, // Customize image width as needed
-                                                        height:
-                                                            20, // Customize image height as needed
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              Text(
-                                                softWrap: true,
-                                                maxLines: 2,
-                                                place.name,
-                                                style: TextStyle(
-                                                  fontSize: 14,
-                                                  color: Theme.of(context)
-                                                      .highlightColor,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                place.location,
-                                                style: TextStyle(fontSize: 14),
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                softWrap: true,
-                                                maxLines: 2,
-                                                place.distance,
-                                                style: const TextStyle(
-                                                    fontSize: 12),
-                                              ),
-                                              const SizedBox(height: 4),
-                                            ],
-                                          ),
-                                        ),
+                        return SizedBox(
+                          width: MediaQuery.of(context).size.width - 32,
+                          child: Card(
+                            child: Row(
+                              children: [
+                                if (place.image
+                                    .isNotEmpty) // Only show if image URL is available
+                                  Container(
+                                    width: MediaQuery.of(context)
+                                        .size
+                                        .width *
+                                        0.4, // Adjust as needed
+                                    height: double.infinity,
+                                    decoration: BoxDecoration(
+                                      borderRadius:
+                                      const BorderRadius.only(
+                                          topLeft:
+                                          Radius.circular(12),
+                                          bottomLeft:
+                                          Radius.circular(12)),
+                                      image: DecorationImage(
+                                        image: NetworkImage(place.image),
+                                        fit: BoxFit.cover,
                                       ),
-                                      Column(
-                                        children: [
-                                          IconButton(
-                                            icon: Icon(
-                                              Icons.directions,
-                                              color: booking_greenlight,
-                                            ),
-                                            onPressed: () {
-                                              // Handle route button press
-                                              _getPolyline(
-                                                  _currentLocation!.latitude,
-                                                  _currentLocation!.longitude,
-                                                  place.latitude,
-                                                  place.longitude);
-                                            },
-                                          ),
-                                          Spacer(), // Add a spacer to push the book now button to the bottom
-
-                                          if (place.availability > 0 &&
-                                              place.reservation != 0)
+                                    ),
+                                  ),
+                                Expanded(
+                                  child: Padding(
+                                    padding:
+                                    const EdgeInsets.only(left: 8),
+                                    child: Column(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          children: [
                                             Padding(
-                                              padding: const EdgeInsets.only(
-                                                  right: 4.0),
-                                              child: ElevatedButton(
-                                                style: ElevatedButton.styleFrom(
-                                                  foregroundColor: Colors.white,
-                                                  backgroundColor:
-                                                      booking_green, // Button text color
-                                                  padding: EdgeInsets.only(
-                                                      left: 5.0, right: 5.0),
+                                              padding:
+                                              const EdgeInsets.only(
+                                                  top: 4.0),
+                                              child: Container(
+                                                child: Visibility(
+                                                    visible: place
+                                                        .displaytag !=
+                                                        'Public' && place.displaytag.isNotEmpty,
+                                                    child: Text(
+                                                      place.displaytag,
+                                                      style: TextStyle(
+                                                          fontSize: 10,
+                                                          fontStyle:
+                                                          FontStyle
+                                                              .italic),
+                                                    )),
+                                                padding: EdgeInsets.only(
+                                                    left: 2.0,
+                                                    right: 1.2),
+                                                color: deeporange,
+                                              ),
+                                            ),
+                                            Visibility(
+                                              visible: place.displaytag !=
+                                                  'Public' && place.displaytag.isNotEmpty,
+                                              child: Padding(
+                                                padding:
+                                                const EdgeInsets.only(
+                                                    top: 4.0),
+                                                child: Image.asset(
+                                                  'assets/images/bookmark-2.png',
+                                                  width:
+                                                  20, // Customize image width as needed
+                                                  height:
+                                                  20, // Customize image height as needed
                                                 ),
-                                                onPressed: () {
-                                                  if (_isButtonDisabled) {
-                                                    setState(() {
-                                                      _isButtonDisabled = true;
-                                                    });
-                                                  }
-                                                  print('cancellation----in googlemap press-${place.cancellation}');
-                                                  if (place.availability != 0 &&
-                                                      place.reservation != 0) {
-                                                    context.pushNamed(
-                                                      RouterPath.bookingPage,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        Text(
+                                          softWrap: true,
+                                          maxLines: 2,
+                                          place.name,
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            color: Theme.of(context)
+                                                .highlightColor,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          place.location,
+                                          style: TextStyle(fontSize: 13),maxLines: 3,softWrap: true,
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          softWrap: true,
+                                          maxLines: 2,
+                                          place.distance,
+                                          style: const TextStyle(
+                                              fontSize: 12),
+                                        ),
+                                        const SizedBox(height: 4),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                Column(
+                                  children: [
+                                    IconButton(
+                                      icon: Icon(
+                                        Icons.directions,
+                                        color: booking_greenlight,
+                                      ),
+                                      onPressed: () {
+                                        // Handle route button press
+                                        _getPolyline(
+                                            _currentLocation!.latitude,
+                                            _currentLocation!.longitude,
+                                            place.latitude,
+                                            place.longitude);
+                                      },
+                                    ),
+                                    Spacer(), // Add a spacer to push the book now button to the bottom
+
+                                    if (place.availability > 0 &&
+                                        place.reservation != 0)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                            right: 4.0),
+                                        child: ElevatedButton(
+                                          style: ElevatedButton.styleFrom(
+                                            foregroundColor: Colors.white,
+                                            backgroundColor:
+                                            booking_green, // Button text color
+                                            padding: EdgeInsets.only(
+                                                left: 5.0, right: 5.0),
+                                          ),
+                                          onPressed: () {
+                                            if (_isButtonDisabled) {
+                                              setState(() {
+                                                _isButtonDisabled = true;
+                                              });
+                                            }
+                                            print('cancellation----in googlemap press-${place.cancellation}');
+                                            if (place.availability != 0 &&
+                                                place.reservation != 0) {
+                                              context.pushNamed(
+                                                RouterPath.bookingPage,
+                                                queryParameters: {
+                                                  "parkingSpaceId":
+                                                  place.id,
+                                                  "parkingSpaceName":
+                                                  place.name,
+                                                  "vehicleType":
+                                                  place.vehicleType,
+                                                  "cancellation":place.cancellation
+                                                },
+                                              );
+                                              if (place.displaytag ==
+                                                  'Employee only') {
+                                                if (_places != null &&
+                                                    index >= 0 &&
+                                                    index <
+                                                        _places.length) {
+                                                  bool isInList =
+                                                  orgIdsWithStatusOne
+                                                      .contains(place
+                                                      .orgid);
+                                                  if (isInList) {
+                                                    context
+                                                        .pushReplacementNamed(
+                                                      RouterPath
+                                                          .bookingPage,
                                                       queryParameters: {
                                                         "parkingSpaceId":
-                                                            place.id,
+                                                        place.id,
                                                         "parkingSpaceName":
-                                                            place.name,
-                                                        "vehicleType":
-                                                            place.vehicleType,
+                                                        place.name,
+                                                        "vehicleType": place
+                                                            .vehicleType,
                                                         "cancellation":place.cancellation
                                                       },
                                                     );
-                                                    if (place.displaytag ==
-                                                        'Employee only') {
-                                                      if (_places != null &&
-                                                          index >= 0 &&
-                                                          index <
-                                                              _places.length) {
-                                                        bool isInList =
-                                                            orgIdsWithStatusOne
-                                                                .contains(place
-                                                                    .orgid);
-                                                        if (isInList) {
-                                                          context
-                                                              .pushReplacementNamed(
-                                                            RouterPath
-                                                                .bookingPage,
-                                                            queryParameters: {
-                                                              "parkingSpaceId":
-                                                                  place.id,
-                                                              "parkingSpaceName":
-                                                                  place.name,
-                                                              "vehicleType": place
-                                                                  .vehicleType,
-                                                              "cancellation":place.cancellation
-                                                            },
-                                                          );
-                                                        } else {
-                                                          print(
-                                                              'parking not available in first else');
-                                                          context.pushReplacementNamed(
-                                                              RouterPath
-                                                                  .orgDetails);
-                                                          WidgetsBinding
-                                                              .instance
-                                                              ?.addPostFrameCallback(
-                                                                  (_) {
-                                                            bookingdialogBox(
-                                                                context,
-                                                                AppLocalizations.of(
-                                                                        context)!
-                                                                    .onlyforEmployee);
-                                                          });
-                                                        }
-                                                      }
-                                                    } else {
-                                                      print(
-                                                          'parking not available in second else');
-                                                      context
-                                                          .pushReplacementNamed(
-                                                        RouterPath.bookingPage,
-                                                        queryParameters: {
-                                                          "parkingSpaceId":
-                                                              place.id,
-                                                          "parkingSpaceName":
-                                                              place.name,
-                                                          "vehicleType":
-                                                              place.vehicleType,
-                                                          "cancellation":place.cancellation
-                                                        },
-                                                      );
-                                                    }
                                                   } else {
                                                     print(
-                                                        'parking not available in third else');
-                                                    showBottomDialog(
-                                                        context,
-                                                        AppLocalizations.of(
-                                                                context)!
-                                                            .noParkAv);
+                                                        'parking not available in first else');
+                                                    context.pushReplacementNamed(
+                                                        RouterPath
+                                                            .orgDetails);
+                                                    WidgetsBinding
+                                                        .instance
+                                                        ?.addPostFrameCallback(
+                                                            (_) {
+                                                          bookingdialogBox(
+                                                              context,
+                                                              AppLocalizations.of(
+                                                                  context)!
+                                                                  .onlyforEmployee);
+                                                        });
                                                   }
-                                                },
-                                                child: Text(AppLocalizations.of(
-                                                        context)!
-                                                    .bookNow,
-                                                  style:  TextStyle(fontFamily: "Monserrat-Regular",
-                                                    fontSize: currentLocale.languageCode == 'ta'
-                                                        ? 13
-                                                        : currentLocale.languageCode == 'ml'
-                                                        ? 13
-                                                        : currentLocale.languageCode == 'hi'
-                                                        ? 13
-                                                        : 14.0,
-                                                  ),
-                                                ),
-
-                                              ),
+                                                }
+                                              } else {
+                                                print(
+                                                    'parking not available in second else');
+                                                context
+                                                    .pushReplacementNamed(
+                                                  RouterPath.bookingPage,
+                                                  queryParameters: {
+                                                    "parkingSpaceId":
+                                                    place.id,
+                                                    "parkingSpaceName":
+                                                    place.name,
+                                                    "vehicleType":
+                                                    place.vehicleType,
+                                                    "cancellation":place.cancellation
+                                                  },
+                                                );
+                                              }
+                                            } else {
+                                              print(
+                                                  'parking not available in third else');
+                                              showBottomDialog(
+                                                  context,
+                                                  AppLocalizations.of(
+                                                      context)!
+                                                      .noParkAv);
+                                            }
+                                          },
+                                          child: Text(AppLocalizations.of(
+                                              context)!
+                                              .bookNow,
+                                            style:  TextStyle(fontFamily: "Monserrat-Regular",
+                                              fontSize: currentLocale.languageCode == 'ta'
+                                                  ? 13
+                                                  : currentLocale.languageCode == 'ml'
+                                                  ? 13
+                                                  : currentLocale.languageCode == 'hi'
+                                                  ? 13
+                                                  : 14.0,
                                             ),
-                                        ],
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
+                                          ),
+
+                                        ),
+                                      ),
+                                  ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-                    ],
-                  )
+                        );
+                      },
+                    ),
+                  ),
+              ],
+            )
                 : const Center(child: CircularProgressIndicator()),
             bottomNavigationBar: BlocBuilder<RemoteGetParkingsListMapBloc,
                 RemoteGetParkingsListMapState>(
@@ -822,7 +823,7 @@ class _MapScreenState extends State<MapScreen> {
                             width: 22.5,
                             height: 22.5,
                           ),
-                          label: AppLocalizations.of(context)!.parkingspaces,
+                          label: AppLocalizations.of(context)!.parking,
                           backgroundColor: booking_green),
                       BottomNavigationBarItem(
                           icon: const Icon(Icons.local_atm),
@@ -840,7 +841,7 @@ class _MapScreenState extends State<MapScreen> {
                     currentIndex: _selectedIndex,
                     selectedItemColor: Colors.white,
                     unselectedItemColor:
-                        booking_grey500, // Color for unselected items
+                    booking_grey500, // Color for unselected items
                     onTap: (type) {
                       if (type == 0) {
                         mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
@@ -926,7 +927,7 @@ class _MapScreenState extends State<MapScreen> {
           ),
           child: Container(
             decoration:
-                BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

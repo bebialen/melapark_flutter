@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:winpark/core/constants/text_constants.dart';
 import 'package:winpark/data_sources/bookings_api_service.dart';
 import 'package:winpark/main.dart';
 import 'package:winpark/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
@@ -77,6 +78,19 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       // } else {
       //   emailError = null;
       // }
+
+      if(emailController.text.isNotEmpty){
+        if(isValidEmail(emailController.text)){
+          emailError = null;
+          print('email is valid');
+        }else{
+          emailError = AppLocalizations.of(context)!.invalidEmail;
+          print('email is not valid');
+        }
+      }else if(emailController.text.isEmpty){
+        print('email field is empty');
+        emailError = null;
+      }
     });
 
     if (nameError != null || emailError != null) {
