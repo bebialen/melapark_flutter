@@ -116,7 +116,7 @@ class PastBookingListWidget extends StatelessWidget {
                     ),
                   ),
                    Positioned(
-                      top: 25,
+                      top: 40,
                       right: 30,
                       child: Text(
                         AppLocalizations.of(context)!.slotNo,style: TextStyle(fontFamily: "Segoe UI"),

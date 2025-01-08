@@ -18,13 +18,13 @@
 					<string>com.googleusercontent.apps.871737559569-qaipq9mbv1djssh70hjg339t87i8vv6i</string>
 				</array>
 				<key>LSApplicationQueriesSchemes</key>
-                <array>
-                        <string>mailto</string>
-                        <string>whatsapp</string>
-                        <string>twitter</string>
-                        <string>fb-messenger</string>
-                        <string>sms</string>
-                </array>
+				<array>
+					<string>mailto</string>
+					<string>whatsapp</string>
+					<string>twitter</string>
+					<string>fb-messenger</string>
+					<string>sms</string>
+				</array>
 			</dict>
 		</array>
 		<!-- Permission options for the location group -->
@@ -34,7 +34,6 @@
 		<string>We need access to your camera to allow you to take a profile picture for your account.</string>
 		<key>NSMicrophoneUsageDescription</key>
 		<string>We need access to your microphone if you intend to record videos for your profile or other features in the app.</string>
-
 		<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Need location when in use</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>

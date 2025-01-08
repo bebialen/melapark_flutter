@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -5,6 +7,7 @@ import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maps_launcher/maps_launcher.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
@@ -14,12 +17,14 @@ import 'package:winpark/models/getparkingslist_model.dart' as ParkingsListRespon
 import 'package:winpark/models/booking_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
+import '../../blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import '../../core/constants/router_constants.dart';
 
 CarouselController carouselController = CarouselController();
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
+
 
   DummyParkingspaceScreen({
     Key? key,
@@ -35,7 +40,7 @@ class DummyParkingspaceScreen extends StatefulWidget {
 class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   int _selectedIndex = 0;
   bool _isButtonDisabled = false;
-  int _currentImageIndex = 0; // Add this line
+  Timer? _refreshTimer;
 
 
   double interpolate(double input, double inputStart, double inputEnd, double outputStart, double outputEnd) {
@@ -48,6 +53,45 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
       return outputStart + t * (outputEnd - outputStart);
     }
   }
+
+  @override
+  void initState() {
+    super.initState();
+    _startRefreshTimer();
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startRefreshTimer() {
+    _refreshTimer = Timer.periodic(Duration(seconds: 15), (timer) {
+      _refreshParkingsList();
+    });
+  }
+
+  void _stopRefreshTimer() {
+    if (_refreshTimer != null) {
+      _refreshTimer!.cancel();
+      _refreshTimer = null;
+    }
+  }
+
+  Future<void> _refreshParkingsList() async {
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high
+      );
+      final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
+      String? orgid = widget.organization?.id.toString();
+      bloc.add(GetParkingsList(position.latitude.toString(), position.longitude.toString(), orgid!));
+    } catch (e) {
+      print('Error getting location: $e');
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -83,6 +127,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                   ],
                 ),
                 child: Container(
+                  
                   padding: const EdgeInsets.fromLTRB(10, 15, 10, 0),
                   child: Column(
                     children: [
@@ -94,29 +139,42 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(left: 8),
-                                child: Text(
-                                  AppLocalizations.of(context)!.about,
-                                  style: TextStyle(
-                                      color: Theme.of(context).primaryColorDark,
-
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 15,
-                                      fontFamily: 'Segoe UI'),
+                                child: Center(
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      _showPopup(context, AppLocalizations.of(context)!.about, parking.about);
+                                    },
+                                    child: Text(
+                                      AppLocalizations.of(context)!.about,
+                                      style: TextStyle(
+                                        color: Theme.of(context).primaryColorDark,
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 15,
+                                        fontFamily: 'Segoe UI',
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                              Container(
-                                padding: EdgeInsets.fromLTRB(7, 0, 0, 0),
-                                child: Text(
-                                  parking.about.length > 25 ? parking.about.substring(0, 25) + '...' : parking.about,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    // maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                              GestureDetector(
+                                onTap: () {
+                                  _showPopup(context, AppLocalizations.of(context)!.about, parking.about);
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.fromLTRB(7, 0, 0, 0),
+                                  child: Text(
+                                    parking.about.length > 30
+                                        ? parking.about.substring(0, 30) + '...'
+                                        : parking.about,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
                                       color: Theme.of(context).secondaryHeaderColor,
                                       fontWeight: FontWeight.w200,
                                       fontSize: 15,
-                                      fontFamily: 'Segoe UI'),
+                                      fontFamily: 'Segoe UI',
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -150,6 +208,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                       setState(() {
                                         _isButtonDisabled = false;
                                       });
+                                      _stopRefreshTimer();
                                       print('cancellation---${state.getParkingsListApiResponse?.organization.cancellation}');
                                       context.pushNamed(
                                         RouterPath.bookingPage,
@@ -160,7 +219,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                           "vehicleType": state.getParkingsListApiResponse?.parkingSpaces[_selectedIndex].vehicleType,
                                           "cancellation": state.getParkingsListApiResponse?.organization.cancellation,
                                         },
+                                      ).then((value) =>
+                                      _startRefreshTimer(),
                                       );
+
                                     } else {
                                       showBottomDialog(context);
                                     }
@@ -432,7 +494,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             longitude:
                             parkingSpaces[_selectedIndex].longitude ?? 0.0, onPageChanged: (index) {  setState(() {
 
-                            _currentImageIndex = index;
                           });},
                           ),
                         ),
@@ -587,16 +648,39 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    parkingSpace.availability != 0
-                                        ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
+                                    AppLocalizations.of(context)!.available ,
                                     style: TextStyle(
-                                      fontStyle: FontStyle.italic,
-                                      color: parkingSpace.availability != 0
-                                          ? booking_green
-                                          : red,
+                                      color: Theme.of(context).primaryColor,
+                                      fontWeight: FontWeight.w500,
+                                      fontFamily: "Segoe UI",
+                                      fontSize: 11,
                                     ),
                                   ),
-                                  const SizedBox(height: 14),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 15),
+                                    child: Text(
+                                      parkingSpace.carCount.toString(),
+                                        textAlign: TextAlign.right,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12,
+                                          fontStyle: FontStyle.italic,
+                                          color: parkingSpace.availability != 0
+                                              ? booking_green
+                                              : red,
+                                        ),
+                                    ),
+                                  ),
+
+                                  // Text(parkingSpace.availability != 0 ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
+                                  //   style: TextStyle(
+                                  //     fontStyle: FontStyle.italic,
+                                  //     color: parkingSpace.availability != 0
+                                  //         ? booking_green
+                                  //         : red,
+                                  //   ),
+                                  // ),
+                                  //const SizedBox(height: 14),
                                   Text(
                                     parkingSpace.distanceInKm,
                                     style: TextStyle(
@@ -621,6 +705,42 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
           )
         ],
       ),
+    );
+  }
+
+  void _showPopup(BuildContext context, String title, String content) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(
+            title,
+            style: TextStyle(
+              color: Theme.of(context).primaryColorDark,
+              fontWeight: FontWeight.bold,
+              fontSize: 15,
+              fontFamily: 'Segoe UI',
+            ),
+          ),
+          content: Text(content),
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+          surfaceTintColor: Theme.of(context).dialogBackgroundColor,
+          shadowColor: Theme.of(context).bottomAppBarTheme.shadowColor,
+          elevation: 5,
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+              child: Text(
+                'OK',
+                style: TextStyle(color: Theme.of(context).primaryColorDark),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
