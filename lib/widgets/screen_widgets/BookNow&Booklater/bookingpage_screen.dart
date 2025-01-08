@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
 import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
@@ -17,6 +18,8 @@ import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
 import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
 import 'package:winpark/core/constants/constants.dart';
 import 'package:winpark/models/pre_book_details.dart';
+import '../../../blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import '../../../blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
 import '../../../blocks/payment/booking_started/payment_started_state.dart';
 import '../../../blocks/prebook_detials/prebook_details_event.dart';
@@ -81,6 +84,8 @@ class _BookingPageState extends State<BookingPage>
   late ScaffoldMessengerState _scaffoldMessengerState;
   late Timer _timer;
   late String cancellation;
+  String? phoneNo;
+  String? emailId;
 
   void _handlePaymentSuccess(PaymentSuccessResponse response) {
     // Do something when payment succeeds
@@ -182,8 +187,10 @@ class _BookingPageState extends State<BookingPage>
   @override
   Widget build(BuildContext context) {
     PrebookDetailsBloc prebookDetailBloc = BlocProvider.of<PrebookDetailsBloc>(context);
+
     return MultiBlocProvider(
       providers: [
+        BlocProvider<RemoteGetProfileDetailsBloc>(create: (context) => sl()..add(const getProfileDetails())),
         BlocProvider<PrebookDetailsBloc>(create: (context) => sl()..add(GetPrebookDetails(parkingSpaceId: widget.parkingSpaceId))),
       ],
       child: Scaffold(
@@ -252,6 +259,24 @@ class _BookingPageState extends State<BookingPage>
               return SingleChildScrollView(
                 child: MultiBlocListener(
                   listeners: [
+
+                    BlocListener<RemoteGetProfileDetailsBloc,RemoteGetProfileDetailsState>(
+                      listener: (context,state) async{
+                        if(state is RemoteGetProfileDetailsLoading){
+                          Icons.refresh;
+                        }
+                        if(state is RemoteGetProfileDetailsDone){
+
+                          setState(() {
+                            phoneNo = state.getProfileDetails?.userProfiles[0].phone;
+                            emailId = state.getProfileDetails?.userProfiles[0].email;
+                          });
+
+
+                        }
+
+                      },
+                    ),
                     BlocListener<BookingStartedBloc, BookingStartedState>(
                       listener: (context, state) async {
                         if (state is BookingStartedError) {
@@ -267,6 +292,7 @@ class _BookingPageState extends State<BookingPage>
                             String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
                             paymentid = paymentId;
                             bookingid = bookingId;
+
                             handleStartedPayment(paymentid ?? 0, bookingid);
                           } else {
                             setState(() {
@@ -627,7 +653,8 @@ class _BookingPageState extends State<BookingPage>
             ),
             color: Theme.of(context).cardTheme.color,
           ),
-          height: 120,
+          //height: 120,
+          height: 100,
           child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -640,45 +667,50 @@ class _BookingPageState extends State<BookingPage>
                       children: [
                         BlocConsumer<BookingStartedBloc, BookingStartedState>(
                           builder: (context, state) {
-                            return TextButton(
-                              onPressed: () {
-                                // onBooking(context);
-                                Navigator.of(context, rootNavigator: true).pop();
-                                paymentType = PaymentType.UPI;
-                                confirmPay(context);
-                              },
-                              child: Text(
-                                AppLocalizations.of(context)!.upi,
-                                style: const TextStyle(
-                                  color: booking_green,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            );
+                            return SizedBox();
+
+                            //********commented due to UPI is showing razor pay,which needs to be corrected********
+                            // return TextButton(
+                            //   onPressed: () {
+                            //     // onBooking(context);
+                            //     Navigator.of(context, rootNavigator: true).pop();
+                            //     paymentType = PaymentType.UPI;
+                            //     confirmPay(context);
+                            //   },
+                            //   child: Text(
+                            //     AppLocalizations.of(context)!.upi,
+                            //     style: const TextStyle(
+                            //       color: booking_green,
+                            //       fontSize: 16,
+                            //       fontWeight: FontWeight.w500,
+                            //     ),
+                            //     textAlign: TextAlign.center,
+                            //   ),
+                            // );
                           },
                           listener: (BuildContext context, BookingStartedState state) {},
+
                         ),
                       ],
                     ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                          height: 1,
-                          width: MediaQuery.of(context).size.width - 40,
-                          color: semiblackshade,
-                        ),
-                        const SizedBox(
-                          width: 5,
-                        )
-                      ],
-                    ),
+                    //********commented due to UPI is showing razor pay,which needs to be corrected********
+                    // Row(
+                    //   crossAxisAlignment: CrossAxisAlignment.center,
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     const SizedBox(
+                    //       width: 5,
+                    //     ),
+                    //     Container(
+                    //       height: 1,
+                    //       width: MediaQuery.of(context).size.width - 40,
+                    //       color: semiblackshade,
+                    //     ),
+                    //     const SizedBox(
+                    //       width: 5,
+                    //     )
+                    //   ],
+                    // ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -772,6 +804,7 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void handleStartedPayment(int paymentid, String? bookingid) {
+     Navigator.pop(context);
     switch (paymentType) {
       case null:
       // TODO: Handle this case.
@@ -816,8 +849,9 @@ class _BookingPageState extends State<BookingPage>
       'key': razorpayapikey,
       'amount': (double.parse(selectedUnitPrice!) * 100).toInt(),
       'name': 'Winpark',
+
       'description': 'Pay for parking',
-      'prefill': {'contact': '8888888888', 'email': 'test@razorpay.com'}
+      'prefill': {'contact': phoneNo, 'email': emailId}
     };
     _razorpay.open(options);
   }

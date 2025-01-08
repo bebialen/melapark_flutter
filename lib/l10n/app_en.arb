@@ -142,7 +142,7 @@
   "accTnC": "Please accept the terms and conditions to proceed.",
   "close": "CLOSE",
   "upi": "UPI",
-  "optPay": "Netbanking/Credit/Debit",
+  "optPay": "Netbanking/Credit/Debit/UPI",
   "razorpay": "Razorpay",
   "free": "Free",
   "bookStart": "Booking Started",

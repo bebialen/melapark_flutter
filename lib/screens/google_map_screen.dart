@@ -2,8 +2,12 @@ import 'dart:async';
 import 'dart:ui' as ui;
 import 'dart:convert';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
@@ -27,6 +31,8 @@ import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
+import '../widgets/search_location_widget.dart';
 
 enum PlaceType {
   CustomData,
@@ -79,18 +85,57 @@ class _MapScreenState extends State<MapScreen> {
   LatLng? _currentLocation;
   PolylinePoints polylinePoints = PolylinePoints();
   Map<PolylineId, Polyline> polylines = {};
+  Timer? _refreshTimer;
+  var placeTypeText;
+  var itemlatitude;
+  var itemlongitude;
+  var itemid;
+  bool firstLoad=true;
+  bool search=false;
+  bool itemchange=false;
 
   @override
   void initState() {
     super.initState();
+    _startRefreshTimer();
+    print('_currentLocation  ${_currentLocation}');
     context.read<LocationServiceBloc>().add(GetLocation());
     setState(() {
       _isCarouselVisible = true;
       _currentCarouselIndex = 0;
     });
-
   }
 
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  void _startRefreshTimer() {
+    print('Timer started');
+    _refreshTimer = Timer.periodic(Duration(seconds: 15), (timer) {
+      _refreshParkingsList();
+    });
+  }
+
+  void _stopRefreshTimer() {
+    print('Timer stopped');
+    if (_refreshTimer != null) {
+      _refreshTimer!.cancel();
+      _refreshTimer = null;
+    }
+  }
+
+  void _refreshParkingsList()  {
+      print('Timer running');
+      firstLoad=false;
+      if(_currentLocation != null){
+        print('Current latitude ${_currentLocation!.latitude.toString()} ${_currentLocation!.longitude.toString()}');
+        context.read<RemoteGetParkingsListMapBloc>().add(GetParkingsListMap(_currentLocation!.latitude.toString(), _currentLocation!.longitude.toString(), 'map'));
+      }
+
+  }
 
   @override
   void didChangeDependencies() {
@@ -123,7 +168,18 @@ class _MapScreenState extends State<MapScreen> {
     }
 
     if (index != 0) {
+      _stopRefreshTimer();
+      placeTypeText=1;
       getPlacesFromAPI(placeType, latitude, longitude);
+    }else{
+      _startRefreshTimer();
+      itemchange=false;
+      search=false;
+      setState(() {
+        _isCarouselVisible = true;
+        _currentCarouselIndex = 0;
+      });
+      placeTypeText=0;
     }
   }
 
@@ -227,8 +283,7 @@ class _MapScreenState extends State<MapScreen> {
           onTap: () {
             setState(() {
               _isCarouselVisible = true;
-              _currentCarouselIndex =
-                  _places.indexWhere((place) => place.id == result['place_id']);
+              _currentCarouselIndex = _places.indexWhere((place) => place.id == result['place_id']);
             });
           },
         );
@@ -238,13 +293,12 @@ class _MapScreenState extends State<MapScreen> {
         _markers = newMarkers;
         _places = results.map((result) => MapItem.fromPlace(result)).toList();
       });
-
       if (mapController != null && _places.isNotEmpty) {
         mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
           _places[0].latitude,
           _places[0].longitude,
         )));
-        mapController?.showMarkerInfoWindow(MarkerId(results[0]['place_id']));
+        //mapController?.showMarkerInfoWindow(MarkerId(results[0]['place_id']));
       }
 
       _addCurrentLocationMarker();
@@ -296,38 +350,65 @@ class _MapScreenState extends State<MapScreen> {
               snippet: '${item.location}\nAvailability: ${item.availability}',
             ),
           );
-
+      print('im here after tab selectioon 2');
           setState(() {
             _markers.remove(existingMarker);
             _markers.add(existingMarker);
             _isCarouselVisible = true;
-            _controller.animateToPage(items.indexOf(item));
-            _currentCarouselIndex =
-                _places.indexWhere((place) => place.id == item.id);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              _controller.animateToPage(
+                (items.indexOf(item)),
+                duration: Duration(milliseconds: 100),
+                curve: Curves.easeInOut,
+              );
+            });
+            _currentCarouselIndex = _places.indexWhere((place) => place.id == item.id);
           });
         },
       );
     }).toList();
 
     Set<Marker> markers = Set.from(await Future.wait(markerFutures));
-
     setState(() {
       _markers = markers;
       _places = items;
     });
 
-    if (mapController != null && items.isNotEmpty) {
-      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
-        items[0].latitude,
-        items[0].longitude,
-      )));
+    if (mapController != null && items.isNotEmpty && itemchange==false && search == false) {
+      print('first if');
+      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(items[0].latitude, items[0].longitude)));
       Future.delayed(Duration(milliseconds: 100), () {
         mapController?.showMarkerInfoWindow(MarkerId(items[0].id));
       });
+
+    } else if(mapController != null && items.isNotEmpty && itemchange==true && search == false){
+      print('first else');
+      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(itemlatitude, itemlongitude)));
+      Future.delayed(Duration(milliseconds: 100), () {
+        mapController?.showMarkerInfoWindow(MarkerId(itemid));
+      });
+
+    } else if (mapController != null && items.isNotEmpty && itemchange==false && search == true){
+      print('first second else');
+      print('item id  ${items[0].id}');
+      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(items[0].latitude, items[0].longitude)));
+      Future.delayed(Duration(milliseconds: 100), () {
+        mapController?.showMarkerInfoWindow(MarkerId(items[0].id));
+      });
+      search=false;
+      _startRefreshTimer();
+    } else if (mapController != null && items.isNotEmpty && itemchange==true && search == true){
+      print('first third else');
+      print('item id  ${items[0].id}');
+      await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(items[0].latitude, items[0].longitude)));
+      Future.delayed(Duration(milliseconds: 100), () {
+        mapController?.showMarkerInfoWindow(MarkerId(items[0].id));
+        _controller.animateToPage(items.indexOf(items[0]));
+      });
+      search=false;
+      _startRefreshTimer();
     }
-
     _addCurrentLocationMarker();
-
     return markers;
   }
 
@@ -426,6 +507,14 @@ class _MapScreenState extends State<MapScreen> {
       place.latitude,
       place.longitude,
     )));
+    print('item change');
+    itemchange=true;
+    setState(() {
+      itemlatitude=place.latitude;
+      itemlongitude=place.longitude;
+      itemid=place.id;
+    });
+
     mapController?.showMarkerInfoWindow(MarkerId(place.id));
   }
 
@@ -441,11 +530,8 @@ class _MapScreenState extends State<MapScreen> {
                 listener: (context, state) {
                   if (state is LocationLoaded) {
                     _currentLocation = LatLng(state.latitude!, state.longitude!);
-                    context.read<RemoteGetParkingsListMapBloc>().add(
-                        GetParkingsListMap(state.latitude.toString(),
-                            state.longitude.toString(), 'map'));
-                    context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
-                        state.latitude.toString(), state.longitude.toString()));
+                    context.read<RemoteGetParkingsListMapBloc>().add(GetParkingsListMap(state.latitude.toString(), state.longitude.toString(), 'map'));
+                    context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(state.latitude.toString(), state.longitude.toString()));
                   }
                 }),
             BlocListener<RemoteGetParkingsListMapBloc,
@@ -453,12 +539,25 @@ class _MapScreenState extends State<MapScreen> {
                 listener: (context, parkingSpaceState) {
                   if (parkingSpaceState is RemoteGetParkingsListMapDone) {
                     bool done = false;
-                    while (mapController != null && !done) {
-                      done = true;
-                      mapOrganizationsToMarkers(parkingSpaceState
-                          .getParkingsListApiResponse!.parkingSpaces);
+                    print(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces.toString());
+                    if(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces.isEmpty){
+                      print('im in if');
+                      Fluttertoast.showToast(
+                          msg: AppLocalizations.of(context)!.noParkAv,
+                          gravity: ToastGravity.CENTER,
+                          backgroundColor: Theme.of(context).dialogBackgroundColor,
+                          timeInSecForIosWeb: 3,
+                          fontSize: 12,
+                          textColor: Theme.of(context).primaryColorDark
+                      );
+                    }else{
+                      print('im in else');
+                      while (mapController != null && !done) {
+                        done = true;
+                        mapOrganizationsToMarkers(parkingSpaceState.getParkingsListApiResponse!.parkingSpaces);
+                      }
+                      context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
                     }
-                    context.read<RemoteGetOrgDetailsBloc>().add(getOrgDetails());
                   }
                 }),
             BlocListener<RemoteGetOrgDetailsBloc, RemoteGetOrgDetailsState>(
@@ -523,11 +622,59 @@ class _MapScreenState extends State<MapScreen> {
                 //                   .add(SwitchEvent.Toggle);
                 //             },
                 //           )
-                //         ],
+                //         ],8
                 //       ),
                 //     );
                 //   },
                 // ),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Visibility(
+                            visible: placeTypeText!=1,
+                            child: SearchButton(
+                              onPlaceSelected: (lat, lng) async {
+                                search=true;
+                                itemchange=true;
+                                _stopRefreshTimer();
+                                setState(() {
+                                  _currentLocation=LatLng(lat, lng);
+                                });
+                                print('Current latitude search ${lat} ${lng}');
+                                context.read<RemoteGetParkingsListMapBloc>().add(GetParkingsListMap(lat.toString(),lng.toString(), 'map'));
+                                context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(state.latitude.toString(), state.longitude.toString()));
+                              },
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsets.only(top: placeTypeText != 1 ? 8.0:0.0,),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white, // Background color
+                                shape: BoxShape.circle, // Makes the button circular
+                              ),
+                              child: IconButton(
+                                icon: Icon(Icons.my_location),
+                                color: Colors.black87,
+                                onPressed: _onLocationButtonPressed,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
+
+
+
+
 
                 if (_isCarouselVisible && _places.isNotEmpty)
                   Positioned(
@@ -549,7 +696,6 @@ class _MapScreenState extends State<MapScreen> {
                       itemBuilder: (context, index, realIndex) {
                         print(index);
                         var place = _places[index];
-
                         return SizedBox(
                           width: MediaQuery.of(context).size.width - 32,
                           child: Card(
@@ -696,93 +842,56 @@ class _MapScreenState extends State<MapScreen> {
                                               });
                                             }
                                             print('cancellation----in googlemap press-${place.cancellation}');
-                                            if (place.availability != 0 &&
-                                                place.reservation != 0) {
-                                              context.pushNamed(
-                                                RouterPath.bookingPage,
-                                                queryParameters: {
-                                                  "parkingSpaceId":
-                                                  place.id,
-                                                  "parkingSpaceName":
-                                                  place.name,
-                                                  "vehicleType":
-                                                  place.vehicleType,
-                                                  "cancellation":place.cancellation
-                                                },
-                                              );
-                                              if (place.displaytag ==
-                                                  'Employee only') {
-                                                if (_places != null &&
-                                                    index >= 0 &&
-                                                    index <
-                                                        _places.length) {
-                                                  bool isInList =
-                                                  orgIdsWithStatusOne
-                                                      .contains(place
-                                                      .orgid);
-                                                  if (isInList) {
-                                                    context
-                                                        .pushReplacementNamed(
-                                                      RouterPath
-                                                          .bookingPage,
+                                            if (place.availability != 0 && place.reservation != 0) {
+                                              if (place.displaytag == 'Employee only') {
+                                                if (_places != null && index >= 0 && index < _places.length) {
+                                                  bool isInList = orgIdsWithStatusOne.contains(place.orgid);
+                                                  if (isInList)
+                                                  {
+                                                    context.pushNamed(RouterPath.bookingPage,
                                                       queryParameters: {
-                                                        "parkingSpaceId":
-                                                        place.id,
-                                                        "parkingSpaceName":
-                                                        place.name,
-                                                        "vehicleType": place
-                                                            .vehicleType,
+                                                        "parkingSpaceId": place.id,
+                                                        "parkingSpaceName": place.name,
+                                                        "vehicleType": place.vehicleType,
                                                         "cancellation":place.cancellation
+                                                      },
+                                                    ).then(
+                                                      (value) {
+                                                        _startRefreshTimer();
                                                       },
                                                     );
                                                   } else {
-                                                    print(
-                                                        'parking not available in first else');
-                                                    context.pushReplacementNamed(
-                                                        RouterPath
-                                                            .orgDetails);
-                                                    WidgetsBinding
-                                                        .instance
-                                                        ?.addPostFrameCallback(
+                                                    print('parking not available in first else');
+                                                    context.pushReplacementNamed(RouterPath.orgDetails);
+                                                    WidgetsBinding.instance?.addPostFrameCallback(
                                                             (_) {
-                                                          bookingdialogBox(
-                                                              context,
-                                                              AppLocalizations.of(
-                                                                  context)!
-                                                                  .onlyforEmployee);
+                                                          bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);
                                                         });
                                                   }
                                                 }
                                               } else {
-                                                print(
-                                                    'parking not available in second else');
-                                                context
-                                                    .pushReplacementNamed(
-                                                  RouterPath.bookingPage,
+                                                print('parking not available in second else');
+                                                _stopRefreshTimer();
+                                                context.pushNamed(RouterPath.bookingPage,
                                                   queryParameters: {
-                                                    "parkingSpaceId":
-                                                    place.id,
-                                                    "parkingSpaceName":
-                                                    place.name,
-                                                    "vehicleType":
-                                                    place.vehicleType,
+                                                    "parkingSpaceId": place.id,
+                                                    "parkingSpaceName": place.name,
+                                                    "vehicleType": place.vehicleType,
                                                     "cancellation":place.cancellation
+                                                  },
+                                                ).then(
+                                                  (value) {
+                                                    _startRefreshTimer();
                                                   },
                                                 );
                                               }
                                             } else {
-                                              print(
-                                                  'parking not available in third else');
-                                              showBottomDialog(
-                                                  context,
-                                                  AppLocalizations.of(
-                                                      context)!
-                                                      .noParkAv);
+                                              print('parking not available in third else');
+                                              showBottomDialog(context, AppLocalizations.of(context)!.noParkAv);
                                             }
                                           },
-                                          child: Text(AppLocalizations.of(
-                                              context)!
-                                              .bookNow,
+                                          child: Text(
+                                            AppLocalizations.of(context)!.bookNow,
                                             style:  TextStyle(fontFamily: "Monserrat-Regular",
                                               fontSize: currentLocale.languageCode == 'ta'
                                                   ? 13
@@ -860,6 +969,18 @@ class _MapScreenState extends State<MapScreen> {
         );
       },
     );
+  }
+
+  Future<void> _onLocationButtonPressed() async {
+
+    Position position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+    setState(() {
+      _currentLocation=LatLng(position.latitude,position.longitude);
+    });
+    if (_currentLocation != null) {
+      mapController?.animateCamera(CameraUpdate.newLatLngZoom(_currentLocation!, 15.0,));
+
+    }
   }
 
   void showBottomDialog(BuildContext context, message) {
