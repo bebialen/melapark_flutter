@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -39,12 +42,22 @@ class MyBookinglist extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
             surfaceTintColor: booking_white,
-            leading: IconButton(
-              icon: Icon(Icons.arrow_back, color: booking_green,),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
+              leading: Platform.isIOS
+                  ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+                color: booking_green,  // Set the color as booking_green for iOS
+                onPressed: () {
+                  Navigator.of(context).pop();  // Pop the current route on iOS
+                },
+              )
+                  : IconButton(  // Android or other platforms
+                icon: Icon(
+                  Icons.arrow_back,
+                  color: booking_green,  // Set the color as booking_green for Android
+                ),
+                onPressed: () {
+                  Navigator.of(context).pop();  // Pop the current route on Android
+                },
+              ),
             title: Text(
               AppLocalizations.of(context)!.myBooking,
               style: TextStyle(

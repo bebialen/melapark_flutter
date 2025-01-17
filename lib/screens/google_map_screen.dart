@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 import 'dart:convert';
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:carousel_slider_plus/carousel_controller.dart';
+import 'package:carousel_slider_plus/carousel_options.dart';
+import 'package:carousel_slider_plus/carousel_slider_plus.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -68,12 +70,14 @@ class MapScreen extends StatefulWidget {
 }
 
 class _MapScreenState extends State<MapScreen> {
+  CarouselController carouselController = CarouselController();
+
   late ScaffoldMessengerState _scaffoldMessengerState;
   late Timer _timer;
   bool _isButtonDisabled = false;
   bool isAlertboxOpened = false;
   GoogleMapController? mapController;
-  final CarouselController _controller = CarouselController();
+  CarouselSliderController controller = CarouselSliderController();
   int _selectedIndex = 0;
   Set<Marker> _markers = {};
   List<MapItem> _places = [];
@@ -99,7 +103,7 @@ class _MapScreenState extends State<MapScreen> {
     super.initState();
     _startRefreshTimer();
     print('_currentLocation  ${_currentLocation}');
-    context.read<LocationServiceBloc>().add(GetLocation());
+    // context.read<LocationServiceBloc>().add(GetLocation());
     setState(() {
       _isCarouselVisible = true;
       _currentCarouselIndex = 0;
@@ -356,7 +360,7 @@ class _MapScreenState extends State<MapScreen> {
             _markers.add(existingMarker);
             _isCarouselVisible = true;
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              _controller.animateToPage(
+              controller.animateToPage(
                 (items.indexOf(item)),
                 duration: Duration(milliseconds: 100),
                 curve: Curves.easeInOut,
@@ -403,7 +407,7 @@ class _MapScreenState extends State<MapScreen> {
       await mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(items[0].latitude, items[0].longitude)));
       Future.delayed(Duration(milliseconds: 100), () {
         mapController?.showMarkerInfoWindow(MarkerId(items[0].id));
-        _controller.animateToPage(items.indexOf(items[0]));
+        controller.animateToPage(items.indexOf(items[0]));
       });
       search=false;
       _startRefreshTimer();
@@ -682,7 +686,7 @@ class _MapScreenState extends State<MapScreen> {
                     left: 16,
                     right: 16,
                     child: CarouselSlider.builder(
-                      carouselController: _controller,
+                      controller: controller,
                       options: CarouselOptions(
                         initialPage: _currentCarouselIndex,
                         height: 150,

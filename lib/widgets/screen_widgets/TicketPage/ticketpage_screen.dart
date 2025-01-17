@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -53,23 +55,40 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           backgroundColor: background_lightGrey,
           arrowColor: Theme.of(context).splashColor,
           titleColor: Theme.of(context).primaryColor,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
-            onPressed: () {
-              if (shouldAllowPop() == false) {
-                print('Pop operation is allowed.');
-                while (context.canPop()) {
-                  context.pop();
-                }
-                context.pushReplacementNamed(RouterPath.home,
-                    extra: {"initialScreenIndex": 1});
-              } else {
-                print('Pop operation is not allowed.');
-                context.pop();
-              }
-            },
-          ),
-        ),
+    leading: Platform.isIOS
+    ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+    color: Theme.of(context).splashColor,  // Use the same color as the IconButton on Android
+    onPressed: () {
+    if (shouldAllowPop() == false) {
+    print('Pop operation is allowed.');
+    while (context.canPop()) {
+    context.pop();  // Keep popping until the stack is empty
+    }
+    context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+    } else {
+    print('Pop operation is not allowed.');
+    context.pop();  // Pop once if allowed
+    }
+    },
+    )
+        : IconButton(  // Android or other platforms
+    icon: Icon(
+    Icons.arrow_back,
+    color: Theme.of(context).splashColor,  // Use the same splash color for consistency
+    ),
+    onPressed: () {
+    if (shouldAllowPop() == false) {
+    print('Pop operation is allowed.');
+    while (context.canPop()) {
+    context.pop();  // Keep popping until the stack is empty
+    }
+    context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
+    } else {
+    print('Pop operation is not allowed.');
+    context.pop();  // Pop once if allowed
+    }
+    },
+    ),),
         body: PopScope(
           canPop: shouldAllowPop(),
           onPopInvoked: (bool didPop) async {

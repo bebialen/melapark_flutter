@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:carousel_slider_plus/carousel_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
@@ -20,7 +20,6 @@ import 'package:winpark/widgets/dummy_parkingspace_widget/pilltag.dart';
 import '../../blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import '../../core/constants/router_constants.dart';
 
-CarouselController carouselController = CarouselController();
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
@@ -95,6 +94,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    CarouselSliderController controller = CarouselSliderController();
+
     return Scaffold(
       extendBody: false,
       bottomNavigationBar: Container(
@@ -549,8 +550,10 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 _selectedIndex = index;
                                 _selectedIndex = index;
                               });
-                              carouselController.onReady.then((_) {
-                                carouselController.animateToPage(index); // Replace 3 with the desired index
+                              controller.onReady.then((_) {
+                                controller.animateToPage(index);
+
+                          // Replace 3 with the desired index
                               }).catchError((error) {
                                 print('Error: $error');
                               });

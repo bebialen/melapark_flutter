@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -190,13 +192,21 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
 
                   ),
                 ],
-                leading: IconButton(
-                  icon: const Icon(Icons.arrow_back),
-                  color: Theme.of(context).splashColor,
+                leading: Platform.isIOS
+                    ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+                  color: Theme.of(context).splashColor,  // Same splashColor for both
                   onPressed: () {
-                    Navigator.pop(context);
+                    Navigator.pop(context);  // Pop the current route on iOS
+                  },
+                )
+                    : IconButton(  // Android or other platforms
+                  icon: const Icon(Icons.arrow_back),
+                  color: Theme.of(context).splashColor,  // Same splashColor for both
+                  onPressed: () {
+                    Navigator.pop(context);  // Pop the current route on Android
                   },
                 ),
+
               ),
 
               body: _buildBody(),

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -240,12 +242,22 @@ class _EditOrgDetailsPageState extends State<EditOrgDetailsPage> {
                         Theme.of(context).appBarTheme.titleTextStyle?.color,
                         fontFamily: 'Segoe UI'),
                   ),
-                  leading: IconButton(
-                    icon: const Icon(Icons.arrow_back, color: booking_green),
+                  leading: Platform.isIOS
+                      ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+                    color: Theme.of(context).indicatorColor,  // Consistent color for both platforms
                     onPressed: () {
-                      context.pop();
+                      context.pop();  // Pop the current route on iOS
                     },
-                    color: Theme.of(context).indicatorColor,
+                  )
+                      : IconButton(  // Android or other platforms
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: booking_green,  // Color specific to the arrow icon
+                    ),
+                    onPressed: () {
+                      context.pop();  // Pop the current route on Android
+                    },
+                    color: Theme.of(context).indicatorColor,  // Consistent color for both platforms
                   ),
                   actions: [
                     if (_showDelete)

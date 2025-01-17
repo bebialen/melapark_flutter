@@ -117,10 +117,16 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           }
         },
         child: Stack(
+
+
           children: [
+
+
+
             Container(
               child: Stack(
                 children: [
+
                   Opacity(
                     opacity: 0.9,
                     child: ClipPath(
@@ -155,6 +161,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 ],
               ),
             ),
+
             SingleChildScrollView(
               child: Column(
                 children: [
@@ -526,7 +533,25 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 ],
               ),
             ),
+      Positioned(
+        top: 40.0,
+        left: 10.0,
+        child: IconButton(
+          icon: Icon(
+            Theme.of(context).platform == TargetPlatform.iOS
+                ? CupertinoIcons.back
+                : Icons.arrow_back,
+            color: Colors.white,
+          ),
+          onPressed: () {
+            print("Back button pressed");
+            Navigator.of(context).pop(); // Close the current screen or dialog
+          },
+        ),
+      )
+
           ],
+
         ),
       ),
     ),

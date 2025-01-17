@@ -109,13 +109,22 @@ class _LoginScreenState extends State<LoginScreen> {
         listeners: [
           BlocListener<AuthenticationBloc, AuthenticationState>(
               listener: (context, state) {
+                if (state is AuthStateLoading) {
+                  // Show loading indicator when the loading state is emitted
+                  // You can also use a simple `setState` here if needed to trigger UI change
+                  setState(() {
+                    _isButtonDisabled = true; // Disable button during loading
+                  });
+                }
             if (state is AuthStateInit) {
               const CircularProgressIndicator(
                 color: background_black,
               );
             } else if (state is SendOtpSuccess) {
+              print("otp sucesssssssss==================");
               context.pushNamed(RouterPath.verifyOtp,
                   extra: {"from": RouterPath.login, "phone": _controller.text});
+              _controller.clear();
               setState(() {
                 _isButtonDisabled = false;
               });
@@ -323,8 +332,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: Theme.of(context).splashColor,
                       disabled: _isButtonDisabled,
                       text: AppLocalizations.of(context)!.logn,
-                      onPressed: () {
+                      onPressed: () async{
+                        print("hello");
                         if (_formKey.currentState!.validate()) {
+                          print('the button value is ${_isButtonDisabled}');
                           setState(() {
                             _isButtonDisabled = true;
                           });
