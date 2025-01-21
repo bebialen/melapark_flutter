@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -200,11 +201,20 @@ class _BookingPageState extends State<BookingPage>
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           arrowColor: Theme.of(context).splashColor,
           titleColor: Theme.of(context).secondaryHeaderColor,
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back, color: Theme.of(context).splashColor),
+          leading: Platform.isIOS
+              ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+            color: Theme.of(context).splashColor,  // Consistent color for both platforms
             onPressed: () {
-              // context.pushNamed(RouterPath.DailyBookings);
-              context.pop();
+              context.pop();  // Pop the current route on iOS
+            },
+          )
+              : IconButton(  // Android or other platforms
+            icon: Icon(
+              Icons.arrow_back,
+              color: Theme.of(context).splashColor,  // Consistent color for both platforms
+            ),
+            onPressed: () {
+              context.pop();  // Pop the current route on Android
             },
           ),
         ),
@@ -715,6 +725,11 @@ class _BookingPageState extends State<BookingPage>
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
+                        Icon(
+                          Icons.payment,  // Replace with the appropriate UPI icon if needed
+                          color: booking_green,  // Set the color for the icon
+                          size: 20,  // Set the size of the icon
+                        ),
                         TextButton(
                           onPressed: () {
                             Navigator.of(context).pop();

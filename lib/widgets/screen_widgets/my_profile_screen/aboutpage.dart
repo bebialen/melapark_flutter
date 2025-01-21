@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';
@@ -16,14 +18,24 @@ class AboutPage extends StatelessWidget {
           title: Text(AppLocalizations.of(context)!.aboutWinpark,style: TextStyle(fontSize: 18,
               color:Theme.of(context).appBarTheme.titleTextStyle?.color,
               fontFamily: "Montserrat-Regular"),),
-          leading: IconButton(
-            icon: Icon(Icons.arrow_back,color: booking_green,),
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            color: Theme.of(context).appBarTheme.iconTheme?.color,
-          ),
-        ),
+           leading: Platform.isIOS
+          ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+          color: booking_green,  // Color for the back button in iOS
+          onPressed: () {
+            Navigator.of(context).pop();  // Pop the current route on iOS
+          },
+        )
+            : IconButton(  // Android or other platforms
+        icon: Icon(
+        Icons.arrow_back,
+        color: booking_green,  // Set the icon color to booking_green for both platforms
+      ),
+      onPressed: () {
+        Navigator.of(context).pop();  // Pop the current route on Android
+      },
+      color: Theme.of(context).appBarTheme.iconTheme?.color,  // Icon button color from the theme
+
+    ),),
         body: SingleChildScrollView(
           child: Container(
 

@@ -184,7 +184,15 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             fontSize: 20,
             fontFamily: 'Segoe UI',
           ),
-          leading: IconButton(
+          leading: Platform.isIOS
+              ? CupertinoNavigationBarBackButton(  // iOS-specific back button
+            onPressed: () {
+              context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
+              GoRouter.of(context).pop();
+            },
+            color: Theme.of(context).splashColor,
+          )
+              : IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: () {
               context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
@@ -192,6 +200,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             },
             color: Theme.of(context).splashColor,
           ),
+
           actions: [
             TextButton(
               onPressed: validateAndSave,

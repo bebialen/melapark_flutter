@@ -1,7 +1,7 @@
 import 'post/log_code_model.dart';
 
 class BookingsModel {
-  final int paymentId;
+  final String paymentId;
   final String bookingId;
   final String fullname;
   final String contact;
@@ -10,7 +10,7 @@ class BookingsModel {
   final String orgName;
   final String locationName;
   final String duration;
-  final int amount;
+  final String amount;
   final String startDate;
   final String endDate;
 

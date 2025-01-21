@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -144,18 +146,28 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         surfaceTintColor: Theme.of(context).appBarTheme.backgroundColor,
         title: Text(
           AppLocalizations.of(context)!.phone,
-          style: TextStyle(color: Theme.of(context).appBarTheme.titleTextStyle?.color,
+          style: TextStyle(
+            color: Theme.of(context).appBarTheme.titleTextStyle?.color,
             fontSize: 20,
-            fontFamily: 'Montserrat',),
+            fontFamily: 'Montserrat',
+          ),
         ),
         centerTitle: false,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+        leading: Platform.isIOS
+            ? CupertinoNavigationBarBackButton(  // iOS-specific back button
           onPressed: () {
-            context.pop();
+            context.pop(); // iOS navigation back action
           },
           color: Theme.of(context).splashColor,
+        )
+            : IconButton(  // Android or other platforms
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            context.pop(); // Android navigation back action
+          },
+          color: Theme.of(context).splashColor,  // Color remains the same for both
         ),
+
         actions: [
           Visibility(
             visible: _isSaveButtonVisible,
@@ -364,23 +376,26 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
         children: [
           Column(
             children: [
-              Row(
-                children: [
-                  Text(
-                    AppLocalizations.of(context)!.
-                    verificationCodeSent,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      color: Theme.of(context).hintColor,
-                    ),
-                  ),
-                  Text(_phoneController.text,style: TextStyle(
-                    fontSize: 15,
+              Text(
+                  AppLocalizations.of(context)!.verificationCodeSent,
+                  style: TextStyle(
+                    fontSize: MediaQuery.of(context).size.width * 0.04, // 4% of screen width
                     fontWeight: FontWeight.w500,
                     color: Theme.of(context).hintColor,
-                  ),)
-                ],
+                  ),
+                  overflow: TextOverflow.ellipsis, // Ensures text doesn't overflow
+                ),
+
+
+              // Second Text widget - Font size is also responsive
+              Text(
+                _phoneController.text,
+                style: TextStyle(
+                  fontSize: MediaQuery.of(context).size.width * 0.04, // 4% of screen width
+                  fontWeight: FontWeight.w500,
+                  color: Theme.of(context).hintColor,
+                ),
+                overflow: TextOverflow.ellipsis, // Avoid overflow
               ),
               const SizedBox(height: 10),
             ],

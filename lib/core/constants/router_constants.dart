@@ -1,14 +1,11 @@
 class RouterPath {
   static const init = '/';
-
   static const termsConfirm = '/termsConfirm';
   static const termsNConditions = '/terms_conditions';
   static const intro = '/intro';
-
   static const login = '/login';
   static const userRegister = 'userRegister';
   static const verifyOtp = 'verifyOtp';
-
   static const home = '/home';
   static const profileScreen = '/profileScreen';
   static const editProfile = '/editprofile';

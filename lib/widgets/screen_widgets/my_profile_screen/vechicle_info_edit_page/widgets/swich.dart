@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import '../../../../../core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -29,24 +30,36 @@ class _SwitchExampleState extends State<SwitchExample> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
-
-    return Switch(
-
-      value: switchValue,
-      inactiveThumbColor: Colors.white,
-      activeTrackColor: booking_greenlight,
-      inactiveTrackColor:  booking_offgrey,
-      activeColor: Theme.of(context).unselectedWidgetColor, // You need to define green in your Ui_Colors.dart file
-      onChanged: (bool value) {
-        print(value);
-        setState(() {
-          switchValue = value; // Update the switch value when it's toggled
-        });
-        widget.onChanged(value); // Pass the new value to the callback
-      },
-    );
+    // Check the platform to determine which switch to show
+    if (Theme.of(context).platform == TargetPlatform.iOS) {
+      return CupertinoSwitch(
+        value: switchValue,
+        inactiveThumbColor: Colors.white,
+        activeTrackColor: booking_greenlight, // Retained from original code
+        inactiveTrackColor: booking_offgrey,  // Retained from original code
+        onChanged: (bool value) {
+          setState(() {
+            switchValue = value;
+          });
+          widget.onChanged(value); // Pass the new value to the callback
+        },
+      );
+    } else {
+      return Switch(
+        value: switchValue,
+        inactiveThumbColor: Colors.white,
+        activeTrackColor: booking_greenlight, // Retained from original code
+        inactiveTrackColor: booking_offgrey,  // Retained from original code
+        activeColor: Theme.of(context).unselectedWidgetColor, // Retained from original code
+        onChanged: (bool value) {
+          setState(() {
+            switchValue = value; // Update the switch value when it's toggled
+          });
+          widget.onChanged(value); // Pass the new value to the callback
+        },
+      );
+    }
   }
 }

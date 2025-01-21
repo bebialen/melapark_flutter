@@ -333,15 +333,15 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 if (value == AppLocalizations.of(context)!.extend) {
                                                   navigateToBookingExtend(widget.bookingId, true);
                                                 }
-                                                if(value == AppLocalizations.of(context)!.share){
-                                                  screenshotController
-                                                      .capture(delay: Duration(milliseconds: 2))
-                                                      .then((capturedImage) async {
-                                                    ShowCapturedWidget(context, capturedImage!);
-                                                  }).catchError((onError) {
-                                                    print(onError);
-                                                  });
-                                                }
+                                                // if(value == AppLocalizations.of(context)!.share){
+                                                //   screenshotController
+                                                //       .capture(delay: Duration(milliseconds: 2))
+                                                //       .then((capturedImage) async {
+                                                //     ShowCapturedWidget(context, capturedImage!);
+                                                //   }).catchError((onError) {
+                                                //     print(onError);
+                                                //   });
+                                                // }
                                                 if(value == AppLocalizations.of(context)!.support){
                                                   showPhoneNumberDialog(context,widget.pnumber);
                                                 }
@@ -799,20 +799,20 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     return croppedFile;
   }
 
-  Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
-    final directory = await getExternalCacheDirectories();
-    final imagePath = '${directory?.first.path}/captured_image.png';
-    print("directory----$directory------and imagepath---$imagePath");
-
-    final imageFile = File(imagePath);
-    await imageFile.writeAsBytes(capturedImage);
-
-    // Crop the image programmatically before sharing
-    final croppedFile = await cropImageProgrammatically(imageFile);
-
-    // Share the cropped image
-    Share.shareFiles([croppedFile.path], text: 'Check out this screenshot!');
-  }
+  // Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
+  //   final directory = await getExternalCacheDirectories();
+  //   final imagePath = '${directory?.first.path}/captured_image.png';
+  //   print("directory----$directory------and imagepath---$imagePath");
+  //
+  //   final imageFile = File(imagePath);
+  //   await imageFile.writeAsBytes(capturedImage);
+  //
+  //   // Crop the image programmatically before sharing
+  //   final croppedFile = await cropImageProgrammatically(imageFile);
+  //
+  //   // Share the cropped image
+  //   // Share.shareFiles([croppedFile.path], text: 'Check out this screenshot!');
+  // }
 
   // Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
   //   final directory = await getExternalCacheDirectories();

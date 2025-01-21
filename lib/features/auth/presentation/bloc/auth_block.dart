@@ -71,10 +71,11 @@ class AuthenticationBloc
       final dataState = await _authenticationUseCase.loginUser(event.phone);
 
       if (dataState is DataSuccess) {
+        // emit(AppStarted());
         // emit(AuthLoggedIn(dataState.data!));
         if (dataState.data?.response[0][0]['_logcode'] == 1031) {
           emit(const NoUserExist());
-        } else {
+        } else if(dataState.data?.response[0][0]['_logcode'] == 1030) {
           emit(const SendOtpSuccess());
         }
       } else if (dataState is DataFailed) {

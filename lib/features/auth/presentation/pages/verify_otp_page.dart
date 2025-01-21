@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:io';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -139,10 +141,19 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         surfaceTintColor: booking_white,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: booking_green),
+        leading: Platform.isIOS
+            ? CupertinoNavigationBarBackButton( // iOS-specific back button
           onPressed: () {
             context.pop();
+            context.read<AuthenticationBloc>().add(AppStarted());
+          },
+        )
+            : IconButton(
+          icon: const Icon(Icons.arrow_back, color: booking_green),  // Android back button
+          onPressed: () {
+            context.pop();
+            context.read<AuthenticationBloc>().add(AppStarted());
+
           },
         ),
       ),
