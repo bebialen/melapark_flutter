@@ -449,8 +449,15 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                             color:
                                                 Theme.of(context).primaryColor,
                                           ),
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(45),
+                                              FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z\s]')), // Apply custom formatter
+
+
+
+                                          ],
                                           keyboardType:
-                                              TextInputType.emailAddress,
+                                              TextInputType.text,
                                           decoration: InputDecoration(
                                             labelText:
                                                 AppLocalizations.of(context)!
