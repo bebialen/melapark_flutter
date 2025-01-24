@@ -131,7 +131,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         Duration(milliseconds: 20)); // Simulating async operation
     setState(() {
       extendFlagBool = _performExtendTimeCalculation();
-      print('extendFlagBool----${extendFlagBool}'); // Replace with your calculation logic
     });
   }
 
@@ -140,8 +139,7 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         Duration(milliseconds: 20)); // Simulating async operation
     setState(() {
       cancelFlagBool = _performTimeCalculation();
-      print(
-          'cancelflagbool----${cancelFlagBool}'); // Replace with your calculation logic
+      // Replace with your calculation logic
     });
   }
 
@@ -304,7 +302,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                           child: GestureDetector(
                                             onTap: () {
                                               // Define the behavior for the tap event
-                                              print('Image tapped');
                                             },
                                             child: PopupMenuButton<String>(
                                               color: Theme.of(context)
@@ -835,7 +832,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     DateTime now = DateTime.now().toUtc().toLocal();
   //  String cancelTime = DateFormat('dd-MM-yyyy h:mm a').format(now);
   //  print(cancelTime);
-    print('canceltime----${widget.cancelTime.toString()}');
     context.read<RefundRequestedBloc>().add(PostRefundRequested(
         widget.bookingId,
         widget.razorpayId,
@@ -847,7 +843,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
   void navigateToTicketPage(String bookingid, bool isCancelled) {
     //GoRouter.of(context).go('/ticketpage');
-    print('im in navigateToTicketPage------------------');
     context.pushReplacementNamed(RouterPath.ticketPage, queryParameters: {
       "bookingId": widget.bookingId,
       "isCancelled": isCancelled.toString()
@@ -856,7 +851,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
 
   void navigateToBookingExtend(String bookingid, bool isExtend) {
     // GoRouter.of(context).go('/booking-ExtendPage');
-    print('im in navigateToBookingExtend------------------');
     if (widget.isExtend) {
       context.pop();
     } else {
@@ -980,7 +974,6 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
     if (await canLaunch(phoneUri.toString())) {
       await launch(phoneUri.toString());
     } else {
-      print('$AppLocalizations.of(context)!.failedLaunch $phoneUri');
       // Optionally, you can use a Snackbar or other UI notification
       // to inform the user of the failure to launch the dialer.
     }
@@ -994,12 +987,9 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
         return BlocListener<RefundRequestedBloc, RefundRequestedState>(
           listener: (context, state) {
             if (state is RefundRequestedLoading) {
-              print('Refund requested loading...');
             } else if (state is RefundRequestedError) {
-              print(
-                  'Error occurred during refund request: ${state.error.toString()}');
+
             } else if (state is RefundRequestedDone) {
-              print('Refund request successful!');
             }
           },
           child: Dialog(

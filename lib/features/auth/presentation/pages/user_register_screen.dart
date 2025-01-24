@@ -544,7 +544,6 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
             color: Colors.white,
           ),
           onPressed: () {
-            print("Back button pressed");
             Navigator.of(context).pop(); // Close the current screen or dialog
           },
         ),

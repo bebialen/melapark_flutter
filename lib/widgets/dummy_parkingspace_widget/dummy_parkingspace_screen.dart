@@ -87,7 +87,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
       String? orgid = widget.organization?.id.toString();
       bloc.add(GetParkingsList(position.latitude.toString(), position.longitude.toString(), orgid!));
     } catch (e) {
-      print('Error getting location: $e');
     }
   }
 
@@ -210,7 +209,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                         _isButtonDisabled = false;
                                       });
                                       _stopRefreshTimer();
-                                      print('cancellation---${state.getParkingsListApiResponse?.organization.cancellation}');
                                       context.pushNamed(
                                         RouterPath.bookingPage,
                                         extra: widget.organization,
@@ -555,7 +553,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
 
                           // Replace 3 with the desired index
                               }).catchError((error) {
-                                print('Error: $error');
                               });
                             },
                             child: ListTile(

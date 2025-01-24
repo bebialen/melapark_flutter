@@ -6,7 +6,7 @@ part of 'auth_api_service.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element,unnecessary_string_interpolations
 
 class _AuthenticationService implements AuthenticationService {
   _AuthenticationService(
@@ -14,7 +14,7 @@ class _AuthenticationService implements AuthenticationService {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'http://13.127.162.249:7713';
+    baseUrl ??= 'https://pubapi.winpark.elvicto.in';
   }
 
   final Dio _dio;

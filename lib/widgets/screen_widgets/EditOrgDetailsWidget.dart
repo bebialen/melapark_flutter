@@ -71,13 +71,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
         BlocProvider.of<RemoteSaveOrgDetailsBloc>(context);
     return BlocBuilder<RemoteSaveOrgDetailsBloc, RemoteSaveOrgDetailsState>(
       builder: (context, saveOrgDetailState) {
-        print(saveOrgDetailsBloc.id);
-        print("Bloc State: $saveOrgDetailState");
-        print("Selected Org ID: ${saveOrgDetailsBloc.id}");
-        print("Org Name: ${saveOrgDetailsBloc.orgName}");
-        print("Comp Name: ${saveOrgDetailsBloc.compName}");
-        print("Email: ${saveOrgDetailsBloc.email}");
-        print("EmployeeId: ${saveOrgDetailsBloc.empid}");
+
         return Column(
           children: [
             const SizedBox(height: 10),
@@ -107,8 +101,7 @@ class _EditOrgDetailsWidgetState extends State<EditOrgDetailsWidget> {
                         GetOrgDetailsModel org =
                             widget.getOrgDetailsApiResponse!.orgDetails[index];
                         // Set all save block data
-                        print(
-                            'org details---------entpname: ${org.entpname}-------orgname: ${org.orgname}');
+
                         context
                             .read<RemoteSaveOrgDetailsBloc>()
                             .add(OnChangeOrgid(org.orgid));

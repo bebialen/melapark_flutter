@@ -64,7 +64,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    print('show map in home--${widget.showMap}');
     return BlocProvider(
       create: (_) => LocationServiceBloc()
         ..add(RequestLocationPermission())
@@ -73,8 +72,6 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
         body: PopScope(
           canPop: false,
           onPopInvoked: (bool didPop) async {
-            print("####################");
-            print("########POPINVOKED############");
             if (didPop) return;
             await handlePop();
           },

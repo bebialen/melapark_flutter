@@ -22,7 +22,6 @@ class VerifyOtpBloc extends Bloc<VerifyOtpEvent, VerifyOtpState> {
         if (dataState.data!.authToken != null) {
           emit(OtpVerified(dataState.data!));
           SharedPreferencesHelper.saveLoginToken(dataState.data!.authToken);
-          print(dataState.data!);
         } else {
           emit(OtpVerificationFailed());
         }

@@ -109,18 +109,14 @@ class LocationServiceBloc
     final hasPermission = await _location.hasPermission();
     if (hasPermission == PermissionStatus.granted) {
       emit(LocationPermissionGranted());
-      print('Location permission granted');
     } else {
       final permissionResult = await _location.requestPermission();
       if (permissionResult == PermissionStatus.granted) {
         emit(LocationPermissionGranted());
-        print('Location permission granted');
       } else {
         emit(LocationPermissionDenied());
-        print('Permission denied');
       }
     }
-    print("Loading");
   }
 
   Future<void> _onEnableLocationService(
@@ -128,7 +124,6 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
-      print('Location service enabled');
     } else {
       final serviceRequestResult = await _location.requestService();
       if (serviceRequestResult) {
@@ -164,7 +159,6 @@ class LocationServiceBloc
         locationData.longitude!,
       );
 
-      print('Location: ${locationData.latitude}, ${locationData.longitude}');
 
       String locationName = 'Unknown location';
       if (placemarks.isNotEmpty) {

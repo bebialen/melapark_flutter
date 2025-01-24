@@ -44,7 +44,6 @@ class RemoteUpdatePhoneNumberBloc
         emit(RemoteUpdatePhoneNumberDone(dataState.data!));
       }
     } else if (dataState is DataFailed) {
-      print('--data state error');
       emit(RemoteUpdatePhoneNumberError(dataState.error!));
     }
 

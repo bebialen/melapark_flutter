@@ -18,9 +18,7 @@ class RemoteGetProfileDetailsBloc
     emit(RemoteGetProfileDetailsLoading());
     final dataState = await _getProfileDetailsUseCase.call();
     if (dataState is DataSuccess && dataState.data!.status) {
-      print('onGetProfileDetails-----${dataState.data?.response!.toString()}');
       emit(RemoteGetProfileDetailsDone(dataState.data!));
-      print('===get profile details api is running==');
     }
     if (dataState is DataFailed) {
       emit(RemoteGetProfileDetailsError(dataState.error!));
