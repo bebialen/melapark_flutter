@@ -19,7 +19,6 @@ class UpdatePhoneNumberRepositoryImpl implements UpdatePhoneNumberRepository {
   Future<DataState<UpdatePhoneNumberResponse>> updatePhoneNumber(String?phoneNumber, String?otp) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
-      print('---print-------------|the token is ${token}|-----------------');
       final httpResponse = await _UpdatePhoneNumberApiService.updatePhoneNumber(token: token,phoneNumber: phoneNumber, otp: otp);
       if (httpResponse.response.statusCode ==HttpStatus.ok) {
         return DataSuccess(httpResponse.data);

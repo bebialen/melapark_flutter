@@ -82,13 +82,10 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
       if(emailController.text.isNotEmpty){
         if(isValidEmail(emailController.text)){
           emailError = null;
-          print('email is valid');
         }else{
           emailError = AppLocalizations.of(context)!.invalidEmail;
-          print('email is not valid');
         }
       }else if(emailController.text.isEmpty){
-        print('email field is empty');
         emailError = null;
       }
     });
@@ -126,7 +123,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         ),
       );
     } catch (error) {
-      print('Error: $error');
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -220,8 +216,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             if (state is RemoteGetProfileDetailsDone) {
               final getProfileDetails =
                   state.getProfileDetails?.userProfiles[0];
-              print("Setting name ########");
-              print(nameController.text = getProfileDetails?.fullName ?? '');
               nameController.text = getProfileDetails?.fullName ?? '';
               emailController.text = getProfileDetails?.email ?? '';
               imageController.text = getProfileDetails?.imageUrl ?? "";
@@ -232,8 +226,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
             if (state is RemoteGetProfileDetailsLoading) {
               return Center(child: CircularProgressIndicator());
             } else if (state is RemoteGetProfileDetailsDone) {
-             if (imageController.text != null ){print(imageController.text);}else{
-               print(" ......");
+             if (imageController.text != null ){}else{
              }
              return SingleChildScrollView(
                 child: Padding(

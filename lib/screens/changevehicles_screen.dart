@@ -137,7 +137,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
           }
 
           else {
-            print('an error occured');
           }
         }),
       ],
@@ -173,7 +172,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   if(showDeleteButton)IconButton(
                     onPressed: () {
                       _showDeleteConfirmationDialog(context);
-                      print('delete icon pressed');
 
                     },
                     icon:  Icon(Icons.delete,color: Theme.of(context).shadowColor, ),
@@ -182,7 +180,6 @@ class _ChangeVehicleDetailsPageState extends State<ChangeVehicleDetailsPage> {
                   TextButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {context.read<RemoteSaveVehicleDetailsBloc>().add(SaveVehicleDetailsEvent());}
-                      print('save button pressed');
                     },
                     child:  Text(
                       AppLocalizations.of(context)!.

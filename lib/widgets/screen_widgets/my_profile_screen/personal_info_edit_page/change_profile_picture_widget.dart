@@ -79,18 +79,14 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
 
   ImageProvider _getImageProvider(String imagePath) {
     if (imagePath.isEmpty) {
-      print("Image path is empty. Using default image.");
       return AssetImage('assets/images/user_propic.png');
     } else if (imagePath.startsWith('http')) {
-      print("Loading image from network: $imagePath");
       return NetworkImage(imagePath);
     } else {
       final file = File(imagePath);
       if (file.existsSync()) {
-        print("Loading image from local file: $imagePath");
         return FileImage(file);
       } else {
-        print("File not found at $imagePath. Using default image.");
         return AssetImage('assets/images/user_propic.png');
       }
     }
@@ -127,7 +123,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         return File(croppedImg.path);
       }
     } catch (e) {
-      print(e);
     }
     return null;
   }
@@ -178,7 +173,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         );
       } on FirebaseAuthException catch (e) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        print("FirebaseAuthException: ${e.code}");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.imageUploadFailed),
@@ -186,7 +180,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         );
       } catch (e) {
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        print("FirebaseStorageException: $e");
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppLocalizations.of(context)!.imageUploadFailed),
@@ -196,7 +189,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         );
       }
     } catch (e) {
-      print('${AppLocalizations.of(context)!.profileChangeFailed}$e');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content:

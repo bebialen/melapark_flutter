@@ -32,7 +32,6 @@ class AuthenticationBloc
     on<LogoutEvent>((event, emit) async {
       emit(const AuthStateInit());
       await SharedPreferencesHelper.clearLoginToken();
-      print('emiting auth state not first time');
       emit(const NotFirstTimeAppOpened());
     });
   }

@@ -88,7 +88,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
-    print('paymenterror------------${response.error.toString()}');
     Navigator.of(context).pop();
     cancelBooking();
     // Do something when payment fails
@@ -113,8 +112,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     final amount = selectedUnitPrice ?? '';
     final duration = _selectedUnitEnd;
     final durationType = _unitType;
-    print('on booking method');
-    print('on booking method:  bookingId: ${widget.bookingId} -----duration -${duration}''${durationType} ----amount: ${amount}  ');
+
 
     context.read<BookingExtendStartedBloc>().add(PostBookingExtendStarted(widget.bookingId!, duration!, amount));}
 
@@ -146,11 +144,9 @@ class _BookingExtendPageState extends State<BookingExtendPage>
   setInitialState(ExtendBookDetailsApiResponse? extendBookDetailsApiResponse) {
     Vehicle primaryVehicle = extendBookDetailsApiResponse!.vehicleDetails
         .firstWhere((element) => element.isPrimary == 1);
-    print('primary vehicle is ${primaryVehicle.vehicleType}');
 
     Typedef? typeDef = extendBookDetailsApiResponse?.getTariff?.details
         .typeDefByVehType(primaryVehicle.vehicleType);
-    print('typeDef is ${typeDef}');
     if (typeDef != null) {
       setState(() {
         selectedUnitPrice = typeDef.unitForInitialDuration.price;
@@ -160,8 +156,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
             extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
         _selectedDate =
             extendBookDetailsApiResponse.dateRange.getEndDateAsDateTime();
-        print('_selectedTime in extendbooking------${_selectedTime}');
-        print('_selectedDate in extendbooking------${_selectedDate}');
       });
     }
   }
@@ -201,15 +195,12 @@ class _BookingExtendPageState extends State<BookingExtendPage>
           }
         }, builder: (_, state) {
           if (state is ExtendBookDetailsLoading) {
-            print('im in bloc consumer listener loading');
             return const Center(child: CircularProgressIndicator());
           }
           if (state is ExtendBookDetailsError) {
-            print('im in bloc consumer listener Error');
             return const Center(child: Icon(Icons.refresh));
           }
           if (state is ExtendBookDetailsDone) {
-            print('im in bloc consumer ExtendBookDetailsDone');
 
             _selectedVehicle ??= state
                 .extendBookDetailsApiResponse!.vehicleDetails
@@ -254,7 +245,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       BookingExtendConfirmState>(
                     listener: (context, state) {
                       if (state is BookingExtendConfirmDone) {
-                        print("navigate to ticket");
                         context.pushReplacementNamed(RouterPath.ticketPage,
                             queryParameters: {"bookingId": widget.bookingId});
                         WidgetsBinding.instance?.addPostFrameCallback((_) async {
@@ -792,7 +782,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       case PaymentType.UPI:
       // TODO: Handle this case.
       case PaymentType.Razorpay:
-        print("payment thgrough razorpay");
         payThroughRazorPay(context, paymentid, paymentType);
       case PaymentType.Free:
         confirmBooking(context, paymentid, paymentType, "Free", "0");
@@ -814,8 +803,6 @@ class _BookingExtendPageState extends State<BookingExtendPage>
       }
     }
 
-    print(
-        'bookingid-----${widget.bookingId}------razorpayid:--${razorpayid}------paymentid:--${paymentid.toString()}-------duration:------${_selectedUnitEnd}------------paymentype----${getType().toString()}');
     context.read<BookingExtendConfirmBloc>().add(PostBookingExtendConfirm(
         widget.bookingId,
         razorpayid,

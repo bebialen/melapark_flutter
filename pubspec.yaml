@@ -93,11 +93,16 @@ dependencies:
   image_cropper: ^4.0.1
   smooth_page_indicator: ^1.1.0
   flutter_image: ^4.1.11
+  flutter_launcher_icons: ^0.14.3
+  pointycastle: ^3.9.1
+  encrypt: ^5.0.3
+  flutter_secure_storage: ^9.2.4
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   permission_handler: ^11.3.1
+
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -109,6 +114,11 @@ dev_dependencies:
   floor_generator: ^1.4.2
   build_runner: ^2.4.9
   json_serializable: ^6.8.0
+
+flutter_launcher_icons:
+  android: false  # Disable Android icon generation
+  ios: true      # Enable iOS icon generation
+  image_path: "assets/icon/app_icon.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

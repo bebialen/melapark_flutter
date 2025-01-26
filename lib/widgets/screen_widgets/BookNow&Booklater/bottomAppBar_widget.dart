@@ -14,7 +14,6 @@ class BottomAppBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('bottomappbarwidget---------${selectedUnitPrice}');
     var currentLocale = Localizations.localeOf(context);  //Adjusted fontsize according to the language
 
 

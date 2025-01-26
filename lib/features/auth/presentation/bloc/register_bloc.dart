@@ -21,9 +21,7 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
           event.phone, event.name, event.email);
 
       if (dataState is DataSuccess) {
-        print('successsssss');
         if (dataState.data?.response[0][0]['_logcode'] == 1001) {
-          print('exisssssssst');
           emit(const AuthRegisterAlreadyExist());
         } else {
           emit(AuthRegistered(dataState.data!));

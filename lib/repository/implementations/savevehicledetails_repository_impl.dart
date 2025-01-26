@@ -28,7 +28,6 @@ class SaveVehicleDetailsRepositoryImpl implements SaveVehicleDetailsRepository {
       ) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
-      print("++++++++the token is | ${token}| +++++++++++");
 
 
       final httpResponse =

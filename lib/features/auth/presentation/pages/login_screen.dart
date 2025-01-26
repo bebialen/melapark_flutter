@@ -76,7 +76,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await GoogleSignIn().signOut();
       final GoogleSignInAccount? googleUser = await GoogleSignIn().signIn();
-      print(googleUser);
       if (googleUser != null) {
         String? personName = googleUser.displayName;
         String personEmail = googleUser.email;
@@ -88,7 +87,6 @@ class _LoginScreenState extends State<LoginScreen> {
         }
       }
     } catch (e) {
-      print(e);
     }
   }
 
@@ -121,7 +119,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 color: background_black,
               );
             } else if (state is SendOtpSuccess) {
-              print("otp sucesssssssss==================");
               context.pushNamed(RouterPath.verifyOtp,
                   extra: {"from": RouterPath.login, "phone": _controller.text});
               _controller.clear();
@@ -333,9 +330,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       disabled: _isButtonDisabled,
                       text: AppLocalizations.of(context)!.logn,
                       onPressed: () async{
-                        print("hello");
                         if (_formKey.currentState!.validate()) {
-                          print('the button value is ${_isButtonDisabled}');
                           setState(() {
                             _isButtonDisabled = true;
                           });
