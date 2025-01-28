@@ -20,14 +20,6 @@ class Parkingspaces extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Locale systemLanguage = Localizations.localeOf(context);
-    print(systemLanguage);
-    print('''
-===============================================================
-                     SYSTEM LANGUAGE DETECTED  2nd TIME
-===============================================================
-                 System Language: ${systemLanguage}
-===============================================================
-''');
 
 
     return Scaffold(

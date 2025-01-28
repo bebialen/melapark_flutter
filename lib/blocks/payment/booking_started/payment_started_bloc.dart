@@ -23,9 +23,7 @@ class BookingStartedBloc
         event.bookingtime,
         event.duration,
         event.amount);
-    print(dataState);
     if (dataState is DataSuccess && dataState.data!.status) {
-      print('emitting booking started done');
       emit(BookingStartedDone(dataState.data!));
     }
     if (dataState is DataFailed) {

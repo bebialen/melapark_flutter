@@ -31,7 +31,6 @@ class _SearchButtonState extends State<SearchButton> {
         setState(() {
           predictions = result.predictions!;
         });
-        print('Searched location: ${predictions.toString()}');
       }
     } else {
       setState(() {

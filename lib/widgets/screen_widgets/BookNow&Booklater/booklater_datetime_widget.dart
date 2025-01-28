@@ -53,12 +53,9 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
   void initState() {
     super.initState();
     widget.showDateWidget = widget.status == 'booklater';
-    print('selectedUnitprice: ${widget.unitDataList[0]?.unitPrice}');
     if (widget.unitDataList.isNotEmpty) {
-      print('selectedUnitprice: ${widget.unitDataList[0]?.unitPrice}');
       selectedUnitPrice = widget.unitDataList[0]?.unitPrice;
     } else {
-      print('unitDataList is empty');
       // Handle the case when unitDataList is empty
       selectedUnitPrice = null;
     }
@@ -144,7 +141,6 @@ class _DateTimeWidgetState extends State<DateTimeWidget> {
                         selectedDate = dateList[selectedIndex];
                       });
                       widget.onDateChanged(dateList[selectedIndex]);
-                      print('selectedDate in DateTimeWidget ${selectedDate}');
                     },
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 5),

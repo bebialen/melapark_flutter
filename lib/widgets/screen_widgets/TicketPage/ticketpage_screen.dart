@@ -60,13 +60,11 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
     color: Theme.of(context).splashColor,  // Use the same color as the IconButton on Android
     onPressed: () {
     if (shouldAllowPop() == false) {
-    print('Pop operation is allowed.');
     while (context.canPop()) {
     context.pop();  // Keep popping until the stack is empty
     }
     context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
     } else {
-    print('Pop operation is not allowed.');
     context.pop();  // Pop once if allowed
     }
     },
@@ -78,13 +76,11 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
     ),
     onPressed: () {
     if (shouldAllowPop() == false) {
-    print('Pop operation is allowed.');
     while (context.canPop()) {
     context.pop();  // Keep popping until the stack is empty
     }
     context.pushReplacementNamed(RouterPath.home, extra: {"initialScreenIndex": 1});
     } else {
-    print('Pop operation is not allowed.');
     context.pop();  // Pop once if allowed
     }
     },
@@ -93,13 +89,11 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
           canPop: shouldAllowPop(),
           onPopInvoked: (bool didPop) async {
             if (didPop) {
-              print('PopScope operation is allowed.');
               return;
             }
             while (context.canPop()) {
               context.pop();
             }
-            print('PopScope operation not allowed.');
             context.pushReplacementNamed(RouterPath.home,
                 extra: {"initialScreenIndex": 1});
           },
@@ -112,9 +106,7 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (state is MyBookingDetailDone) {
-                print(_bookingDetailBloc.state.getMyBookingDetailApiResponse
-                        ?.myBookingDetails[0].bookingStatus ==
-                    'Reserved');
+
                 return FutureBuilder<Widget>(
                   future: showTicketWidget(context, state),
                   builder:
@@ -192,10 +184,8 @@ class _TicketPageScreenState extends State<TicketPageScreen> {
 
   bool shouldAllowPop() {
     if (widget.allowPopup == 'true') {
-      print('widget.allowPopup true*********${widget.allowPopup}');
       return true;
     } else
-      print('widget.allowPopup false*********${widget.allowPopup}');
     return false;
   }
 }

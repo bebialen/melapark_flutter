@@ -134,28 +134,22 @@ class PersonalInfoCard extends StatelessWidget {
     );
   }
   ImageProvider _getImageProvider(String imagePath) {
-    print("Image path received: $imagePath");
 
     if (imagePath.isEmpty) {
-      print("Image path is empty. Using default image.");
       return const AssetImage('assets/images/user_propic.png');
     } else if (Uri.tryParse(imagePath)?.hasAbsolutePath == true) {
       // Check if the path is a valid URI and has a host (indicating a network path)
       if (imagePath.startsWith('http')) {
-        print("Loading image from network: $imagePath");
         return NetworkImage(imagePath);
       } else {
-        print("Invalid URL format, falling back to default image.");
         return const AssetImage('assets/images/user_propic.png');
       }
     } else {
       // Assuming it's a local file path
       final file = File(imagePath);
       if (file.existsSync()) {
-        print("Loading image from local file: $imagePath");
         return FileImage(file);
       } else {
-        print("File not found at $imagePath. Using default image.");
         return const AssetImage('assets/images/user_propic.png');
       }
     }

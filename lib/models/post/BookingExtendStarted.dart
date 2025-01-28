@@ -41,7 +41,6 @@ class BookingExtendStartedApiResponse {
 
   BookingExtendStartedModel? get BookingExtendStartedData {
     final dynamic value = response[1][0];
-    print('value in model ${value}');
     if (value == null) {
       return null;
     } else {

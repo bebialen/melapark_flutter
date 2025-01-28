@@ -121,18 +121,14 @@ class ParkingSpaceList extends StatelessWidget {
                 if (orgState is RemoteGetOrgDetailsDone) {
                   List<Map<String, dynamic>> orgDetailsList = orgState.getOrgDetailsApiResponse?.orgDetails?.map((orgDetail) => {'orgid': orgDetail.orgid, 'status': orgDetail.status,}).toList() ?? [];
                   List<String> orgIdsWithStatusOne = orgDetailsList.where((element) => element['status'] == 1).map((element) => element['orgid'] as String).toList();
-                    print('orgIdsWithStatusOne--------${orgIdsWithStatusOne}');
 
                   if (organizations?[index].displaytag == 'Employee only') {
                     if (organizations != null && index >= 0 && index < organizations!.length) {
                       String? orgId = organizations?[index].id;
                       bool isInList = orgIdsWithStatusOne.contains(orgId);
-                      print('selected orgId-----${orgId}-----');
-                      print('${organizations?[index].id} is in orgIdsWithStatusOne: $isInList');
                       if(isInList){
                         navigateToInsideParkingSpaceScreen(context, index, organization, latitude, longitude,);
                       }else{
-                        print('im here in else');
                         context.pushNamed(RouterPath.orgDetails);
                         WidgetsBinding.instance?.addPostFrameCallback((_) {
                           bookingdialogBox(context, AppLocalizations.of(context)!.onlyforEmployee);

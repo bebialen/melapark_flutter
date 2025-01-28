@@ -32,7 +32,6 @@ class CustomBottomTicketPage extends StatelessWidget {
           Center(
             child: GestureDetector(
               onTap: () {
-                print('Image button pressed');
               },
               child: Image(
                 image: AssetImage(

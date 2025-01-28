@@ -37,6 +37,7 @@ import 'package:winpark/injection_container.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+
 enum PaymentType {
   UPI,
   Razorpay,
@@ -95,7 +96,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void _handlePaymentError(PaymentFailureResponse response) {
-    print('paymenterror------------${response.error.toString()}');
     Navigator.of(context).pop();
     cancelBooking();
     // Do something when payment fails
@@ -125,7 +125,6 @@ class _BookingPageState extends State<BookingPage>
     final durations = _selectedUnitEnd;
     final durationType = _unitType;
 
-    print('bookdate: ${bookdate}---booktime:${booktime}-----duration: ${duration}-----durationtype: ${durationType}');
     context.read<BookingStartedBloc>().add(PostBookingStarted(
         widget.parkingSpaceId,
         vehid.toString(),
@@ -136,7 +135,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void onDurationChanged(String selectedUnitEnd, String unitType) {
-    print('onDurationChanged=======${selectedUnitEnd}');
     setState(() {
       _selectedUnitEnd = selectedUnitEnd;
       _unitType = unitType;
@@ -145,11 +143,6 @@ class _BookingPageState extends State<BookingPage>
 
   void initState() {
     super.initState();
-    print('in bookingpage cancellation-${widget.cancellation}');
-    print('_selectedTime-------${DateTime.now().toUtc().toLocal()}');
-    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
-    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
-    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
 
     _controller = AnimationController(
       duration: const Duration(seconds: 1), // Duration for one rotation
@@ -316,7 +309,6 @@ class _BookingPageState extends State<BookingPage>
                     BlocListener<BookingConfirmBloc, BookingConfirmState>(
                       listener: (context, state) {
                         if (state is BookingConfirmDone) {
-                          print("navigate to ticket");
 
                           context.pushReplacementNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid},
@@ -383,8 +375,7 @@ class _BookingPageState extends State<BookingPage>
                                     .contains(vehicleDetail.vehicleType);
                                 return InkWell(
                                   onTap: () {
-                                    print(
-                                        "satisfiedVehicleTypes.contains(vehicleDetail.vehicleType) ${satisfiedVehicleTypes}");
+
                                     setState(() {
                                       if (isSatisfiedType) {
                                         _selectedVehicle = vehicleDetail;
@@ -826,7 +817,6 @@ class _BookingPageState extends State<BookingPage>
       case PaymentType.UPI:
       // TODO: Handle this case.
       case PaymentType.Razorpay:
-        print("payment thgrough razorpay");
         payThroughRazorPay(context, paymentid, paymentType, bookingid);
       case PaymentType.Free:
         confirmBooking(

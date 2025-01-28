@@ -152,7 +152,6 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           builder: (context, showmap) {
             final extraData = state.extra as Map<String, dynamic>?;
             final initialScreenIndex = extraData?['initialScreenIndex'] ?? 0;
-            print("########${initialScreenIndex}");
             return BlocProvider(
                 create: (_) => LocationServiceBloc()
                   ..add(RequestLocationPermission())

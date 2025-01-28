@@ -50,10 +50,7 @@ class ClickTextFieldOrgState extends State<ClickTextFieldOrg> {
         TextEditingController(text: widget.OrganizationEmail ?? '');
     employeeIdController = TextEditingController(text: widget.EmployeeId ?? '');
 
-    print('widget.EnterpriseName----${enterpriseNameController}');
-    print('widget.employeeIdController----${employeeIdController}');
-    print(
-        'widget.organizationEmailController----${organizationEmailController}');
+
   }
 
   @override

@@ -31,7 +31,6 @@ class CurrentBookingList extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
       builder: (_, state) {
-        print(state);
         if (state is RemoteBookingsLoading) {
           return const Center(child: CircularProgressIndicator());
         }

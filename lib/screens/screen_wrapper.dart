@@ -11,13 +11,6 @@ class ScreenWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Print the system language
-    print('''
-===============================================================
-                     SYSTEM LANGUAGE DETECTED
-===============================================================
-                 System Language: $systemLanguage
-===============================================================
-''');
 
     return child;
   }

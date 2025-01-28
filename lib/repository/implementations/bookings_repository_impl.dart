@@ -20,10 +20,7 @@ class BookingsRepositoryImpl implements BookingsRepository {
       final httpResponse = await _bookingsService.getCurrentBookings(
         token: token,
       );
-      print('$token');
-      print('$token');
-      print('$token');
-      print('$token');
+
       debugPrint('$httpResponse');
       if (httpResponse.response.statusCode == HttpStatus.ok &&
           httpResponse.data.logCode.toString().endsWith('0') &&

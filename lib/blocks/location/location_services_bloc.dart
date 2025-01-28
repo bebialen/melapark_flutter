@@ -19,18 +19,20 @@ class LocationServiceBloc
     final hasPermission = await _location.hasPermission();
     if (hasPermission == PermissionStatus.granted) { //heres where the block should go
       emit(LocationPermissionGranted());
+
       print('location permission grantedsssss');
+
 
     } else {
       final permissionResult = await _location.requestPermission();
       if (permissionResult == PermissionStatus.granted) {
         emit(LocationPermissionGranted());
+
         print('location permission granted');
       } else {
         emit(LocationPermissionDenied());
         print("permission denied");
       }
-
     }
   }
 
@@ -39,7 +41,9 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
+
       print('the location service enabled');
+
     } else {
       final serviceRequestResult = await _location.requestService();
       if (serviceRequestResult) {

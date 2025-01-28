@@ -116,11 +116,9 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
         DateFormat('h:mm a').format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
     formattedDate =
         DateFormat('dd-MM-yyyy').format(widget.selectedTime ?? DateTime.now().toUtc().toLocal());
-    print('formattedtime:--------------${formattedTime}');
     int index = _unitEnds.indexOf(_selectedUnitEnd);
     _futureTime = calculateFutureTime(widget.selectedTime ?? DateTime.now().toUtc().toLocal(), index);
     _futureTimenow = calculateFutureTime(DateTime.now().toUtc().toLocal(), index);
-    print("futuretime--------${_futureTime}");
 
   }
 
@@ -129,14 +127,7 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
     var currentLocale = Localizations.localeOf(
         context); //Adjusted fontsize according to the language
     onBuild();
-    print('timeduration widget-=-=-=-=-=-${_unitEndPriceMap.toString()}');
-    print(
-        'unitDataList-=-=-=-=-=-=${widget.unitDataList.first.unitPrice.toString()}');
-    print(
-        'price-=-=-=-=${widget.unitDataList.map((unitData) => unitData.unitEnd).toList()}');
-    print("selected time for date time widget in time duration widget ---${widget.selectedTime}");
-    print("widget.isextend in time duration widget ---${widget.isExtend}");
-    print("widget.showtimepicker in time duration widget ---${widget.showTimePicker}");
+
     setState(() {
       _unitEndPriceMap = {
         for (var unitData in widget.unitDataList)
@@ -375,7 +366,6 @@ class _TimeAndDurationWidgetState extends State<TimeAndDurationWidget> {
   DateTime calculateFutureTime(DateTime timeNow, int index) {
     if (_unitEnds.isNotEmpty && index < _unitEnds.length) {
       int hours = int.parse(_unitEnds[index].split(' ')[0]);
-      print('hours : ${hours}');
       return timeNow.add(Duration(hours: hours));
     } else {
       return timeNow;

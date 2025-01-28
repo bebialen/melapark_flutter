@@ -159,7 +159,6 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
       ),
       body: BlocListener<VerifyOtpBloc, VerifyOtpState>(
         listener: (_context, state) {
-          print(state);
           if (state is VerifyOtpInit) {
             const CircularProgressIndicator();
           } else if (state is OtpVerified) {

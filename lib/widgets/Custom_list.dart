@@ -62,7 +62,6 @@ class BookingListWidget extends StatelessWidget {
                     children: <Widget>[
                       ListTile(
                         onTap: (){
-                          print('allowPopup--------in customList ${allowPopup}');
                           String? bookingid=bookingDetailsApiResponse
                               ?.bookingDetails[index].bookingId;
                           context.pushNamed(RouterPath.ticketPage,

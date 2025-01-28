@@ -52,7 +52,6 @@ class BookingStartedApiResponse {
 
   BookingStartedModel? get bookingStartedData {
     final dynamic value = response[1][0];
-    print('value in model ${value}');
     if (value == null) {
       return null;
     } else {
