@@ -33,7 +33,10 @@ class LocationPermissionDenied extends LocationServiceState {}
 
 class LocationServiceEnabled extends LocationServiceState {}
 
-class LocationServiceDisabled extends LocationServiceState {}
+class LocationServiceDisabled extends LocationServiceState {
+
+
+}
 
 class LocationLoaded extends LocationServiceState {
   const LocationLoaded({

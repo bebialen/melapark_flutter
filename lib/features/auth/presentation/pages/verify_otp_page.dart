@@ -206,12 +206,12 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
                       child: TextFormField(
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
-                          LengthLimitingTextInputFormatter(4),
+                          LengthLimitingTextInputFormatter(6),
                         ],
                         validator: (value) {
                           if (value == null ||
                               value.isEmpty ||
-                              value.length != 4) {
+                              value.length != 6) {
                             return AppLocalizations.of(context)!.entOtp;
                           }
                           return null;

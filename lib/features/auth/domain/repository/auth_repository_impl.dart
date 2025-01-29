@@ -100,4 +100,23 @@ class AuthenticationRepositoryImpl implements AuthenticationRepository {
       return DataFailed(e);
     }
   }
+
+  @override
+  Future<DataState<LoginModel>> logoutUser() async {
+    try {
+      final token = await SharedPreferencesHelper.getLoginToken();
+      final httpResponse = await authenticationService.logoutUser(token:token);
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        return DataSuccess(httpResponse.data);
+      } else {
+        return DataFailed(DioException(
+            error: httpResponse.response.statusMessage,
+            requestOptions: httpResponse.response.requestOptions,
+            response: httpResponse.response,
+            type: DioExceptionType.badResponse));
+      }
+    } on DioException catch (e) {
+      return DataFailed(e);
+    }
+  }
 }
