@@ -17,7 +17,7 @@ class SharedPreferencesHelper {
   // Save the login token securely
   static Future<void> saveLoginToken(String token) async {
     // Save the token in secure storage
-    await _secureStorage.write(key: _loginTokenKey, value: token);
+    await _secureStorage.write(key: _loginTokenKey, value: "token "+token);
 
 
   }

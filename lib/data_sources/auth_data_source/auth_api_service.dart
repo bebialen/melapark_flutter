@@ -15,6 +15,10 @@ abstract class AuthenticationService {
   @POST('/api/usr_logincheck')
   Future<HttpResponse<LoginModel>> loginUser({@Field("phone") String? phone});
 
+  @POST('/api/usr_logout')
+  Future<HttpResponse<LoginModel>> logoutUser({
+      @Header("Authorization") String? token});
+
   @POST('/api/usr_verifyotp')
   Future<HttpResponse<VerifyOtpResponse>> verifyOtp({
     @Field("phone") String? phone,

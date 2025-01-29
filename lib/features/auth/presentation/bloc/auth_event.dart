@@ -12,7 +12,9 @@ class LoginEvent extends AuthenticationEvent {
   LoginEvent(this.phone);
 }
 
-class LogoutEvent extends AuthenticationEvent {}
+class LogoutEvent extends AuthenticationEvent {
+  LogoutEvent();
+}
 
 class UserRegisterEvent extends AuthenticationEvent {
   final String phone;

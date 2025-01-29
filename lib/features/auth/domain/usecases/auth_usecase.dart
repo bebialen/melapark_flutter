@@ -15,6 +15,10 @@ class AuthenticationUseCase {
     return _authenticationRepository.loginUser(phone);
   }
 
+  Future<DataState<LoginModel>> logoutUser() {
+    return _authenticationRepository.logoutUser();
+  }
+
   Future<DataState<RegisterModel>> registerUser(
       String? phone, String? name, String? email) {
     return _authenticationRepository.registerUser(phone, name, email);

@@ -30,10 +30,9 @@ class AuthenticationBloc
     on<CheckAuth>((event, emit) {});
 
     on<LogoutEvent>((event, emit) async {
-      emit(const AuthStateInit());
-      await SharedPreferencesHelper.clearLoginToken();
-      emit(const NotFirstTimeAppOpened());
+      await onLogout(event, emit);
     });
+
   }
 
   Future<void> onAppStarted(
@@ -66,7 +65,6 @@ class AuthenticationBloc
   void onLogin(LoginEvent event, Emitter<AuthenticationState> emit) async {
     try {
       // emit(const AuthStateInit());
-
       final dataState = await _authenticationUseCase.loginUser(event.phone);
 
       if (dataState is DataSuccess) {
@@ -86,6 +84,23 @@ class AuthenticationBloc
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
       //     error: 'An error occurred during app login.')));
+    }
+  }
+
+  Future<void> onLogout(LogoutEvent event, Emitter<AuthenticationState> emit) async {
+    try {
+      final dataState = await _authenticationUseCase.logoutUser();
+      if (dataState is DataSuccess) {
+        if (dataState.data?.response[0][0]['_logcode'] == 6021) {
+        } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
+          await SharedPreferencesHelper.clearLoginToken();
+          emit(const NotFirstTimeAppOpened());
+        }
+      } else if (dataState is DataFailed) {
+        // print('Logout failed: ${dataState.error}');
+      }
+    } catch (e) {
+      print('Error in logout: $e');
     }
   }
 

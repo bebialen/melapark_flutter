@@ -27,9 +27,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<BookingDetailsApiResponse>> getCurrentBookings(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<BookingDetailsApiResponse>>(Options(
@@ -68,12 +69,12 @@ class _BookingsService implements BookingsService {
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'token': token,
       r'lat': lat,
       r'lng': lng,
     };
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<HttpResponse<BookingApiResponse>>(Options(
       method: 'GET',
@@ -107,9 +108,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<NotificationApiResponse>> getNotification(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<NotificationApiResponse>>(Options(
@@ -144,9 +146,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<ProfileResponse>> getProfileDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<HttpResponse<ProfileResponse>>(Options(
       method: 'GET',
@@ -180,9 +183,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<VehicleResponse>> getVehicleDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<HttpResponse<VehicleResponse>>(Options(
       method: 'GET',
@@ -216,9 +220,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<PastBookingDetailsApiResponse>> getPastBookings(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<PastBookingDetailsApiResponse>>(Options(
@@ -258,13 +263,13 @@ class _BookingsService implements BookingsService {
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'token': token,
       r'id': orgId,
       r'lat': lat,
       r'lng': lng,
     };
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options = _setStreamType<HttpResponse<ParkingsListResponse>>(Options(
       method: 'GET',
@@ -298,9 +303,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<GetOrgDetailsApiResponse>> getOrgDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<GetOrgDetailsApiResponse>>(Options(
@@ -335,9 +341,10 @@ class _BookingsService implements BookingsService {
   Future<HttpResponse<GetEnterpriseDetailsResponse>> getEnterpriseDetails(
       {String? token}) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'token': token};
+    final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<GetEnterpriseDetailsResponse>>(Options(
@@ -374,12 +381,10 @@ class _BookingsService implements BookingsService {
     String? orgid,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'token': token,
-      r'orgid': orgid,
-    };
+    final queryParameters = <String, dynamic>{r'orgid': orgid};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<GetCompanyDetailsApiResponse>>(Options(
@@ -417,11 +422,11 @@ class _BookingsService implements BookingsService {
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'token': token,
-      r'parkingspaceid': parkingSpaceId,
+      r'parkingspaceid': parkingSpaceId
     };
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<PreBookDetailsApiResponse>>(Options(
@@ -460,12 +465,12 @@ class _BookingsService implements BookingsService {
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
-      r'token': token,
       r'token': parkingspaceid,
       r'token': curdate,
     };
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<PrebookTimingApiResponse>>(Options(
@@ -532,11 +537,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
-    final _data = {
-      'token': token,
-      'phone': phone,
-    };
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = {'phone': phone};
     _data.removeWhere((k, v) => v == null);
     final _options = _setStreamType<HttpResponse<SendOtpResponse>>(Options(
       method: 'POST',
@@ -575,9 +578,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'phone': phoneNumber,
       'otp': otp,
     };
@@ -625,9 +628,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'vehtype': vehtype,
       'segment': segment,
       'vehno': vehno,
@@ -674,11 +677,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
-    final _data = {
-      'token': token,
-      'id': id,
-    };
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = {'id': id};
     _data.removeWhere((k, v) => v == null);
     final _options =
         _setStreamType<HttpResponse<DeleteVehicleDetailsResponse>>(Options(
@@ -722,9 +723,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'parkingspaceid': parkingspaceid,
       'vehid': vehid,
       'bookdate': bookingdate,
@@ -774,9 +775,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'paymentid': paymentid,
       'payid': razorpayid,
@@ -823,9 +824,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'paymentid': paymentid,
       'razorpayid': razorpayid,
@@ -870,9 +871,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'duration': duration,
       'amount': amount,
@@ -919,9 +920,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'payid': razorpayid,
       'paymentid': paymentid,
@@ -968,9 +969,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'paymentid': paymentid,
       'duration': duration,
@@ -1017,9 +1018,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'bookingid': bookingid,
       'payid': payid,
       'amount': amount,
@@ -1069,9 +1070,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     final _data = {
-      'token': token,
       'orgid': orgid,
       'email': email,
       'empid': empid,
@@ -1117,11 +1118,9 @@ class _BookingsService implements BookingsService {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
-    final _data = {
-      'token': token,
-      'id': id,
-    };
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = {'id': id};
     _data.removeWhere((k, v) => v == null);
     final _options =
         _setStreamType<HttpResponse<DeleteOrgDetailsResponse>>(Options(
@@ -1158,12 +1157,10 @@ class _BookingsService implements BookingsService {
     String? bookingid,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'token': token,
-      r'bookingid': bookingid,
-    };
+    final queryParameters = <String, dynamic>{r'bookingid': bookingid};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<MyBookingDetailApiResponse>>(Options(
@@ -1200,12 +1197,10 @@ class _BookingsService implements BookingsService {
     String? bookingid,
   }) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{
-      r'token': token,
-      r'bookingid': bookingid,
-    };
+    final queryParameters = <String, dynamic>{r'bookingid': bookingid};
     queryParameters.removeWhere((k, v) => v == null);
-    final _headers = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Authorization': token};
+    _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
         _setStreamType<HttpResponse<ExtendBookDetailsApiResponse>>(Options(

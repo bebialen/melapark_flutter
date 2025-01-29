@@ -8,6 +8,8 @@ import 'package:winpark/models/verify_otp_response.dart';
 abstract class AuthenticationRepository {
   Future<DataState<LoginModel>> loginUser(String? phone);
 
+  Future<DataState<LoginModel>> logoutUser();
+
   Future<DataState<RegisterModel>> registerUser(
       String? phone, String? name, String? email);
 
