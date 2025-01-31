@@ -175,6 +175,7 @@ Future<void> initializeDependencies() async {
               int logcode = firstElement[0]['_logcode'];
               if (logcode.toString().endsWith('1') && logcode != 1001) {
                 authBloc.add(LogoutEvent());
+                print("events fired");
               }
             }
           }
@@ -189,6 +190,8 @@ Future<void> initializeDependencies() async {
               int logcode = firstElement[0]['_logcode'];
               if (logcode.toString().endsWith('1') && logcode != 1001) {
                 authBloc.add(LogoutEvent());
+                print("event fired");
+
               }
             }
           }
@@ -199,6 +202,7 @@ Future<void> initializeDependencies() async {
         if (e.response?.statusCode == 401) {
           // Handle unauthorized response here
           authBloc.add(LogoutEvent());
+          print("this is a event");
         }
         return handler.next(e); // continue
       },

@@ -92,6 +92,8 @@ class AuthenticationBloc
       final dataState = await _authenticationUseCase.logoutUser();
       if (dataState is DataSuccess) {
         if (dataState.data?.response[0][0]['_logcode'] == 6021) {
+          await SharedPreferencesHelper.clearLoginToken();
+          emit(const NotFirstTimeAppOpened());
         } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
           await SharedPreferencesHelper.clearLoginToken();
           emit(const NotFirstTimeAppOpened());

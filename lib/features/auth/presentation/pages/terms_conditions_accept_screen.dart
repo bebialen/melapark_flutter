@@ -31,6 +31,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Container(
+
                   margin: EdgeInsets.only(
                       bottom: MediaQuery.of(context).size.height / 2),
                   child: Image.asset(
@@ -116,7 +117,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                         : null,
                     style: ButtonStyle(
                       backgroundColor:
-                      MaterialStateProperty.resolveWith<Color?>(
+                      WidgetStateProperty.resolveWith<Color?>(
                             (states) {
                           if (states.contains(MaterialState.disabled)) {
                             return booking_grey200;
@@ -124,7 +125,7 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                           return booking_green; // Enabled color
                         },
                       ),
-                      shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                         RoundedRectangleBorder(
                           borderRadius:
                           BorderRadius.circular(8.0), // rectangular shape

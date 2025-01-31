@@ -1,7 +1,7 @@
 import 'post/log_code_model.dart';
 
 class BookingsModel {
-  final String paymentId;
+  final String? paymentId;
   final String bookingId;
   final String fullname;
   final String contact;
@@ -30,17 +30,18 @@ class BookingsModel {
   });
 
   factory BookingsModel.fromJson(Map<String, dynamic> json) {
+
     return BookingsModel(
-      paymentId: json['paymentid'] ?? "",
+      paymentId: json['paymentid'].toString(),
       bookingId: json['bookingid'] ?? "",
       fullname: json['fullname'] ?? "",
       contact: json['contact'] ?? "",
-      parkingNumber: json['parkingnumber'] ?? "",
+      parkingNumber: json['parkingnumber'].toString() ?? "",
       parkingLotName: json['parking_lot_name'] ?? "",
       orgName: json['org_name'] ?? "",
       locationName: json['locationname'] ?? "",
       duration: json['duration'] ?? '',
-      amount: json['amount'] ?? "",
+      amount: json['amount'].toString() ?? "",
       startDate: json['startdate'] ?? "",
       endDate: json['enddate'] ?? "",
     );

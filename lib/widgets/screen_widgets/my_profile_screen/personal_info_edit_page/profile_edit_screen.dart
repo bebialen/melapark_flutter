@@ -59,9 +59,16 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     super.dispose();
   }
 
+  // bool isValidEmail(String email) {
+  //   final emailRegex = RegExp(
+  //     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+  //   );
+  //   return emailRegex.hasMatch(email);
+  // }
   bool isValidEmail(String email) {
     final emailRegex = RegExp(
-      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|org|net|edu|gov|mil|info|biz|io|co|us|uk|de|jp|cn|in|fr|au|ru|br|za|xyz)$',
+      caseSensitive: false,
     );
     return emailRegex.hasMatch(email);
   }
@@ -97,7 +104,6 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
       Map<String, dynamic> requestBody = {
-        "token": token,
         "fullname": nameController.text,
         "imgurl": imageController.text,
         "email": emailController.text,
@@ -108,7 +114,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
         requestBody['imgurl'] = imageUrl;
       }
 
-      await widget.bookingsService.editProfileDetails(requestBody);
+      await widget.bookingsService.editProfileDetails(requestBody, token!);
       if (context.mounted) {
         context.pop();
         context
