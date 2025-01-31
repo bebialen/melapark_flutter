@@ -12,20 +12,26 @@ class TermsConditionsScreen extends StatefulWidget {
 }
 
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
-  late final WebViewController controller;
+   final WebViewController controller = WebViewController();
 
   @override
   void initState() {
     super.initState();
-    controller = WebViewController()
-      ..loadRequest(
+    print("request loading ..init");
+    print("controller${controller.toString()}");
+      controller..loadRequest(
         Uri.parse(UrlConstants.termsNConditions),
-      )
-      ..setBackgroundColor(booking_white);
+      );
+      // ..setBackgroundColor(background_black);
   }
 
   @override
   Widget build(BuildContext context) {
+
+    print("request loading buildcontext");
+    print("controller${controller.toString()}");
+
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -42,7 +48,7 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
       ),
       body: WebViewWidget(
 
-        controller: controller,
+        controller: controller..setBackgroundColor(Theme.of(context).scaffoldBackgroundColor),
       ),
     );
   }

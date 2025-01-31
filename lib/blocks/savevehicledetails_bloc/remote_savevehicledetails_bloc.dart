@@ -115,7 +115,13 @@ class RemoteSaveVehicleDetailsBloc
       if (state.saveVehicleDetails?.logCodes[0].logCode == 1064) {
         emit(SaveVehicleDetailsValidation(
             state.saveVehicleDetails!.logCodes[0].logMsg.toString()));
-      } else {
+      }
+      if (state.saveVehicleDetails?.logCodes[0].logCode == 1063) { //
+        emit(SaveVehicleDetailsValidation(
+            state.saveVehicleDetails!.logCodes[0].logMsg.toString()));
+      }
+
+      else {
         emit(RemoteSaveVehicleDetailsDone(dataState.data!));
         emit(SaveVehicleDetailsValidation('Vehicle Save Sucessfully'));
 

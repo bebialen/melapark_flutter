@@ -16,7 +16,6 @@ import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map_event.dart';
 import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkingslist_map_state.dart';
 import 'package:winpark/blocks/location/location_services_bloc.dart';
-import 'package:winpark/blocks/location/location_services_event.dart';
 import 'package:winpark/blocks/location/location_services_state.dart';
 import 'package:winpark/blocks/parkingspace/remote_parkingspace_bloc.dart';
 import 'package:winpark/core/constants/Ui_Colors.dart';

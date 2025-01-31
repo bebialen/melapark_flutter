@@ -115,7 +115,9 @@ abstract class BookingsService {
 
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
+
     @Body() Map<String, dynamic> body,
+      @Header("Authorization") String? token,
   );
 
   //update phone number
