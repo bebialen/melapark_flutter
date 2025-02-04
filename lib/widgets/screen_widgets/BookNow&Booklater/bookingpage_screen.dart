@@ -815,7 +815,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void handleStartedPayment(int paymentid, String? bookingid) {
-
     switch (paymentType) {
       case null:
       // TODO: Handle this case.
