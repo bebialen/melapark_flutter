@@ -330,15 +330,15 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
                                                 if (value == AppLocalizations.of(context)!.extend) {
                                                   navigateToBookingExtend(widget.bookingId, true);
                                                 }
-                                                // if(value == AppLocalizations.of(context)!.share){
-                                                //   screenshotController
-                                                //       .capture(delay: Duration(milliseconds: 2))
-                                                //       .then((capturedImage) async {
-                                                //     ShowCapturedWidget(context, capturedImage!);
-                                                //   }).catchError((onError) {
-                                                //     print(onError);
-                                                //   });
-                                                // }
+                                                if(value == AppLocalizations.of(context)!.share){
+                                                  screenshotController
+                                                      .capture(delay: Duration(milliseconds: 2))
+                                                      .then((capturedImage) async {
+                                                    ShowCapturedWidget(context, capturedImage!);
+                                                  }).catchError((onError) {
+                                                    print(onError);
+                                                  });
+                                                }
                                                 if(value == AppLocalizations.of(context)!.support){
                                                   showPhoneNumberDialog(context,widget.pnumber);
                                                 }
@@ -778,48 +778,28 @@ class _TicketLayoutWidgetState extends State<TicketLayoutWidget> {
   }
 
   Future<File> cropImageProgrammatically(File imageFile) async {
-    // Read the image
     final bytes = await imageFile.readAsBytes();
     final originalImage = img.decodeImage(bytes);
-
-    // Define the cropping area (adjust x, y, width, height as needed)
     final croppedImage = img.copyCrop(
       originalImage!,
-      x: 50, // adjust according to your needs
-      y: 50, // adjust according to your needs
+      x: 50,
+      y: 50,
       width: originalImage.width - 100,
       height: originalImage.height - 100,
     );
-
-    // Save the cropped image
     final croppedFile = await imageFile.writeAsBytes(img.encodePng(croppedImage));
     return croppedFile;
   }
 
-  // Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
-  //   final directory = await getExternalCacheDirectories();
-  //   final imagePath = '${directory?.first.path}/captured_image.png';
-  //   print("directory----$directory------and imagepath---$imagePath");
-  //
-  //   final imageFile = File(imagePath);
-  //   await imageFile.writeAsBytes(capturedImage);
-  //
-  //   // Crop the image programmatically before sharing
-  //   final croppedFile = await cropImageProgrammatically(imageFile);
-  //
-  //   // Share the cropped image
-  //   // Share.shareFiles([croppedFile.path], text: 'Check out this screenshot!');
-  // }
-
-  // Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
-  //   final directory = await getExternalCacheDirectories();
-  //   final imagePath = '${directory?.first.path}/captured_image.png';
-  //   print("directory----${directory}------and imagepath---${imagePath}");
-  //
-  //   final imageFile = File(imagePath);
-  //   await imageFile.writeAsBytes(capturedImage);
-  //   Share.shareFiles([imagePath], text: 'Check out this screenshot!');
-  // }
+  Future<dynamic> ShowCapturedWidget(BuildContext context, Uint8List capturedImage) async {
+    final directory = await getExternalCacheDirectories();
+    final timestamp = DateTime.now().millisecondsSinceEpoch;
+    final imagePath = '${directory?.first.path}/ticket_$timestamp.png';
+    final imageFile = File(imagePath);
+    await imageFile.writeAsBytes(capturedImage);
+    final croppedFile = await cropImageProgrammatically(imageFile);
+    await Share.shareXFiles([XFile(croppedFile.path)],);
+  }
 
   void cancelBooking() {
     context.read<BookingCancelBloc>().add(PostBookingCancel(

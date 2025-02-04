@@ -18,7 +18,7 @@ class ConnectivityBloc extends Bloc<ConnectivityEvent, ConnectivityState> {
     });
 
     _initConnectivity();
-    _startPeriodicInternetCheck();
+   // _startPeriodicInternetCheck();
   }
 
   Future<void> _initConnectivity() async {

@@ -647,44 +647,48 @@ class _BookingExtendPageState extends State<BookingExtendPage>
                       children: [
                         BlocConsumer<BookingExtendStartedBloc, BookingExtendStartedState>(
                           builder: (context, state) {
-                            return TextButton(
-                              onPressed: () {
-                                Navigator.of(context, rootNavigator: true).pop();
-                                paymentType = PaymentType.UPI;
-                                confirmPay(context);
-                              },
-                              child: Text(
-                                AppLocalizations.of(context)!.upi,
-                                style: TextStyle(
-                                  color: booking_green,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                textAlign: TextAlign.center,
-                              ),
-                            );
+                            return SizedBox();
+
+                            //********commented due to UPI is showing razor pay,which needs to be corrected********
+                            // return TextButton(
+                            //   onPressed: () {
+                            //     Navigator.of(context, rootNavigator: true).pop();
+                            //     paymentType = PaymentType.UPI;
+                            //     confirmPay(context);
+                            //   },
+                            //   child: Text(
+                            //     AppLocalizations.of(context)!.upi,
+                            //     style: TextStyle(
+                            //       color: booking_green,
+                            //       fontSize: 16,
+                            //       fontWeight: FontWeight.w500,
+                            //     ),
+                            //     textAlign: TextAlign.center,
+                            //   ),
+                            // );
                           },
                           listener: (BuildContext context, BookingExtendStartedState state) {},
                         ),
                       ],
                     ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Container(
-                          height: 1,
-                          width: MediaQuery.of(context).size.width - 40,
-                          color: semiblackshade,
-                        ),
-                        const SizedBox(
-                          width: 5,
-                        )
-                      ],
-                    ),
+                    //********commented due to UPI is showing razor pay,which needs to be corrected********
+                    // Row(
+                    //   crossAxisAlignment: CrossAxisAlignment.center,
+                    //   mainAxisAlignment: MainAxisAlignment.center,
+                    //   children: [
+                    //     const SizedBox(
+                    //       width: 5,
+                    //     ),
+                    //     Container(
+                    //       height: 1,
+                    //       width: MediaQuery.of(context).size.width - 40,
+                    //       color: semiblackshade,
+                    //     ),
+                    //     const SizedBox(
+                    //       width: 5,
+                    //     )
+                    //   ],
+                    // ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,

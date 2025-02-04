@@ -815,7 +815,7 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void handleStartedPayment(int paymentid, String? bookingid) {
-     Navigator.pop(context);
+
     switch (paymentType) {
       case null:
       // TODO: Handle this case.
