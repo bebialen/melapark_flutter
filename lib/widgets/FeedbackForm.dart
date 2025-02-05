@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/text_constants.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class FeedbackForm extends StatefulWidget {

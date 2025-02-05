@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/darkTheme_Colors.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/darkTheme_Colors.dart';
 
 class AppTheme {
   ThemeData theme() {

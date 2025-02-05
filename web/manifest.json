@@ -1,6 +1,6 @@
 {
-    "name": "winpark",
-    "short_name": "winpark",
+    "name": "parkochi",
+    "short_name": "parkochi",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

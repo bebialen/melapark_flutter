@@ -1,7 +1,7 @@
-import 'package:winpark/core/usecases/usecase.dart';
-import 'package:winpark/models/post/BookingCancelModel.dart';
-import 'package:winpark/models/post/BookingConfirmModel.dart';
-import 'package:winpark/models/post/BookingStartedModel.dart';
+import 'package:parkochi/core/usecases/usecase.dart';
+import 'package:parkochi/models/post/BookingCancelModel.dart';
+import 'package:parkochi/models/post/BookingConfirmModel.dart';
+import 'package:parkochi/models/post/BookingStartedModel.dart';
 
 import '../core/resources/data_state.dart';
 import '../repository/Booking_payment_repository.dart';

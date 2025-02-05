@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
 
 import '../../../core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

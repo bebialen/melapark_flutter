@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
-import 'package:winpark/blocks/saveorgdetails/remote_saveorgdetails_state.dart';
+import 'package:parkochi/blocks/saveorgdetails/remote_saveorgdetails_bloc.dart';
+import 'package:parkochi/blocks/saveorgdetails/remote_saveorgdetails_event.dart';
+import 'package:parkochi/blocks/saveorgdetails/remote_saveorgdetails_state.dart';
 
-import 'package:winpark/models/getorgdetailsmodel.dart';
-import 'package:winpark/widgets/ribbonbuttonorg.dart';
+import 'package:parkochi/models/getorgdetailsmodel.dart';
+import 'package:parkochi/widgets/ribbonbuttonorg.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import '../../blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
 

@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
 
 import '../../../blocks/bookings/remote_booking_event.dart';
 import '../../../blocks/bookings/remote_bookings_bloc.dart';

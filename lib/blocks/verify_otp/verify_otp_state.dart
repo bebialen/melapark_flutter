@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:winpark/models/verify_otp_response.dart';
+import 'package:parkochi/models/verify_otp_response.dart';
 
 abstract class VerifyOtpState {
   final VerifyOtpResponse? verifyOtpModel;

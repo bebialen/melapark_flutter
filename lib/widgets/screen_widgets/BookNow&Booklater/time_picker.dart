@@ -5,8 +5,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/widgets/notification.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/widgets/notification.dart';
 
 import '../../../core/common_utils.dart';
 import '../../../core/constants/text_constants.dart';

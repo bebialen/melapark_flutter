@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/usecases/getprofileDetails.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/usecases/getprofileDetails.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 
 class RemoteGetProfileDetailsBloc
     extends Bloc<RemoteGetProfileDetailsEvent, RemoteGetProfileDetailsState> {

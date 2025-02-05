@@ -2,9 +2,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/widgets/notification.dart';
-import 'package:winpark/widgets/screen_builder.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/widgets/notification.dart';
+import 'package:parkochi/widgets/screen_builder.dart';
 import '../blocks/notification/remote_notification_bloc.dart';
 import '../blocks/notification/remote_notification_event.dart';
 import '../blocks/notification/remote_notification_state.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/blocks/updatePhoneNumber_bloc/updatePhoneNumber_event.dart';
+import 'package:parkochi/blocks/updatePhoneNumber_bloc/updatePhoneNumber_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 import '../../usecases/updatePhoneNumber_usecase.dart';
 
 class RemoteUpdatePhoneNumberBloc

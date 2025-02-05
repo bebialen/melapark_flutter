@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/booking_model.dart';
+import 'package:parkochi/models/booking_model.dart';
 
 abstract class RemoteParkingspaceState {
   final BookingApiResponse? parkingspaces;

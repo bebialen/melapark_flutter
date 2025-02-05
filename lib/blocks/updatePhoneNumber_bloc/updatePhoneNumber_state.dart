@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:winpark/models/post/updatePhoneNumber_model.dart';
+import 'package:parkochi/models/post/updatePhoneNumber_model.dart';
 
 
 abstract class RemoteUpdatePhoneNumberState {

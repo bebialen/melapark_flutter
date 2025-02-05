@@ -1,11 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/http.dart';
 import 'package:retrofit/retrofit.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/models/google_register_response.dart';
-import 'package:winpark/models/post/LoginModel.dart';
-import 'package:winpark/models/post/RegisterModel.dart';
-import 'package:winpark/models/verify_otp_response.dart';
+import 'package:parkochi/core/constants/constants.dart';
+import 'package:parkochi/models/google_register_response.dart';
+import 'package:parkochi/models/post/LoginModel.dart';
+import 'package:parkochi/models/post/RegisterModel.dart';
+import 'package:parkochi/models/verify_otp_response.dart';
 part 'auth_api_service.g.dart';
 
 @RestApi(baseUrl: elvictoBaseUrl)

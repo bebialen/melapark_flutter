@@ -1,14 +1,14 @@
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/models/booking_detail_model.dart';
-import 'package:winpark/models/booking_model.dart';
-import 'package:winpark/models/get_vehicledetails_model.dart';
-import 'package:winpark/models/notification_model.dart';
-import 'package:winpark/models/post/BookingCancelModel.dart';
-import 'package:winpark/models/post/BookingConfirmModel.dart';
-import 'package:winpark/models/post/sendOtp_model.dart';
-import 'package:winpark/models/post/updatePhoneNumber_model.dart';
-import 'package:winpark/models/pre_book_details.dart';
-import 'package:winpark/models/pre_book_timing.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/models/booking_detail_model.dart';
+import 'package:parkochi/models/booking_model.dart';
+import 'package:parkochi/models/get_vehicledetails_model.dart';
+import 'package:parkochi/models/notification_model.dart';
+import 'package:parkochi/models/post/BookingCancelModel.dart';
+import 'package:parkochi/models/post/BookingConfirmModel.dart';
+import 'package:parkochi/models/post/sendOtp_model.dart';
+import 'package:parkochi/models/post/updatePhoneNumber_model.dart';
+import 'package:parkochi/models/pre_book_details.dart';
+import 'package:parkochi/models/pre_book_timing.dart';
 
 import '../core/constants/constants.dart';
 import 'package:retrofit/retrofit.dart';

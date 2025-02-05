@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:winpark/models/google_register_response.dart';
+import 'package:parkochi/models/google_register_response.dart';
 
 abstract class GoogleRegistrationState {
   final GoogleRegisterResponse? registerModel;

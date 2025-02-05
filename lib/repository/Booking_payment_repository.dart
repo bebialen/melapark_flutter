@@ -1,5 +1,5 @@
-import 'package:winpark/models/post/BookingCancelModel.dart';
-import 'package:winpark/models/post/BookingConfirmModel.dart';
+import 'package:parkochi/models/post/BookingCancelModel.dart';
+import 'package:parkochi/models/post/BookingConfirmModel.dart';
 
 import '../core/resources/data_state.dart';
 import '../models/post/BookingStartedModel.dart';

@@ -1,6 +1,6 @@
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
-import 'package:winpark/models/post/sendOtp_model.dart';
-import 'package:winpark/repository/UpdatePhoneNumber_repository.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:parkochi/models/post/sendOtp_model.dart';
+import 'package:parkochi/repository/UpdatePhoneNumber_repository.dart';
 
 import '../core/resources/data_state.dart';
 import '../core/usecases/usecase.dart';

@@ -2,10 +2,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 const String countryQuery = 'us';
 const String categoryQuery = 'general';
-const String termsNConditionBaseUrl = 'https://elvicto.in';
+const String termsNConditionBaseUrl = 'https://csml.in';
 const String termsNConditions =
     '$termsNConditionBaseUrl/privacy_policy/privacy_policy.html';
-const String appTitle = 'Elvicto Winpark';
+const String appTitle = 'Csml Parkochi';
 const String elvictoBaseUrl = 'https://pubapi.winpark.elvicto.in';
 //const String elvictoBaseUrl = 'http://13.127.162.249:7713';
 

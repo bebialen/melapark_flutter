@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:parkochi/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+import 'package:parkochi/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../models/getenterprisedetailsmodel.dart';
 

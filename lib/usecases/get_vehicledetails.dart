@@ -1,9 +1,9 @@
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/core/usecases/usecase.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/models/get_vehicledetails_model.dart';
-import 'package:winpark/repository/getProfileDetails_repository.dart';
-import 'package:winpark/repository/getVehicleDetails_repository.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/core/usecases/usecase.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/models/get_vehicledetails_model.dart';
+import 'package:parkochi/repository/getProfileDetails_repository.dart';
+import 'package:parkochi/repository/getVehicleDetails_repository.dart';
 
 class GetVehicleDetailsUsecase
     implements UseCase<DataState<VehicleResponse>, void> {

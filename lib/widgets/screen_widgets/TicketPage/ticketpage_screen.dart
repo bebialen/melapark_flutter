@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
+import 'package:parkochi/widgets/screen_widgets/TicketPage/ticket_layout_widget.dart';
 
 import '../../../blocks/getmybookingdetail/mybookingdetail_bloc.dart';
 import '../../../blocks/getmybookingdetail/mybookingdetail_event.dart';

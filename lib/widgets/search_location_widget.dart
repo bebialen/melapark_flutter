@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_place/google_place.dart';
-import 'package:winpark/core/constants/constants.dart';
+import 'package:parkochi/core/constants/constants.dart';
 
 class SearchButton extends StatefulWidget {
   final Function(double, double) onPlaceSelected;

@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
-import 'package:winpark/blocks/verify_otp/verify_otp_event.dart';
-import 'package:winpark/blocks/verify_otp/verify_otp_state.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
-import 'package:winpark/widgets/custom_button.dart';
+import 'package:parkochi/blocks/verify_otp/verify_otp_block.dart';
+import 'package:parkochi/blocks/verify_otp/verify_otp_event.dart';
+import 'package:parkochi/blocks/verify_otp/verify_otp_state.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
+import 'package:parkochi/features/auth/presentation/bloc/auth_block.dart';
+import 'package:parkochi/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class VerifyOtpPage extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class CustomToggleButton extends StatefulWidget {

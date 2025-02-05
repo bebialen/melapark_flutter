@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/widgets/screen_widgets/buttons/pill_button.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/widgets/screen_widgets/buttons/pill_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OrgInfoCard extends StatelessWidget {

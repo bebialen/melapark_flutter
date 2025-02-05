@@ -2,8 +2,8 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart' as http;
-import 'package:winpark/blocks/connectivity/connectivity_event.dart';
-import 'package:winpark/blocks/connectivity/connectivity_state.dart';
+import 'package:parkochi/blocks/connectivity/connectivity_event.dart';
+import 'package:parkochi/blocks/connectivity/connectivity_state.dart';
 
 class ConnectivityBloc extends Bloc<ConnectivityEvent, ConnectivityState> {
   final Connectivity _connectivity;
@@ -18,7 +18,7 @@ class ConnectivityBloc extends Bloc<ConnectivityEvent, ConnectivityState> {
     });
 
     _initConnectivity();
-    _startPeriodicInternetCheck();
+   // _startPeriodicInternetCheck();
   }
 
   Future<void> _initConnectivity() async {

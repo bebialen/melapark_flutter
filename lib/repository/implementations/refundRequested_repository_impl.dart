@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/models/post/RefundRequestedModel.dart';
-import 'package:winpark/repository/refundRequested_repository.dart';
+import 'package:parkochi/models/post/RefundRequestedModel.dart';
+import 'package:parkochi/repository/refundRequested_repository.dart';
 
 import '../../core/resources/data_state.dart';
 import '../../data_sources/bookings_api_service.dart';

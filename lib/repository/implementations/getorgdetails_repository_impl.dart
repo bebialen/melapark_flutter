@@ -2,9 +2,9 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/data_sources/bookings_api_service.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 
 import '../../models/getorgdetailsmodel.dart';
 import '../getorgdetails_repository.dart';

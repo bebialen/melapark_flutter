@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
-import 'package:winpark/blocks/deleteorgdetails/remote_deleteorgdetails_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/blocks/deleteorgdetails/remote_deleteorgdetails_event.dart';
+import 'package:parkochi/blocks/deleteorgdetails/remote_deleteorgdetails_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 import '../../usecases/deleteorgdetails.dart';
 
 class RemoteDeleteOrgDetailsBloc

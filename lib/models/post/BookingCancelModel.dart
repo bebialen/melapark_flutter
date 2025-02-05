@@ -1,4 +1,4 @@
-import 'package:winpark/models/post/log_code_model.dart';
+import 'package:parkochi/models/post/log_code_model.dart';
 
 class BookingCancelApiResponse {
   final bool status;

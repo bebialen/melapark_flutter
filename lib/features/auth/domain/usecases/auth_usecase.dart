@@ -1,10 +1,10 @@
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/features/auth/domain/repository/auth_repository.dart';
-import 'package:winpark/models/google_register_response.dart';
-import 'package:winpark/models/post/LoginModel.dart';
-import 'package:winpark/models/post/RegisterModel.dart';
-import 'package:winpark/models/post/VerifyOtpModel.dart';
-import 'package:winpark/models/verify_otp_response.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/features/auth/domain/repository/auth_repository.dart';
+import 'package:parkochi/models/google_register_response.dart';
+import 'package:parkochi/models/post/LoginModel.dart';
+import 'package:parkochi/models/post/RegisterModel.dart';
+import 'package:parkochi/models/post/VerifyOtpModel.dart';
+import 'package:parkochi/models/verify_otp_response.dart';
 
 class AuthenticationUseCase {
   final AuthenticationRepository _authenticationRepository;

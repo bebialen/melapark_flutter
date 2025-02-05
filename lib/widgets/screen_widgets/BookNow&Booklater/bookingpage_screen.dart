@@ -8,17 +8,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/models/pre_book_details.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:parkochi/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_event.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_state.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_event.dart';
+import 'package:parkochi/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:parkochi/blocks/prebook_detials/prebook_details_state.dart';
+import 'package:parkochi/core/constants/constants.dart';
+import 'package:parkochi/models/pre_book_details.dart';
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import '../../../blocks/getprofiledetails/remote_getprofiledetails_state.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_event.dart';
@@ -33,7 +33,7 @@ import 'package:intl/intl.dart';
 import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import 'booknow_timeduration_widget.dart';
 import 'bottomAppBar_widget.dart';
-import 'package:winpark/injection_container.dart';
+import 'package:parkochi/injection_container.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -815,7 +815,6 @@ class _BookingPageState extends State<BookingPage>
   }
 
   void handleStartedPayment(int paymentid, String? bookingid) {
-     Navigator.pop(context);
     switch (paymentType) {
       case null:
       // TODO: Handle this case.
@@ -860,7 +859,7 @@ class _BookingPageState extends State<BookingPage>
     var options = {
       'key': razorpayapikey,
       'amount': (double.parse(selectedUnitPrice!) * 100).toInt(),
-      'name': 'Winpark',
+      'name': 'Parkochi',
 
       'description': 'Pay for parking',
       'prefill': {'contact': phoneNo, 'email': emailId}

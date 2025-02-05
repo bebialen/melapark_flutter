@@ -153,7 +153,7 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
         await FirebaseAuth.instance.signInAnonymously();
         final storageRef = FirebaseStorage.instance.ref();
         final String imageName = const Uuid().v4();
-        final String folderName = 'winpark-profile';
+        final String folderName = 'parkochi-profile';
 
         final Reference profileImageRef =
             storageRef.child("$folderName/$imageName");

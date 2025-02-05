@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/bookings/remote_booking_event.dart';
-import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
-import 'package:winpark/widgets/custom_list.dart';
-import 'package:winpark/widgets/screen_builder.dart';
+import 'package:parkochi/blocks/bookings/remote_booking_event.dart';
+import 'package:parkochi/blocks/bookings/remote_bookings_state.dart';
+import 'package:parkochi/widgets/custom_list.dart';
+import 'package:parkochi/widgets/screen_builder.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../blocks/pastbooking/remote_pastbooking_event.dart';

@@ -1,7 +1,7 @@
 //its just a abstract class
 //real implementation is in data layer
 
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 
 import '../models/pastbooking_model.dart';
 

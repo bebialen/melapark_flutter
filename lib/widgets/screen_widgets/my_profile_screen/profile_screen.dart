@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/org_info_card.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/widgets/screen_widgets/my_profile_screen/org_info_card.dart';
+import 'package:parkochi/widgets/screen_widgets/my_profile_screen/profileinfo_card.dart';
+import 'package:parkochi/widgets/screen_widgets/my_profile_screen/vechicle_info_card.dart';
 
 
 

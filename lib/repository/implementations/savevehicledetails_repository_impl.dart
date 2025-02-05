@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/core/constants/constants.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 
 import '../../core/constants/notificationconstants.dart';
 import '../../core/resources/data_state.dart';

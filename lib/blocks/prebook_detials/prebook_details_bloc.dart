@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_event.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/usecases/gte_prebook_details.dart';
+import 'package:parkochi/blocks/prebook_detials/prebook_details_event.dart';
+import 'package:parkochi/blocks/prebook_detials/prebook_details_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/usecases/gte_prebook_details.dart';
 
 class PrebookDetailsBloc
     extends Bloc<PrebookDetailsEvent, PrebookDetailsState> {

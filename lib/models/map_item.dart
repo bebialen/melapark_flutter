@@ -1,4 +1,4 @@
-import 'package:winpark/models/getparkingslist_model.dart';
+import 'package:parkochi/models/getparkingslist_model.dart';
 
 class MapItem {
   final String id;

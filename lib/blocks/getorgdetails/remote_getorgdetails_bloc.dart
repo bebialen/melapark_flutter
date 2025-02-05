@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_event.dart';
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/blocks/getorgdetails/remote_getorgdetails_event.dart';
+import 'package:parkochi/blocks/getorgdetails/remote_getorgdetails_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 
 import '../../usecases/get_orgdetails.dart';
 
