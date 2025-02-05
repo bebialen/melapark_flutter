@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/booking_detail_model.dart';
-import 'package:winpark/models/getparkingslist_model.dart';
+import 'package:parkochi/models/booking_detail_model.dart';
+import 'package:parkochi/models/getparkingslist_model.dart';
 
 abstract class RemoteGetParkingsListState extends Equatable {
   final ParkingsListResponse? getParkingsListApiResponse;

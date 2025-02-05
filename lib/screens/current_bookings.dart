@@ -1,13 +1,13 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/bookings/remote_booking_event.dart';
-import 'package:winpark/blocks/bookings/remote_bookings_bloc.dart';
-import 'package:winpark/blocks/bookings/remote_bookings_state.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/injection_container.dart';
-import 'package:winpark/widgets/custom_list.dart';
-import 'package:winpark/widgets/screen_builder.dart';
+import 'package:parkochi/blocks/bookings/remote_booking_event.dart';
+import 'package:parkochi/blocks/bookings/remote_bookings_bloc.dart';
+import 'package:parkochi/blocks/bookings/remote_bookings_state.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/injection_container.dart';
+import 'package:parkochi/widgets/custom_list.dart';
+import 'package:parkochi/widgets/screen_builder.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../core/constants/text_constants.dart';

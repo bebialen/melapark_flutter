@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/changevehicledetails/remote_changevehicledetails_event.dart';
-import 'package:winpark/blocks/changevehicledetails/remote_changevehicledetails_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/blocks/changevehicledetails/remote_changevehicledetails_event.dart';
+import 'package:parkochi/blocks/changevehicledetails/remote_changevehicledetails_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 import '../../usecases/changevehicledetails.dart';
 
 class RemoteChangeVehicleDetailsBloc

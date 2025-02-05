@@ -1,18 +1,18 @@
-import 'package:winpark/core/constants/text_constants.dart';
+import 'package:parkochi/core/constants/text_constants.dart';
 
 import '../../blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import '../../models/GetProfileDetails.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
-import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_state.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
-import 'package:winpark/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
-import 'package:winpark/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/models/getcompanydetailsmodel.dart';
+import 'package:parkochi/blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
+import 'package:parkochi/blocks/getcompanydetails/remote_getcompanydetails_state.dart';
+import 'package:parkochi/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+import 'package:parkochi/blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
+import 'package:parkochi/blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
+import 'package:parkochi/blocks/getorgdetails/remote_getorgdetails_bloc.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/models/getcompanydetailsmodel.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../models/getenterprisedetailsmodel.dart';

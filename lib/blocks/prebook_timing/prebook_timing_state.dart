@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/pre_book_timing.dart';
+import 'package:parkochi/models/pre_book_timing.dart';
 
 abstract class PrebookTimingState extends Equatable {
   final PrebookTimingApiResponse? prebookTimingApiResponse;

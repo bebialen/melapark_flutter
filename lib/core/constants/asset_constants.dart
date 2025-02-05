@@ -1,7 +1,7 @@
 class AssetsConstants {
   static const assetPath = 'assets/images';
-  static const logo = '$assetPath/elvicto_logo_white.png';
-  static const demoLogo = '$assetPath/logo_offcl.png';
+  static const logo = '$assetPath/parkochi_logo_1.png';
+  static const demoLogo = '$assetPath/parkochi_logo_1.png';
   static const parking = '$assetPath/parking.png';
   static const payment = '$assetPath/payment.png';
   static const services = '$assetPath/services.png';

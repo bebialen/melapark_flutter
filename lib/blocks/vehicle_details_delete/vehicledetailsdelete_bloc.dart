@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
-import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
-import 'package:winpark/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_state.dart';
+import 'package:parkochi/blocks/vehicle_details_delete/vehicledetailsdelete_event.dart';
+import 'package:parkochi/blocks/vehicle_details_delete/vehicledetailsdelete_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 import '../../usecases/deletevehicledetails.dart';
 import '../../usecases/savevehicledetails.dart';
 

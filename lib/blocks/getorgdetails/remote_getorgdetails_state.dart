@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
 
 import '../../models/getorgdetailsmodel.dart';
 

@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/post/RefundRequestedModel.dart';
+import 'package:parkochi/models/post/RefundRequestedModel.dart';
 
 abstract class RefundRequestedState extends Equatable {
   final RefundRequestedApiResponse? refundRequestedApiResponse;

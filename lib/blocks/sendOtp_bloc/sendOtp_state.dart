@@ -1,8 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
-import 'package:winpark/models/post/sendOtp_model.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/models/post/ChangeVehicleDetailsResponseModel.dart';
+import 'package:parkochi/models/post/sendOtp_model.dart';
 
 import '../../models/post/savevehicledetails_response_model.dart';
 

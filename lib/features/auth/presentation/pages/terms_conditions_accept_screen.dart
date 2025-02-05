@@ -1,10 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/asset_constants.dart';
-import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/asset_constants.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class TermsConditonAcceptScreen extends StatefulWidget {
@@ -37,8 +37,8 @@ class _TermsConditonAcceptScreenState extends State<TermsConditonAcceptScreen> {
                   child: Image.asset(
                     AssetsConstants.demoLogo,
                     color: Theme.of(context).primaryColorDark,
-                    width: MediaQuery.of(context).size.width * 0.25,
-                    height: MediaQuery.of(context).size.width * 0.25,
+                    width: MediaQuery.of(context).size.width * 0.5,
+                    height: MediaQuery.of(context).size.width * 0.5,
                   ),
                 ),
                 // Terms and Conditions

@@ -1,5 +1,5 @@
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/core/usecases/usecase.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/core/usecases/usecase.dart';
 
 import '../models/pastbooking_model.dart';
 import '../repository/pastbooking_repository.dart';

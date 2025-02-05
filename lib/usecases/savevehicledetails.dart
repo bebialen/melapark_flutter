@@ -1,4 +1,4 @@
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 
 import '../core/resources/data_state.dart';
 import '../core/usecases/usecase.dart';

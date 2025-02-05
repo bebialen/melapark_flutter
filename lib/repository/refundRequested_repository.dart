@@ -1,4 +1,4 @@
-import 'package:winpark/models/post/RefundRequestedModel.dart';
+import 'package:parkochi/models/post/RefundRequestedModel.dart';
 
 import '../core/resources/data_state.dart';
 

@@ -2,9 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:introduction_screen/introduction_screen.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/asset_constants.dart';
-import 'package:winpark/core/constants/router_constants.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/asset_constants.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../core/constants/text_constants.dart';

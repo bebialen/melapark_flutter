@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geocoding/geocoding.dart' as Geocoding;
 import 'package:location/location.dart';
-import 'package:winpark/blocks/location/location_services_event.dart';
-import 'package:winpark/blocks/location/location_services_state.dart';
+import 'package:parkochi/blocks/location/location_services_event.dart';
+import 'package:parkochi/blocks/location/location_services_state.dart';
 
 class LocationServiceBloc
     extends Bloc<LocationServiceEvent, LocationServiceState> {

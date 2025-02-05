@@ -1,4 +1,4 @@
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 
 import '../models/getcompanydetailsmodel.dart';
 import '../models/getenterprisedetailsmodel.dart';

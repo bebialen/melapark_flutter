@@ -4,16 +4,16 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
-import 'package:winpark/blocks/connectivity/connectivity_state.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/asset_constants.dart';
-import 'package:winpark/core/constants/router_constants.dart';
-import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
-import 'package:winpark/features/auth/presentation/bloc/google_register_bloc.dart';
-import 'package:winpark/features/auth/presentation/bloc/google_register_event.dart';
-import 'package:winpark/features/auth/presentation/bloc/google_register_state.dart';
-import 'package:winpark/widgets/custom_button.dart';
+import 'package:parkochi/blocks/connectivity/connectivity_bloc.dart';
+import 'package:parkochi/blocks/connectivity/connectivity_state.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/asset_constants.dart';
+import 'package:parkochi/core/constants/router_constants.dart';
+import 'package:parkochi/features/auth/presentation/bloc/auth_block.dart';
+import 'package:parkochi/features/auth/presentation/bloc/google_register_bloc.dart';
+import 'package:parkochi/features/auth/presentation/bloc/google_register_event.dart';
+import 'package:parkochi/features/auth/presentation/bloc/google_register_state.dart';
+import 'package:parkochi/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -192,7 +192,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Image.asset(AssetsConstants.logo,
-                              height: 80, color: booking_white),
+                              height: 250, color: booking_white),
                           // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
                         ],
                       ),

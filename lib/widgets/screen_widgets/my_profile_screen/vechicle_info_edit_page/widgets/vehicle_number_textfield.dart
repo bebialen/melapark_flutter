@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
-import 'package:winpark/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_bloc.dart';
+import 'package:parkochi/blocks/savevehicledetails_bloc/remote_savevehicledetails_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../../core/constants/text_constants.dart';
 

@@ -1,4 +1,4 @@
-import 'package:winpark/blocks/getcompanydetails/remote_getcompanydetails_event.dart';
+import 'package:parkochi/blocks/getcompanydetails/remote_getcompanydetails_event.dart';
 
 import 'post/log_code_model.dart';
 

@@ -1,4 +1,4 @@
-# winpark
+# parkochi
 
 A new Flutter project.
 

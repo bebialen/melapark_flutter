@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/core/constants/text_constants.dart';
-import 'package:winpark/models/booking_detail_model.dart';
-import 'package:winpark/widgets/screen_widgets/emptywidget.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/text_constants.dart';
+import 'package:parkochi/models/booking_detail_model.dart';
+import 'package:parkochi/widgets/screen_widgets/emptywidget.dart';
 
 import '../core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';

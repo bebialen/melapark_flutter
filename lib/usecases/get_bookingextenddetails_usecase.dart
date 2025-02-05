@@ -1,4 +1,4 @@
-import 'package:winpark/models/extend_book_details.dart';
+import 'package:parkochi/models/extend_book_details.dart';
 
 import '../core/resources/data_state.dart';
 import '../core/usecases/usecase.dart';

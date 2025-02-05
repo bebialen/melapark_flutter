@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
 
 enum ButtonShape { rectangular, circular, rounded, semiRounded }
 

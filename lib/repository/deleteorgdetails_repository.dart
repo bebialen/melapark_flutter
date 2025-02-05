@@ -1,4 +1,4 @@
-import 'package:winpark/models/post/saveOrgDetailsModel.dart';
+import 'package:parkochi/models/post/saveOrgDetailsModel.dart';
 
 import '../core/resources/data_state.dart';
 import '../models/post/DeleteOrgDetailsmodel.dart';

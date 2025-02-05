@@ -1,10 +1,10 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/data_sources/bookings_api_service.dart';
-import 'package:winpark/models/notification_model.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/data_sources/bookings_api_service.dart';
+import 'package:parkochi/models/notification_model.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 import '../notification_repository.dart';
 
 class NotificationRepositoryImpl implements NotificationRepository {

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:parkochi/blocks/getVehicleDetails/remote_getprofiledetails_event.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
 
 import '../../models/get_vehicledetails_model.dart';
 

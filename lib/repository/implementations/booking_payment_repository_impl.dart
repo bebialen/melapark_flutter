@@ -1,9 +1,9 @@
 // import 'dart:html';
 //
 // import 'package:dio/dio.dart';
-// import 'package:winpark/core/resources/data_state.dart';
-// import 'package:winpark/models/post/BookingStartedModel.dart';
-// import 'package:winpark/repository/Booking_payment_repository.dart';
+// import 'package:parkochi/core/resources/data_state.dart';
+// import 'package:parkochi/models/post/BookingStartedModel.dart';
+// import 'package:parkochi/repository/Booking_payment_repository.dart';
 //
 // import '../../data_sources/bookings_api_service.dart';
 //
@@ -44,12 +44,12 @@
 import 'dart:io' if (dart.library.html) 'dart:html';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/models/post/BookingCancelModel.dart';
-import 'package:winpark/models/post/BookingConfirmModel.dart';
-import 'package:winpark/models/post/BookingStartedModel.dart';
-import 'package:winpark/repository/Booking_payment_repository.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/models/post/BookingCancelModel.dart';
+import 'package:parkochi/models/post/BookingConfirmModel.dart';
+import 'package:parkochi/models/post/BookingStartedModel.dart';
+import 'package:parkochi/repository/Booking_payment_repository.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 
 import '../../data_sources/bookings_api_service.dart';
 

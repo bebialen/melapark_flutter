@@ -5,17 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
-import 'package:winpark/core/constants/Ui_Colors.dart';
-import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
-import 'package:winpark/widgets/screen_builder.dart';
-import 'package:winpark/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_state.dart';
+import 'package:parkochi/core/constants/Ui_Colors.dart';
+import 'package:parkochi/features/auth/presentation/bloc/auth_block.dart';
+import 'package:parkochi/widgets/screen_builder.dart';
+import 'package:parkochi/widgets/screen_widgets/my_profile_screen/profile_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
 import '../widgets/shared_pref_helper.dart';
-final Uri _url = Uri.parse('https://play.google.com/store/apps/details?id=com.elvicto.elpark_public');
+final Uri _url = Uri.parse('https://play.google.com/store/apps/details?id=com.csml.elpark_public');
 
 class ProfilePage extends StatefulWidget {
   ProfilePage({Key? key}) : super(key: key);

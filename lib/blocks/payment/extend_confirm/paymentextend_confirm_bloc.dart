@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/payment/extend_confirm/paymentextend_confirm_event.dart';
-import 'package:winpark/blocks/payment/extend_confirm/paymentextend_confirm_state.dart';
+import 'package:parkochi/blocks/payment/extend_confirm/paymentextend_confirm_event.dart';
+import 'package:parkochi/blocks/payment/extend_confirm/paymentextend_confirm_state.dart';
 
 import '../../../core/resources/data_state.dart';
 import '../../../usecases/bookingpayment_extend_usecase.dart';

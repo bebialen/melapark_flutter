@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/core/resources/data_state.dart';
+import 'package:parkochi/core/constants/constants.dart';
+import 'package:parkochi/core/resources/data_state.dart';
 
 import '../../data_sources/bookings_api_service.dart';
 import '../../models/pastbooking_model.dart';

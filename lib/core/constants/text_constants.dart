@@ -183,7 +183,7 @@ const smallNo= "No";
 const smallYes= "Yes";
 
 //AboutPage
-const aboutParaA= "WinPark is a unified parking management app that helps the user for self-managed parking. Currently, it is available at Technopark and will be available for smart cities in the near future. The app can be downloaded from the play store, and users can register the app using a mobile number. With this app, users can search, book, and make a payment for parking.";
+const aboutParaA= "Parkochi is a unified parking management app that helps the user for self-managed parking. Currently, it is available at Technopark and will be available for smart cities in the near future. The app can be downloaded from the play store, and users can register the app using a mobile number. With this app, users can search, book, and make a payment for parking.";
 const aboutParaB= "In addition to parking car wash, EV charging etc. are also available as VAS service";
 
 //MyBookingPage
@@ -321,7 +321,7 @@ const addVeh='Click here to add new vehicle';
 const support_Help='Support & Help';
 const selOpt='Select an Option';
 const subEmail='Dear Elvicto Team,';
-const  emailId='info@elvicto.in';
+const  emailId='info@csml.in';
 const  cont='CONTACT';
 const  contactback='Contact us and we will get back to you within 24 hours.';
 const place='Technopark, Trivandrum';

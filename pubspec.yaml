@@ -1,4 +1,4 @@
-name: winpark
+name: parkochi
 description: A new Flutter project.
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.java -version
@@ -117,9 +117,10 @@ dev_dependencies:
   json_serializable: ^6.8.0
 
 flutter_launcher_icons:
-  android: false  # Disable Android icon generation
+  android: true  # Disable Android icon generation
   ios: true      # Enable iOS icon generation
   image_path: "assets/icon/app_icon.png"
+  remove_alpha_ios: true  # Remove alpha channel (transparency) for iOS
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

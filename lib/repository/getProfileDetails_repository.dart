@@ -1,5 +1,5 @@
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
 
 abstract class GetProfileDetailsRepository {
   Future<DataState<ProfileResponse>> getProfileDetails();

@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/GetProfileDetails.dart';
-import 'package:winpark/models/post/ChangeVehicleDetailsResponseModel.dart';
+import 'package:parkochi/models/GetProfileDetails.dart';
+import 'package:parkochi/models/post/ChangeVehicleDetailsResponseModel.dart';
 
 abstract class RemoteChangeVehicleDetailsState extends Equatable {
   final ChangeVehicleDetailsResponse? changeVehicleDetails;

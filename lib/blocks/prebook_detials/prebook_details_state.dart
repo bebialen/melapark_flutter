@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/pre_book_details.dart';
+import 'package:parkochi/models/pre_book_details.dart';
 
 abstract class PrebookDetailsState extends Equatable {
   final PreBookDetailsApiResponse? preBookDetailsApiResponse;

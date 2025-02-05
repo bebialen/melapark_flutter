@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:winpark/models/post/saveOrgDetailsModel.dart';
-import 'package:winpark/widgets/shared_pref_helper.dart';
+import 'package:parkochi/models/post/saveOrgDetailsModel.dart';
+import 'package:parkochi/widgets/shared_pref_helper.dart';
 import '../../core/resources/data_state.dart';
 import '../../data_sources/bookings_api_service.dart';
 import '../saveorgdetails_repository.dart';

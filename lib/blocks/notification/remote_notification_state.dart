@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/notification_model.dart';
+import 'package:parkochi/models/notification_model.dart';
 
 abstract class RemoteNotificationState extends Equatable {
   final NotificationApiResponse? notificationApiResponse;

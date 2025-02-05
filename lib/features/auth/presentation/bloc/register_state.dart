@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:equatable/equatable.dart';
-import 'package:winpark/models/post/RegisterModel.dart';
+import 'package:parkochi/models/post/RegisterModel.dart';
 
 abstract class RegistrationState extends Equatable {
   final RegisterModel? registerModel;

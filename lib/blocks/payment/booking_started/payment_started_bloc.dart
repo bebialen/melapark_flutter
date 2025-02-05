@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_event.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_state.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_event.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_state.dart';
 
 import '../../../core/resources/data_state.dart';
 import '../../../usecases/bookingpayment_usecase.dart';

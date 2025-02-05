@@ -7,13 +7,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
-import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_event.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_state.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
-import 'package:winpark/core/constants/constants.dart';
-import 'package:winpark/models/extend_book_details.dart';
+import 'package:parkochi/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_event.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_state.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:parkochi/core/constants/constants.dart';
+import 'package:parkochi/models/extend_book_details.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_event.dart';
 import '../../../blocks/getBookingExtendDetail/booking_extend_details_state.dart';
 import '../../../blocks/payment/booking_cancel/payment_cancel_bloc.dart';
@@ -35,7 +35,7 @@ import '../../appbar_widgets/appBar_booknowscreen_widget.dart';
 import '../BookNow&Booklater/bookingpage_screen.dart';
 import '../BookNow&Booklater/booknow_timeduration_widget.dart';
 import '../BookNow&Booklater/bottomAppBar_widget.dart';
-import 'package:winpark/injection_container.dart';
+import 'package:parkochi/injection_container.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -820,7 +820,7 @@ class _BookingExtendPageState extends State<BookingExtendPage>
     var options = {
       'key': razorpayapikey,
       'amount': (double.parse(selectedUnitPrice!) * 100).toInt(),
-      'name': 'Winpark',
+      'name': 'Parkochi',
       'description': 'Pay for parking',
       'prefill': {'contact': '8888888888', 'email': 'test@razorpay.com'}
     };

@@ -2,9 +2,9 @@ import 'dart:io'; // Import the dart:io library
 
 import 'package:dio/dio.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:winpark/core/resources/data_state.dart';
-import 'package:winpark/models/mybooking_detail_model.dart';
-import 'package:winpark/repository/mybookingdetail_repository.dart';
+import 'package:parkochi/core/resources/data_state.dart';
+import 'package:parkochi/models/mybooking_detail_model.dart';
+import 'package:parkochi/repository/mybookingdetail_repository.dart';
 
 import '../../core/constants/notificationconstants.dart';
 import '../../data_sources/bookings_api_service.dart';

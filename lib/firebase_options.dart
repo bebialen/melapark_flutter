@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAFXEIDrL7QQkePwzvZXlcFekQF6DXCXDs',
-    appId: '1:871737559569:android:f49fc8b125bd3b52b7ffb0',
-    messagingSenderId: '871737559569',
-    projectId: 'winpark-60055',
-    storageBucket: 'winpark-60055.appspot.com',
+    apiKey: 'AIzaSyDywgSTrNv_03QWYb1LZ5Czi4pILOGHCsw',
+    appId: '1:380257966827:android:738e36d6ed953e23757cae',
+    messagingSenderId: '380257966827',
+    projectId: 'parkochi-e0080',
+    storageBucket: 'parkochi-e0080.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyC4fhkvtPoSurMGo2sqenEj-a4WToRrnAg',
-    appId: '1:871737559569:ios:387285472a54504eb7ffb0',
-    messagingSenderId: '871737559569',
-    projectId: 'winpark-60055',
-    storageBucket: 'winpark-60055.appspot.com',
-    iosBundleId: 'com.elvicto.winpark',
+    apiKey: 'AIzaSyBWZDSyGZxuzZX5aHLuDAff99GuPD2jcpk',
+    appId: '1:380257966827:ios:7d8c5504894ce81d757cae',
+    messagingSenderId: '380257966827',
+    projectId: 'parkochi-e0080',
+    storageBucket: 'parkochi-e0080.firebasestorage.app',
+    iosBundleId: 'com.csml.parkochi',
   );
 }

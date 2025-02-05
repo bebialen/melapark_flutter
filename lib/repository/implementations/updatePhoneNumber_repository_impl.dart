@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import 'dart:io';
-import 'package:winpark/models/post/updatePhoneNumber_model.dart';
-import 'package:winpark/repository/UpdatePhoneNumber_repository.dart';
+import 'package:parkochi/models/post/updatePhoneNumber_model.dart';
+import 'package:parkochi/repository/UpdatePhoneNumber_repository.dart';
 
 import '../../core/resources/data_state.dart';
 import '../../data_sources/bookings_api_service.dart';

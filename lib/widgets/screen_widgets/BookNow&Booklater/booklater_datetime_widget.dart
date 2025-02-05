@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
-import 'package:winpark/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
+import 'package:parkochi/widgets/screen_widgets/BookNow&Booklater/bookingpage_screen.dart';
+import 'package:parkochi/widgets/screen_widgets/BookNow&Booklater/time_picker.dart';
 
 import '../../../core/constants/Ui_Colors.dart';
 import '../../../core/constants/text_constants.dart';

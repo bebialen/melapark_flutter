@@ -6,34 +6,34 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:winpark/blocks/connectivity/connectivity_bloc.dart';
-import 'package:winpark/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
-import 'package:winpark/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
-import 'package:winpark/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
-import 'package:winpark/blocks/map_switch_block/map_switch_block.dart';
-import 'package:winpark/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
-import 'package:winpark/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
-import 'package:winpark/blocks/payment/booking_started/payment_started_bloc.dart';
-import 'package:winpark/blocks/prebook_detials/prebook_details_bloc.dart';
+import 'package:parkochi/blocks/connectivity/connectivity_bloc.dart';
+import 'package:parkochi/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
+import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
+import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
+import 'package:parkochi/blocks/map_switch_block/map_switch_block.dart';
+import 'package:parkochi/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_confirm/payment_confirm_bloc.dart';
+import 'package:parkochi/blocks/payment/booking_started/payment_started_bloc.dart';
+import 'package:parkochi/blocks/prebook_detials/prebook_details_bloc.dart';
 
-import 'package:winpark/blocks/prebook_timing/prebook_timing_bloc.dart';
-import 'package:winpark/blocks/prebook_timing/prebook_timing_event.dart';
-import 'package:winpark/blocks/refundRequested/refundRequested_bloc.dart';
-import 'package:winpark/blocks/sendOtp_bloc/sendOtp_bloc.dart';
-import 'package:winpark/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
-import 'package:winpark/blocks/verify_otp/verify_otp_block.dart';
+import 'package:parkochi/blocks/prebook_timing/prebook_timing_bloc.dart';
+import 'package:parkochi/blocks/prebook_timing/prebook_timing_event.dart';
+import 'package:parkochi/blocks/refundRequested/refundRequested_bloc.dart';
+import 'package:parkochi/blocks/sendOtp_bloc/sendOtp_bloc.dart';
+import 'package:parkochi/blocks/updatePhoneNumber_bloc/updatePhoneNumber_bloc.dart';
+import 'package:parkochi/blocks/verify_otp/verify_otp_block.dart';
 
-import 'package:winpark/config/theme/app_themes.dart';
+import 'package:parkochi/config/theme/app_themes.dart';
 
-import 'package:winpark/features/auth/presentation/bloc/auth_block.dart';
-import 'package:winpark/features/auth/presentation/bloc/google_register_bloc.dart';
-import 'package:winpark/features/auth/presentation/bloc/register_bloc.dart';
-import 'package:winpark/injection_container.dart';
-import 'package:winpark/config/route/route_config.dart';
-import 'package:winpark/blocks/bookings/remote_booking_event.dart';
-import 'package:winpark/blocks/notification/remote_notification_event.dart';
-import 'package:winpark/screens/screen_wrapper.dart';
+import 'package:parkochi/features/auth/presentation/bloc/auth_block.dart';
+import 'package:parkochi/features/auth/presentation/bloc/google_register_bloc.dart';
+import 'package:parkochi/features/auth/presentation/bloc/register_bloc.dart';
+import 'package:parkochi/injection_container.dart';
+import 'package:parkochi/config/route/route_config.dart';
+import 'package:parkochi/blocks/bookings/remote_booking_event.dart';
+import 'package:parkochi/blocks/notification/remote_notification_event.dart';
+import 'package:parkochi/screens/screen_wrapper.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
 import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
@@ -180,7 +180,7 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           theme: appTheme.theme(),
           darkTheme: appTheme.darkTheme(),
-          title: "Win Park",
+          title: "Parkochi",
           builder: (context, child) {
             return ScreenWrapper(child: child!,
               systemLanguage: Localizations.localeOf(context),

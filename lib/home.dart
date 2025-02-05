@@ -4,13 +4,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
-import 'package:winpark/blocks/location/location_services_bloc.dart';
-import 'package:winpark/blocks/location/location_services_event.dart';
+import 'package:parkochi/blocks/location/location_services_bloc.dart';
+import 'package:parkochi/blocks/location/location_services_event.dart';
 
-import 'package:winpark/screens/current_bookings.dart';
-import 'package:winpark/screens/myprofile_screen.dart';
-import 'package:winpark/screens/notificationpage.dart';
-import 'package:winpark/screens/parkingspaces.dart';
+import 'package:parkochi/screens/current_bookings.dart';
+import 'package:parkochi/screens/myprofile_screen.dart';
+import 'package:parkochi/screens/notificationpage.dart';
+import 'package:parkochi/screens/parkingspaces.dart';
 
 import 'core/constants/Ui_Colors.dart';
 
