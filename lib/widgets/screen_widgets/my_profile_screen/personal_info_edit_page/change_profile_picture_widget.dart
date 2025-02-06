@@ -150,20 +150,31 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
             duration: Duration(seconds: 10), // Adjust duration as needed
           ),
         );
-        await FirebaseAuth.instance.signInAnonymously();
-        final storageRef = FirebaseStorage.instance.ref();
-        final String imageName = const Uuid().v4();
-        final String folderName = 'parkochi-profile';
+        try {
+          // Sign in anonymously
 
-        final Reference profileImageRef =
-            storageRef.child("$folderName/$imageName");
-        await profileImageRef.putFile(croppedFile);
-        final String fileUrl = await profileImageRef.getDownloadURL();
+          UserCredential userCredential = await FirebaseAuth.instance.signInAnonymously();
+          print("User signed in: ${userCredential.user?.uid}");
 
-        setState(() {
-          image = fileUrl;
-        });
-        widget.onImageChanged(croppedFile, fileUrl);
+          // Proceed with Firebase Storage operations
+          final storageRef = FirebaseStorage.instance.ref();
+          final String imageName = const Uuid().v4();
+          final String folderName = 'parkochi-profile';
+          final Reference profileImageRef = storageRef.child("$folderName/$imageName");
+
+          await profileImageRef.putFile(croppedFile);
+          final String fileUrl = await profileImageRef.getDownloadURL();
+          print("File uploaded successfully: $fileUrl");
+
+
+          setState(() {
+            image = fileUrl;
+          });
+          widget.onImageChanged(croppedFile, fileUrl);
+        } catch (e) {
+          print("Error signing in or uploading file: $e");
+        }
+
         ScaffoldMessenger.of(context).hideCurrentSnackBar();
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
