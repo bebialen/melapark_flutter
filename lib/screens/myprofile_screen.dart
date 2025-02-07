@@ -26,6 +26,7 @@ class ProfilePage extends StatefulWidget {
 
 class _ProfilePageState extends State<ProfilePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isButtonDisabled = false;
 
   @override
   void initState() {
@@ -281,7 +282,10 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               //     SizedBox(width: 8), // Add some space between buttons
               TextButton(
-                onPressed: () {
+                onPressed:  isButtonDisabled ? null :() {
+                  setState(() {
+                    isButtonDisabled = true;
+                  });
                   authenticationBloc.add(LogoutEvent());
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
