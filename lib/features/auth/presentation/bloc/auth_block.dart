@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -95,8 +96,8 @@ class AuthenticationBloc
           await SharedPreferencesHelper.clearLoginToken();
           emit(const NotFirstTimeAppOpened());
         } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
-          await SharedPreferencesHelper.clearLoginToken();
-          emit(const NotFirstTimeAppOpened());
+          SharedPreferencesHelper.clearLoginToken();
+          emit(const AfterSignedOut());
         }
       } else if (dataState is DataFailed) {
         // print('Logout failed: ${dataState.error}');

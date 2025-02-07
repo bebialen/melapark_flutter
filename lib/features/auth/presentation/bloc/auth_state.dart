@@ -27,6 +27,9 @@ class FirstTimeAppLogin extends AuthenticationState {
 class NotFirstTimeAppOpened extends AuthenticationState {
   const NotFirstTimeAppOpened();
 }
+class AfterSignedOut extends AuthenticationState {
+  const AfterSignedOut();
+}
 
 class AuthLoggedIn extends AuthenticationState {
   final LoginModel state;
