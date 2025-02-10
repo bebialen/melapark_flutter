@@ -174,6 +174,7 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
             child: TextButton(
               onPressed: ()async{
                 if (_otpFormKey.currentState!.validate()) {
+
                   TextInput.finishAutofillContext();
                   String otp = _otpController.text;
                   String phoneNumber = _phoneController.text;
@@ -411,13 +412,13 @@ class _UpdatePhoneNumberScreenState extends State<UpdatePhoneNumberScreen> {
 
                     inputFormatters: [
                       FilteringTextInputFormatter.digitsOnly,
-                      LengthLimitingTextInputFormatter(4),
+                      LengthLimitingTextInputFormatter(6),
                     ],
                     validator: (value) {if(_isInvalidOtp) {
                       return   AppLocalizations.of(context)!.
                       inOtp;
                     }
-                    if (value == null || value.isEmpty || value.length != 4) {
+                    if (value == null || value.isEmpty || value.length != 6) {
                       return AppLocalizations.of(context)!.
                       entOtp;
                     }

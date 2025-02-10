@@ -77,10 +77,18 @@ class AuthenticationBloc
           emit(const SendOtpSuccess());
         }
       } else if (dataState is DataFailed) {
+        print("data failed ...");
         emit(const SendOtpFailed());
-        // emit(AuthError(dataState.error!));
+
+        if(dataState.error?.response!.statusCode == 429){
+          emit(const MaxLoginAttemptsExceeded() );
+
+        }else{
+          emit(const SendOtpFailed());
+        }
       }
     } catch (e) {
+      print("data failed ${e}");
       emit(const SendOtpFailed());
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
