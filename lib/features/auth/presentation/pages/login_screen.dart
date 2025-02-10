@@ -139,6 +139,18 @@ class _LoginScreenState extends State<LoginScreen> {
               setState(() {
                 _isButtonDisabled = false;
               });
+            }else if (state is MaxLoginAttemptsExceeded){
+
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(AppLocalizations.of(context)!.maxAttempts),
+                  duration: const Duration(seconds: 3),
+                ),
+              );
+              setState(() {
+                _isButtonDisabled = false;
+              });
+
             }
           }),
           BlocListener<ConnectivityBloc, ConnectivityState>(
@@ -326,7 +338,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     CustomButton(
                       // disabled: _controller.text.length != 10,
                       shape: ButtonShape.rounded,
-                      color: Theme.of(context).splashColor,
+                      color: _isButtonDisabled?Colors.grey: Theme.of(context).splashColor,
                       disabled: _isButtonDisabled,
                       text: AppLocalizations.of(context)!.logn,
                       onPressed: () async{

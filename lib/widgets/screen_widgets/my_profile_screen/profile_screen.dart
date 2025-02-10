@@ -66,10 +66,12 @@ class ProfileWidget extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
-                  OrgInfoCard(
-                    organizations:
-                        profileDetailsApiResponse?.organizations ?? [],
-                  ),
+                  Visibility(
+                    visible: profileDetailsApiResponse!.organizations.isEmpty? false:true,
+                    child: OrgInfoCard(
+                      organizations:
+                      profileDetailsApiResponse?.organizations ?? [],
+                    ),)
                 ],
               ),
             ),

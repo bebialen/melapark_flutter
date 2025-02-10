@@ -12,43 +12,96 @@ class TermsConditionsScreen extends StatefulWidget {
 }
 
 class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
-   final WebViewController controller = WebViewController();
+  late final WebViewController controller;
+  bool isLoading = true;  // Track loading state
 
   @override
   void initState() {
     super.initState();
-    print("request loading ..init");
-    print("controller${controller.toString()}");
-      controller..loadRequest(
-        Uri.parse(UrlConstants.termsNConditions),
+    print("Initializing WebView...");
+
+    // Initialize WebViewController
+    controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onProgress: (int progress) {
+            // Update progress bar if necessary
+            setState(() {
+              isLoading = progress < 100;  // Show loading until the progress reaches 100%
+            });
+          },
+          onPageStarted: (String url) {
+            print("Page started loading: $url");
+          },
+          onPageFinished: (String url) {
+            print("Page finished loading: $url");
+            setState(() {
+              isLoading = false; // Hide loading indicator once the page is fully loaded
+            });
+          },
+          onHttpError: (HttpResponseError error) {
+            print("HTTP error: ${error.response}");
+            setState(() {
+              isLoading = false; // Hide loading indzicator on error
+            });
+          },
+          onWebResourceError: (WebResourceError error) {
+            print("WebResource error: ${error.description}");
+            setState(() {
+              isLoading = false; // Hide loading indicator on error
+            });
+          },
+        ),
       );
-      // ..setBackgroundColor(background_black);
+
+    // Adding post frame callback to ensure the controller is ready before loading
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadRequest(Uri.parse(UrlConstants.termsNConditions)); // Initial URL load
+    });
+  }
+  @override
+  void didUpdateWidget(covariant TermsConditionsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    print("Screen updated, reloading WebView...");
+    controller.reload(); // Reload WebView when the screen is revisited
+  }
+  @override
+  void dispose() {
+    // Dispose of the controller properly when the widget is disposed
+    controller.clearCache();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-
-    print("request loading buildcontext");
-    print("controller${controller.toString()}");
-
+    print("Building TermsConditionsScreen");
 
     return Scaffold(
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        surfaceTintColor:  Theme.of(context).scaffoldBackgroundColor,
+        surfaceTintColor: Theme.of(context).scaffoldBackgroundColor,
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back,
             color: green,
           ),
           onPressed: () {
-            context.pop();
+            context.pop(); // Go back to previous screen
           },
         ),
       ),
-      body: WebViewWidget(
-
-        controller: controller..setBackgroundColor(Theme.of(context).scaffoldBackgroundColor),
+      body: Stack(
+        children: [
+          WebViewWidget(
+            controller: controller,
+          ),
+          if (isLoading) // Show loading indicator while the page is loading
+            Center(
+              child: CircularProgressIndicator(),
+            ),
+        ],
       ),
     );
   }

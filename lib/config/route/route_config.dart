@@ -54,7 +54,7 @@ GoRouter generateRouteConfig(AuthenticationState authState) {
   if (authState is NotFirstTimeAppOpened) {
     return getRouterConfigWithInitial(RouterPath.login);
   }
-  if (authState is AfterSignedOut) {
+  if (authState is AfterSignedOut || authState is MaxLoginAttemptsExceeded) {
     return getRouterConfigWithInitial(RouterPath.login);
   }
   if (authState is AuthRegistered) {

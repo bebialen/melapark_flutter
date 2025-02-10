@@ -30,6 +30,8 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   bool _isFocused = false;
   String phoneNumber = '', email = '', fullName = '';
+  bool _isButtonDisabled = false;
+
   final RegExp emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+(com|in)$');
 
   String? _validateEmail(String? value) {
@@ -83,7 +85,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                 },
                 child: Text(AppLocalizations.of(context)!.yes,
                     style: TextStyle(
-                      color: Theme.of(context).secondaryHeaderColor,
+                      color: booking_green,
                       fontFamily: 'Montserrat',
                     )),
               ),
@@ -165,35 +167,35 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
             SingleChildScrollView(
               child: Column(
                 children: [
-                  const SizedBox(height: 60.0),
+                  // const SizedBox(height: 60.0),
                   Stack(children: [
                     Image.asset(
                       AssetsConstants.logo,
-                      height: 75,
+                      height: 200,
                       color: booking_white,
                     ),
-                    Image.asset(
-                      AssetsConstants.logo,
-                      height: 75,
-                      color: booking_white,
-                    ),
-                    Image.asset(
-                      AssetsConstants.logo,
-                      height: 75,
-                      color: booking_white,
-                    ),
-                    Image.asset(
-                      AssetsConstants.logo,
-                      height: 75,
-                      color: booking_white,
-                    ),
-                    Image.asset(
-                      AssetsConstants.logo,
-                      height: 75,
-                      color: booking_white,
-                    ),
+                    // Image.asset(
+                    //   AssetsConstants.logo,
+                    //   height: 75,
+                    //   color: booking_white,
+                    // ),
+                    // Image.asset(
+                    //   AssetsConstants.logo,
+                    //   height: 75,
+                    //   color: booking_white,
+                    // ),
+                    // Image.asset(
+                    //   AssetsConstants.logo,
+                    //   height: 75,
+                    //   color: booking_white,
+                    // ),
+                    // Image.asset(
+                    //   AssetsConstants.logo,
+                    //   height: 75,
+                    //   color: booking_white,
+                    // ),
                   ]),
-                  const SizedBox(height: 50.0),
+                  // const SizedBox(height: 50.0),
                   Center(
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.6,
@@ -503,12 +505,17 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                         const SizedBox(height: 30.0),
                                         CustomButton(
                                           shape: ButtonShape.semiRounded,
-                                          color: Theme.of(context).shadowColor,
+                                          color: _isButtonDisabled?Colors.grey:Theme.of(context).shadowColor,
                                           text:
                                               AppLocalizations.of(context)!.reg,
+                                          disabled: _isButtonDisabled,
                                           onPressed: () {
                                             if (_formKey.currentState!
                                                 .validate()) {
+                                              setState(() {
+                                                _isButtonDisabled = true;
+                                              });
+
                                               context
                                                   .read<RegistrationBloc>()
                                                   .add(
@@ -517,6 +524,11 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                                                         fullName,
                                                         email),
                                                   );
+                                              Future.delayed(const Duration(seconds: 3), () {
+                                                setState(() {
+                                                  _isButtonDisabled = false;
+                                                });
+                                              });
                                             }
                                           },
                                           width: MediaQuery.of(context)
