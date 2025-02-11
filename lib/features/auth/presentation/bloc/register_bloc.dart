@@ -28,7 +28,16 @@ class RegistrationBloc extends Bloc<RegistrationEvent, RegistrationState> {
         }
       } else if (dataState is DataFailed) {
         emit(RegistrationError(dataState.error!));
-      }
+
+        if(dataState.error?.response!.statusCode == 429){
+          emit(const MaxLoginAttemptsExceeded() );
+      }else{
+          emit(RegistrationError(dataState.error!));
+
+
+        }
+        }
+
     } catch (e) {
       emit(RegistrationError(DioException(
           requestOptions: RequestOptions(path: ''),

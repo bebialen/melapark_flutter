@@ -103,6 +103,7 @@ class AuthenticationBloc
         if (dataState.data?.response[0][0]['_logcode'] == 6021) {
           await SharedPreferencesHelper.clearLoginToken();
           emit(const NotFirstTimeAppOpened());
+          emit(const AuthStateInit());
         } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
           SharedPreferencesHelper.clearLoginToken();
           emit(const AfterSignedOut());
@@ -127,6 +128,13 @@ class AuthenticationBloc
         emit(AuthRegistered(dataState.data!));
       } else if (dataState is DataFailed) {
         emit(AuthError(dataState.error!));
+        if(dataState.error?.response!.statusCode == 429){
+          emit(const MaxLoginAttemptsExceeded() );
+
+        }else{
+          emit(AuthError(dataState.error!));
+
+        }
       }
     } catch (e) {
       emit(AuthError(DioException(

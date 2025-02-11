@@ -24,6 +24,9 @@ class RegistrationError extends RegistrationState {
 
   const RegistrationError(this.error);
 }
+class MaxLoginAttemptsExceeded extends RegistrationState{
+  const MaxLoginAttemptsExceeded();
+}
 
 class AuthRegistered extends RegistrationState {
   final RegisterModel state;
