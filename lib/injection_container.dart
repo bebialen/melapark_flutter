@@ -164,18 +164,7 @@ Future<void> initializeDependencies() async {
   AuthenticationBloc authBloc = AuthenticationBloc(sl());
   dio.interceptors.add(
     InterceptorsWrapper(
-      onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
-        debugPrint("📤 Request:");
-        debugPrint("➡️ URL: ${options.uri}");
-        debugPrint("➡️ Headers: ${options.headers}");
-        debugPrint("➡️ Body: ${options.data}");
-        return handler.next(options); // Continue with the request
-      },
       onResponse: (Response response, ResponseInterceptorHandler handler) {
-        debugPrint("✅ Response:");
-        debugPrint("⬅️ Status Code: ${response.statusCode}");
-        debugPrint("⬅️ Headers: ${response.headers}");
-        debugPrint("⬅️ Data: ${response.data}");
         if (response.data is String) {
           var responseBody = jsonDecode(response.data);
           if (responseBody['Response'] is List &&

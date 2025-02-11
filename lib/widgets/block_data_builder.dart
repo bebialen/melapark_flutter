@@ -45,18 +45,11 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
   @override
   void initState() {
     super.initState();
-    context.read<LocationServiceBloc>().add(GetLocation());
-  }
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    context.read<LocationServiceBloc>().add(EnableLocationService());
   }
 
   @override
   Widget build(BuildContext context) {
 
-  //  context.read<LocationServiceBloc>()..add(GetLocation());
     return BlocBuilder<LocationServiceBloc, LocationServiceState>(
       builder: (context, state) {
         if (state is LocationLoaded) {
@@ -91,7 +84,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               return const SizedBox();
             },
           );
-        } else if(state is LocationPermissionDenied || state is LocationServiceDisabled){
+        } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
           return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
             builder: (_, state) {
               if (state is RemoteParkingspaceLoading) {
@@ -141,6 +134,7 @@ class ParkingSpaceList extends StatelessWidget {
       required this.latitude,
       required this.longitude})
       : super(key: key);
+
 
   @override
   Widget build(BuildContext context) {

@@ -62,7 +62,7 @@ class Parkingspaces extends StatelessWidget {
           BlocListener<LocationServiceBloc, LocationServiceState>(
             listener: (context, state) {
               if (state is LocationLoaded) {
-                //context.read<LocationServiceBloc>().add(GetLocation());
+                // context.read<LocationServiceBloc>().add(GetLocation());
                 context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
                     state.latitude.toString(), state.longitude.toString()));
               }

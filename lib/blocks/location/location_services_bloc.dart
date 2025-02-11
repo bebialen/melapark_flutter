@@ -34,18 +34,11 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
-      print('location is enabled');
+      add(GetLocation());
     }
-    // else {
-    //   final serviceRequestResult = await _location.requestService();
-    //   if (serviceRequestResult) {
-    //     emit(LocationServiceEnabled());
-    //
-    //   }
       else {
         emit(LocationServiceDisabled());
       }
-    //}
   }
 
   Future<void> _onGetLocation(
