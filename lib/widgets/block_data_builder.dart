@@ -56,7 +56,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     // Dispatch events to reload data
     bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
     if(isLocationEnabled){
-        bookingdialogBox(context, "Please wait");
+        bookingdialogBox(context, "Please wait..");
       context.read<LocationServiceBloc>().add(EnableLocationService());
     }
 
