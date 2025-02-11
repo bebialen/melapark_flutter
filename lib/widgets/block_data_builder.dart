@@ -42,17 +42,100 @@ class BlockDataBuilder extends StatefulWidget {
 }
 
 class _BlockDataBuilderState extends State<BlockDataBuilder> {
+  bool _isRefreshing = false;
   @override
   void initState() {
     super.initState();
   }
 
   Future<void> _refreshData() async {
+
+    setState(() {
+      _isRefreshing = true;
+    });
     // Dispatch events to reload data
-    context.read<LocationServiceBloc>().add(EnableLocationService());
+    bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
+    if(isLocationEnabled){
+        bookingdialogBox(context, "Please wait..");
+      context.read<LocationServiceBloc>().add(EnableLocationService());
+    }
+
+    await Future.delayed(const Duration(seconds: 2));
+
+    setState(() {
+      _isRefreshing = false;
+    });
+
+    if (Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
+    }
+
 
   }
 
+
+  void bookingdialogBox(BuildContext context, String message) {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          backgroundColor: Theme.of(context).primaryColorDark,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+                0), // Set border radius to 0 for square edges
+          ),
+          child: Container(
+            decoration:
+            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(
+                      top: 20.0, left: 20, right: 20, bottom: 5),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Expanded(
+                        child: Text(
+                          message,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              color: booking_grey500,
+                              fontFamily: 'Segoe UI',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500),
+                          maxLines: 3, // Set the maximum number of lines
+                          softWrap: true, // Allow text to wrap
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    // Add space between text and button
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(); // Close the dialog
+                      },
+                      child:  Text(
+                        AppLocalizations.of(context)!.ok,
+                        textAlign: TextAlign.end,
+                        style: TextStyle(color: booking_green),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +147,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       child: BlocBuilder<LocationServiceBloc, LocationServiceState>(
         builder: (context, state) {
           if (state is LocationLoaded) {
-      
+
             return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
               builder: (_, state) {
                 if (state is RemoteParkingspaceLoading) {
@@ -79,7 +162,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                 if (state is RemoteParkingspaceDone) {
                   return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                     builder: (context, locationState) {
-      
+
                       if(widget.showMap == true){
                         return MapScreen(org:state.parkingspaces!.organizations);
                       }else{
@@ -88,7 +171,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                             latitude: locationState.latitude.toString(),
                             longitude: locationState.longitude.toString());
                       }
-      
+
                     },
                   );
                 }
@@ -111,7 +194,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                   return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                     builder: (context, locationState) {
                       if (widget.showMap == true) {
-      
+
                         return MapScreen(org: state.parkingspaces!.organizations);
                       } else {
                         return ParkingSpaceList(
