@@ -79,12 +79,18 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   }
 
   Future<void> _refreshParkingsList() async {
+    bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
+    String? orgid = widget.organization?.id.toString();
+    final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
+
+    if (!isLocationEnabled) {
+      bloc.add(GetParkingsList("", "", orgid!));
+      return;
+    }
     try {
       Position position = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high
       );
-      final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
-      String? orgid = widget.organization?.id.toString();
       bloc.add(GetParkingsList(position.latitude.toString(), position.longitude.toString(), orgid!));
     } catch (e) {
     }
