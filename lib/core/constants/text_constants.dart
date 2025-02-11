@@ -18,6 +18,7 @@ const or= "or";
 const continueWithGoogle= "Continue with Google";
 const dontHaveAccount= "Don't have an account? ";
 const register= "Register";
+const maxAttemps = "Too many attempts.Please try Again Later";
 
 //Non-Authenicated-Wrapper
 const notLog= "You are not logged in.";

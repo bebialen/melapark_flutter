@@ -58,6 +58,7 @@
   "subjects": "Invite to My App",
   "notifications": "Notifications",
   "parkingspaces": "Parkingspaces",
+  "maxAttempts":"Too many attempts.Please try Again Later",
   "parking":"Parking",
   "noGps": "No GPS",
   "bookNowButton": "Booknow",

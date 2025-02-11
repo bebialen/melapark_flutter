@@ -77,6 +77,10 @@ class SendOtpFailed extends AuthenticationState {
   const SendOtpFailed();
 }
 
+class MaxLoginAttemptsExceeded extends AuthenticationState{
+  const MaxLoginAttemptsExceeded();
+}
+
 class NoUserExist extends AuthenticationState {
   const NoUserExist();
 }

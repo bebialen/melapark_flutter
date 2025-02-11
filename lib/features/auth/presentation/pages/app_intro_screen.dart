@@ -7,7 +7,6 @@ import 'package:parkochi/core/constants/asset_constants.dart';
 import 'package:parkochi/core/constants/router_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../../../core/constants/text_constants.dart';
 
 class AppIntroScreen extends StatefulWidget {
   const AppIntroScreen({super.key});
