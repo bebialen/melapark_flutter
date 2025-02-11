@@ -34,14 +34,11 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
-    } else {
-      final serviceRequestResult = await _location.requestService();
-      if (serviceRequestResult) {
-        emit(LocationServiceEnabled());
-      } else {
+      add(GetLocation());
+    }
+      else {
         emit(LocationServiceDisabled());
       }
-    }
   }
 
   Future<void> _onGetLocation(
@@ -57,10 +54,20 @@ class LocationServiceBloc
       String locationName = 'Unknown location';
       // Check if there are any placemarks.
       if (placemarks.isNotEmpty) {
-        // Return the name of the current location.
-        Geocoding.Placemark placemark = placemarks.first;
-        if (placemark.name != null) {
-          locationName = placemark.name ?? locationName;
+        Geocoding.Placemark place = placemarks.first;
+        bool isPlusCode(String? value) {
+          return value != null && RegExp(r'^[A-Z0-9]+\+[A-Z0-9]+$').hasMatch(value);
+        }
+
+        // Prioritize a single best name (avoiding Plus Codes)
+        if (place.locality != null && !isPlusCode(place.locality)) {
+          locationName = place.locality!;
+        } else if (place.subLocality != null && !isPlusCode(place.subLocality)) {
+          locationName = place.subLocality!;
+        } else if (place.administrativeArea != null) {
+          locationName = place.administrativeArea!;
+        } else if (place.country != null) {
+          locationName = place.country!;
         }
       }
       emit(LocationLoaded(
