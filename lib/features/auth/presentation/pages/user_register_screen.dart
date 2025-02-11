@@ -112,10 +112,24 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           if (state is RegistrationStateInit) {
             const CircularProgressIndicator();
           } else if (state is AuthRegistered) {
+            print("the auth is registered");
             context.pushNamed(RouterPath.verifyOtp,
                 extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
           } else if (state is AuthRegisterAlreadyExist) {
             showPhoneExistDialog(context);
+          }
+          else if (state is MaxLoginAttemptsExceeded){
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(AppLocalizations.of(context)!.maxAttempts),
+                duration: const Duration(seconds: 3),
+              ),
+            );
+            setState(() {
+              _isButtonDisabled = false;
+            });
+
           }
         },
         child: Stack(

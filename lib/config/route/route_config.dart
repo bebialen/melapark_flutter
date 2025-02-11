@@ -39,13 +39,11 @@ import '../../widgets/screen_widgets/my_profile_screen/mybookingpage.dart';
 import '../../widgets/screen_widgets/my_profile_screen/personal_info_edit_page/Update_phonenumber_page/Update_phonenumber_screen.dart';
 import '../../widgets/screen_widgets/searchbuttonorg.dart';
 import '../../widgets/screen_widgets/searchbuttonorgb.dart';
-import '../../widgets/screen_widgets/supportscreen.dart';
 
 bool isLoggedIn = false;
 bool isFirstTimeOpen = true;
 
-final GlobalKey<NavigatorState> _rootNavigatorKey =
-GlobalKey<NavigatorState>(debugLabel: 'root');
+final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
 GoRouter generateRouteConfig(AuthenticationState authState) {
   if (authState is FirstTimeAppLogin) {
@@ -68,6 +66,8 @@ GoRouter generateRouteConfig(AuthenticationState authState) {
   }
   return getRouterConfigWithInitial(RouterPath.init);
 }
+
+
 
 GoRouter getRouterConfigWithInitial(String initialRoute) {
   return GoRouter(
