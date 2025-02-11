@@ -30,12 +30,22 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isButtonDisabled = false;
   bool _isFocused = false;
   String phoneNumber = '';
+  bool _isScrolled = false;
 
   @override
   void initState() {
     super.initState();
     _focus.addListener(_onFocusChange);
+
   }
+
+
+  // @override
+  // void didChangeDependencies() {
+  //   // TODO: implement didChangeDependencies
+  //   super.didChangeDependencies();
+  //   context.read<AuthenticationBloc>().add(AppStarted());
+  // }
 
   @override
   void dispose() {
@@ -48,7 +58,10 @@ class _LoginScreenState extends State<LoginScreen> {
   void _onFocusChange() {
     debugPrint("Focus: ${_focus.hasFocus.toString()}");
 
-    _isFocused = _focus.hasFocus;
+    setState(() {
+      _isFocused = _focus.hasFocus;
+    });
+
   }
 
   void _showNoInternetDialog(BuildContext context) {
@@ -196,6 +209,8 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Expanded(
                 child: SingleChildScrollView(
+                  physics: _isFocused ? NeverScrollableScrollPhysics():null,
+
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
