@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get_it/get_it.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
 import 'package:parkochi/blocks/payment/booking_cancel/payment_cancel_bloc.dart';
@@ -163,7 +164,18 @@ Future<void> initializeDependencies() async {
   AuthenticationBloc authBloc = AuthenticationBloc(sl());
   dio.interceptors.add(
     InterceptorsWrapper(
+      onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+        debugPrint("📤 Request:");
+        debugPrint("➡️ URL: ${options.uri}");
+        debugPrint("➡️ Headers: ${options.headers}");
+        debugPrint("➡️ Body: ${options.data}");
+        return handler.next(options); // Continue with the request
+      },
       onResponse: (Response response, ResponseInterceptorHandler handler) {
+        debugPrint("✅ Response:");
+        debugPrint("⬅️ Status Code: ${response.statusCode}");
+        debugPrint("⬅️ Headers: ${response.headers}");
+        debugPrint("⬅️ Data: ${response.data}");
         if (response.data is String) {
           var responseBody = jsonDecode(response.data);
           if (responseBody['Response'] is List &&

@@ -45,16 +45,22 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
   @override
   void initState() {
     super.initState();
-
+    context.read<LocationServiceBloc>().add(GetLocation());
+  }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    context.read<LocationServiceBloc>().add(EnableLocationService());
   }
 
   @override
   Widget build(BuildContext context) {
-    context.read<LocationServiceBloc>().add(GetLocation());
 
+  //  context.read<LocationServiceBloc>()..add(GetLocation());
     return BlocBuilder<LocationServiceBloc, LocationServiceState>(
       builder: (context, state) {
         if (state is LocationLoaded) {
+
           return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
             builder: (_, state) {
               if (state is RemoteParkingspaceLoading) {
@@ -85,7 +91,38 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               return const SizedBox();
             },
           );
-        } else {
+        } else if(state is LocationPermissionDenied || state is LocationServiceDisabled){
+          return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+            builder: (_, state) {
+              if (state is RemoteParkingspaceLoading) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              if (state is RemoteParkingspaceError) {
+                return IconButton(
+                  icon: Icon(Icons.refresh),
+                  onPressed: () {},
+                );
+              }
+              if (state is RemoteParkingspaceDone) {
+                return BlocBuilder<LocationServiceBloc, LocationServiceState>(
+                  builder: (context, locationState) {
+                    if (widget.showMap == true) {
+
+                      return MapScreen(org: state.parkingspaces!.organizations);
+                    } else {
+                      return ParkingSpaceList(
+                          organizations: state.parkingspaces?.organizations,
+                          latitude: locationState.latitude.toString(),
+                          longitude: locationState.longitude.toString());
+                    }
+                  },
+                );
+              }
+              return const SizedBox();
+            }
+              );
+        }
+        else {
           return const CupertinoActivityIndicator();
         }
       },

@@ -64,84 +64,79 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LocationServiceBloc()
-        ..add(RequestLocationPermission())
-        ..add(EnableLocationService()),
-      child: Scaffold(
-        body: PopScope(
-          canPop: false,
-          onPopInvoked: (bool didPop) async {
-            if (didPop) return;
-            await handlePop();
-          },
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 10),
-            switchInCurve: Curves.linear,
-            switchOutCurve: Curves.linear,
-            child: IndexedStack(
-              index: _currentIndex,
-              key: ValueKey<int>(_currentIndex),
-              children: [
-                Parkingspaces(showMap: widget.showMap),
-                const DailyBookings(),
-                const NotificationPage(),
-                ProfilePage(),
-              ],
-            ),
+    return Scaffold(
+      body: PopScope(
+        canPop: false,
+        onPopInvoked: (bool didPop) async {
+          if (didPop) return;
+          await handlePop();
+        },
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 10),
+          switchInCurve: Curves.linear,
+          switchOutCurve: Curves.linear,
+          child: IndexedStack(
+            index: _currentIndex,
+            key: ValueKey<int>(_currentIndex),
+            children: [
+              Parkingspaces(showMap: widget.showMap),
+              const DailyBookings(),
+              const NotificationPage(),
+              ProfilePage(),
+            ],
           ),
         ),
-        bottomNavigationBar: Material(
-          elevation: 8.0,
-          child: Container(
-            height: 60, // Adjust height as desired
-            color: Theme.of(context)
-                .scaffoldBackgroundColor, // Set a background color for the container
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                // Home Tab
-                Expanded(
-                  child: buildTabItem(
-                    context,
-                    'assets/images/home_icon_new.png',
-                    AppLocalizations.of(context)!.home,
-                    0,
-                    _currentIndex,
-                  ),
+      ),
+      bottomNavigationBar: Material(
+        elevation: 8.0,
+        child: Container(
+          height: 60, // Adjust height as desired
+          color: Theme.of(context)
+              .scaffoldBackgroundColor, // Set a background color for the container
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              // Home Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/home_icon_new.png',
+                  AppLocalizations.of(context)!.home,
+                  0,
+                  _currentIndex,
                 ),
-                // Booking Tab
-                Expanded(
-                  child: buildTabItem(
-                    context,
-                    'assets/images/logo_offcl.png',
-                    AppLocalizations.of(context)!.booking,
-                    1,
-                    _currentIndex,
-                  ),
+              ),
+              // Booking Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/logo_offcl.png',
+                  AppLocalizations.of(context)!.booking,
+                  1,
+                  _currentIndex,
                 ),
-                // Notifications Tab
-                Expanded(
-                  child: buildTabItem(
-                    context,
-                    'assets/images/notification_icon_new.png',
-                    AppLocalizations.of(context)!.notifications,
-                    2,
-                    _currentIndex,
-                  ),
+              ),
+              // Notifications Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/notification_icon_new.png',
+                  AppLocalizations.of(context)!.notifications,
+                  2,
+                  _currentIndex,
                 ),
-                // Profile Tab
-                Expanded(
-                  child: buildTabItem(
-                    context,
-                    'assets/images/user_icon_new.png',
-                    AppLocalizations.of(context)!.profile,
-                    3,
-                    _currentIndex,
-                  ),
+              ),
+              // Profile Tab
+              Expanded(
+                child: buildTabItem(
+                  context,
+                  'assets/images/user_icon_new.png',
+                  AppLocalizations.of(context)!.profile,
+                  3,
+                  _currentIndex,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
