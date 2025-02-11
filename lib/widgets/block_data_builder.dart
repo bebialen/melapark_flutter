@@ -47,78 +47,90 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     super.initState();
   }
 
+  Future<void> _refreshData() async {
+    // Dispatch events to reload data
+    context.read<LocationServiceBloc>().add(EnableLocationService());
+
+  }
+
+
   @override
   Widget build(BuildContext context) {
 
-    return BlocBuilder<LocationServiceBloc, LocationServiceState>(
-      builder: (context, state) {
-        if (state is LocationLoaded) {
-
-          return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
-            builder: (_, state) {
-              if (state is RemoteParkingspaceLoading) {
-                return const Center(child: CircularProgressIndicator());
+    return RefreshIndicator(
+      onRefresh: _refreshData,
+      color: Theme.of(context).primaryColorDark, // Sets the progress indicator color
+      backgroundColor: Colors.white,
+      child: BlocBuilder<LocationServiceBloc, LocationServiceState>(
+        builder: (context, state) {
+          if (state is LocationLoaded) {
+      
+            return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+              builder: (_, state) {
+                if (state is RemoteParkingspaceLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state is RemoteParkingspaceError) {
+                  return IconButton(
+                    icon: Icon(Icons.refresh),
+                    onPressed: () {},
+                  );
+                }
+                if (state is RemoteParkingspaceDone) {
+                  return BlocBuilder<LocationServiceBloc, LocationServiceState>(
+                    builder: (context, locationState) {
+      
+                      if(widget.showMap == true){
+                        return MapScreen(org:state.parkingspaces!.organizations);
+                      }else{
+                        return ParkingSpaceList(
+                            organizations: state.parkingspaces?.organizations,
+                            latitude: locationState.latitude.toString(),
+                            longitude: locationState.longitude.toString());
+                      }
+      
+                    },
+                  );
+                }
+                return const SizedBox();
+              },
+            );
+          } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
+            return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+              builder: (_, state) {
+                if (state is RemoteParkingspaceLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                }
+                if (state is RemoteParkingspaceError) {
+                  return IconButton(
+                    icon: Icon(Icons.refresh),
+                    onPressed: () {},
+                  );
+                }
+                if (state is RemoteParkingspaceDone) {
+                  return BlocBuilder<LocationServiceBloc, LocationServiceState>(
+                    builder: (context, locationState) {
+                      if (widget.showMap == true) {
+      
+                        return MapScreen(org: state.parkingspaces!.organizations);
+                      } else {
+                        return ParkingSpaceList(
+                            organizations: state.parkingspaces?.organizations,
+                            latitude: locationState.latitude.toString(),
+                            longitude: locationState.longitude.toString());
+                      }
+                    },
+                  );
+                }
+                return const SizedBox();
               }
-              if (state is RemoteParkingspaceError) {
-                return IconButton(
-                  icon: Icon(Icons.refresh),
-                  onPressed: () {},
                 );
-              }
-              if (state is RemoteParkingspaceDone) {
-                return BlocBuilder<LocationServiceBloc, LocationServiceState>(
-                  builder: (context, locationState) {
-
-                    if(widget.showMap == true){
-                      return MapScreen(org:state.parkingspaces!.organizations);
-                    }else{
-                      return ParkingSpaceList(
-                          organizations: state.parkingspaces?.organizations,
-                          latitude: locationState.latitude.toString(),
-                          longitude: locationState.longitude.toString());
-                    }
-
-                  },
-                );
-              }
-              return const SizedBox();
-            },
-          );
-        } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
-          return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
-            builder: (_, state) {
-              if (state is RemoteParkingspaceLoading) {
-                return const Center(child: CircularProgressIndicator());
-              }
-              if (state is RemoteParkingspaceError) {
-                return IconButton(
-                  icon: Icon(Icons.refresh),
-                  onPressed: () {},
-                );
-              }
-              if (state is RemoteParkingspaceDone) {
-                return BlocBuilder<LocationServiceBloc, LocationServiceState>(
-                  builder: (context, locationState) {
-                    if (widget.showMap == true) {
-
-                      return MapScreen(org: state.parkingspaces!.organizations);
-                    } else {
-                      return ParkingSpaceList(
-                          organizations: state.parkingspaces?.organizations,
-                          latitude: locationState.latitude.toString(),
-                          longitude: locationState.longitude.toString());
-                    }
-                  },
-                );
-              }
-              return const SizedBox();
-            }
-              );
-        }
-        else {
-          return const CupertinoActivityIndicator();
-        }
-      },
+          }
+          else {
+            return const CupertinoActivityIndicator();
+          }
+        },
+      ),
     );
   }
 }
