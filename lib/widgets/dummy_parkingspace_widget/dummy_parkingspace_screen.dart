@@ -84,7 +84,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
     final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
 
     if (!isLocationEnabled) {
-      bloc.add(GetParkingsList("", "", orgid!));
+      bloc.add(GetParkingsList(" ", " ", orgid!));
       return;
     }
     try {
