@@ -43,20 +43,20 @@ class BlockDataBuilder extends StatefulWidget {
 
 class _BlockDataBuilderState extends State<BlockDataBuilder> {
   bool _isRefreshing = false;
+
   @override
   void initState() {
     super.initState();
   }
 
   Future<void> _refreshData() async {
-
     setState(() {
       _isRefreshing = true;
     });
     // Dispatch events to reload data
     bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
-    if(isLocationEnabled){
-        bookingdialogBox(context, "Please wait..");
+    if (isLocationEnabled) {
+      bookingdialogBox(context, "Please wait..");
       context.read<LocationServiceBloc>().add(EnableLocationService());
     }
 
@@ -69,8 +69,6 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     if (Navigator.of(context).canPop()) {
       Navigator.of(context).pop();
     }
-
-
   }
 
 
@@ -79,14 +77,18 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       context: context,
       builder: (BuildContext context) {
         return Dialog(
-          backgroundColor: Theme.of(context).primaryColorDark,
+          backgroundColor: Theme
+              .of(context)
+              .primaryColorDark,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(
                 0), // Set border radius to 0 for square edges
           ),
           child: Container(
             decoration:
-            BoxDecoration(color: Theme.of(context).dialogBackgroundColor),
+            BoxDecoration(color: Theme
+                .of(context)
+                .dialogBackgroundColor),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -121,7 +123,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child:  Text(
+                      child: Text(
                         AppLocalizations.of(context)!.ok,
                         textAlign: TextAlign.end,
                         style: TextStyle(color: booking_green),
@@ -139,86 +141,68 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
 
   @override
   Widget build(BuildContext context) {
-
     return RefreshIndicator(
       onRefresh: _refreshData,
-      color: Theme.of(context).primaryColorDark, // Sets the progress indicator color
+      color: Theme
+          .of(context)
+          .primaryColorDark,
       backgroundColor: Colors.white,
-      child: BlocBuilder<LocationServiceBloc, LocationServiceState>(
-        builder: (context, state) {
-          if (state is LocationLoaded) {
-
-            return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
-              builder: (_, state) {
-                if (state is RemoteParkingspaceLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is RemoteParkingspaceError) {
-                  return IconButton(
-                    icon: Icon(Icons.refresh),
-                    onPressed: () {},
-                  );
-                }
-                if (state is RemoteParkingspaceDone) {
-                  return BlocBuilder<LocationServiceBloc, LocationServiceState>(
-                    builder: (context, locationState) {
-
-                      if(widget.showMap == true){
-                        return MapScreen(org:state.parkingspaces!.organizations);
-                      }else{
-                        return ParkingSpaceList(
-                            organizations: state.parkingspaces?.organizations,
-                            latitude: locationState.latitude.toString(),
-                            longitude: locationState.longitude.toString());
-                      }
-
-                    },
-                  );
-                }
-                return const SizedBox();
-              },
-            );
-          } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
-            return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
-              builder: (_, state) {
-                if (state is RemoteParkingspaceLoading) {
-                  return const Center(child: CircularProgressIndicator());
-                }
-                if (state is RemoteParkingspaceError) {
-                  return IconButton(
-                    icon: Icon(Icons.refresh),
-                    onPressed: () {},
-                  );
-                }
-                if (state is RemoteParkingspaceDone) {
-                  return BlocBuilder<LocationServiceBloc, LocationServiceState>(
-                    builder: (context, locationState) {
-                      if (widget.showMap == true) {
-
-                        return MapScreen(org: state.parkingspaces!.organizations);
-                      } else {
-                        return ParkingSpaceList(
-                            organizations: state.parkingspaces?.organizations,
-                            latitude: locationState.latitude.toString(),
-                            longitude: locationState.longitude.toString());
-                      }
-                    },
-                  );
-                }
-                return const SizedBox();
-              }
-                );
+      child: BlocListener<LocationServiceBloc, LocationServiceState>(
+        listener: (context, state) {
+          if (state is LocationPermissionGranted && state is LocationServiceEnabled) {
+            context.read<LocationServiceBloc>().add(EnableLocationService());
           }
-          else {
-            return const CupertinoActivityIndicator();
+          if (state is LocationServiceDisabled || state is LocationPermissionDenied) {
+            context.read<RemoteParkingspacesBloc>().add(
+              GetParkingspaces("0.0", "0.0"), // Default latitude & longitude
+            );
           }
         },
+        child: BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
+          builder: (_, parkingState) {
+            if (parkingState is RemoteParkingspaceLoading) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (parkingState is RemoteParkingspaceError) {
+              return IconButton(
+                icon: Icon(Icons.refresh),
+                onPressed: () {},
+              );
+            }
+            if (parkingState is RemoteParkingspaceDone) {
+              return BlocBuilder<LocationServiceBloc, LocationServiceState>(
+                builder: (context, locationState) {
+                  if (locationState is LocationPermissionDenied ||
+                      locationState is LocationServiceDisabled) {
+                    return widget.showMap == true
+                        ? MapScreen(
+                        org: parkingState.parkingspaces!.organizations)
+                        : ParkingSpaceList(
+                      organizations: parkingState.parkingspaces?.organizations,
+                      latitude: "0.0",
+                      longitude: "0.0",
+                    );
+                  }
+                  return widget.showMap == true
+                      ? MapScreen(
+                      org: parkingState.parkingspaces!.organizations)
+                      : ParkingSpaceList(
+                    organizations: parkingState.parkingspaces?.organizations,
+                    latitude: locationState.latitude.toString(),
+                    longitude: locationState.longitude.toString(),
+                  );
+                },
+              );
+            }
+            return const CupertinoActivityIndicator();
+          },
+        ),
       ),
     );
   }
 }
 
-class ParkingSpaceList extends StatelessWidget {
+  class ParkingSpaceList extends StatelessWidget {
   final List<Organization>? organizations;
   final String latitude;
   final String longitude;

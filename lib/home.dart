@@ -66,8 +66,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => LocationServiceBloc()
-        ..add(RequestLocationPermission())
-        ..add(EnableLocationService()),
+        ..add(RequestLocationPermission()),
       child: Scaffold(
         body: PopScope(
           canPop: false,

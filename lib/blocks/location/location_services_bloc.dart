@@ -3,6 +3,7 @@ import 'package:geocoding/geocoding.dart' as Geocoding;
 import 'package:location/location.dart';
 import 'package:parkochi/blocks/location/location_services_event.dart';
 import 'package:parkochi/blocks/location/location_services_state.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class LocationServiceBloc
     extends Bloc<LocationServiceEvent, LocationServiceState> {
@@ -14,18 +15,27 @@ class LocationServiceBloc
     on<GetLocation>(_onGetLocation);
   }
 
-  Future<void> _onRequestLocationPermission(RequestLocationPermission event,
-      Emitter<LocationServiceState> emit) async {
-    final hasPermission = await _location.hasPermission();
-    if (hasPermission == PermissionStatus.granted) {
-      emit(LocationPermissionGranted());
-    } else {
-      final permissionResult = await _location.requestPermission();
-      if (permissionResult == PermissionStatus.granted) {
+  final FlutterSecureStorage secureStorage = FlutterSecureStorage();
+
+  Future<void> _onRequestLocationPermission(
+      RequestLocationPermission event, Emitter<LocationServiceState> emit) async {
+    String? hasAskedBefore = await secureStorage.read(key: 'location_permission_requested');
+    if (hasAskedBefore == 'true') {
+      final hasPermission = await _location.hasPermission();
+      if (hasPermission == PermissionStatus.granted) {
         emit(LocationPermissionGranted());
       } else {
         emit(LocationPermissionDenied());
       }
+      return;
+    }
+    final permissionResult = await _location.requestPermission();
+    await secureStorage.write(key: 'location_permission_requested', value: 'true');
+
+    if (permissionResult == PermissionStatus.granted) {
+      emit(LocationPermissionGranted());
+    } else {
+      emit(LocationPermissionDenied());
     }
   }
 
@@ -34,15 +44,28 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
+      print('permission LocationServiceEnabled');
+      await Future.delayed(Duration(milliseconds: 100));
       add(GetLocation());
     }
-      else {
+    else {
+      final serviceRequestResult = await _location.requestService();
+      if (serviceRequestResult) {
+        emit(LocationServiceEnabled());
+        print('permission LocationServiceEnabled 1');
+        await Future.delayed(Duration(milliseconds: 100));
+        add(GetLocation());
+      } else {
         emit(LocationServiceDisabled());
+        print('permission LocationServiceDisabled');
+
       }
+    }
   }
 
   Future<void> _onGetLocation(
       GetLocation event, Emitter<LocationServiceState> emit) async {
+    print('im here in get location');
     try {
       final locationData = await _location.getLocation();
       List<Geocoding.Placemark> placemarks =
@@ -50,7 +73,7 @@ class LocationServiceBloc
         locationData.latitude!,
         locationData.longitude!,
       );
-
+      print('im here in get location 2');
       String locationName = 'Unknown location';
       // Check if there are any placemarks.
       if (placemarks.isNotEmpty) {
