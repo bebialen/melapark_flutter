@@ -106,12 +106,11 @@ class AuthenticationBloc
           emit(const NotFirstTimeAppOpened());
           emit(const AuthStateInit());
         } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
-
           SharedPreferencesHelper.clearLoginToken();
           emit(const AfterSignedOut());
         }
       } else if (dataState is DataFailed) {
-        print('Logout failed: ${dataState.error}');
+        // print('Logout failed: ${dataState.error}');
       }
     } catch (e) {
       print('Error in logout: $e');

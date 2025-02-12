@@ -209,7 +209,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  physics: _isFocused ? NeverScrollableScrollPhysics():null,
+                  // physics: _isFocused ? NeverScrollableScrollPhysics():null,
 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
