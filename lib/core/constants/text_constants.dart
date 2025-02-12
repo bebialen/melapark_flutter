@@ -184,7 +184,7 @@ const smallNo= "No";
 const smallYes= "Yes";
 
 //AboutPage
-const aboutParaA= "Parkochi is a unified parking management app that helps the user for self-managed parking. Currently, it is available at Technopark and will be available for smart cities in the near future. The app can be downloaded from the play store, and users can register the app using a mobile number. With this app, users can search, book, and make a payment for parking.";
+const aboutParaA= "Parkochi is a unified parking management app that helps the user for self-managed parking. Currently, it is available at Cochin and will be available for smart cities in the near future. The app can be downloaded from the play store, and users can register the app using a mobile number. With this app, users can search, book, and make a payment for parking.";
 const aboutParaB= "In addition to parking car wash, EV charging etc. are also available as VAS service";
 
 //MyBookingPage

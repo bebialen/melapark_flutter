@@ -43,6 +43,7 @@ class BlockDataBuilder extends StatefulWidget {
 
 class _BlockDataBuilderState extends State<BlockDataBuilder> {
   bool _isRefreshing = false;
+  bool _isLocation = false;
 
   @override
   void initState() {
@@ -149,10 +150,12 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       backgroundColor: Colors.white,
       child: BlocListener<LocationServiceBloc, LocationServiceState>(
         listener: (context, state) {
-          if (state is LocationPermissionGranted && state is LocationServiceEnabled) {
+          if (state is LocationPermissionGranted &&
+              state is LocationServiceEnabled) {
             context.read<LocationServiceBloc>().add(EnableLocationService());
           }
-          if (state is LocationServiceDisabled || state is LocationPermissionDenied) {
+          if (state is LocationServiceDisabled ||
+              state is LocationPermissionDenied) {
             context.read<RemoteParkingspacesBloc>().add(
               GetParkingspaces("0.0", "0.0"), // Default latitude & longitude
             );
@@ -165,7 +168,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
             }
             if (parkingState is RemoteParkingspaceError) {
               return IconButton(
-                icon: Icon(Icons.refresh),
+                icon: const Icon(Icons.refresh),
                 onPressed: () {},
               );
             }
@@ -174,27 +177,32 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                 builder: (context, locationState) {
                   if (locationState is LocationPermissionDenied ||
                       locationState is LocationServiceDisabled) {
-                    return widget.showMap == true
+                    _isLocation = false; // Fixed incorrect `False` to `false`
+                    return widget.showMap
                         ? MapScreen(
                         org: parkingState.parkingspaces!.organizations)
                         : ParkingSpaceList(
                       organizations: parkingState.parkingspaces?.organizations,
                       latitude: "0.0",
                       longitude: "0.0",
+                      isLocation: _isLocation,
+
                     );
                   }
-                  return widget.showMap == true
+                  _isLocation = true;
+                  return widget.showMap
                       ? MapScreen(
                       org: parkingState.parkingspaces!.organizations)
                       : ParkingSpaceList(
                     organizations: parkingState.parkingspaces?.organizations,
                     latitude: locationState.latitude.toString(),
                     longitude: locationState.longitude.toString(),
+                    isLocation: _isLocation,
                   );
                 },
               );
             }
-            return const CupertinoActivityIndicator();
+            return const Center(child: CupertinoActivityIndicator());
           },
         ),
       ),
@@ -206,12 +214,14 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
   final List<Organization>? organizations;
   final String latitude;
   final String longitude;
+  final bool isLocation;
 
   const ParkingSpaceList(
       {Key? key,
       this.organizations,
       required this.latitude,
-      required this.longitude})
+      required this.longitude,
+      required this.isLocation})
       : super(key: key);
 
 
@@ -237,7 +247,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                       String? orgId = organizations?[index].id;
                       bool isInList = orgIdsWithStatusOne.contains(orgId);
                       if(isInList){
-                        navigateToInsideParkingSpaceScreen(context, index, organization, latitude, longitude,);
+                        navigateToInsideParkingSpaceScreen(context, index, organization, latitude, longitude,isLocation);
                       }else{
                         context.pushNamed(RouterPath.orgDetails);
                         WidgetsBinding.instance?.addPostFrameCallback((_) {
@@ -252,6 +262,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                             organization,
                             latitude,
                             longitude,
+                            isLocation
                           );
                   }
 
@@ -289,7 +300,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               child: Padding(
                 padding: const EdgeInsets.only(left: 15, right: 15),
                 child: ParkingspaceWidget(
-                  parkingspace: organization,
+                  parkingspace: organization, isLocation: isLocation,
                 ),
               ),
             );
@@ -363,7 +374,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
   }
 
   void navigateToInsideParkingSpaceScreen(BuildContext context, int index,
-      Organization? organization, String lat, String lng) async {
+      Organization? organization, String lat, String lng,bool isLocation) async {
     final token = await SharedPreferencesHelper.getLoginToken();
 
     final orgId = organizations?[index].id;

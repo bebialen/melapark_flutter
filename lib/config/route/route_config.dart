@@ -258,10 +258,13 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
         path: RouterPath.parkingsLists,
         name: RouterPath.parkingsLists,
         builder: (context, state) {
-          Organization org = state.extra as Organization;
+          final extra = state.extra as Map<String, dynamic>?; // Handle null safety
+          final org = extra?['organization'] as Organization;
+          final isLocation = extra?['isLocation'] as bool;
 
           return DummyParkingspaceScreen(
             organization: org,
+            isLocation: isLocation,
           );
           // return DummyParkingspaceScreen(organization: org,);
         },
