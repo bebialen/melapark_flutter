@@ -2,36 +2,24 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:parkochi/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+
 import 'package:parkochi/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'package:parkochi/blocks/location/location_services_bloc.dart';
 import 'package:parkochi/blocks/location/location_services_event.dart';
 import 'package:parkochi/blocks/location/location_services_state.dart';
-import 'package:parkochi/blocks/parkingspace/remote_parkingspace_event.dart';
-import 'package:parkochi/core/constants/constants.dart';
-import 'package:parkochi/core/constants/notificationconstants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:parkochi/core/constants/router_constants.dart';
 import 'package:parkochi/models/booking_model.dart';
-import 'package:parkochi/permissions/location_permission/printCurrentLocation.dart';
 import 'package:parkochi/widgets/screen_widgets/screen_parkingspace_tile.dart';
 import 'package:parkochi/widgets/shared_pref_helper.dart';
-import '../blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
-import '../blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
-import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
 import '../core/constants/Ui_Colors.dart';
-import '../core/constants/text_constants.dart';
-import '../injection_container.dart';
 import '../screens/google_map_screen.dart';
-import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BlockDataBuilder extends StatefulWidget {
@@ -60,6 +48,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     if(isLocationEnabled){
         bookingdialogBox(context, "Please wait..");
       context.read<LocationServiceBloc>().add(EnableLocationService());
+      print("location service enabled");
+
     }
 
     await Future.delayed(const Duration(seconds: 2));
@@ -151,7 +141,6 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
           if (state is LocationLoaded) {
               _isLocation = true;
 
-              print("location loaded with a value ${_isLocation.toString()}");
 
             return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
               builder: (_, state) {
@@ -159,17 +148,21 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state is RemoteParkingspaceError) {
+
                   return IconButton(
                     icon: Icon(Icons.refresh),
                     onPressed: () {},
                   );
                 }
                 if (state is RemoteParkingspaceDone) {
+
                   return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                     builder: (context, locationState) {
 
                       if(widget.showMap == true){
+
                         return MapScreen(org:state.parkingspaces!.organizations);
+
                       }else{
                         return ParkingSpaceList(
                             organizations: state.parkingspaces?.organizations,
@@ -186,7 +179,6 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
             );
           } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
             _isLocation = false;
-            print("location not  with a value ${_isLocation.toString()}");
 
             return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
               builder: (_, state) {
