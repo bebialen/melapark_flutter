@@ -23,12 +23,14 @@ import '../../core/constants/router_constants.dart';
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
+  final bool? isLocation;
 
 
   DummyParkingspaceScreen({
     Key? key,
     this.parkingsList,
     required this.organization,
+    this.isLocation,
   }) : super(key: key);
 
   @override
@@ -688,7 +690,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   // ),
                                   //const SizedBox(height: 14),
                                   Text(
-                                    parkingSpace.distanceInKm,
+                                    widget.isLocation!?parkingSpace.distanceInKm:"",
                                     style: TextStyle(
                                         color: Theme.of(context).cardColor),
                                   ),
