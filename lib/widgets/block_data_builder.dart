@@ -2,35 +2,24 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:get/get.dart';
-import 'package:parkochi/blocks/getenterprisedetails/remote_geteneterprisedetails_state.dart';
+
 import 'package:parkochi/blocks/getorgdetails/remote_getorgdetails_event.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import 'package:parkochi/blocks/location/location_services_bloc.dart';
 import 'package:parkochi/blocks/location/location_services_event.dart';
 import 'package:parkochi/blocks/location/location_services_state.dart';
-import 'package:parkochi/blocks/parkingspace/remote_parkingspace_event.dart';
-import 'package:parkochi/core/constants/constants.dart';
-import 'package:parkochi/core/constants/notificationconstants.dart';
 import 'package:go_router/go_router.dart';
 import 'package:parkochi/core/constants/router_constants.dart';
 import 'package:parkochi/models/booking_model.dart';
-import 'package:parkochi/permissions/location_permission/printCurrentLocation.dart';
 import 'package:parkochi/widgets/screen_widgets/screen_parkingspace_tile.dart';
 import 'package:parkochi/widgets/shared_pref_helper.dart';
-import '../blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
-import '../blocks/getenterprisedetails/remote_getenterprisedetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
-import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
 import '../core/constants/Ui_Colors.dart';
-import '../core/constants/text_constants.dart';
-import '../injection_container.dart';
 import '../screens/google_map_screen.dart';
-import 'dummy_parkingspace_widget/dummy_parkingspace_screen.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class BlockDataBuilder extends StatefulWidget {
@@ -43,6 +32,7 @@ class BlockDataBuilder extends StatefulWidget {
 
 class _BlockDataBuilderState extends State<BlockDataBuilder> {
   bool _isRefreshing = false;
+  bool _isLocation = false;
   @override
   void initState() {
     super.initState();
@@ -58,6 +48,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     if(isLocationEnabled){
         bookingdialogBox(context, "Please wait..");
       context.read<LocationServiceBloc>().add(EnableLocationService());
+      print("location service enabled");
+
     }
 
     await Future.delayed(const Duration(seconds: 2));
@@ -147,6 +139,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       child: BlocBuilder<LocationServiceBloc, LocationServiceState>(
         builder: (context, state) {
           if (state is LocationLoaded) {
+              _isLocation = true;
+
 
             return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
               builder: (_, state) {
@@ -154,22 +148,27 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                   return const Center(child: CircularProgressIndicator());
                 }
                 if (state is RemoteParkingspaceError) {
+
                   return IconButton(
                     icon: Icon(Icons.refresh),
                     onPressed: () {},
                   );
                 }
                 if (state is RemoteParkingspaceDone) {
+
                   return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                     builder: (context, locationState) {
 
                       if(widget.showMap == true){
+
                         return MapScreen(org:state.parkingspaces!.organizations);
+
                       }else{
                         return ParkingSpaceList(
                             organizations: state.parkingspaces?.organizations,
                             latitude: locationState.latitude.toString(),
-                            longitude: locationState.longitude.toString());
+                            longitude: locationState.longitude.toString(), isLocation: _isLocation,);
+                        
                       }
 
                     },
@@ -179,6 +178,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               },
             );
           } if(state is LocationPermissionDenied || state is LocationServiceDisabled){
+            _isLocation = false;
+
             return BlocBuilder<RemoteParkingspacesBloc, RemoteParkingspaceState>(
               builder: (_, state) {
                 if (state is RemoteParkingspaceLoading) {
@@ -200,7 +201,8 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                         return ParkingSpaceList(
                             organizations: state.parkingspaces?.organizations,
                             latitude: locationState.latitude.toString(),
-                            longitude: locationState.longitude.toString());
+                            longitude: locationState.longitude.toString(), isLocation: _isLocation);
+                      
                       }
                     },
                   );
@@ -210,7 +212,9 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
                 );
           }
           else {
-            return const CupertinoActivityIndicator();
+            return const Center(
+              child: CupertinoActivityIndicator(),
+            );
           }
         },
       ),
@@ -222,12 +226,13 @@ class ParkingSpaceList extends StatelessWidget {
   final List<Organization>? organizations;
   final String latitude;
   final String longitude;
+  final bool isLocation;
 
   const ParkingSpaceList(
       {Key? key,
       this.organizations,
       required this.latitude,
-      required this.longitude})
+      required this.longitude, required this.isLocation})
       : super(key: key);
 
 
@@ -253,7 +258,7 @@ class ParkingSpaceList extends StatelessWidget {
                       String? orgId = organizations?[index].id;
                       bool isInList = orgIdsWithStatusOne.contains(orgId);
                       if(isInList){
-                        navigateToInsideParkingSpaceScreen(context, index, organization, latitude, longitude,);
+                        navigateToInsideParkingSpaceScreen(context, index, organization, latitude, longitude,isLocation);
                       }else{
                         context.pushNamed(RouterPath.orgDetails);
                         WidgetsBinding.instance?.addPostFrameCallback((_) {
@@ -268,6 +273,7 @@ class ParkingSpaceList extends StatelessWidget {
                             organization,
                             latitude,
                             longitude,
+                          isLocation
                           );
                   }
 
@@ -306,6 +312,7 @@ class ParkingSpaceList extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 15, right: 15),
                 child: ParkingspaceWidget(
                   parkingspace: organization,
+                  isLocation: isLocation,
                 ),
               ),
             );
@@ -379,7 +386,7 @@ class ParkingSpaceList extends StatelessWidget {
   }
 
   void navigateToInsideParkingSpaceScreen(BuildContext context, int index,
-      Organization? organization, String lat, String lng) async {
+      Organization? organization, String lat, String lng, bool isLocation) async {
     final token = await SharedPreferencesHelper.getLoginToken();
 
     final orgId = organizations?[index].id;
@@ -387,7 +394,8 @@ class ParkingSpaceList extends StatelessWidget {
       context
           .read<RemoteGetParkingsListBloc>()
           .add(GetParkingsList(lat, lng, orgId!));
-      context.pushNamed(RouterPath.parkingsLists, extra: organization);
+      context.pushNamed(RouterPath.parkingsLists, extra:{ 'organization': organization,
+        'isLocation':isLocation} ,);
     }
   }
 }
