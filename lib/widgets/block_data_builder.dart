@@ -26,6 +26,7 @@ import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import '../blocks/parkingspace/remote_parkingspace_bloc.dart';
 import '../blocks/parkingspace/remote_parkingspace_state.dart';
+import '../core/common_utils.dart';
 import '../core/constants/Ui_Colors.dart';
 import '../core/constants/text_constants.dart';
 import '../injection_container.dart';
@@ -54,6 +55,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
     setState(() {
       _isRefreshing = true;
     });
+    cleanStorage.clearStoredLocation();
     // Dispatch events to reload data
     bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
     if (isLocationEnabled) {
@@ -150,12 +152,13 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       backgroundColor: Colors.white,
       child: BlocListener<LocationServiceBloc, LocationServiceState>(
         listener: (context, state) {
-          if (state is LocationPermissionGranted &&
-              state is LocationServiceEnabled) {
-            context.read<LocationServiceBloc>().add(EnableLocationService());
+          if (state is LocationServiceEnabled) {
+            print('im here in location granted and service enabled');
+            context.read<LocationServiceBloc>().add(GetLocation());
+          }else if (state is LocationLoaded){
+            print('im here in worng data');
           }
-          if (state is LocationServiceDisabled ||
-              state is LocationPermissionDenied) {
+          else{
             context.read<RemoteParkingspacesBloc>().add(
               GetParkingspaces("0.0", "0.0"), // Default latitude & longitude
             );
@@ -175,8 +178,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
             if (parkingState is RemoteParkingspaceDone) {
               return BlocBuilder<LocationServiceBloc, LocationServiceState>(
                 builder: (context, locationState) {
-                  if (locationState is LocationPermissionDenied ||
-                      locationState is LocationServiceDisabled) {
+                  if (locationState is !LocationLoaded) {
                     _isLocation = false; // Fixed incorrect `False` to `false`
                     return widget.showMap
                         ? MapScreen(
@@ -382,7 +384,10 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       context
           .read<RemoteGetParkingsListBloc>()
           .add(GetParkingsList(lat, lng, orgId!));
-      context.pushNamed(RouterPath.parkingsLists, extra: organization);
+      context.pushNamed(
+        RouterPath.parkingsLists,
+        extra: {'organization': organization, 'isLocation': isLocation},
+      );
     }
   }
 }
