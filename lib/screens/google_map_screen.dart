@@ -102,7 +102,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     _startRefreshTimer();
-     context.read<LocationServiceBloc>().add(GetLocation());
+     context.read<LocationServiceBloc>().add(EnableLocationService());
     setState(() {
       _isCarouselVisible = true;
       _currentCarouselIndex = 0;
