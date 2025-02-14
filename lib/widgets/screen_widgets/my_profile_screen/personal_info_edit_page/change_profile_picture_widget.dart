@@ -172,7 +172,6 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
           });
           widget.onImageChanged(croppedFile, fileUrl);
         } catch (e) {
-          print("Error signing in or uploading file: $e");
         }
 
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

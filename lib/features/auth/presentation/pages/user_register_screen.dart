@@ -112,7 +112,6 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           if (state is RegistrationStateInit) {
             const CircularProgressIndicator();
           } else if (state is AuthRegistered) {
-            print("the auth is registered");
             context.pushNamed(RouterPath.verifyOtp,
                 extra: {"from": RouterPath.userRegister, "phone": phoneNumber});
           } else if (state is AuthRegisterAlreadyExist) {

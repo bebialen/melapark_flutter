@@ -44,7 +44,6 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
-      print('permission LocationServiceEnabled');
       // await Future.delayed(Duration(milliseconds: 100));
       // add(GetLocation());
     }
@@ -52,12 +51,10 @@ class LocationServiceBloc
       final serviceRequestResult = await _location.requestService();
       if (serviceRequestResult) {
         emit(LocationServiceEnabled());
-        print('permission LocationServiceEnabled 1');
         // await Future.delayed(Duration(milliseconds: 100));
         // add(GetLocation());
       } else {
         emit(LocationServiceDisabled());
-        print('permission LocationServiceDisabled');
 
       }
     }

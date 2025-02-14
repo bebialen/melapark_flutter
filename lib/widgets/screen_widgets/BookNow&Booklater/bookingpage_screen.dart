@@ -289,7 +289,6 @@ class _BookingPageState extends State<BookingPage>
                         }
                         if (state is BookingStartedDone) {
                           if (state.bookingStartedApiResponse?.bookingStartedData != null) {
-                            print('booking started');
                             bookingDialog(AppLocalizations.of(context)!.bookingStarted);
                             int? paymentId = state.bookingStartedApiResponse?.bookingStartedData?.paymentid;
                             String? bookingId = state.bookingStartedApiResponse?.bookingStartedData?.bookingid;
@@ -309,7 +308,6 @@ class _BookingPageState extends State<BookingPage>
                     BlocListener<BookingConfirmBloc, BookingConfirmState>(
                       listener: (context, state) {
                         if (state is BookingConfirmDone) {
-                          print('booking confirm');
                           context.pushReplacementNamed(RouterPath.ticketPage,
                               queryParameters: {"bookingId": bookingid},
                               extra: {'showDialogText': true});
@@ -325,7 +323,6 @@ class _BookingPageState extends State<BookingPage>
                           if (state is BookingConfirmError) {
                             // Handle error state for BookingConfirmBloc
                             // Add your error handling logic here
-                            print('booking confirm error ${BookingConfirmError}');
                           }
                         }
                       },
@@ -817,7 +814,6 @@ class _BookingPageState extends State<BookingPage>
       case PaymentType.UPI:
       // TODO: Handle this case.
       case PaymentType.Razorpay:
-      print('booking started 2');
         payThroughRazorPay(context, paymentid, paymentType, bookingid);
       case PaymentType.Free:
         confirmBooking(
@@ -851,7 +847,6 @@ class _BookingPageState extends State<BookingPage>
 
   void payThroughRazorPay(BuildContext context, int paymentid,
       PaymentType? paymentType, String? bookingid) {
-    print('booking started 3');
     var options = {
       'key': razorpayapikey,
       'amount': (double.parse(selectedUnitPrice!) * 100).toInt(),

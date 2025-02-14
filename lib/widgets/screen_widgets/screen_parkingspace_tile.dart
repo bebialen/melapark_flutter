@@ -170,19 +170,63 @@ class ParkingspaceWidget extends StatelessWidget {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Image(
-                            image: AssetImage(
-                              parkingspace!.vehicletype == 'car'
-                                  ? 'assets/images/vehicle.png'
-                                  : parkingspace!.vehicletype == 'bike'
-                                      ? 'assets/images/icon_bike_new.png'
-                                      : 'assets/images/vehicle.png', // Default image if no match
-                            ),
-                            height: 30,
-                            width:
-                                30, // Adjusts the image to fill the specified width and height
-                            color:
-                                booking_greenlight, // Optional color overlay, if needed
+                          Row(
+                            children: [
+                              Container(
+                                decoration: BoxDecoration(
+                                    // color: Colors.red
+                                ),
+                                child: Image(
+                                  image: AssetImage(
+                                    parkingspace!.vehicletype == 'car'
+                                        ? 'assets/images/vehicle.png'
+                                        : parkingspace!.vehicletype == 'bike'
+                                        ? 'assets/images/icon_bike_new.png'
+                                        : 'assets/images/vehicle.png', // Default image if no match
+                                  ),
+                                  height: 30,
+                                  width:
+                                  30, // Adjusts the image to fill the specified width and height
+                                  color:
+                                  booking_greenlight, // Optional color overlay, if needed
+                                ),
+                              ),
+                              SizedBox(width: 10,),
+                              Container(
+                                width: 40,
+                                decoration: BoxDecoration(
+                                  // color: Colors.deepPurple,
+                                ),
+                                child: SizedBox(
+                                  width: 0,
+                                  child: Material(
+                                    elevation: 4, // Adds shadow
+                                    shape: CircleBorder(),
+                                    child: CircleAvatar(
+                                      backgroundColor: Colors.white,
+                                      foregroundColor: Colors.white,
+
+
+                                      radius: 15,
+                                      child: Center(
+                                        child: Text(
+                                          parkingspace!.count.toString(),
+                                          textAlign: TextAlign.right,
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 12,
+                                            fontStyle: FontStyle.normal,
+                                            color: parkingspace!.availability != 0
+                                                ? booking_green
+                                                : red,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                           Text(
                             isLocation? parkingspace!.distanceinkm:"",
