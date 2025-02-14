@@ -136,10 +136,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
         if (didPop) {
           if (fromRoute == RouterPath.login) {
             context.read<AuthenticationBloc>().add(AppStarted());
-            print("the from route is ${fromRoute}");
           } else if (fromRoute == RouterPath.userRegister) {
             context.pop();
-            print("from route is ${fromRoute}");
           }
         }
       },
@@ -163,10 +161,8 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
                     onPressed: () {
                       if (fromRoute == RouterPath.login) {
                         context.read<AuthenticationBloc>().add(AppStarted());
-                        print("Navigating back from: $fromRoute");
                       } else if (fromRoute == RouterPath.userRegister) {
                         context.pop();
-                        print("Navigating back from: $fromRoute");
                       } else {
                         context.pop();
                       }
@@ -177,10 +173,9 @@ class _VerifyOtpPageState extends State<VerifyOtpPage>
                     onPressed: () {
                       if (fromRoute == RouterPath.login) {
                         context.read<AuthenticationBloc>().add(AppStarted());
-                        print("Navigating back from: $fromRoute");
+                        print(" back from: $fromRoute");
                       } else if (fromRoute == RouterPath.userRegister) {
                         context.pop();
-                        print("Navigating back from: $fromRoute");
                       } else {
                         context.pop();
                       }

@@ -1,3 +1,5 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 DateTime combineDateTime(DateTime? selectedDate, DateTime? selectedTime) {
   // Extract year, month, and day from selectedDate
   if (selectedDate == null || selectedTime == null) return DateTime.now().toUtc().toLocal();
@@ -31,4 +33,11 @@ DateTime getNearestFutureMultipleOfFifteen(DateTime? timeOfDay) {
   return roundedDateTime;
 }
 
+class cleanStorage {
+  static final FlutterSecureStorage _secureStorage = FlutterSecureStorage();
 
+  static Future<void> clearStoredLocation() async {
+    await _secureStorage.delete(key: 'latitude');
+    await _secureStorage.delete(key: 'longitude');
+  }
+}

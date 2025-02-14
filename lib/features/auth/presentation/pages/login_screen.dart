@@ -56,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onFocusChange() {
-    debugPrint("Focus: ${_focus.hasFocus.toString()}");
 
     setState(() {
       _isFocused = _focus.hasFocus;

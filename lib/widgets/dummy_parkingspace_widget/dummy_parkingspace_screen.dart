@@ -565,8 +565,15 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                             },
                             child: ListTile(
                               tileColor: Theme.of(context).cardTheme.color,
+                              contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16), // Adjust vertical padding
+                              minVerticalPadding: 25,
+
+
+
+
+
                               title: Container(
-                                padding: EdgeInsets.only(top: 10),
+                                padding: EdgeInsets.only(top: 0),
                                 child: Row(
                                   children: [
                                     Container(
@@ -610,91 +617,125 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                           fontWeight: FontWeight.bold,
                                           fontFamily: "Segoe UI",
                                           fontSize: 12,
+                                          height: 4
                                         ),
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              subtitle: Row(
-                                children: [
-                                  const SizedBox(width: 5),
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Bike"')) ...[
-                                    Image.asset(
-                                      'assets/images/icon_bike_new.png',
-                                      height: 15,
-                                      width: 20,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Auto"')) ...[
-                                    Image.asset(
-                                      'assets/images/rickshaw_icon.png',
-                                      height: 20,
-                                      width: 20,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                  if (parkingSpace.vehicleType
-                                      .contains('"Car"')) ...[
-                                    Image.asset(
-                                      'assets/images/car.png',
-                                      height: 25,
-                                      width: 25,
-                                      color: Theme.of(context).primaryColorDark,
-                                    ),
-                                    const SizedBox(width: 5),
-                                  ],
-                                ],
-                              ),
-                              trailing: Column(
-                                mainAxisAlignment:MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    AppLocalizations.of(context)!.available ,
-                                    style: TextStyle(
-                                      color: Theme.of(context).primaryColor,
-                                      fontWeight: FontWeight.w500,
-                                      fontFamily: "Segoe UI",
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 15),
-                                    child: Text(
-                                      parkingSpace.carCount.toString(),
-                                        textAlign: TextAlign.right,
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 12,
-                                          fontStyle: FontStyle.italic,
-                                          color: parkingSpace.availability != 0
-                                              ? booking_green
-                                              : red,
-                                        ),
-                                    ),
-                                  ),
+                              subtitle: SizedBox(
+                                width: 0,
+                                child: Row(
 
-                                  // Text(parkingSpace.availability != 0 ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
-                                  //   style: TextStyle(
-                                  //     fontStyle: FontStyle.italic,
-                                  //     color: parkingSpace.availability != 0
-                                  //         ? booking_green
-                                  //         : red,
-                                  //   ),
-                                  // ),
-                                  //const SizedBox(height: 14),
-                                  Text(
-                                    widget.isLocation!?parkingSpace.distanceInKm:"",
-                                    style: TextStyle(
-                                        color: Theme.of(context).cardColor),
-                                  ),
-                                ],
+                                  children: [
+                                    const SizedBox(width: 5),
+                                    if (parkingSpace.vehicleType
+                                        .contains('"Bike"')) ...[
+                                      Image.asset(
+                                        'assets/images/icon_bike_new.png',
+                                        height: 15,
+                                        width: 20,
+                                        color: Theme.of(context).primaryColorDark,
+                                      ),
+                                      const SizedBox(width: 5),
+                                    ],
+                                    if (parkingSpace.vehicleType
+                                        .contains('"Auto"')) ...[
+                                      Image.asset(
+                                        'assets/images/rickshaw_icon.png',
+                                        height: 20,
+                                        width: 20,
+                                        color: Theme.of(context).primaryColorDark,
+                                      ),
+                                      const SizedBox(width: 5),
+                                    ],
+                                    if (parkingSpace.vehicleType
+                                        .contains('"Car"')) ...[
+                                      Image.asset(
+                                        'assets/images/car.png',
+                                        height: 25,
+                                        width: 25,
+                                        color: Theme.of(context).primaryColorDark,
+                                      ),
+                                      const SizedBox(width: 5),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              trailing: SizedBox(
+                                height: 100,
+                                child: Column(
+                                  mainAxisAlignment:MainAxisAlignment.spaceBetween,
+                                  mainAxisSize: MainAxisSize.min, // Prevents unnecessary height expansion
+
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Flexible(
+                                      flex:1,
+                                      child: Text(
+                                        AppLocalizations.of(context)!.available ,
+                                        style: TextStyle(
+                                          color: Theme.of(context).primaryColor,
+                                          fontWeight: FontWeight.w500,
+                                          fontFamily: "Segoe UI",
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    ),
+                                    Flexible(
+                                      flex:3,
+                                      child: Padding(
+
+                                        padding: const EdgeInsets.fromLTRB(0,5,0,5),
+                                        child: Material(
+                                          elevation: 4, // Adds shadow
+                                          shape: CircleBorder(),
+                                          child: CircleAvatar(
+                                            backgroundColor: Colors.white,
+                                            foregroundColor: Colors.white,
+                                          
+                                          
+                                            radius: 15,
+                                            child: Center(
+                                              child: Text(
+                                                parkingSpace.carCount.toString(),
+                                                  textAlign: TextAlign.right,
+                                                  style: TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 12,
+                                                    fontStyle: FontStyle.normal,
+                                                    color: parkingSpace.availability != 0
+                                                        ? booking_green
+                                                        : red,
+                                                  ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+
+                                    // Text(parkingSpace.availability != 0 ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
+                                    //   style: TextStyle(
+                                    //     fontStyle: FontStyle.italic,
+                                    //     color: parkingSpace.availability != 0
+                                    //         ? booking_green
+                                    //         : red,
+                                    //   ),
+                                    // ),
+                                    // const SizedBox(height: 14),
+                                    Flexible(
+                                      flex: 1,
+                                      child: Text(
+                                        widget.isLocation!?parkingSpace.distanceInKm:"",
+                                        style: TextStyle(
+                                          height: 0,
+                                            color: Theme.of(context).cardColor),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

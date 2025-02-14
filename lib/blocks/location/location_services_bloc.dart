@@ -44,20 +44,17 @@ class LocationServiceBloc
     final serviceEnabled = await _location.serviceEnabled();
     if (serviceEnabled) {
       emit(LocationServiceEnabled());
-      print('permission LocationServiceEnabled');
-      await Future.delayed(Duration(milliseconds: 100));
-      add(GetLocation());
+      // await Future.delayed(Duration(milliseconds: 100));
+      // add(GetLocation());
     }
     else {
       final serviceRequestResult = await _location.requestService();
       if (serviceRequestResult) {
         emit(LocationServiceEnabled());
-        print('permission LocationServiceEnabled 1');
-        await Future.delayed(Duration(milliseconds: 100));
-        add(GetLocation());
+        // await Future.delayed(Duration(milliseconds: 100));
+        // add(GetLocation());
       } else {
         emit(LocationServiceDisabled());
-        print('permission LocationServiceDisabled');
 
       }
     }
@@ -65,24 +62,42 @@ class LocationServiceBloc
 
   Future<void> _onGetLocation(
       GetLocation event, Emitter<LocationServiceState> emit) async {
-    print('im here in get location');
     try {
-      final locationData = await _location.getLocation();
+      // Retrieve stored latitude and longitude
+      String? storedLat = await secureStorage.read(key: 'latitude');
+      String? storedLng = await secureStorage.read(key: 'longitude');
+
+      double? latitude, longitude;
+
+      if (storedLat != null && storedLng != null) {
+        // If stored values exist, use them
+        latitude = double.parse(storedLat);
+        longitude = double.parse(storedLng);
+      } else {
+        // Fetch new location
+        final locationData = await _location.getLocation();
+        latitude = locationData.latitude!;
+        longitude = locationData.longitude!;
+
+        // Store the new values securely
+        await secureStorage.write(key: 'latitude', value: latitude.toString());
+        await secureStorage.write(key: 'longitude', value: longitude.toString());
+      }
+
+      // Reverse geocode to get location name
       List<Geocoding.Placemark> placemarks =
-      await Geocoding.placemarkFromCoordinates(
-        locationData.latitude!,
-        locationData.longitude!,
-      );
-      print('im here in get location 2');
+      await Geocoding.placemarkFromCoordinates(latitude, longitude);
+
       String locationName = 'Unknown location';
-      // Check if there are any placemarks.
+
       if (placemarks.isNotEmpty) {
         Geocoding.Placemark place = placemarks.first;
+
         bool isPlusCode(String? value) {
-          return value != null && RegExp(r'^[A-Z0-9]+\+[A-Z0-9]+$').hasMatch(value);
+          return value != null &&
+              RegExp(r'^[A-Z0-9]+\+[A-Z0-9]+$').hasMatch(value);
         }
 
-        // Prioritize a single best name (avoiding Plus Codes)
         if (place.locality != null && !isPlusCode(place.locality)) {
           locationName = place.locality!;
         } else if (place.subLocality != null && !isPlusCode(place.subLocality)) {
@@ -93,10 +108,11 @@ class LocationServiceBloc
           locationName = place.country!;
         }
       }
+
       emit(LocationLoaded(
-          latitude: locationData.latitude!,
-          longitude: locationData.longitude!,
-          locationData: locationData,
+          latitude: latitude,
+          longitude: longitude,
+          locationData: LocationData.fromMap({'latitude': latitude, 'longitude': longitude}),
           locationName: locationName));
     } catch (e) {
       emit(LocationError(e.toString()));

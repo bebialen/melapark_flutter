@@ -18,7 +18,6 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   void initState() {
     super.initState();
-    print("Initializing WebView...");
 
     // Initialize WebViewController
     controller = WebViewController()
@@ -32,22 +31,18 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
             });
           },
           onPageStarted: (String url) {
-            print("Page started loading: $url");
           },
           onPageFinished: (String url) {
-            print("Page finished loading: $url");
             setState(() {
               isLoading = false; // Hide loading indicator once the page is fully loaded
             });
           },
           onHttpError: (HttpResponseError error) {
-            print("HTTP error: ${error.response}");
             setState(() {
               isLoading = false; // Hide loading indzicator on error
             });
           },
           onWebResourceError: (WebResourceError error) {
-            print("WebResource error: ${error.description}");
             setState(() {
               isLoading = false; // Hide loading indicator on error
             });
@@ -63,7 +58,6 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
   @override
   void didUpdateWidget(covariant TermsConditionsScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    print("Screen updated, reloading WebView...");
     controller.reload(); // Reload WebView when the screen is revisited
   }
   @override
@@ -75,7 +69,6 @@ class _TermsConditionsScreenState extends State<TermsConditionsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print("Building TermsConditionsScreen");
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
