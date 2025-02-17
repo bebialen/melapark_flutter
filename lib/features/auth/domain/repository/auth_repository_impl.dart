@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:parkochi/core/crypto_helper.dart';
 import 'package:parkochi/core/resources/data_state.dart';
 import 'package:parkochi/data_sources/auth_data_source/auth_api_service.dart';
 import 'package:parkochi/features/auth/domain/repository/auth_repository.dart';
@@ -13,6 +14,7 @@ import 'package:parkochi/widgets/shared_pref_helper.dart';
 
 class AuthenticationRepositoryImpl implements AuthenticationRepository {
   final AuthenticationService authenticationService;
+  // final CryptoHelper? cryptoHelper;
 
   AuthenticationRepositoryImpl(this.authenticationService);
   @override
@@ -21,8 +23,11 @@ class AuthenticationRepositoryImpl implements AuthenticationRepository {
       final httpResponse = await authenticationService.loginUser(
         phone: phone,
       );
+
       if (httpResponse.response.statusCode == HttpStatus.ok) {
+
         return DataSuccess(httpResponse.data);
+
       } else {
         return DataFailed(DioException(
             error: httpResponse.response.statusMessage,
