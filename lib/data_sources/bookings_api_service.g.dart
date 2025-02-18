@@ -14,7 +14,7 @@ class _BookingsService implements BookingsService {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'http://65.1.43.170:7707';
+    baseUrl ??= 'http://65.1.43.170:7702';
   }
 
   final Dio _dio;
