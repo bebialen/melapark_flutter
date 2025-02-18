@@ -78,7 +78,6 @@ class AuthenticationBloc
           emit(const SendOtpSuccess());
         }
       } else if (dataState is DataFailed) {
-        print("data failed ...");
         emit(const SendOtpFailed());
 
         if(dataState.error?.response!.statusCode == 429){
@@ -89,7 +88,6 @@ class AuthenticationBloc
         }
       }
     } catch (e) {
-      print("data failed ${e}");
       emit(const SendOtpFailed());
       // emit(AuthError(DioException(
       //     requestOptions: RequestOptions(path: ''),
@@ -100,20 +98,19 @@ class AuthenticationBloc
   Future<void> onLogout(LogoutEvent event, Emitter<AuthenticationState> emit) async {
     try {
       final dataState = await _authenticationUseCase.logoutUser();
-      print("the logout logcode is ${dataState.data?.response[0][0]}");
       if (dataState is DataSuccess) {
         if (dataState.data?.response[0][0]['_logcode'] == 6021) {
           await SharedPreferencesHelper.clearLoginToken();
           emit(const NotFirstTimeAppOpened());
           emit(const AuthStateInit());
         } else if (dataState.data?.response[0][0]['_logcode'] == 6020) {
-
           SharedPreferencesHelper.clearLoginToken();
           emit(const NotFirstTimeAppOpened());
           emit(const AfterSignedOut());
+
         }
       } else if (dataState is DataFailed) {
-        print('Logout failed: ${dataState.error}');
+        // print('Logout failed: ${dataState.error}');
       }
     } catch (e) {
       print('Error in logout: $e');

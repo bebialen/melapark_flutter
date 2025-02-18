@@ -56,7 +56,6 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onFocusChange() {
-    debugPrint("Focus: ${_focus.hasFocus.toString()}");
 
     setState(() {
       _isFocused = _focus.hasFocus;
@@ -209,7 +208,7 @@ class _LoginScreenState extends State<LoginScreen> {
             children: [
               Expanded(
                 child: SingleChildScrollView(
-                  physics: _isFocused ? NeverScrollableScrollPhysics():null,
+                  // physics: _isFocused ? NeverScrollableScrollPhysics():null,
 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
