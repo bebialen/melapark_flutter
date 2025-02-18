@@ -6,4 +6,6 @@ class RequestLocationPermission extends LocationServiceEvent {}
 
 class EnableLocationService extends LocationServiceEvent {}
 
-class GetLocation extends LocationServiceEvent {}
+class GetLocation extends LocationServiceEvent {
+
+}

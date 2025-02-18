@@ -23,12 +23,14 @@ import '../../core/constants/router_constants.dart';
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
+  final bool? isLocation;
 
 
   DummyParkingspaceScreen({
     Key? key,
     this.parkingsList,
     required this.organization,
+    this.isLocation,
   }) : super(key: key);
 
   @override
@@ -79,12 +81,18 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   }
 
   Future<void> _refreshParkingsList() async {
+    bool isLocationEnabled = await Geolocator.isLocationServiceEnabled();
+    String? orgid = widget.organization?.id.toString();
+    final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
+
+    if (!isLocationEnabled) {
+      bloc.add(GetParkingsList(" ", " ", orgid!));
+      return;
+    }
     try {
       Position position = await Geolocator.getCurrentPosition(
           desiredAccuracy: LocationAccuracy.high
       );
-      final bloc = BlocProvider.of<RemoteGetParkingsListBloc>(context);
-      String? orgid = widget.organization?.id.toString();
       bloc.add(GetParkingsList(position.latitude.toString(), position.longitude.toString(), orgid!));
     } catch (e) {
     }
@@ -682,7 +690,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                   // ),
                                   //const SizedBox(height: 14),
                                   Text(
-                                    parkingSpace.distanceInKm,
+                                    widget.isLocation!?parkingSpace.distanceInKm:"",
                                     style: TextStyle(
                                         color: Theme.of(context).cardColor),
                                   ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../../../core/common_utils.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 
 import 'package:parkochi/blocks/location/location_services_bloc.dart';
@@ -39,7 +40,10 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
     // Add a listener to the TabController to call setState() when the selected tab changes
     _tabController.addListener(() => setState(() {}));
     _currentIndex = widget.initialIndex;
+    cleanStorage.clearStoredLocation();
   }
+
+
 
   @override
   void didChangeDependencies() {

@@ -30,6 +30,7 @@ import 'package:flutter_polyline_points/flutter_polyline_points.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_bloc.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
+import '../blocks/location/location_services_event.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -101,7 +102,7 @@ class _MapScreenState extends State<MapScreen> {
   void initState() {
     super.initState();
     _startRefreshTimer();
-    // context.read<LocationServiceBloc>().add(GetLocation());
+     context.read<LocationServiceBloc>().add(EnableLocationService());
     setState(() {
       _isCarouselVisible = true;
       _currentCarouselIndex = 0;

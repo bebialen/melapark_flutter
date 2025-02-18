@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:parkochi/models/booking_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -11,10 +12,13 @@ import '../../core/constants/text_constants.dart';
 
 class ParkingspaceWidget extends StatelessWidget {
   final Organization? parkingspace;
+   bool isLocation;
 
-  const ParkingspaceWidget({
+  ParkingspaceWidget({
     Key? key,
     this.parkingspace,
+    required this.isLocation,
+
   }) : super(key: key);
 
   @override
@@ -181,7 +185,7 @@ class ParkingspaceWidget extends StatelessWidget {
                                 booking_greenlight, // Optional color overlay, if needed
                           ),
                           Text(
-                            parkingspace!.distanceinkm,
+                            isLocation? parkingspace!.distanceinkm:"",
                             style: TextStyle(
                               fontFamily: 'Segoe UI',
                               fontWeight: FontWeight.w600,
