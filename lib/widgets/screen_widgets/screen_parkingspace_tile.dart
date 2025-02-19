@@ -37,7 +37,7 @@ class ParkingspaceWidget extends StatelessWidget {
                   color: Theme.of(context).cardTheme.color,
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(15.0),
+                  padding: const EdgeInsets.all(10.0),
                   child: Flex(
                     direction: Axis.horizontal,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -115,20 +115,25 @@ class ParkingspaceWidget extends StatelessWidget {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          parkingspace!.orgname.length > 25
-                                              ? parkingspace!.orgname
-                                                      .substring(0, 25) +
-                                                  '...'
-                                              : parkingspace!.orgname,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              fontFamily: 'Montserrat',
-                                              fontWeight: FontWeight.w600,
-                                              color: Theme.of(context)
-                                                  .primaryColor),
+                                        FittedBox(
+                                          fit: BoxFit.fitWidth,
+                                          child: Text(
+                                            parkingspace!.orgname.length > 25
+                                                ? parkingspace!.orgname
+                                                        .substring(0, 25) +
+                                                    '...'
+                                                : parkingspace!.orgname,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                                fontSize: parkingspace!.orgname.length > 20
+                                                    ? MediaQuery.of(context).size.width * 0.035  // Adjust font size based on screen width
+                                                    : 14,  // Default font size
+                                                fontFamily: 'Montserrat',
+                                                fontWeight: FontWeight.w600,
+                                                color: Theme.of(context)
+                                                    .primaryColor),
+                                          ),
                                         ),
                                         Text(
                                           parkingspace!.location,
@@ -244,13 +249,16 @@ class ParkingspaceWidget extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(
-                                isLocation ? parkingspace!.distanceinkm : "",
-                                style: TextStyle(
-                                  fontFamily: 'Segoe UI',
-                                  fontWeight: FontWeight.w600,
-                                  fontStyle: FontStyle.normal,
-                                  color: Theme.of(context).cardColor,
+                              FittedBox(
+                                fit:BoxFit.scaleDown,
+                                child: Text(
+                                  isLocation ? parkingspace!.distanceinkm : "",
+                                  style: TextStyle(
+                                    fontFamily: 'Segoe UI',
+                                    fontWeight: FontWeight.w600,
+                                    fontStyle: FontStyle.normal,
+                                    color: Theme.of(context).cardColor,
+                                  ),
                                 ),
                               ),
                             ],
