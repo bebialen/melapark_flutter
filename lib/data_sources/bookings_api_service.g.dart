@@ -14,7 +14,7 @@ class _BookingsService implements BookingsService {
     this.baseUrl,
     this.errorLogger,
   }) {
-    baseUrl ??= 'http://65.1.43.170:7702';
+    baseUrl ??= 'https://pubapi.winpark.elvicto.in';
   }
 
   final Dio _dio;
