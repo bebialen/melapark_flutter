@@ -723,7 +723,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                               child: Center(
 
                                                 child: Text(
-                                                  parkingSpace.carCount
+                                                  parkingSpace.availability
                                                       .toString(),
                                                   textAlign: TextAlign.right,
                                                   style: TextStyle(

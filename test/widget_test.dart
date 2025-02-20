@@ -5,26 +5,25 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:parkochi/main.dart';
+import 'package:parkochi/models/post/editProfileDetailsResponseModel.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('EditProfileDetailsResponseModel should parse from JSON correctly', () {
+    final jsonString = '{"Status":true,"Response":[[{"_logcode":1050,"_logmsg":"profile saved successfully"}],{"fieldCount":0,"affectedRows":0,"insertId":0,"serverStatus":34,"warningCount":0,"message":"","protocol41":true,"changedRows":0}]}';
+    final jsonData = jsonDecode(jsonString);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    final responseModel = EditProfileDetailsResponseModel.fromJson(jsonData);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(responseModel.status, true);
+    expect(responseModel.logCodes.length, 1);
+    expect(responseModel.logCodes.first.logCode, 1050);
+    expect(responseModel.logCodes.first.logMsg, "profile saved successfully");
+    expect(responseModel.serverStatus.serverStatus, 34);
   });
 }
