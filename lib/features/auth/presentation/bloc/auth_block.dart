@@ -71,6 +71,7 @@ class AuthenticationBloc
       if (dataState is DataSuccess) {
         // emit(AppStarted());
         // emit(AuthLoggedIn(dataState.data!));
+        print("Logout Logout is ${dataState.data?.response[0][0]}");
         if (dataState.data?.response[0][0]['_logcode'] == 1031) {
           emit(const NoUserExist());
         } else if(dataState.data?.response[0][0]['_logcode'] == 1030) {

@@ -164,6 +164,7 @@ Future<void> initializeDependencies() async {
   AuthenticationBloc authBloc = AuthenticationBloc(sl());
   dio.interceptors.add(
     InterceptorsWrapper(
+
       onResponse: (Response response, ResponseInterceptorHandler handler) {
         if (response.data is String) {
           var responseBody = jsonDecode(response.data);
