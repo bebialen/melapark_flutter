@@ -184,9 +184,15 @@ class _MyAppState extends State<MyApp> {
           theme: appTheme.theme(),
           darkTheme: appTheme.darkTheme(),
           title: "Parkochi",
+
           builder: (context, child) {
-            return ScreenWrapper(child: child!,
-              systemLanguage: Localizations.localeOf(context),
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler:MediaQuery.of(context).textScaler.clamp(minScaleFactor: 0.8, maxScaleFactor: 1.0)
+              ),
+              child: ScreenWrapper(child: child!,
+                systemLanguage: Localizations.localeOf(context),
+              ),
             );
           },
         );
