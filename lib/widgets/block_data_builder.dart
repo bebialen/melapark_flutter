@@ -1,3 +1,5 @@
+import 'dart:core';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -152,10 +154,7 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
       backgroundColor: Colors.white,
       child: BlocListener<LocationServiceBloc, LocationServiceState>(
         listener: (context, state) {
-// <<<<<<< HEAD
-//           if (state is LocationPermissionGranted) {
-//             context.read<LocationServiceBloc>().add(EnableLocationService());
-// =======
+
           if (state is LocationServiceEnabled) {
             context.read<LocationServiceBloc>().add(GetLocation());
           }else if (state is LocationLoaded){
@@ -172,9 +171,12 @@ class _BlockDataBuilderState extends State<BlockDataBuilder> {
               return const Center(child: CircularProgressIndicator());
             }
             if (parkingState is RemoteParkingspaceError) {
-              return IconButton(
-                icon: const Icon(Icons.refresh),
-                onPressed: () {},
+              print("parking Space Error ");
+              return Center(
+                child: IconButton(
+                  icon: const Icon(Icons.refresh),
+                  onPressed: () {},
+                ),
               );
             }
             if (parkingState is RemoteParkingspaceDone) {

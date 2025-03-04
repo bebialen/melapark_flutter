@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -6,12 +7,14 @@ import 'package:go_router/go_router.dart';
 import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
 import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import 'package:parkochi/core/constants/text_constants.dart';
+import 'package:parkochi/core/crypto_helper.dart';
 import 'package:parkochi/data_sources/bookings_api_service.dart';
 import 'package:parkochi/main.dart';
 import 'package:parkochi/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/phonenumber_textfield_widget.dart';
 import 'package:parkochi/widgets/screen_widgets/my_profile_screen/personal_info_edit_page/text_field_widget.dart';
 import 'package:parkochi/widgets/shared_pref_helper.dart';
 import '../../../../blocks/getprofiledetails/remote_getprofiledetails_state.dart';
+import '../../../../injection_container.dart';
 import '../../../../models/GetProfileDetails.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter/cupertino.dart';
@@ -20,6 +23,11 @@ import 'change_profile_picture_widget.dart';
 class ProfileEditWidget extends StatefulWidget {
   final UserProfile? userProfile;
   final BookingsService bookingsService;
+  // final CryptoHelper? cryptoHelper;
+  final cryptoHelper = sl<CryptoHelper>(); // Retrieve instance
+
+
+
 
   ProfileEditWidget({Key? key, this.userProfile})
       : bookingsService = BookingsService(Dio()),
@@ -59,12 +67,7 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
     super.dispose();
   }
 
-  // bool isValidEmail(String email) {
-  //   final emailRegex = RegExp(
-  //     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-  //   );
-  //   return emailRegex.hasMatch(email);
-  // }
+
   bool isValidEmail(String email) {
     final emailRegex = RegExp(
       r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|org|net|edu|gov|mil|info|biz|io|co|us|uk|de|jp|cn|in|fr|au|ru|br|za|xyz)$',
@@ -103,18 +106,48 @@ class _ProfileEditWidgetState extends State<ProfileEditWidget> {
 
     try {
       final token = await SharedPreferencesHelper.getLoginToken();
-      Map<String, dynamic> requestBody = {
-        "fullname": nameController.text,
-        "imgurl": imageController.text,
-        "email": emailController.text,
-        "address": "random one",
-      };
+      // Map<String, dynamic> requestBody = {
+      //   "fullname": nameController.text,
+      //   "imgurl": imageController.text,
+      //   "email": emailController.text,
+      //   "address": "random one",
+      // };
+      //
+      // if (pickedImageFile != null) {
+      //   requestBody['imgurl'] = imageUrl;
+      // }
+      //
+      // await widget.bookingsService.editProfileDetails(token: token,requestBody:widget.cryptoHelper?.encrypt(requestBody.toString()));
+        Map<String, dynamic> requestBody = {
+          "fullname": nameController.text,
+          "imgurl": imageController.text,
+          "email": emailController.text,
+          "address": "random one",
+        };
+        print("the request body is ${requestBody}");
+        if (pickedImageFile != null) {
+          requestBody['imgurl'] = imageUrl;
+        }
 
-      if (pickedImageFile != null) {
-        requestBody['imgurl'] = imageUrl;
-      }
+        // Convert request body to JSON string before encryption
+        String jsonRequest = jsonEncode(requestBody);
+        print(jsonRequest);
+      print("CryptoHelper instance: ${widget.cryptoHelper}");
 
-      await widget.bookingsService.editProfileDetails(requestBody, token!);
+
+      // Encrypt the JSON string
+        String? encryptedData = widget.cryptoHelper?.encrypt(jsonRequest);
+        print("the encryption is ${encryptedData}");
+
+        // Prepare the final body to send
+        Map<String, dynamic> finalRequestBody = {
+          "data": encryptedData,
+        };
+
+        print("final request body ${finalRequestBody}");
+        await widget.bookingsService.editProfileDetails(
+          finalRequestBody,token // Ensure it's still a Map
+        );
       if (context.mounted) {
         context.pop();
         context

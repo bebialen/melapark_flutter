@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:parkochi/blocks/connectivity/connectivity_bloc.dart';
 import 'package:parkochi/blocks/getBookingExtendDetail/booking_extend_details_bloc.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_map_bloc.dart';
@@ -67,6 +68,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDependencies();
+  await ScreenUtil.ensureScreenSize();
+
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
@@ -186,6 +189,8 @@ class _MyAppState extends State<MyApp> {
           title: "Parkochi",
 
           builder: (context, child) {
+            ScreenUtil.init(context,designSize: const Size(360, 690));
+
             return MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 textScaler:MediaQuery.of(context).textScaler.clamp(minScaleFactor: 0.8, maxScaleFactor: 1.0)
@@ -193,6 +198,7 @@ class _MyAppState extends State<MyApp> {
               child: ScreenWrapper(child: child!,
                 systemLanguage: Localizations.localeOf(context),
               ),
+
             );
           },
         );

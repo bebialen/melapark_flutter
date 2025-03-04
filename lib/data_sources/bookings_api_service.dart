@@ -115,10 +115,20 @@ abstract class BookingsService {
 
   @POST('/api/usr_saveprofile')
   Future<dynamic> editProfileDetails(
-
     @Body() Map<String, dynamic> body,
-      @Header("Authorization") String? token,
+    @Header("Authorization") String? token,
   );
+
+  // @POST('/api/usr_saveprofile')
+  // Future<HttpResponse<EditProfileDetailsResponseModel>> editProfileDetails(
+  //     {@Field("fullname") String? fullname,
+  //       @Field("imgurl") String? imgurl ,
+  //       @Field("email") String? email,
+  //       @Field("address") String? address,
+  //       @Header("Authorization") String? token,
+  //
+  //     }
+  //     );
 
   //update phone number
 
@@ -251,10 +261,11 @@ abstract class BookingsService {
 
   @GET('/api/usr_getbookingdetails')
   Future<HttpResponse<MyBookingDetailApiResponse>> getMyBookingDetail(
-      {@Header("Authorization") String? token, @Query("bookingid") String? bookingid});
+      {@Header("Authorization") String? token,
+      @Query("bookingid") String? bookingid});
 
   @GET('/api/usr_getextendbookdetails')
   Future<HttpResponse<ExtendBookDetailsApiResponse>> extendBookings(
-      {@Header("Authorization") String? token, @Query("bookingid") String? bookingid});
-
+      {@Header("Authorization") String? token,
+      @Query("bookingid") String? bookingid});
 }
