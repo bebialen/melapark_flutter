@@ -167,157 +167,157 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthenticationUseCase>(AuthenticationUseCase(sl()));
   AuthenticationBloc authBloc = AuthenticationBloc(sl());
 
-///Encryption using Interceptor
-  sl.registerLazySingleton<CryptoHelper>(
-        () => CryptoHelper(
-      "Z6AX462T0XKHD7TG", // Replace with actual base64 key
-      "5705948199410001",  // Replace with actual base64 IV
-    ),
-  );
+// ///Encryption using Interceptor
+//   sl.registerLazySingleton<CryptoHelper>(
+//         () => CryptoHelper(
+//       "Z6AX462T0XKHD7TG", // Replace with actual base64 key
+//       "5705948199410001",  // Replace with actual base64 IV
+//     ),
+//   );
+//
+//   dio.interceptors.add(
+//     InterceptorsWrapper(
+//       onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
+//         final cryptoHelper = sl<CryptoHelper>(); // ✅ Get CryptoHelper from GetIt
+//
+//         try {
+//           if (options.queryParameters.isNotEmpty) {
+//             // Convert the entire queryParameters map to a JSON string
+//             String jsonString = jsonEncode(options.queryParameters);
+//             print("the jsonString is ${jsonString}");
+//
+//             // Encrypt the entire JSON string
+//             String encryptedData = cryptoHelper.encrypt(jsonString);
+//
+//             // Replace the query parameters with the single encrypted 'data' field
+//             options.queryParameters = {"data": encryptedData};
+//             // Map<String, String> encryptedParams = {};
+//             // print("encryptedParams without encryption${encryptedParams}");
+//             //
+//             // // Encrypt each query parameter individually
+//             // options.queryParameters.forEach((key, value) {
+//             //   encryptedParams[key] = cryptoHelper.encrypt(value.toString());
+//             // });
+//             // print("encryptedParams ${encryptedParams}");
+//
+//             // Wrap everything inside a "data" key
+//             // options.queryParameters = {"data": jsonEncode(encryptedParams)};
+//           }
+//           if (options.data is Map<String, dynamic>) {
+//             // Convert request payload to JSON string
+//             final jsonPayload = jsonEncode(options.data);
+//
+//             print("the json payload looks like this ${jsonPayload}");
+//
+//             // Encrypt JSON string
+//             final encryptedData = cryptoHelper.encrypt(jsonPayload);
+//
+//             // Replace original payload with encrypted "data" field
+//             options.data = {"data": encryptedData};
+//
+//             print("🔒 Encrypted Request: ${options.data}");
+//           }
+//         } catch (e) {
+//           print("Error encrypting request: $e");
+//         }
+//
+//         return handler.next(options); // Continue sending request
+//       },
+//
+//       onResponse: (Response response, ResponseInterceptorHandler handler) {
+//         final cryptoHelper = sl<CryptoHelper>(); // ✅ Get CryptoHelper from GetIt
+//
+//         try {
+//           if (response.data is Map && response.data.containsKey("data")) {
+//             // Extract encrypted data
+//             final encryptedData = response.data["data"] as String;
+//
+//             // Decrypt the data
+//             final decryptedData = cryptoHelper.decrypt(encryptedData);
+//             print("🔓 Decrypted Response: $decryptedData");
+//
+//             // Convert decrypted string to JSON
+//             final Map<String, dynamic> jsonResponse = jsonDecode(decryptedData);
+//
+//             // Replace the original response data with the decrypted JSON
+//             response.data = jsonResponse;
+//
+//             // Check for _logcode and trigger LogoutEvent if necessary
+//             if (jsonResponse['Response'] is List && jsonResponse['Response'].isNotEmpty) {
+//               var firstElement = jsonResponse['Response'][0];
+//               if (firstElement is List &&
+//                   firstElement.isNotEmpty &&
+//                   firstElement[0]['_logcode'] != null) {
+//                 int logcode = firstElement[0]['_logcode'];
+//                 if (logcode.toString().endsWith('1') && logcode != 1001) {
+//                   authBloc.add(LogoutEvent());
+//                 }
+//               }
+//             }
+//           }
+//         } catch (e) {
+//           print("Error decrypting response: $e");
+//         }
+//
+//         return handler.next(response); // Continue processing response
+//       },
+//
+//       onError: (DioException e, ErrorInterceptorHandler handler) {
+//         if (e.response?.statusCode == 401) {
+//           authBloc.add(LogoutEvent()); // Handle unauthorized response
+//         }
+//         return handler.next(e);
+//       },
+//     ),
+//   );
 
   dio.interceptors.add(
     InterceptorsWrapper(
-      onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
-        final cryptoHelper = sl<CryptoHelper>(); // ✅ Get CryptoHelper from GetIt
-
-        try {
-          if (options.queryParameters.isNotEmpty) {
-            // Convert the entire queryParameters map to a JSON string
-            String jsonString = jsonEncode(options.queryParameters);
-            print("the jsonString is ${jsonString}");
-
-            // Encrypt the entire JSON string
-            String encryptedData = cryptoHelper.encrypt(jsonString);
-
-            // Replace the query parameters with the single encrypted 'data' field
-            options.queryParameters = {"data": encryptedData};
-            // Map<String, String> encryptedParams = {};
-            // print("encryptedParams without encryption${encryptedParams}");
-            //
-            // // Encrypt each query parameter individually
-            // options.queryParameters.forEach((key, value) {
-            //   encryptedParams[key] = cryptoHelper.encrypt(value.toString());
-            // });
-            // print("encryptedParams ${encryptedParams}");
-
-            // Wrap everything inside a "data" key
-            // options.queryParameters = {"data": jsonEncode(encryptedParams)};
-          }
-          if (options.data is Map<String, dynamic>) {
-            // Convert request payload to JSON string
-            final jsonPayload = jsonEncode(options.data);
-
-            print("the json payload looks like this ${jsonPayload}");
-
-            // Encrypt JSON string
-            final encryptedData = cryptoHelper.encrypt(jsonPayload);
-
-            // Replace original payload with encrypted "data" field
-            options.data = {"data": encryptedData};
-
-            print("🔒 Encrypted Request: ${options.data}");
-          }
-        } catch (e) {
-          print("Error encrypting request: $e");
-        }
-
-        return handler.next(options); // Continue sending request
-      },
 
       onResponse: (Response response, ResponseInterceptorHandler handler) {
-        final cryptoHelper = sl<CryptoHelper>(); // ✅ Get CryptoHelper from GetIt
-
-        try {
-          if (response.data is Map && response.data.containsKey("data")) {
-            // Extract encrypted data
-            final encryptedData = response.data["data"] as String;
-
-            // Decrypt the data
-            final decryptedData = cryptoHelper.decrypt(encryptedData);
-            print("🔓 Decrypted Response: $decryptedData");
-
-            // Convert decrypted string to JSON
-            final Map<String, dynamic> jsonResponse = jsonDecode(decryptedData);
-
-            // Replace the original response data with the decrypted JSON
-            response.data = jsonResponse;
-
-            // Check for _logcode and trigger LogoutEvent if necessary
-            if (jsonResponse['Response'] is List && jsonResponse['Response'].isNotEmpty) {
-              var firstElement = jsonResponse['Response'][0];
-              if (firstElement is List &&
-                  firstElement.isNotEmpty &&
-                  firstElement[0]['_logcode'] != null) {
-                int logcode = firstElement[0]['_logcode'];
-                if (logcode.toString().endsWith('1') && logcode != 1001) {
-                  authBloc.add(LogoutEvent());
-                }
+        if (response.data is String) {
+          var responseBody = jsonDecode(response.data);
+          if (responseBody['Response'] is List &&
+              responseBody['Response'].isNotEmpty) {
+            var firstElement = responseBody['Response'][0];
+            if (firstElement is List &&
+                firstElement.isNotEmpty &&
+                firstElement[0]['_logcode'] != null) {
+              int logcode = firstElement[0]['_logcode'];
+              if (logcode.toString().endsWith('1') && logcode != 1001) {
+                authBloc.add(LogoutEvent());
               }
             }
           }
-        } catch (e) {
-          print("Error decrypting response: $e");
+        } else if (response.data is Map) {
+          var responseBody = response.data;
+          if (responseBody['Response'] is List &&
+              responseBody['Response'].isNotEmpty) {
+            var firstElement = responseBody['Response'][0];
+            if (firstElement is List &&
+                firstElement.isNotEmpty &&
+                firstElement[0]['_logcode'] != null) {
+              int logcode = firstElement[0]['_logcode'];
+              if (logcode.toString().endsWith('1') && logcode != 1001) {
+                authBloc.add(LogoutEvent());
+
+              }
+            }
+          }
         }
-
-        return handler.next(response); // Continue processing response
+        return handler.next(response); // continue
       },
-
       onError: (DioException e, ErrorInterceptorHandler handler) {
         if (e.response?.statusCode == 401) {
-          authBloc.add(LogoutEvent()); // Handle unauthorized response
+          // Handle unauthorized response here
+          authBloc.add(LogoutEvent());
+
+          // print("this is a event");
         }
-        return handler.next(e);
+        return handler.next(e); // continue
       },
     ),
   );
-
-  // dio.interceptors.add(
-  //   InterceptorsWrapper(
-  //
-  //     onResponse: (Response response, ResponseInterceptorHandler handler) {
-  //       if (response.data is String) {
-  //         var responseBody = jsonDecode(response.data);
-  //         if (responseBody['Response'] is List &&
-  //             responseBody['Response'].isNotEmpty) {
-  //           var firstElement = responseBody['Response'][0];
-  //           if (firstElement is List &&
-  //               firstElement.isNotEmpty &&
-  //               firstElement[0]['_logcode'] != null) {
-  //             int logcode = firstElement[0]['_logcode'];
-  //             if (logcode.toString().endsWith('1') && logcode != 1001) {
-  //               authBloc.add(LogoutEvent());
-  //             }
-  //           }
-  //         }
-  //       } else if (response.data is Map) {
-  //         var responseBody = response.data;
-  //         if (responseBody['Response'] is List &&
-  //             responseBody['Response'].isNotEmpty) {
-  //           var firstElement = responseBody['Response'][0];
-  //           if (firstElement is List &&
-  //               firstElement.isNotEmpty &&
-  //               firstElement[0]['_logcode'] != null) {
-  //             int logcode = firstElement[0]['_logcode'];
-  //             if (logcode.toString().endsWith('1') && logcode != 1001) {
-  //               authBloc.add(LogoutEvent());
-  //
-  //             }
-  //           }
-  //         }
-  //       }
-  //       return handler.next(response); // continue
-  //     },
-  //     onError: (DioException e, ErrorInterceptorHandler handler) {
-  //       if (e.response?.statusCode == 401) {
-  //         // Handle unauthorized response here
-  //         authBloc.add(LogoutEvent());
-  //
-  //         // print("this is a event");
-  //       }
-  //       return handler.next(e); // continue
-  //     },
-  //   ),
-  // );
 
   sl.registerSingleton<Dio>(dio);
 

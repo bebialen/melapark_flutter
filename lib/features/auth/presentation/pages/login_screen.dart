@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +18,7 @@ import 'package:parkochi/features/auth/presentation/bloc/google_register_state.d
 import 'package:parkochi/widgets/custom_button.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -92,13 +95,70 @@ class _LoginScreenState extends State<LoginScreen> {
         String? personName = googleUser.displayName;
         String personEmail = googleUser.email;
         String? personId = googleUser.id;
-        String? personPhoto = googleUser.photoUrl;
+        // String? personPhoto = googleUser.photoUrl;
         if (context.mounted) {
           context.read<GoogleRegistrationBloc>().add(GoogleUserRegisterEvent(
-              personId, personName ?? "", personEmail, personPhoto ?? ""));
+              personId,
+              personName ?? "",
+              personEmail,
+              ""
+              // personPhoto ?? ""
+          ));
         }
       }
     } catch (e) {
+    }
+  }
+
+  void onPressApple(BuildContext context) async {
+    try {
+      // Request Apple ID credentials (email, full name, etc.)
+      final AuthorizationCredentialAppleID credential =
+      await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+
+
+        ],
+      );
+
+      // Check if the user is successfully authenticated
+      // Extract user details from Apple credentials
+      String personName = credential.givenName ?? "User";
+      String personEmail = credential.email ?? "user@privaterelay.appleid.com";
+      // String? personId = credential.identityToken;
+      String? personId = credential.userIdentifier;
+      String personFullName = "${credential.givenName}";
+
+
+
+
+
+
+      // Send the user data to your Bloc (or any other state management solution you use)
+      // if (context.mounted) {
+      //   context.read<AppleRegistrationBloc>().add(
+      //     AppleUserRegisterEvent(
+      //       personId,
+      //       personFullName ?? "",
+      //       personEmail,
+      //       "",
+      //     ),
+      //   );
+      // }
+      if (context.mounted) {
+        context.read<GoogleRegistrationBloc>().add(GoogleUserRegisterEvent(
+            personId!,
+            personName,
+            personEmail,
+            ""
+          // personPhoto ?? ""
+        ));
+      }
+        } catch (e) {
+      // Handle errors (e.g., user canceled sign-in)
+      // print("Error during Apple Sign In: $e");
     }
   }
 
@@ -375,6 +435,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 16.0),
                     Text(AppLocalizations.of(context)!.or),
                     const SizedBox(height: 16.0),
+                    if(Platform.isAndroid)
                     CustomButton(
                       shape: ButtonShape.rounded,
                       color: booking_white,
@@ -384,6 +445,28 @@ class _LoginScreenState extends State<LoginScreen> {
                       height: 44,
                       textColor: booking_grey,
                     ),
+
+                    if(Platform.isIOS)
+
+                      SignInWithAppleButton(
+                        
+
+                        onPressed: () async {
+                          onPressApple(context);
+                        }
+                        //   final credential = await SignInWithApple.getAppleIDCredential(
+                        //     scopes: [
+                        //       AppleIDAuthorizationScopes.email,
+                        //       AppleIDAuthorizationScopes.fullName,
+                        //     ],
+                        //   );
+                        //
+                        //   print(credential);
+                        //
+                        //   // Now send the credential (especially `credential.authorizationCode`) to your server to create a session
+                        //   // after they have been validated with Apple (see `Integration` section for more information on how to do this)
+                        // },
+                      ),
                     const SizedBox(height: 16.0),
                     GestureDetector(
                       onTap: () {
@@ -407,6 +490,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
+
                     // const SizedBox(height: 20.0),
                   ],
                 ),

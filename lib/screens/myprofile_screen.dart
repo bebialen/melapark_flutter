@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -36,8 +38,22 @@ class _ProfilePageState extends State<ProfilePage> {
     });
   }
   Future<void> _launchUrl() async {
-    if (!await launchUrl(_url)) {
-      throw Exception('Could not launch $_url');
+    String? url;
+
+    // Check platform and set the appropriate URL
+    if (Platform.isAndroid) {
+      // Android link
+      url = 'https://play.google.com/store/apps/details?id=com.csml.elpark_public';
+    } else if (Platform.isIOS) {
+      // iOS link
+      url = 'https://apps.apple.com/us/app/my-app-name/id1234567890';
+    } else {
+      throw Exception('Unsupported platform');
+    }
+
+    // Launch the URL
+    if (!await launch(url)) {
+      throw Exception('Could not launch $url');
     }
   }
   Future<void> _launchPhoneDialer(

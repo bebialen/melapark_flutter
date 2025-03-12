@@ -553,7 +553,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                       return Card(
                         color: Theme.of(context).cardTheme.color,
                         margin: const EdgeInsets.symmetric(
-                            vertical: 10, horizontal: 10),
+                            vertical: 15, horizontal: 10),
                         elevation: 10,
 
                         // shadowColor: Theme.of(context).cardTheme.shadowColor,
@@ -569,159 +569,162 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                 color: _selectedIndex == index
                                     ? Colors.green
                                     : (Theme.of(context).cardTheme.color ??
-                                        Colors.transparent),
+                                    Colors.transparent),
                               ),
                             ),
                           ),
                           child: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                _selectedIndex = index;
-                                _selectedIndex = index;
-                              });
-                              controller.onReady.then((_) {
-                                controller.animateToPage(index);
+                              onTap: () {
+                                setState(() {
+                                  _selectedIndex = index;
+                                  _selectedIndex = index;
+                                });
+                                controller.onReady.then((_) {
+                                  controller.animateToPage(index);
 
-                                // Replace 3 with the desired index
-                              }).catchError((error) {});
-                            },
-                            child: ListTile(
-                              tileColor: Theme.of(context).cardTheme.color,
-                              contentPadding: EdgeInsets.symmetric(
-                                  vertical: 0,
-                                  horizontal: 40), // Adjust vertical padding
-                              minVerticalPadding: 25,
-
-                              title: Container(
-                                padding: EdgeInsets.only(top: 0),
+                                  // Replace 3 with the desired index
+                                }).catchError((error) {});
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 14, vertical: 5),
                                 child: Row(
                                   children: [
-                                    Container(
-                                      // decoration:BoxDecoration(color:Colors.green),
-                                      width: 25,
-                                      height: 30,
-                                      padding: EdgeInsets.fromLTRB(0, 0, 5, 0),
-                                      child: IconButton(
-                                        onPressed: () {
-                                          double lat =
-                                              parkingSpace.latitude ?? 0.0;
-                                          double lng =
-                                              parkingSpace.longitude ?? 0.0;
-                                          MapsLauncher.launchCoordinates(
-                                            lat,
-                                            lng,
-                                            AppLocalizations.of(context)!
-                                                .destination,
-                                          );
-                                        },
-                                        constraints: BoxConstraints(),
-                                        padding: EdgeInsets.zero,
-                                        icon: Icon(
-                                          Icons.location_on,
-                                          color: Theme.of(context).primaryColor,
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
+                                    // Location Button
+
+                                    // Parking Space Name
                                     Expanded(
-                                      child: Text(
-                                        parkingSpace.parkingSpaceName ?? "",
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        textAlign: TextAlign.start,
-                                        style: TextStyle(
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                            fontWeight: FontWeight.bold,
-                                            fontFamily: "Segoe UI",
-                                            fontSize: 12,
-                                            height: 4),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            children: [
+                                              Container(
+                                                width: 25,
+                                                height: 30,
+                                                padding:
+                                                EdgeInsets.only(right: 5),
+                                                child: IconButton(
+                                                  onPressed: () {
+                                                    double lat =
+                                                        parkingSpace.latitude ??
+                                                            0.0;
+                                                    double lng = parkingSpace
+                                                        .longitude ??
+                                                        0.0;
+                                                    MapsLauncher
+                                                        .launchCoordinates(
+                                                      lat,
+                                                      lng,
+                                                      AppLocalizations.of(
+                                                          context)!
+                                                          .destination,
+                                                    );
+                                                  },
+                                                  constraints: BoxConstraints(),
+                                                  padding: EdgeInsets.zero,
+                                                  icon: Icon(
+                                                    Icons.location_on,
+                                                    color: Theme.of(context)
+                                                        .primaryColor,
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width: 10),
+                                              Text(
+                                                parkingSpace.parkingSpaceName ??
+                                                    "",
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                textAlign: TextAlign.start,
+                                                style: TextStyle(
+                                                  color: Theme.of(context)
+                                                      .primaryColor,
+                                                  fontWeight: FontWeight.bold,
+                                                  fontFamily: "Segoe UI",
+                                                  fontSize: 12,
+                                                  height: 4,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 5),
+
+                                          // Vehicle Icons
+                                          Row(
+                                            children: [
+                                              if (parkingSpace.vehicleType
+                                                  .contains('"Bike"')) ...[
+                                                Image.asset(
+                                                  'assets/images/icon_bike_new.png',
+                                                  height: 15,
+                                                  width: 20,
+                                                  color: Theme.of(context)
+                                                      .primaryColorDark,
+                                                ),
+                                                const SizedBox(width: 5),
+                                              ],
+                                              if (parkingSpace.vehicleType
+                                                  .contains('"Auto"')) ...[
+                                                Image.asset(
+                                                  'assets/images/rickshaw_icon.png',
+                                                  height: 20,
+                                                  width: 20,
+                                                  color: Theme.of(context)
+                                                      .primaryColorDark,
+                                                ),
+                                                const SizedBox(width: 5),
+                                              ],
+                                              if (parkingSpace.vehicleType
+                                                  .contains('"Car"')) ...[
+                                                Image.asset(
+                                                  'assets/images/car.png',
+                                                  height: 25,
+                                                  width: 25,
+                                                  color: Theme.of(context)
+                                                      .primaryColorDark,
+                                                ),
+                                                const SizedBox(width: 5),
+                                              ],
+                                            ],
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ],
-                                ),
-                              ),
-                              subtitle: SizedBox(
-                                width: 0,
-                                child: Row(
-                                  children: [
-                                    const SizedBox(width: 5),
-                                    if (parkingSpace.vehicleType
-                                        .contains('"Bike"')) ...[
-                                      Image.asset(
-                                        'assets/images/icon_bike_new.png',
-                                        height: 15,
-                                        width: 20,
-                                        color:
-                                            Theme.of(context).primaryColorDark,
-                                      ),
-                                      const SizedBox(width: 5),
-                                    ],
-                                    if (parkingSpace.vehicleType
-                                        .contains('"Auto"')) ...[
-                                      Image.asset(
-                                        'assets/images/rickshaw_icon.png',
-                                        height: 20,
-                                        width: 20,
-                                        color:
-                                            Theme.of(context).primaryColorDark,
-                                      ),
-                                      const SizedBox(width: 5),
-                                    ],
-                                    if (parkingSpace.vehicleType
-                                        .contains('"Car"')) ...[
-                                      Image.asset(
-                                        'assets/images/car.png',
-                                        height: 25,
-                                        width: 25,
-                                        color:
-                                            Theme.of(context).primaryColorDark,
-                                      ),
-                                      const SizedBox(width: 5),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                              visualDensity: VisualDensity(vertical:4), // Increases spacing
 
-                              trailing: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  SizedBox(
-                                    height:70,
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      mainAxisSize: MainAxisSize
-                                          .min, // Prevents unnecessary height expansion
-
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                    // Availability Section
+                                    Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.center,
                                       children: [
                                         Text(
-                                          AppLocalizations.of(context)!.available,
+                                          AppLocalizations.of(context)!
+                                              .available,
                                           style: TextStyle(
-                                            color: Theme.of(context).primaryColor,
+                                            color:
+                                            Theme.of(context).primaryColor,
                                             fontWeight: FontWeight.w500,
                                             fontFamily: "Segoe UI",
                                             fontSize: 11,
                                           ),
                                         ),
-
                                         Padding(
                                           padding: const EdgeInsets.fromLTRB(
                                               0, 5, 0, 5),
                                           child: Material(
                                             elevation: 4, // Adds shadow
-                                            shape: CircleBorder(),
+                                            shape: CircleBorder(
+
+                                            ),
+
+
                                             child: CircleAvatar(
                                               backgroundColor: Colors.white,
                                               foregroundColor: Colors.white,
                                               radius: 15,
                                               child: Center(
-
                                                 child: Text(
                                                   parkingSpace.availability
                                                       .toString(),
@@ -731,8 +734,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                                     fontSize: 12,
                                                     fontStyle: FontStyle.normal,
                                                     color: parkingSpace
-                                                                .availability !=
-                                                            0
+                                                        .availability !=
+                                                        0
                                                         ? booking_green
                                                         : red,
                                                   ),
@@ -741,31 +744,20 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                             ),
                                           ),
                                         ),
-
-                                        // Text(parkingSpace.availability != 0 ? AppLocalizations.of(context)!.available : AppLocalizations.of(context)!.full,
-                                        //   style: TextStyle(
-                                        //     fontStyle: FontStyle.italic,
-                                        //     color: parkingSpace.availability != 0
-                                        //         ? booking_green
-                                        //         : red,
-                                        //   ),
-                                        // ),
-                                        // const SizedBox(height: 14),
                                         Text(
                                           widget.isLocation!
                                               ? parkingSpace.distanceInKm
                                               : "",
                                           style: TextStyle(
-                                              height: 0,
-                                              color: Theme.of(context).cardColor),
+                                            height: 0,
+                                            color: Theme.of(context).cardColor,
+                                          ),
                                         ),
                                       ],
                                     ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                                  ],
+                                ),
+                              )),
                         ),
                       );
                     },
@@ -948,25 +940,47 @@ class _CarousalWidgetState extends State<CarousalWidget> {
               Center(child: CupertinoActivityIndicator()),
           errorWidget: (context, url, error) => Icon(Icons.error),
         ),
-        ShaderMask(
-          shaderCallback: (rect) {
-            return LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Colors.transparent,
-                Colors.white.withOpacity(0.9),
-              ],
-              stops: [0.7, 0.5],
-            ).createShader(rect);
-          },
-          blendMode: BlendMode.modulate,
+
+        Align(
+          alignment: Alignment.bottomCenter,
           child: Container(
             width: double.infinity,
-            height: double.infinity,
-            color: Colors.black.withOpacity(0.3),
+            padding: EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.bottomCenter,
+                end: Alignment.topCenter,
+                colors: [
+                  Colors.black.withOpacity(1),
+                  Colors.transparent,
+                ],
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [],
+            ),
           ),
         ),
+        // ShaderMask(
+        //   shaderCallback: (rect) {
+        //     return LinearGradient(
+        //       begin: Alignment.bottomCenter,
+        //       end: Alignment.topCenter,
+        //       colors: [
+        //         Colors.green, // Dark black at bottom
+        //         Colors.white,
+        //       ],
+        //       stops: [0.1, 0.8],
+        //     ).createShader(rect);
+        //   },
+        //   blendMode: BlendMode.modulate,
+        //   child: Container(
+        //       width: double.infinity,
+        //       height: double.infinity,
+        //       color: Colors.black.withOpacity(0.8),
+        //       ),
+        // ),
       ],
     );
   }
