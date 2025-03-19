@@ -164,7 +164,7 @@ class _HomeState extends State<Home> with TickerProviderStateMixin {
           padding: EdgeInsets.zero, // Remove padding around the icon
           onPressed: () {
             setState(() {
-              _currentIndex = index;
+               _currentIndex = index;
             });
           },
           icon: Column(

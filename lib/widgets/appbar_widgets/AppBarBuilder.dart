@@ -67,8 +67,8 @@ class AppBarBuilder {
             child: Image.asset(
               "assets/images/csml_appbar_img.png",
               color: Colors.green.shade900,
-              height: MediaQuery.of(context).size.height > 400 ? 25.h : 30.h,
-              width: MediaQuery.of(context).size.width > 300 ? 35.w : 40.w, // Make width responsive
+              height: MediaQuery.of(context).size.height > 400 ? 35.h : 35.h,
+              width: MediaQuery.of(context).size.width > 300 ? 40.w : 40.w, // Make width responsive
               fit: BoxFit.contain,
             ),
           ),

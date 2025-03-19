@@ -66,63 +66,60 @@ class ParkingspaceWidget extends StatelessWidget {
                               //
                               //   ],
                               // ),
-                            Visibility(
-                              visible: parkingspace!.displaytag == "Public",
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ConstrainedBox(
-                                    constraints: BoxConstraints(maxWidth: 200.w), // Adaptive width
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(maxWidth: 200.w), // Adaptive width
 
-                                    child: Text(
-                                      parkingspace!.orgname.length > 25
-                                          ? parkingspace!.orgname.substring(0, 25) +
-                                              '...'
-                                          : parkingspace!.orgname,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: parkingspace!.orgname.length > 20
-                                            ? 12.sp
-                                            : 14.sp,
-                                        fontWeight: FontWeight.w600,
-                                        color: Theme.of(context).primaryColor,
-                                      ),
-                                    ),
-                                  ),
-                                  Text(
-                                    parkingspace!.location,
+                                  child: Text(
+                                    parkingspace!.orgname.length > 25
+                                        ? parkingspace!.orgname.substring(0, 25) +
+                                            '...'
+                                        : parkingspace!.orgname,
+                                    maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w500,
-                                      color: Theme.of(context).secondaryHeaderColor,
+                                      fontSize: parkingspace!.orgname.length > 20
+                                          ? 12.sp
+                                          : 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: Theme.of(context).primaryColor,
                                     ),
                                   ),
+                                ),
+                                Text(
+                                  parkingspace!.location,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 12.sp,
+                                    fontWeight: FontWeight.w500,
+                                    color: Theme.of(context).secondaryHeaderColor,
+                                  ),
+                                ),
 
-                                  Image(
-                                    height: 30.h,
-                                    width: 30.w,
-                                    color: booking_greenlight,
-                                    image: AssetImage(
-                                      parkingspace!.vehicletype == 'car'
-                                          ? 'assets/images/vehicle.png'
-                                          : parkingspace!.vehicletype == 'bike'
-                                              ? 'assets/images/icon_bike_new.png'
-                                              : 'assets/images/vehicle.png',
-                                      // Default image if no match
-                                    ),
+                                Image(
+                                  height: 30.h,
+                                  width: 30.w,
+                                  color: booking_greenlight,
+                                  image: AssetImage(
+                                    parkingspace!.vehicletype == 'car'
+                                        ? 'assets/images/vehicle.png'
+                                        : parkingspace!.vehicletype == 'bike'
+                                            ? 'assets/images/icon_bike_new.png'
+                                            : 'assets/images/vehicle.png',
+                                    // Default image if no match
                                   ),
-                                  // Image.asset(
-                                  //   parkingspace!.vehicletype == 'car'
-                                  //       ? 'assets/images/vehicle.png'
-                                  //       : 'assets/images/icon_bike_new.png',
-                                  //   height: 30.h,
-                                  //   width: 30.w,
-                                  //   color: Colors.green,
-                                  // ),
-                                ],
-                              ),
+                                ),
+                                // Image.asset(
+                                //   parkingspace!.vehicletype == 'car'
+                                //       ? 'assets/images/vehicle.png'
+                                //       : 'assets/images/icon_bike_new.png',
+                                //   height: 30.h,
+                                //   width: 30.w,
+                                //   color: Colors.green,
+                                // ),
+                              ],
                             ),
                           ],
                           Column(
