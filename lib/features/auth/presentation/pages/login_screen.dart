@@ -267,26 +267,39 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
+                flex: 1,
                 child: SingleChildScrollView(
-                  // physics: _isFocused ? NeverScrollableScrollPhysics():null,
+                  physics: _isFocused ? NeverScrollableScrollPhysics():null,
 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 50),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Image.asset(AssetsConstants.logo,
-                              height: 250, color: booking_white),
-                          // Image.asset(AssetsConstants.logo,height: 80, color: booking_white),
-                        ],
+                      const SizedBox(height: 80),
+                      Center(
+                        child: SizedBox(
+                          child: Image.asset(
+                            'assets/images/csml_appbar_img.png',
+                            width: 60,
+                            height: 60,
+                          ),
+                        ),
                       ),
                       Padding(
-                      //  padding: const EdgeInsets.only(left: 15),
-                        padding: EdgeInsets.fromLTRB(20, 30, 0, 0),
+                        padding: const EdgeInsets.all(9.0),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Image.asset(AssetsConstants.logo,
+                                height: 300, color: booking_white),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(20, 0, 0, 0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
                               AppLocalizations.of(context)!.contin,

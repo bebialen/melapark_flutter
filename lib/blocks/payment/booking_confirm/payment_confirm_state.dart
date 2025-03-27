@@ -25,3 +25,6 @@ class BookingConfirmDone extends BookingConfirmState {
 class BookingConfirmError extends BookingConfirmState {
   const BookingConfirmError(DioException error) : super(error: error);
 }
+
+class ShowReviewDialogState extends BookingConfirmState {}
+

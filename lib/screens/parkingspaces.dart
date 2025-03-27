@@ -14,6 +14,8 @@ import 'package:parkochi/widgets/screen_builder.dart';
 import '../blocks/location/location_services_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../widgets/background_img_widget.dart';
+
 class Parkingspaces extends StatelessWidget {
   final bool showMap;
   const Parkingspaces({Key? key, required this.showMap}) : super(key: key);
@@ -21,18 +23,23 @@ class Parkingspaces extends StatelessWidget {
   Widget build(BuildContext context) {
     Locale systemLanguage = Localizations.localeOf(context);
 
-
     return Scaffold(
-      body: Column(children: [
-        Expanded(
-            flex: 1,
-            child: ScreenBuilderWidget(
-              pageTitle: _buildLocationTitle(context),
-              showMap: true,
-              child:  BlockDataBuilder(showMap: showMap),
-
-            ))
-      ]),
+      body: Stack(
+        children: [
+          Column(children: [
+            Expanded(
+                flex: 1,
+                child: ScreenBuilderWidget(
+                  pageTitle: _buildLocationTitle(context),
+                  showMap: true,
+                  child: BlockDataBuilder(showMap: showMap),
+                ))
+          ]),
+          Visibility(
+              visible: showMap ? false : true,
+              child: const BackgroundImageWidget()), // Now using the new widget
+        ],
+      ),
     );
   }
 
@@ -41,15 +48,13 @@ class Parkingspaces extends StatelessWidget {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          content:  Text(AppLocalizations.of(context)!.
-          conCheck),
+          content: Text(AppLocalizations.of(context)!.conCheck),
           actions: <Widget>[
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child:  Text(AppLocalizations.of(context)!.
-              ok),
+              child: Text(AppLocalizations.of(context)!.ok),
             ),
           ],
         ),
@@ -67,8 +72,9 @@ class Parkingspaces extends StatelessWidget {
                     state.latitude.toString(), state.longitude.toString()));
               }
               if (state is LocationServiceDisabled) {
-                context.read<RemoteParkingspacesBloc>().add(GetParkingspaces(
-                    "", ""));
+                context
+                    .read<RemoteParkingspacesBloc>()
+                    .add(GetParkingspaces("", ""));
               }
             },
           ),

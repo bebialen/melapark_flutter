@@ -39,9 +39,9 @@ class BookingDetails {
     return BookingDetails(
       paymentId: json['paymentid'],
       bookingId: json['bookingid'],
-      fullname: json['fullname'],
+      fullname: json['fullname']??"",
       contact: json['contact'],
-      parkingNumber: json['parkingnumber'],
+      parkingNumber: json['parkingnumber']??"",
       parkingLotName: json['parking_lot_name'],
       orgName: json['org_name'],
       locationName: json['locationname'],

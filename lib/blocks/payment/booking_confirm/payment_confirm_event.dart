@@ -2,6 +2,9 @@ abstract class BookingConfirmEvent {
   const BookingConfirmEvent();
 }
 
+class ShowReviewDialogEvent extends BookingConfirmEvent {}
+
+
 class PostBookingConfirm extends BookingConfirmEvent {
   final String bookingid;
   final int paymentid;

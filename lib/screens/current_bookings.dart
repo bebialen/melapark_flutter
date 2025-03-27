@@ -11,6 +11,7 @@ import 'package:parkochi/widgets/screen_builder.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../core/constants/text_constants.dart';
+import '../widgets/background_img_widget.dart';
 
 class DailyBookings extends StatelessWidget {
   const DailyBookings({Key? key}) : super(key: key);
@@ -20,24 +21,30 @@ class DailyBookings extends StatelessWidget {
     return BlocProvider<RemoteBookingsBloc>(
       create: (context) => sl()..add(const GetBookings()),
       child:  Scaffold(
-        body: Column(
-            // decoration:
-            //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
-            children: [
-              Expanded(
-                  flex: 1,
-                  child: ScreenBuilderWidget(
-                    pageTitle: Row(
-                      children: [
-                        Text(
-                          AppLocalizations.of(context)!.currentBooking,
-                          style: TextStyle(color: booking_white,fontSize: 15),
+        body: Stack(
+          children: [
+            Column(
+                // decoration:
+                //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+                children: [
+                  Expanded(
+                      flex: 1,
+                      child: ScreenBuilderWidget(
+                        pageTitle: Row(
+                          children: [
+                            Text(
+                              AppLocalizations.of(context)!.currentBooking,
+                              style: TextStyle(color: booking_white,fontSize: 15),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: CurrentBookingList(),
-                  ))
-            ]),
+                        child: CurrentBookingList(),
+                      ))
+                ]),
+            const BackgroundImageWidget(),
+
+          ],
+        ),
       ),
     );
   }

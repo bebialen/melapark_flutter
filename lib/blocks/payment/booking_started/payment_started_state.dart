@@ -21,6 +21,8 @@ class BookingStartedDone extends BookingStartedState {
       : super(bookingStartedApiResponse: bookingsStarted);
 }
 
+// class ShowReviewDialogState extends BookingStartedState {}
+
 class BookingStartedError extends BookingStartedState {
   const BookingStartedError(DioException error) : super(error: error);
 }

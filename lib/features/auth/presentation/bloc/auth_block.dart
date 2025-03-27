@@ -1,13 +1,8 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:parkochi/core/resources/data_state.dart';
 import 'package:parkochi/features/auth/domain/usecases/auth_usecase.dart';
-import 'package:parkochi/injection_container.dart';
 import 'package:parkochi/models/post/LoginModel.dart';
 import 'package:parkochi/models/post/RegisterModel.dart';
 import 'package:parkochi/models/verify_otp_response.dart';
@@ -53,7 +48,7 @@ class AuthenticationBloc
         emit(const FirstTimeAppLogin());
       }
       Future.delayed(const Duration(milliseconds: 300), () {
-        FlutterNativeSplash.remove();
+        // FlutterNativeSplash.remove();
       });
     } catch (e) {
       // Error occurred

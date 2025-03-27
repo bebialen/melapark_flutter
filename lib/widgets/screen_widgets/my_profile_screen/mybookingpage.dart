@@ -14,6 +14,7 @@ import '../../../blocks/pastbooking/remote_pastbookings_state.dart';
 import '../../../core/constants/text_constants.dart';
 import '../../../injection_container.dart';
 import '../../Custom_list.dart';
+import '../../background_img_widget.dart';
 import '../pastbookinglist.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
@@ -82,43 +83,55 @@ class MyBookinglist extends StatelessWidget {
           ),
           body: TabBarView(
             children: [
-              BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
-                builder: (_, state) {
-                  if (state is RemoteBookingsLoading) {
-                    return Center(child: CircularProgressIndicator());
-                  }
-                  if (state is RemoteBookingsError) {
-                    return Center(child: Icon(Icons.refresh));
-                  }
-                  if (state is RemoteBookingsDone) {
-                    String allowpopup='true';
-                    return BookingListWidget(allowPopup:allowpopup,
-                      bookingDetailsApiResponse: state.bookingDetailsApiResponse!,
-                    );
-                  }
-                  return SizedBox();
-                },
-              ),
-              BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
-                builder: (_, state) {
-                  if (state is RemotePastBookingsLoading) {
-                    return Center(child: CircularProgressIndicator());
-                  }
-                  if (state is RemotePastBookingsError) {
-                    return Center(child: Icon(Icons.refresh));
-                  }
-                  if (state is RemotePastBookingsDone) {
-                    if (state.pastbookingDetailsApiResponse!.bookings.isEmpty) {
+              Stack(
+                children: [
+                  BlocBuilder<RemoteBookingsBloc, RemoteBookingsState>(
+                    builder: (_, state) {
+                      if (state is RemoteBookingsLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      if (state is RemoteBookingsError) {
+                        return Center(child: Icon(Icons.refresh));
+                      }
+                      if (state is RemoteBookingsDone) {
+                        String allowpopup='true';
+                        return BookingListWidget(allowPopup:allowpopup,
+                          bookingDetailsApiResponse: state.bookingDetailsApiResponse!,
+                        );
+                      }
                       return SizedBox();
-                    } else {
-                      String allowpopup='true';
-                      return PastBookingListWidget(allowPopup: allowpopup,
-                        pastbookingDetailsApiResponse: state.pastbookingDetailsApiResponse!,
-                      );
-                    }
-                  }
-                  return SizedBox();
-                },
+                    },
+                  ),
+                  const BackgroundImageWidget(),
+
+                ],
+              ),
+              Stack(
+                children: [
+                  BlocBuilder<RemotePastBookingsBloc, RemotePastBookingsState>(
+                    builder: (_, state) {
+                      if (state is RemotePastBookingsLoading) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      if (state is RemotePastBookingsError) {
+                        return Center(child: Icon(Icons.refresh));
+                      }
+                      if (state is RemotePastBookingsDone) {
+                        if (state.pastbookingDetailsApiResponse!.bookings.isEmpty) {
+                          return SizedBox();
+                        } else {
+                          String allowpopup='true';
+                          return PastBookingListWidget(allowPopup: allowpopup,
+                            pastbookingDetailsApiResponse: state.pastbookingDetailsApiResponse!,
+                          );
+                        }
+                      }
+                      return SizedBox();
+                    },
+                  ),
+                  const BackgroundImageWidget(),
+
+                ],
               ),
             ],
           ),

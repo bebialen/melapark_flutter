@@ -12,6 +12,7 @@ import '../core/constants/text_constants.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../injection_container.dart';
+import '../widgets/background_img_widget.dart';
 
 class NotificationPage extends StatelessWidget {
   const NotificationPage({Key? key}) : super(key: key);
@@ -19,24 +20,29 @@ class NotificationPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider<RemoteNotificationBloc>(
     create: (context) => sl()..add(const GetNotification()),
-      child: Column(
-        // decoration:
-        //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+      child: Stack(
         children: [
-          Expanded(
-              flex: 1,
-              child: ScreenBuilderWidget(
-                pageTitle:  Row(
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.notifications,
-                      style: TextStyle(color: booking_white,fontSize: 16,fontFamily: "Segoe UI "),
+          Column(
+            // decoration:
+            //     BoxDecoration(border: Border.all(color: Colors.red, width: 2)),
+            children: [
+              Expanded(
+                  flex: 1,
+                  child: ScreenBuilderWidget(
+                    pageTitle:  Row(
+                      children: [
+                        Text(
+                          AppLocalizations.of(context)!.notifications,
+                          style: TextStyle(color: booking_white,fontSize: 16,fontFamily: "Segoe UI "),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                child: _buildBody(),
-              ))
-        ]));
+                    child: _buildBody(),
+                  ))
+            ]),
+          const BackgroundImageWidget(),
+        ],
+      ));
   }
 
   _buildBody() {

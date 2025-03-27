@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:parkochi/core/constants/Ui_Colors.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../background_img_widget.dart';
+
 
 class AboutPage extends StatelessWidget {
   @override
@@ -36,81 +38,87 @@ class AboutPage extends StatelessWidget {
       color: Theme.of(context).appBarTheme.iconTheme?.color,  // Icon button color from the theme
 
     ),),
-        body: SingleChildScrollView(
-          child: Container(
+        body: Stack(
+          children: [
+            SingleChildScrollView(
+              child: Container(
 
-            padding: EdgeInsets.all(16.0),
-            margin: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  color: booking_grey.withOpacity(0.5),
-                  spreadRadius: 2,
-                  blurRadius: 5,
-                  offset: Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 4,
-                      child: Text(AppLocalizations.of(context)!.aboutParaA,
-                        style: TextStyle(
-                          fontSize: 14.0,
-                          color:Theme.of(context).primaryColor,
-                          fontFamily: 'Montserrat',
-                        ),
-                      ),
+                padding: EdgeInsets.all(16.0),
+                margin: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).scaffoldBackgroundColor,
+                  borderRadius: BorderRadius.circular(10),
+                  boxShadow: [
+                    BoxShadow(
+                      color: booking_grey.withOpacity(0.5),
+                      spreadRadius: 2,
+                      blurRadius: 5,
+                      offset: Offset(0, 3),
                     ),
-                    Expanded(
-                      flex: 2,
-                      child: Image.asset(
-                        'assets/images/about_car_park.png',
-                        fit: BoxFit.cover,
+                  ],
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 4,
+                          child: Text(AppLocalizations.of(context)!.aboutParaA,
+                            style: TextStyle(
+                              fontSize: 14.0,
+                              color:Theme.of(context).primaryColor,
+                              fontFamily: 'Montserrat',
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          flex: 2,
+                          child: Image.asset(
+                            'assets/images/about_car_park.png',
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    Container(
+                      color:Theme.of(context).scaffoldBackgroundColor ,
+                      margin: EdgeInsets.fromLTRB(0, 16, 0, 0),
+                      padding: EdgeInsets.zero,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Image.asset(
+                              'assets/images/about_car_vas.png',
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          SizedBox(width: 16.0),
+                          Expanded(
+                            flex: 3,
+                            child: Text(
+                              AppLocalizations.of(context)!.aboutParaB,
+                              style: TextStyle(
+                                fontSize: 14.0,
+                                color: Theme.of(context).primaryColor,
+                                fontFamily: 'Montserrat',
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-
-                Container(
-                  color:Theme.of(context).scaffoldBackgroundColor ,
-                  margin: EdgeInsets.fromLTRB(0, 16, 0, 0),
-                  padding: EdgeInsets.zero,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 2,
-                        child: Image.asset(
-                          'assets/images/about_car_vas.png',
-                          fit: BoxFit.cover,
-                        ),
-                      ),
-                      SizedBox(width: 16.0),
-                      Expanded(
-                        flex: 3,
-                        child: Text(
-                          AppLocalizations.of(context)!.aboutParaB,
-                          style: TextStyle(
-                            fontSize: 14.0,
-                            color: Theme.of(context).primaryColor,
-                            fontFamily: 'Montserrat',
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
-          ),
+            const BackgroundImageWidget(),
+
+          ],
         ),
       ),
     );

@@ -61,17 +61,17 @@ class AppBarBuilder {
           //     fit: BoxFit.contain, // Ensures the image fits well
           //   ),),
 
-          Positioned(
-            top: MediaQuery.of(context).size.height > 400?25.h:30.h,
-            left: 15.w, // Make left padding responsive
-            child: Image.asset(
-              "assets/images/csml_appbar_img.png",
-              color: Colors.green.shade900,
-              height: MediaQuery.of(context).size.height > 400 ? 35.h : 35.h,
-              width: MediaQuery.of(context).size.width > 300 ? 40.w : 40.w, // Make width responsive
-              fit: BoxFit.contain,
-            ),
-          ),
+          // Positioned(
+          //   top: MediaQuery.of(context).size.height > 400?25.h:30.h,
+          //   left: 15.w, // Make left padding responsive
+          //   child: Image.asset(
+          //     "assets/images/csml_appbar_img.png",
+          //     color: Colors.green.shade900,
+          //     height: MediaQuery.of(context).size.height > 400 ? 35.h : 35.h,
+          //     width: MediaQuery.of(context).size.width > 300 ? 40.w : 40.w, // Make width responsive
+          //     fit: BoxFit.contain,
+          //   ),
+          // ),
 
 
 

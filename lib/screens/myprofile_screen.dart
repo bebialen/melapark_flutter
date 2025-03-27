@@ -16,6 +16,7 @@ import 'package:parkochi/widgets/screen_widgets/my_profile_screen/profile_screen
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../blocks/getprofiledetails/remote_getprofiledetails_event.dart';
 import '../core/constants/router_constants.dart';
+import '../widgets/background_img_widget.dart';
 import '../widgets/shared_pref_helper.dart';
 final Uri _url = Uri.parse('https://play.google.com/store/apps/details?id=com.csml.elpark_public');
 
@@ -81,25 +82,31 @@ class _ProfilePageState extends State<ProfilePage> {
       key: _scaffoldKey,
       extendBody: true,
       // backgroundColor: Theme.of(context).unselectedWidgetColor,
-      body: Column(children: [
-        Expanded(
-            flex: 1,
-            child: ScreenBuilderWidget(
-                showDrawer: true,
-                openDrawer: openDrawer,
-                pageTitle: Row(
-                  children: [
-                    Text(
-                      AppLocalizations.of(context)!.myProfile,
-                      style: const TextStyle(
-                          color: booking_white,
-                          fontFamily: "Segoe UI",
-                          fontSize: 16),
+      body: Stack(
+        children: [
+
+          Column(children: [
+            Expanded(
+                flex: 1,
+                child: ScreenBuilderWidget(
+                    showDrawer: true,
+                    openDrawer: openDrawer,
+                    pageTitle: Row(
+                      children: [
+                        Text(
+                          AppLocalizations.of(context)!.myProfile,
+                          style: const TextStyle(
+                              color: booking_white,
+                              fontFamily: "Segoe UI",
+                              fontSize: 16),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-                child: _buildBody(context)))
-      ]),
+                    child: _buildBody(context)))
+          ]),
+          const BackgroundImageWidget(),
+        ],
+      ),
       drawer: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle(
           statusBarColor: Theme.of(context)

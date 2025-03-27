@@ -81,6 +81,10 @@ Future<void> main() async {
   ]);
   WidgetsBinding widgetsBinding = WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
+  await Future.delayed(Duration(seconds: 3)); // Splash screen duration
+
+  // Initialize Flutter Native Splash (this hides the splash screen)
+  // FlutterNativeSplash.remove();
   await dotenv.load(fileName: '.env');
   runApp(MultiBlocProvider(
     providers: [
@@ -186,6 +190,7 @@ class _MyAppState extends State<MyApp> {
           debugShowCheckedModeBanner: false,
           theme: appTheme.theme(),
           darkTheme: appTheme.darkTheme(),
+          // themeMode: ThemeMode.system,
           title: "Parkochi",
 
           builder: (context, child) {

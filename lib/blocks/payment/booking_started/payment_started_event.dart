@@ -10,3 +10,10 @@ class PostBookingStarted extends BookingStartedEvent {
   PostBookingStarted(this.parkingspaceid, this.vehid, this.bookingdate,
       this.bookingtime, this.duration, this.amount);
 }
+
+
+
+// Define the new event for showing the dialog
+// class ShowReviewDialogEvent extends BookingStartedEvent {}
+
+// Define a new state for the dialog visibility

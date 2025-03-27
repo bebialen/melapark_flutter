@@ -12,4 +12,5 @@ abstract class BookingsRepository {
   Future<DataState<PreBookDetailsApiResponse>> getPreBookDeatils(
       String parkingSpaceId);
   Future<DataState<PrebookTimingApiResponse>> getPrebookTiming();
+
 }

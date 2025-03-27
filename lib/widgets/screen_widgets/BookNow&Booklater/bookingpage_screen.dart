@@ -324,6 +324,23 @@ class _BookingPageState extends State<BookingPage>
                             // Handle error state for BookingConfirmBloc
                             // Add your error handling logic here
                           }
+
+                          if(state is ShowReviewDialogState){
+
+                            print("Event Fired! Starting 10-second delay...");
+                            // Track the start time
+                            // DateTime startTime = DateTime.now();
+                            // DateTime endTime = DateTime.now();
+                            // Duration elapsedTime = endTime.difference(startTime);
+                            // print("Elapsed time: ${elapsedTime.inSeconds} seconds");
+                            // // RatingWidget();
+                            // Future.delayed(Duration(seconds: 10), () {
+                            //   WidgetsBinding.instance.addPostFrameCallback((_) async {
+                            //   RatingDialog();
+                            //   });
+                            // });
+
+                          }
                         }
                       },
                     ),
@@ -1098,7 +1115,19 @@ class _BookingPageState extends State<BookingPage>
                     // Add space between text and button
                     TextButton(
                       onPressed: () {
-                        Navigator.of(context).pop(); // Close the dialog
+                        print("button pressed");
+                        Navigator.of(context).pop();
+                        // Future.delayed(Duration(seconds: 10), () {
+                        //   if (mounted) {
+                        //     showDialog(
+                        //       context: context,
+                        //       builder: (context) {
+                        //         return RatingDialog(); // Your custom dialog widget
+                        //       },
+                        //     );
+                        //   }
+                        // });// Close the dialog
+
                       },
                       child: Text(
                         AppLocalizations.of(context)!.ok,

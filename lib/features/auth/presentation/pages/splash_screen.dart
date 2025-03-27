@@ -14,7 +14,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-  final int splashDelay = 1000;
+  final int splashDelay = 25000;
 
   @override
   void initState() {
