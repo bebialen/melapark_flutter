@@ -245,9 +245,10 @@ class _LoginScreenState extends State<LoginScreen> {
             color: Theme.of(context).primaryColorDark,
             image: DecorationImage(
               colorFilter: ColorFilter.mode(
-                Colors.black12
-                    .withOpacity(0.5), // Adjust the color and opacity as needed
-                BlendMode.srcATop,
+                Colors.deepOrange,
+                // Colors.black12
+                //     .withOpacity(0.5), // Adjust the color and opacity as needed
+                BlendMode.dstIn,
               ),
               image: AssetImage(AssetsConstants.homeBgm),
 
@@ -265,45 +266,47 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            // mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
-                flex: 1,
+                // flex: 2,
                 child: SingleChildScrollView(
                   physics: _isFocused ? NeverScrollableScrollPhysics():null,
 
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SizedBox(height: 80),
+                      const SizedBox(height: 60),
                       Center(
-                        child: SizedBox(
-                          child: Image.asset(
-                            'assets/images/csml_appbar_img.png',
-                            width: 60,
-                            height: 60,
-                          ),
+                        child: Image.asset(
+                          'assets/images/csml_appbar_img.png',
+                          width: 60,
+                          height: 60,
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.all(9.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Image.asset(AssetsConstants.logo,
-                                height: 300, color: booking_white),
-                          ],
-                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        // crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Image.asset(AssetsConstants.logo2,
+                              height: 100,width: 200, color: booking_white),
+                        ],
                       ),
                       Padding(
-                        padding: EdgeInsets.fromLTRB(20, 0, 0, 0),
+                        padding: EdgeInsets.fromLTRB(
+                            20,
+                            MediaQuery.of(context).size.height * 0.1,  // 10% of screen height
+                            0,
+                            0
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Text(
                               AppLocalizations.of(context)!.contin,
-                              style: const TextStyle(fontFamily: 'Montserrat',
+                              style: const TextStyle(
+                                fontFamily: 'Montserrat',
                                 color: booking_white,
                                 fontSize: 20.0,
                                 fontWeight: FontWeight.w300,
@@ -311,27 +314,29 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                             Text(
                               AppLocalizations.of(context)!.login,
-                              style: TextStyle(fontFamily: 'Montserrat',
+                              style: TextStyle(
+                                fontFamily: 'Montserrat',
                                 color: booking_white,
                                 fontSize: currentLocale.languageCode == 'ta'
                                     ? 28
                                     : currentLocale.languageCode == 'ml'
-                                        ? 28.0
-                                        : currentLocale.languageCode == 'hi'
-                                            ? 28.0
-                                            : 29.0,
+                                    ? 28.0
+                                    : currentLocale.languageCode == 'hi'
+                                    ? 28.0
+                                    : 29.0,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                           ],
                         ),
-                      ),
+                      )
+
                     ],
                   ),
                 ),
               ),
               Container(
-                padding: const EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(35.0),
                 color: Theme.of(context).scaffoldBackgroundColor,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,

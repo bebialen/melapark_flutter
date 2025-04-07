@@ -411,9 +411,7 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                               }
                               return Container(
                                 padding: EdgeInsets.fromLTRB(0, 5, 0, 0),
-
                                 // decoration: BoxDecoration(color: Colors.grey),
-
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.end,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -721,8 +719,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                                 shape: CircleBorder(
 
                                                 ),
-
-
                                                 child: CircleAvatar(
                                                   backgroundColor: Colors.white,
                                                   foregroundColor: Colors.white,
@@ -784,7 +780,6 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
   void _showPopup(BuildContext context, String title, String content) {
     showDialog(
       context: context,
-      barrierDismissible: true,
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(

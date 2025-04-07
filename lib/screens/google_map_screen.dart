@@ -257,8 +257,7 @@ class _MapScreenState extends State<MapScreen> {
     }
   }
 
-  Future<void> getPlacesFromAPI(
-      PlaceType type, String latitude, String longitude) async {
+  Future<void> getPlacesFromAPI(PlaceType type, String latitude, String longitude) async {
     String url =
         "https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=$latitude,$longitude&rankby=distance&type=${getPlaceTypeString(type)}&key=$mapApiKey";
     final response = await http.get(Uri.parse(url));
@@ -266,46 +265,82 @@ class _MapScreenState extends State<MapScreen> {
     if (response.statusCode == 200) {
       Map<String, dynamic> data = jsonDecode(response.body);
       List<dynamic> results = data['results'];
-      var icon = await getBitmapDescriptorFromIconData(
-          Icon(getIcon(type), size: 100).icon ?? getIcon(type), Colors.blue);
+      print("the results are $results");
 
-      Set<Marker> newMarkers = results.map((result) {
+      // Create the icon once
+      var icon = await getBitmapDescriptorFromIconData(
+          Icon(getIcon(type), size: 300).icon ?? getIcon(type), Colors.blue);
+
+      // Create a list of future markers
+      List<Future<Marker>> markerFutures = results.map((result) async {
         return Marker(
           markerId: MarkerId(result['place_id']),
-          position: LatLng(result['geometry']['location']['lat'],
-              result['geometry']['location']['lng']),
+          position: LatLng(result['geometry']['location']['lat'], result['geometry']['location']['lng']),
           infoWindow: InfoWindow(
             title: result['name'],
             snippet: result['vicinity'],
           ),
           icon: icon,
           onTap: () {
+            // Handle the marker tap to update carousel
             setState(() {
               _isCarouselVisible = true;
               _currentCarouselIndex = _places.indexWhere((place) => place.id == result['place_id']);
+              print("the current carousel index is $_currentCarouselIndex");
+
+              // Animate the carousel when a marker is tapped
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                controller.animateToPage(
+                  _places.indexWhere((place) => place.id == result['place_id']),
+                  duration: Duration(milliseconds: 100),
+                  curve: Curves.easeInOut,
+                );
+              });
             });
           },
         );
-      }).toSet();
+      }).toList();
 
+      // Wait for all markers to be created
+      Set<Marker> markers = Set.from(await Future.wait(markerFutures));
+
+      // Update the markers and places state once
       setState(() {
-        _markers = newMarkers;
+        _markers = markers;
         _places = results.map((result) => MapItem.fromPlace(result)).toList();
       });
+
+      // Handle camera animation and info window based on conditions
       if (mapController != null && _places.isNotEmpty) {
-        mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
-          _places[0].latitude,
-          _places[0].longitude,
-        )));
-        //mapController?.showMarkerInfoWindow(MarkerId(results[0]['place_id']));
+        LatLng cameraTarget;
+        String markerIdToShow = _places[0].id;
+
+        if (itemchange) {
+          cameraTarget = LatLng(itemlatitude, itemlongitude);
+          markerIdToShow = itemid;
+        } else if (search) {
+          cameraTarget = LatLng(_places[0].latitude, _places[0].longitude);
+          search = false;
+          _startRefreshTimer();
+        } else {
+          cameraTarget = LatLng(_places[0].latitude, _places[0].longitude);
+        }
+
+        // Animate the camera to the selected location
+        await mapController?.animateCamera(CameraUpdate.newLatLng(cameraTarget));
+        Future.delayed(Duration(milliseconds: 100), () {
+          mapController?.showMarkerInfoWindow(MarkerId(markerIdToShow));
+        });
       }
 
+      // Optionally add the current location marker
       _addCurrentLocationMarker();
     } else {
-      // If the server returns an error response, throw an exception
       throw Exception(AppLocalizations.of(context)!.placeFail);
     }
   }
+
+
 
   void _addCurrentLocationMarker() async {
     if (_currentLocation != null) {
@@ -324,6 +359,7 @@ class _MapScreenState extends State<MapScreen> {
   }
 
   Future<Set<Marker>> mapOrganizationsToMarkers(
+      //here
       List<ParkingsList> organizations) async {
     List<MapItem> items = organizations
         .where((org) => org.latitude != null && org.longitude != null)
@@ -582,6 +618,7 @@ class _MapScreenState extends State<MapScreen> {
                     },
 
                     polylines: Set<Polyline>.of(polylines.values),
+
                     initialCameraPosition: CameraPosition(
                       target: LatLng(
                         state.latitude!,

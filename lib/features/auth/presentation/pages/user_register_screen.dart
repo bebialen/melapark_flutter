@@ -67,6 +67,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
           actions: <Widget>[
             Row(mainAxisAlignment: MainAxisAlignment.end, children: [
               TextButton(
+
                 onPressed: () {
                   Navigator.of(context).pop(); // Close the dialog
                 },
@@ -180,13 +181,10 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
             SingleChildScrollView(
               child: Column(
                 children: [
-                  // const SizedBox(height: 60.0),
+                  const SizedBox(height: 60.0),
                   Stack(children: [
-                    Image.asset(
-                      AssetsConstants.logo,
-                      height: 200,
-                      color: booking_white,
-                    ),
+                    Image.asset(AssetsConstants.logo2,
+                        height: 100,width: 200, color: booking_white),
                     // Image.asset(
                     //   AssetsConstants.logo,
                     //   height: 75,
@@ -208,7 +206,7 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
                     //   color: booking_white,
                     // ),
                   ]),
-                  // const SizedBox(height: 50.0),
+
                   Center(
                     child: SizedBox(
                       height: MediaQuery.of(context).size.height * 0.6,
@@ -569,11 +567,14 @@ class _UserRegistrationScreenState extends State<UserRegistrationScreen> {
         top: 40.0,
         left: 10.0,
         child: IconButton(
+
           icon: Icon(
             Theme.of(context).platform == TargetPlatform.iOS
                 ? CupertinoIcons.back
                 : Icons.arrow_back,
             color: Colors.white,
+            size: 35.0, // Adjust the size here
+
           ),
           onPressed: () {
             Navigator.of(context).pop(); // Close the current screen or dialog

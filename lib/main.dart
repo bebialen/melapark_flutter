@@ -148,6 +148,7 @@ Future<void> main() async {
       //     create: (context) => sl()..add(const GetPrebookTiming())),
     ],
     child: const MyApp(),
+
   ));
 }
 
@@ -180,6 +181,7 @@ class _MyAppState extends State<MyApp> {
         }
         return true;
       },
+
       builder: (_, state) {
         final router = generateRouteConfig(state);
         return MaterialApp.router(

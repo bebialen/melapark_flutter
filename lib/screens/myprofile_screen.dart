@@ -1,10 +1,10 @@
 import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:parkochi/blocks/getprofiledetails/remote_getprofiledetails_bloc.dart';
@@ -30,6 +30,8 @@ class ProfilePage extends StatefulWidget {
 class _ProfilePageState extends State<ProfilePage> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isButtonDisabled = false;
+  final InAppReview inAppReview = InAppReview.instance;
+
 
   @override
   void initState() {
@@ -38,16 +40,35 @@ class _ProfilePageState extends State<ProfilePage> {
       context.read<RemoteGetProfileDetailsBloc>().add(const getProfileDetails());
     });
   }
+
+  Future<void> requestReview() async {
+    // Check if in-app review is available
+    final bool isAvailable = await inAppReview.isAvailable();
+    print("runnin");
+    if (isAvailable) {
+      print('is avail');
+      // Request a review prompt
+      inAppReview.requestReview();
+    } else {
+      print('In-app review is not available.');
+      inAppReview.openStoreListing(appStoreId: "6742733665", );
+
+    }
+  }
+
+
   Future<void> _launchUrl() async {
     String? url;
 
     // Check platform and set the appropriate URL
     if (Platform.isAndroid) {
       // Android link
-      url = 'https://play.google.com/store/apps/details?id=com.csml.elpark_public';
+      url = 'https://play.google.com/store/apps/details?id=com.csml.parkochi';
     } else if (Platform.isIOS) {
       // iOS link
-      url = 'https://apps.apple.com/us/app/my-app-name/id1234567890';
+      url = "https://itunes.apple.com/in/app/parkochi/id6742733665?mt=8";
+
+      // url = 'https://apps.apple.com/us/app/parkochi/id6742733665';
     } else {
       throw Exception('Unsupported platform');
     }
@@ -193,7 +214,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       //    fontWeight: FontWeight.bold,
                     ),
                   ),
-                  onTap: _launchUrl,
+                  onTap: requestReview,
 
                 ),
                 const Divider(), // Add a divider
@@ -285,7 +306,7 @@ class _ProfilePageState extends State<ProfilePage> {
             AppLocalizations.of(context)!.exitQn,
             style: const TextStyle(
               fontSize: 16,
-              fontFamily: 'Sergoe UI',
+              fontFamily: 'Segoe UI',
             ),
           ),
           actionsPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),

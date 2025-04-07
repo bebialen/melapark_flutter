@@ -134,18 +134,24 @@ class ParkingspaceWidget extends StatelessWidget {
                                 ),
                               ),
                               SizedBox(height: 10.h),
-                              CircleAvatar(
-                                backgroundColor: Colors.white,
-                                radius: 15.r,
-                                child: Center(
-                                  child: Text(
-                                    parkingspace!.availability.toString(),
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 12.sp,
-                                      color: parkingspace!.availability != 0
-                                          ? Colors.green
-                                          : Colors.red,
+                              Material(
+                                elevation: 4, // Adds shadow
+                                shape: CircleBorder(
+
+                                ),
+                                child: CircleAvatar(
+                                  backgroundColor: Colors.white,
+                                  radius: 15.r,
+                                  child: Center(
+                                    child: Text(
+                                      parkingspace!.availability.toString(),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 12.sp,
+                                        color: parkingspace!.availability != 0
+                                            ? Colors.green
+                                            : Colors.red,
+                                      ),
                                     ),
                                   ),
                                 ),
