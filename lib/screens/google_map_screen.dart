@@ -36,6 +36,11 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../widgets/search_location_widget.dart';
 
+
+
+//TODO : improve maps load times
+//cache
+
 enum PlaceType {
   CustomData,
   ATM,
@@ -629,28 +634,6 @@ class _MapScreenState extends State<MapScreen> {
                     markers: _markers,
                   ),
                 ),
-                // BlocBuilder<MapSwitchBloc, bool>(
-                //   builder: (context, isMapVisible) {
-                //     return Positioned(
-                //       top: 40,
-                //       right: 4,
-                //       child: Row(
-                //         children: [
-                //            Text(AppLocalizations.of(context)!.list),
-                //           SwitchExample(
-                //             defaultValue: isMapVisible,
-                //             onChanged: (value) {
-                //               context
-                //                   .read<MapSwitchBloc>()
-                //                   .add(SwitchEvent.Toggle);
-                //             },
-                //           )
-                //         ],8
-                //       ),
-                //     );
-                //   },
-                // ),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -693,11 +676,6 @@ class _MapScreenState extends State<MapScreen> {
                     )
                   ],
                 ),
-
-
-
-
-
                 if (_isCarouselVisible && _places.isNotEmpty)
                   Positioned(
                     bottom: 16,
