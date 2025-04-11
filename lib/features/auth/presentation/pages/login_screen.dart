@@ -20,6 +20,8 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
   @override
@@ -131,22 +133,6 @@ class _LoginScreenState extends State<LoginScreen> {
       String? personId = credential.userIdentifier;
       String personFullName = "${credential.givenName}";
 
-
-
-
-
-
-      // Send the user data to your Bloc (or any other state management solution you use)
-      // if (context.mounted) {
-      //   context.read<AppleRegistrationBloc>().add(
-      //     AppleUserRegisterEvent(
-      //       personId,
-      //       personFullName ?? "",
-      //       personEmail,
-      //       "",
-      //     ),
-      //   );
-      // }
       if (context.mounted) {
         context.read<GoogleRegistrationBloc>().add(GoogleUserRegisterEvent(
             personId!,
@@ -241,21 +227,25 @@ class _LoginScreenState extends State<LoginScreen> {
           )
         ],
         child: Container(
+          // height: MediaQuery.of(context).size.height * 15,
+
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColorDark,
+
             image: DecorationImage(
-              colorFilter: ColorFilter.mode(
-                Colors.deepOrange,
-                // Colors.black12
-                //     .withOpacity(0.5), // Adjust the color and opacity as needed
-                BlendMode.dstIn,
-              ),
+              // alignment: Alignment(0,),
+
+              // colorFilter: ColorFilter.mode(
+              //   Colors.deepOrange,
+              //   BlendMode.color,
+              // ),
               image: AssetImage(AssetsConstants.homeBgm),
 
-              // alignment: Alignment(0, -150),
+              alignment: FractionalOffset(0.1, 0.4),
               fit: BoxFit.fitWidth,
 
-            ), gradient: LinearGradient(
+            ),
+            gradient: LinearGradient(
             colors: [
               Theme.of(context).primaryColorDark.withOpacity(0.8), // Light green at the top
               Theme.of(context).primaryColorDark.withOpacity(0.9), // Dark green at the bottom
@@ -272,7 +262,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 // flex: 2,
                 child: SingleChildScrollView(
                   physics: _isFocused ? NeverScrollableScrollPhysics():null,
-
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -355,10 +344,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         textAlign: TextAlign.start,
                         textAlignVertical: TextAlignVertical.center,
                         decoration: InputDecoration(
-                          //labelText: 'Phone Number',
                           floatingLabelBehavior: FloatingLabelBehavior.always,
-                          label:
-                              Text(AppLocalizations.of(context)!.phonenumber),
+                          label:Text(AppLocalizations.of(context)!.phonenumber),
                           labelStyle: TextStyle(color: Colors.grey),
                           floatingLabelStyle: TextStyle(color: booking_green),
 
