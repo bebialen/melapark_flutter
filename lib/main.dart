@@ -75,6 +75,8 @@ Future<void> main() async {
   );
   await FirebaseAppCheck.instance.activate(
     androidProvider: kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
+    appleProvider: AppleProvider.appAttest,
+    webProvider: ReCaptchaV3Provider('recaptacha-v3-site-key')
   );
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

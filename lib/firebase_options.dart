@@ -55,6 +55,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '380257966827',
     projectId: 'parkochi-e0080',
     storageBucket: 'parkochi-e0080.firebasestorage.app',
+
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
