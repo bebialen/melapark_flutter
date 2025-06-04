@@ -17,10 +17,7 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      throw UnsupportedError(
-        'DefaultFirebaseOptions have not been configured for web - '
-        'you can reconfigure this by running the FlutterFire CLI again.',
-      );
+      return web;
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
@@ -28,15 +25,9 @@ class DefaultFirebaseOptions {
       case TargetPlatform.iOS:
         return ios;
       case TargetPlatform.macOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for macos - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return macos;
       case TargetPlatform.windows:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for windows - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return windows;
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -55,15 +46,48 @@ class DefaultFirebaseOptions {
     messagingSenderId: '380257966827',
     projectId: 'parkochi-e0080',
     storageBucket: 'parkochi-e0080.firebasestorage.app',
-
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyBWZDSyGZxuzZX5aHLuDAff99GuPD2jcpk',
+    appId: '1:380257966827:ios:9f254c90d0ed39a5757cae',
+    messagingSenderId: '380257966827',
+    projectId: 'parkochi-e0080',
+    storageBucket: 'parkochi-e0080.firebasestorage.app',
+    androidClientId: '380257966827-3dskjak7rs02apkk9ani5eivfted7qek.apps.googleusercontent.com',
+    iosClientId: '380257966827-42ab7losirg4p5b9sf8940a8sum61p2d.apps.googleusercontent.com',
+    iosBundleId: 'in.co.csml.parkochi',
+  );
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyCsO842Ir7I4hnp3_bPiqJ9lzW72A7aSV4',
+    appId: '1:380257966827:web:17c4cf4b00673121757cae',
+    messagingSenderId: '380257966827',
+    projectId: 'parkochi-e0080',
+    authDomain: 'parkochi-e0080.firebaseapp.com',
+    storageBucket: 'parkochi-e0080.firebasestorage.app',
+    measurementId: 'G-H873D1YQXF',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyBWZDSyGZxuzZX5aHLuDAff99GuPD2jcpk',
     appId: '1:380257966827:ios:7d8c5504894ce81d757cae',
     messagingSenderId: '380257966827',
     projectId: 'parkochi-e0080',
     storageBucket: 'parkochi-e0080.firebasestorage.app',
+    androidClientId: '380257966827-3dskjak7rs02apkk9ani5eivfted7qek.apps.googleusercontent.com',
+    iosClientId: '380257966827-n71hfmjgcl1sij8nlve399kmjtc79dqh.apps.googleusercontent.com',
     iosBundleId: 'com.csml.parkochi',
   );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyCsO842Ir7I4hnp3_bPiqJ9lzW72A7aSV4',
+    appId: '1:380257966827:web:b3f9a40a3194fbc5757cae',
+    messagingSenderId: '380257966827',
+    projectId: 'parkochi-e0080',
+    authDomain: 'parkochi-e0080.firebaseapp.com',
+    storageBucket: 'parkochi-e0080.firebasestorage.app',
+    measurementId: 'G-HCDZ4T633F',
+  );
+
 }

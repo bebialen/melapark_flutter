@@ -37,8 +37,6 @@ import 'package:parkochi/blocks/notification/remote_notification_event.dart';
 import 'package:parkochi/screens/screen_wrapper.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
-import 'blocks/changevehicledetails/remote_changevehicledetails_bloc.dart';
-import 'blocks/changevehicledetails/remote_changevehicledetails_event.dart';
 import 'blocks/deleteorgdetails/remote_deleteorgdetails_bloc.dart';
 import 'blocks/getcompanydetails/remote_getcompanydetails_bloc.dart';
 import 'blocks/getenterprisedetails/remote_getenterprisedetails_bloc.dart';
@@ -75,7 +73,7 @@ Future<void> main() async {
   );
   await FirebaseAppCheck.instance.activate(
     androidProvider: kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
-    appleProvider: AppleProvider.appAttest,
+    appleProvider:kDebugMode?AppleProvider.debug: AppleProvider.appAttest,
     webProvider: ReCaptchaV3Provider('recaptacha-v3-site-key')
   );
   await SystemChrome.setPreferredOrientations([
