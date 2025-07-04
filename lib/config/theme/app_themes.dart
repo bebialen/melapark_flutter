@@ -9,6 +9,8 @@ class AppTheme {
       scaffoldBackgroundColor: Colors.white,
       unselectedWidgetColor: background_grey,
       textTheme: Typography().black.apply(fontFamily: 'Muli'),
+
+
       appBarTheme: appBarTheme(),
       //background
 
@@ -20,8 +22,6 @@ class AppTheme {
       //switch theme
 
       switchTheme: SwitchThemeData(
-        // overlayColor: Color
-
       ),
 
       //Drop down theme
@@ -68,7 +68,6 @@ class AppTheme {
       canvasColor: errorColorLight,
       highlightColor: successColorLight,
       disabledColor: warningColorLight,
-
       dialogTheme: DialogTheme(
           backgroundColor: backgroundLight,
           titleTextStyle: TextStyle(color: primaryTextColorLight),

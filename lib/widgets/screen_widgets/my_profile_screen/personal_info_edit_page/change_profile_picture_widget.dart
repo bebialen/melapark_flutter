@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
@@ -172,6 +173,13 @@ class _ChangeProfilePictureState extends State<ChangeProfilePicture> {
           });
           widget.onImageChanged(croppedFile, fileUrl);
         } catch (e) {
+          final fileName = croppedFile.path.split("/").last;
+
+          // ❌ Log error to Firebase Functions
+          await FirebaseFunctions.instance.httpsCallable('logUploadError').call({
+            'file': fileName,
+            'error': e.toString(),
+          });
         }
 
         ScaffoldMessenger.of(context).hideCurrentSnackBar();

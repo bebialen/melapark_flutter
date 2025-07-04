@@ -70,7 +70,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyBWZDSyGZxuzZX5aHLuDAff99GuPD2jcpk',
+    apiKey: 'AIzaSyBN-LZ_0M4Obyoh9mPY8UqhZUqVhte8UzA',
     appId: '1:380257966827:ios:7d8c5504894ce81d757cae',
     messagingSenderId: '380257966827',
     projectId: 'parkochi-e0080',

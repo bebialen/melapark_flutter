@@ -49,6 +49,12 @@ import 'package:parkochi/repository/implementations/mybookingdetail_repository_i
 import 'package:parkochi/repository/mybookingdetail_repository.dart';
 import 'package:parkochi/repository/saveorgdetails_repository.dart';
 import 'package:parkochi/repository/sendOtp_repository.dart';
+import 'package:parkochi/screens/ValueAddedServices/Bloc/routeDetails/routeDetails.bloc.dart';
+import 'package:parkochi/screens/ValueAddedServices/Bloc/routes/routes.bloc.dart';
+import 'package:parkochi/screens/ValueAddedServices/repository/valueAddedService.Repository.dart';
+import 'package:parkochi/screens/ValueAddedServices/repository/valueAddedService.RepositoryImpl.dart';
+import 'package:parkochi/screens/ValueAddedServices/usecases/valueAddedService.usecase.dart';
+import 'package:parkochi/screens/ValueAddedServices/valueaddedService.apiService.dart';
 import 'package:parkochi/usecases/bookingpayment_extend_usecase.dart';
 
 import 'package:parkochi/usecases/bookingpayment_usecase.dart';
@@ -459,7 +465,28 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteGetParkingsListMapBloc>(
       () => RemoteGetParkingsListMapBloc(sl()));
 
+
+  //VAS
+
+
+  // Services
+  sl.registerLazySingleton<VASService>(() => VASService(sl<Dio>()));
+
+  // Repositories
+  sl.registerLazySingleton<ValueAddedServiceRepository>(
+          () => ValueAddedServiceRepositoryImpl(sl<VASService>()));
+
+  // UseCases
+  sl.registerLazySingleton(() => ValueAddedServiceUseCase(sl<ValueAddedServiceRepository>()));
+
+  // Blocs
+  sl.registerFactory(() => RoutesBloc(sl<ValueAddedServiceUseCase>()));
+  sl.registerFactory(() => RouteDetailsBloc(sl<ValueAddedServiceUseCase>()));
+
   //save vehicle details
+
+
+
 
   sl.registerSingleton<SaveVehicleDetailsRepository>(
       SaveVehicleDetailsRepositoryImpl(sl()) as SaveVehicleDetailsRepository);

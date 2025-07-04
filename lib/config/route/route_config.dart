@@ -22,6 +22,7 @@ import 'package:parkochi/home.dart';
 import 'package:parkochi/injection_container.dart';
 import 'package:parkochi/models/GetProfileDetails.dart' as OrgDetails;
 import 'package:parkochi/models/booking_model.dart';
+import 'package:parkochi/screens/ValueAddedServices/busRoutes.screen.dart';
 import 'package:parkochi/screens/editorgdetails.dart';
 import 'package:parkochi/screens/changevehicles_screen.dart';
 import 'package:parkochi/screens/google_map_screen.dart';
@@ -215,6 +216,8 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
           name: RouterPath.aboutPage,
           builder: (context, state) => AboutPage()),
 
+
+
       GoRoute(
           path: RouterPath.myBookingList,
           name: RouterPath.myBookingList,
@@ -320,6 +323,12 @@ GoRouter getRouterConfigWithInitial(String initialRoute) {
             );
           }
       ),
+
+     // VALUE ADDED SERVICES
+      GoRoute(
+          path: RouterPath.busRoutesScreen,
+          name: RouterPath.busRoutesScreen,
+          builder: (context, state) => BusRoutePage()),
 
       GoRoute(
         name: RouterPath.bookingExtendPage,

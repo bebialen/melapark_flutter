@@ -1,7 +1,6 @@
 import UIKit
 import Flutter
 import GoogleMaps
-import Firebase
 
 
 @main
@@ -10,7 +9,7 @@ import Firebase
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-      GMSServices.provideAPIKey("AIzaSyAEi-xF-mqvqoSG4eJrx840U5qodS6Ntm4")
+      GMSServices.provideAPIKey("AIzaSyDIIPYOilwZ03lLjcX0pHsJ9moMArlmnTQ")
 
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)

@@ -34,6 +34,8 @@ import 'package:parkochi/injection_container.dart';
 import 'package:parkochi/config/route/route_config.dart';
 import 'package:parkochi/blocks/bookings/remote_booking_event.dart';
 import 'package:parkochi/blocks/notification/remote_notification_event.dart';
+import 'package:parkochi/screens/ValueAddedServices/Bloc/routeDetails/routeDetails.bloc.dart';
+import 'package:parkochi/screens/ValueAddedServices/Bloc/routes/routes.bloc.dart';
 import 'package:parkochi/screens/screen_wrapper.dart';
 
 import 'blocks/bookings/remote_bookings_bloc.dart';
@@ -64,18 +66,31 @@ import 'firebase_options.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 Future<void> main() async {
+
   WidgetsFlutterBinding.ensureInitialized();
+  // await dotenv.load();
   await initializeDependencies();
+
   await ScreenUtil.ensureScreenSize();
 
+  // String? debugToken = dotenv.env['FIREBASE_DEBUG_TOKEN'];
+
+
+
+  // if ( (kDebugMode || !kReleaseMode)) {
+  //   await FirebaseAppCheck.instance.setTokenAutoRefreshEnabled(true);
+  //   // You can also set debug token if needed:
+  //   // await FirebaseAppCheck.instance.setDebugToken(debugToken);
+  // }
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
   await FirebaseAppCheck.instance.activate(
     androidProvider: kDebugMode ? AndroidProvider.debug : AndroidProvider.playIntegrity,
     appleProvider:kDebugMode?AppleProvider.debug: AppleProvider.appAttest,
-    webProvider: ReCaptchaV3Provider('recaptacha-v3-site-key')
   );
+
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
   ]);
@@ -142,6 +157,13 @@ Future<void> main() async {
       BlocProvider<BookingExtendConfirmBloc>(create: (context) => sl()),
       BlocProvider<BookingExtendCancelBloc>(create: (context) => sl()),
 
+
+  BlocProvider<RoutesBloc>(
+  create: (context) => sl<RoutesBloc>(),
+  ),
+  BlocProvider<RouteDetailsBloc>(
+  create: (context) => sl<RouteDetailsBloc>()),
+
       // BlocProvider<PrebookDetailsBloc>(
       //     create: (context) => sl()..add(const GetPrebookDetails())),
       // BlocProvider<PrebookTimingBloc>(
@@ -189,7 +211,9 @@ class _MyAppState extends State<MyApp> {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           routerConfig: router,
+
           debugShowCheckedModeBanner: false,
+
           theme: appTheme.theme(),
           darkTheme: appTheme.darkTheme(),
           // themeMode: ThemeMode.system,

@@ -32,15 +32,9 @@ import '../blocks/getorgdetails/remote_getorgdetails_event.dart';
 import '../blocks/getorgdetails/remote_getorgdetails_state.dart';
 import '../blocks/location/location_services_event.dart';
 import '../blocks/parkingspace/remote_parkingspace_event.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../widgets/search_location_widget.dart';
 
-
-
 //TODO : improve maps load times
-//cache
-
 enum PlaceType {
   CustomData,
   ATM,

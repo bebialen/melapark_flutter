@@ -1,9 +1,7 @@
 import 'dart:async';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider_plus/carousel_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:dots_indicator/dots_indicator.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,8 +11,7 @@ import 'package:maps_launcher/maps_launcher.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkinglist_bloc.dart';
 import 'package:parkochi/blocks/getparkingspaceDetails/remote_getparkingslist_state.dart';
 import 'package:parkochi/core/constants/Ui_Colors.dart';
-import 'package:parkochi/models/getparkingslist_model.dart'
-    as ParkingsListResponse;
+import 'package:parkochi/models/getparkingslist_model.dart' as ParkingsListResponse;
 import 'package:parkochi/models/booking_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:parkochi/widgets/dummy_parkingspace_widget/pilltag.dart';
@@ -22,11 +19,11 @@ import '../../blocks/getparkingspaceDetails/remote_getparkingslist_event.dart';
 import '../../core/constants/router_constants.dart';
 import '../background_img_widget.dart';
 
+
 class DummyParkingspaceScreen extends StatefulWidget {
   final ParkingsListResponse.ParkingsListResponse? parkingsList;
   final Organization? organization;
   final bool? isLocation;
-
   DummyParkingspaceScreen({
     Key? key,
     this.parkingsList,
@@ -121,7 +118,8 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
               final parking = state
                   .getParkingsListApiResponse!.parkingSpaces[_selectedIndex];
 
-              final vasList = valueServices.split(',');
+              // final vasList = valueServices.split(',');
+              final vasList = ["Feeder Bus","Metro"];
               return Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).bottomAppBarTheme.color,
@@ -304,7 +302,18 @@ class _DummyParkingspaceScreenState extends State<DummyParkingspaceScreen> {
                                                   const EdgeInsets.fromLTRB(
                                                       0, 0, 5, 0),
                                               child:
-                                                  PillTag(text: vasList[index]),
+                                              GestureDetector(
+                                                onTap: (){
+                                                  context.push(RouterPath.busRoutesScreen);
+                                                },
+                                                    child: PillTag(text: vasList[index],
+                                                    //   onTap: (){
+                                                    //
+                                                    //
+                                                    //
+                                                    // },
+                                                    ),
+                                                  ),
                                             );
                                           },
                                         ),
