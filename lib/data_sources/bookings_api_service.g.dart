@@ -722,7 +722,7 @@ class _BookingsService implements BookingsService {
     String? vehid,
     String? bookingdate,
     String? bookingtime,
-    String? duration,
+    int? duration,
     String? amount,
   }) async {
     final _extra = <String, dynamic>{};

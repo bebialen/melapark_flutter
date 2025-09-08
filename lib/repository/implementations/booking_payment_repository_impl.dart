@@ -63,7 +63,7 @@ class BookingPaymentRepositoryImplementation extends BookingPaymentRepository {
       String? vehid,
       String? bookingdate,
       String? bookingtime,
-      String duration,
+      int? duration,
       String amount) async {
     try {
       final token = await SharedPreferencesHelper.getLoginToken();

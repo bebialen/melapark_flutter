@@ -187,7 +187,7 @@ abstract class BookingsService {
     @Field('vehid') String? vehid,
     @Field('bookdate') String? bookingdate,
     @Field('booktime') String? bookingtime,
-    @Field('duration') String? duration,
+    @Field('duration') int? duration,
     @Field('amount') String? amount,
   });
 

@@ -10,7 +10,7 @@ abstract class BookingPaymentRepository {
       String? vehid,
       String? bookingdate,
       String? bookingtime,
-      String duration,
+      int? duration,
       String amount);
   Future<DataState<BookingConfirmApiResponse>> bookingConfirm(String? bookingid,
       int? paymentid, String? razorpayid, double amount, String payType);

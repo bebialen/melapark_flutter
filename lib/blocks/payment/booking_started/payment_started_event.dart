@@ -5,7 +5,7 @@ class PostBookingStarted extends BookingStartedEvent {
   final String vehid;
   final String bookingdate;
   final String bookingtime;
-  final String duration;
+  final int duration;
   final String amount;
   PostBookingStarted(this.parkingspaceid, this.vehid, this.bookingdate,
       this.bookingtime, this.duration, this.amount);

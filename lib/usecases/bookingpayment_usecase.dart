@@ -16,7 +16,7 @@ class BookingPaymentUseCase {
       String? vehid,
       String? bookingdate,
       String? bookingtime,
-      String duration,
+      int duration,
       String amount) {
     return _BookingPaymentRepository.bookingStarted(
         parkingspaceid, vehid, bookingdate, bookingtime, duration, amount);

@@ -126,7 +126,7 @@ class _BookingPageState extends State<BookingPage>
         vehid.toString(),
         bookdate,
         booktime,
-        durations! + durationType!,
+        int.parse(durations!),
         amount));
   }
 
