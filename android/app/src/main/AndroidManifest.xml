@@ -8,7 +8,7 @@
     <uses-permission
         android:name="android.permission.CALL_PHONE"/>
     <application
-        android:label="Parkochi"
+        android:label="Melapark"
 
         android:name="${applicationName}"
         android:allowBackup="false"
