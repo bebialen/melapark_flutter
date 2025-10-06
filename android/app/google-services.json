@@ -1,0 +1,79 @@
+{
+  "project_info": {
+    "project_number": "380257966827",
+    "project_id": "parkochi-e0080",
+    "storage_bucket": "parkochi-e0080.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:380257966827:android:738e36d6ed953e23757cae",
+        "android_client_info": {
+          "package_name": "com.csml.parkochi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "380257966827-3dskjak7rs02apkk9ani5eivfted7qek.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.csml.parkochi",
+            "certificate_hash": "69e0cf1b4fd8ae6f55253f87e26f08ce90590c80"
+          }
+        },
+        {
+          "client_id": "380257966827-bruslglpi4709kanvlks47vf0o2gl66l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.csml.parkochi",
+            "certificate_hash": "da8095619a888e46ab867c96be3789d98ece327a"
+          }
+        },
+        {
+          "client_id": "380257966827-hq3s3meabp1p4eaa2c5r74mmh09bdkrh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.csml.parkochi",
+            "certificate_hash": "2e01f0b66524e1b1dfd72af8d77d7067553f04e7"
+          }
+        },
+        {
+          "client_id": "380257966827-j6kokkp5ae64ccej7j3k0234ljj13afa.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.csml.parkochi",
+            "certificate_hash": "f3e2c162512ff7d57a9da78b6a35d6edf0cbde78"
+          }
+        },
+        {
+          "client_id": "380257966827-hpb94k3mb3mi2mphmot14rpvr615e2dv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDywgSTrNv_03QWYb1LZ5Czi4pILOGHCsw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "380257966827-hpb94k3mb3mi2mphmot14rpvr615e2dv.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "380257966827-42ab7losirg4p5b9sf8940a8sum61p2d.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "in.co.csml.parkochi",
+                "app_store_id": "6742733665"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
